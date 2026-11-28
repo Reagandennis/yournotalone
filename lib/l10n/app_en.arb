@@ -214,10 +214,6 @@
   "@onboardingGoalsTitle": {
     "description": "Onboarding check-in: heading above chips of goals (sleep, anxiety, stress…) the person can pick."
   },
-  "onboardingGoalsHint": "Pick any. We'll put these first for you.",
-  "@onboardingGoalsHint": {
-    "description": "Hint under onboardingGoalsTitle: any number of goals can be picked and matching suggestions are shown first."
-  },
   "onboardingNotificationsSessionsTitle": "Your therapy sessions",
   "@onboardingNotificationsSessionsTitle": {
     "description": "Notification permission screen: first kind of notification we send. Short title."
@@ -7999,7 +7995,7 @@
       }
     }
   },
-  "homeReasonGoal": "{need, select, sleep{Because you're working on sleep} anxious{Because you're working on anxiety} panic{Because you're working on panic} low{Because you're working on low moods} stressed{Because you're working on stress} angry{Because you're working on anger} urges{Because you're working on urges} focus{Because you're working on focus} reflect{Because you're working on reflection} good{Because you want to keep the good days going} other{Because of what you're working on}}",
+  "homeReasonGoal": "{need, select, sleep{Because you're working on sleep} anxious{Because you're working on anxiety} panic{Because you're working on panic} low{Because you're working on low moods} motivation{Because you're working on motivation} stressed{Because you're working on stress} angry{Because you're working on anger} urges{Because you're working on urges} focus{Because you're working on focus} reflect{Because you're working on reflection} good{Because you want to keep the good days going} other{Because of what you're working on}}",
   "@homeReasonGoal": {
     "description": "Small line under a suggestion on Home: it fits one of the goals the person chose in onboarding. {need} picks the goal; translate each sentence whole. Shown on two lines at most.",
     "placeholders": {
@@ -8941,5 +8937,309 @@
   "homeAfterSessionJournalSeed": "What stayed with me from my session: ",
   "@homeAfterSessionJournalSeed": {
     "description": "Start of the text on the journal page opened after a therapy session; the person continues the sentence. Ends with a space."
+  },
+  "routineTitle": "Your routine",
+  "@routineTitle": {
+    "description": "Title of the onboarding step asking about time, practice time and experience."
+  },
+  "routineIntro": "Three quick questions, so your plan fits your day.",
+  "@routineIntro": {
+    "description": "Intro under the routine step title."
+  },
+  "routineTimeQuestion": "How much time do you have on a normal day?",
+  "@routineTimeQuestion": {
+    "description": "Routine step question; also the title of the Settings sheet for it."
+  },
+  "routineTimeTwo": "2 minutes",
+  "@routineTimeTwo": {
+    "description": "Answer: two minutes a day. Short."
+  },
+  "routineTimeTwoDetail": "Something quick between everything else.",
+  "@routineTimeTwoDetail": {
+    "description": "Line under the 2-minute answer."
+  },
+  "routineTimeFive": "5 minutes",
+  "@routineTimeFive": {
+    "description": "Answer: five minutes a day. Short."
+  },
+  "routineTimeFiveDetail": "A short practice most days.",
+  "@routineTimeFiveDetail": {
+    "description": "Line under the 5-minute answer."
+  },
+  "routineTimeTen": "10 minutes or more",
+  "@routineTimeTen": {
+    "description": "Answer: ten minutes or more a day. Short."
+  },
+  "routineTimeTenDetail": "Time to go deeper, like a full course day.",
+  "@routineTimeTenDetail": {
+    "description": "Line under the 10-minute answer."
+  },
+  "routinePracticeQuestion": "When would you like to practise?",
+  "@routinePracticeQuestion": {
+    "description": "Routine step question; also the title of the Settings sheet for it."
+  },
+  "routinePracticeMorning": "Morning",
+  "@routinePracticeMorning": {
+    "description": "Practice time answer, on a chip. One or two words."
+  },
+  "routinePracticeMidday": "Midday",
+  "@routinePracticeMidday": {
+    "description": "Practice time answer, on a chip. One or two words."
+  },
+  "routinePracticeEvening": "Evening",
+  "@routinePracticeEvening": {
+    "description": "Practice time answer, on a chip. One or two words."
+  },
+  "routinePracticeBedtime": "Bedtime",
+  "@routinePracticeBedtime": {
+    "description": "Practice time answer, on a chip. One or two words."
+  },
+  "routinePracticeRemind": "Remind me at this time",
+  "@routinePracticeRemind": {
+    "description": "Switch under the practice time chips: a daily reminder at that time, once notifications are allowed."
+  },
+  "routineExperienceQuestion": "Have you tried meditation or CBT before?",
+  "@routineExperienceQuestion": {
+    "description": "Routine step question; also the title of the Settings sheet for it."
+  },
+  "routineExperienceNew": "I'm new to this",
+  "@routineExperienceNew": {
+    "description": "Experience answer: never done it. Also shown as a tag on the plan."
+  },
+  "routineExperienceNewDetail": "Start with the basics, one step at a time.",
+  "@routineExperienceNewDetail": {
+    "description": "Line under the \"new to this\" answer."
+  },
+  "routineExperiencePractised": "I've done some before",
+  "@routineExperiencePractised": {
+    "description": "Experience answer: has done some before. Also shown as a tag on the plan."
+  },
+  "routineExperiencePractisedDetail": "Skip ahead to the hands-on tools.",
+  "@routineExperiencePractisedDetail": {
+    "description": "Line under the \"done some before\" answer."
+  },
+  "onboardingGoalsHintTop": "Pick any. The first one you pick leads your plan.",
+  "@onboardingGoalsHintTop": {
+    "description": "Under \"What would help most?\" in onboarding: pick several; the first one picked leads the plan."
+  },
+  "onboardingGoalsTop": "Your plan starts with: {need}",
+  "@onboardingGoalsTop": {
+    "description": "Under the goal chips once one is picked. {need} is the first goal picked, like \"Can't sleep\".",
+    "placeholders": {
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNotificationsCheckinAt": "A check-in nudge at {time}, as you asked. The others stay off until you switch them on in Settings.",
+  "@onboardingNotificationsCheckinAt": {
+    "description": "On the notifications step, when they asked to be reminded during the day. {time} is a time of day, like 8:00.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNotificationsWindDownAt": "A wind-down nudge at {time}, as you asked. The others stay off until you switch them on in Settings.",
+  "@onboardingNotificationsWindDownAt": {
+    "description": "On the notifications step, when they asked to be reminded at bedtime. {time} is a time of day, like 22:00.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planTitle": "Your first week",
+  "@planTitle": {
+    "description": "Title of the plan screen at the end of onboarding."
+  },
+  "planIntro": "Built from what you told us. Start with one thing today; the rest will be waiting.",
+  "@planIntro": {
+    "description": "Intro on the plan screen."
+  },
+  "planIntroGentle": "Built from what you told us, and kept gentle: short, calming, nothing heavy. Do as much or as little as you can.",
+  "@planIntroGentle": {
+    "description": "Intro on the plan screen after a \"struggling\" or \"in a dark place\" check-in. Warm, never clinical."
+  },
+  "planTagMinutes": "{minutes} min a day",
+  "@planTagMinutes": {
+    "description": "Tag on the plan screen: their daily time. Short.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planYourCourse": "Your course",
+  "@planYourCourse": {
+    "description": "Small label above the course in the plan."
+  },
+  "planCourseDayOne": "Day 1 · {note}",
+  "@planCourseDayOne": {
+    "description": "Under day 1 of the course in the plan. {note} is the day's one-line reason.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "planCourseThen": "{count, plural, =1{One day in all.} other{Then a new step each day, {count} days in all.}}",
+  "@planCourseThen": {
+    "description": "Under day 1 of the course in the plan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSessionsTitle": "Your sessions this week",
+  "@planSessionsTitle": {
+    "description": "Heading over the plan's sessions when there is no course."
+  },
+  "planAlsoTitle": "Also for you this week",
+  "@planAlsoTitle": {
+    "description": "Heading over the plan's sessions besides the course."
+  },
+  "planStartHere": "Start here",
+  "@planStartHere": {
+    "description": "Marks the first session of the plan. Very short."
+  },
+  "planGentleNote": "If things feel like too much, you don't have to get through this alone. Help is one tap away, any time.",
+  "@planGentleNote": {
+    "description": "Note on the plan after a hard check-in, above the crisis line."
+  },
+  "planChangeLater": "You can change any of your answers in Settings → Your plan.",
+  "@planChangeLater": {
+    "description": "Small print at the end of the plan."
+  },
+  "planStart": "Start my plan",
+  "@planStart": {
+    "description": "Button on the plan at the end of onboarding."
+  },
+  "planUseThis": "Use this plan",
+  "@planUseThis": {
+    "description": "Button on the plan opened from Settings."
+  },
+  "planStarted": "Your plan is updated.",
+  "@planStarted": {
+    "description": "Snackbar after starting the plan from Settings."
+  },
+  "paywallPlanHeadline": "Your first week is ready",
+  "@paywallPlanHeadline": {
+    "description": "Paywall headline right after the plan, when the plan has no course."
+  },
+  "paywallPlanHeadlineCourse": "Your plan is ready: {course}",
+  "@paywallPlanHeadlineCourse": {
+    "description": "Paywall headline right after the plan. {course} is the course name, like \"7 days to better sleep\".",
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallPlanUnlocks": "{count, plural, =1{Premium opens the 1 locked session in your plan.} other{Premium opens the {count} locked sessions in your plan.}} Day 1 is free either way.",
+  "@paywallPlanUnlocks": {
+    "description": "Line on the paywall after the plan: how many of the plan's sessions Premium opens.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recheckTitle": "How are things now?",
+  "@recheckTitle": {
+    "description": "Home card a week after onboarding, asking the check-in again; also the Settings sheet title."
+  },
+  "recheckIntro": "It's been a little while since you told us. Your answer keeps your plan up to date.",
+  "@recheckIntro": {
+    "description": "Under the Home re-check title."
+  },
+  "recheckNotNow": "Not now",
+  "@recheckNotNow": {
+    "description": "Puts the Home re-check off for a few days."
+  },
+  "recheckThanks": "Thanks for telling us. Your plan is updated.",
+  "@recheckThanks": {
+    "description": "Snackbar after answering the re-check."
+  },
+  "recheckHardTitle": "Thank you for telling us",
+  "@recheckHardTitle": {
+    "description": "Shown in the re-check card after a \"struggling\" or \"in a dark place\" answer."
+  },
+  "recheckHardBody": "You don't have to carry this alone. A therapist can help, and if you're not safe right now, help is there any time.",
+  "@recheckHardBody": {
+    "description": "Under recheckHardTitle. Warm, never alarming."
+  },
+  "recheckTalkToSomeone": "Talk to a real therapist",
+  "@recheckTalkToSomeone": {
+    "description": "Button after a hard re-check answer: opens therapy."
+  },
+  "recheckHelpNow": "Get help now",
+  "@recheckHelpNow": {
+    "description": "Button after a hard re-check answer: opens crisis help."
+  },
+  "settingsYourPlan": "Your plan",
+  "@settingsYourPlan": {
+    "description": "Settings section label for the onboarding answers and the plan."
+  },
+  "settingsSeePlan": "See my plan",
+  "@settingsSeePlan": {
+    "description": "Settings row: opens the plan for the current answers."
+  },
+  "settingsHowYouAre": "How you're doing",
+  "@settingsHowYouAre": {
+    "description": "Settings row: the check-in answer."
+  },
+  "settingsTimePerDay": "Time per day",
+  "@settingsTimePerDay": {
+    "description": "Settings row: daily time budget."
+  },
+  "settingsPracticeTime": "When you practise",
+  "@settingsPracticeTime": {
+    "description": "Settings row: when they practise."
+  },
+  "settingsExperience": "Experience",
+  "@settingsExperience": {
+    "description": "Settings row: experience with meditation or CBT."
+  },
+  "needMotivation": "Unmotivated",
+  "@needMotivation": {
+    "description": "A 'need' chip on Explore, Home and in Settings ('What would help most'): no motivation, can't get going, wants to build consistency. Short, fits on a chip; also used as a list title."
+  },
+  "needMotivationIntro": "Small, doable steps. Motivation tends to come once you've started, not before.",
+  "@needMotivationIntro": {
+    "description": "Intro under the title of the list for the needMotivation chip. Gentle, one sentence."
+  },
+  "routineFormatQuestion": "How do you like to practise?",
+  "@routineFormatQuestion": {
+    "description": "Routine step question (onboarding), also the Settings sheet title: whether they prefer audio or hands-on exercises."
+  },
+  "routineFormatListen": "Listening",
+  "@routineFormatListen": {
+    "description": "Answer: prefers listening. Also a tag on the plan and a Settings value. Short."
+  },
+  "routineFormatListenDetail": "Guided audio, breathing and sounds.",
+  "@routineFormatListenDetail": {
+    "description": "Line under the \"Listening\" answer."
+  },
+  "routineFormatDo": "Doing",
+  "@routineFormatDo": {
+    "description": "Answer: prefers doing (interactive). Also a tag on the plan and a Settings value. Short."
+  },
+  "routineFormatDoDetail": "Hands-on tools, writing and short exercises.",
+  "@routineFormatDoDetail": {
+    "description": "Line under the \"Doing\" answer."
+  },
+  "routineFormatMix": "A mix of both",
+  "@routineFormatMix": {
+    "description": "Answer: no preference. Also a Settings value. Short."
+  },
+  "routineFormatMixDetail": "Whatever fits the moment.",
+  "@routineFormatMixDetail": {
+    "description": "Line under the \"A mix of both\" answer."
+  },
+  "settingsFormat": "How you practise",
+  "@settingsFormat": {
+    "description": "Settings row: whether they prefer listening or doing."
   }
 }

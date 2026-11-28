@@ -1,0 +1,69 @@
+id: "lesson:Motivation comes after you start"
+kind: lesson
+status: published
+order: 595
+premium: false
+minutes: 3
+icon: menu_book_rounded
+accent: cbt
+tags:
+  needs: [motivation, low]
+  dayParts: [morning, afternoon]
+text:
+  en:
+    title: "Motivation comes after you start"
+    blurb: "Waiting to feel like it keeps you stuck. Do one small thing first."
+    area: "CBT read"
+    paragraphs:
+      - "Most of us wait to feel motivated before we act. When you're low or worn out, that feeling often doesn't come, and waiting for it becomes its own trap: less gets done, there's less to feel good about, and the next day starts from further back."
+      - "Behavioural activation, one of the best-tested parts of CBT for low mood, turns the order round: act first, in a small and planned way, and let the feeling follow. Motivation tends to show up a few minutes into doing something, not before."
+      - "Make the step small enough to manage on a bad day: put your shoes on, answer one message, stand outside for two minutes. Choose something that matters to you, or that used to bring you some enjoyment, and decide when you'll do it."
+      - "Afterwards, notice how you feel, even if the change is tiny. You're not grading the result; you're collecting evidence that doing comes first. One small thing, in the CBT tools, helps you plan up to three a day."
+      - "If you've felt low most days for two weeks or more, or you're having thoughts of not wanting to be here, please talk to someone: a therapist in the app, your doctor, or Get help now on the Home screen."
+  fr:
+    title: "La motivation vient après le premier pas"
+    blurb: "Attendre d’en avoir envie te garde bloqué. Commence par une petite chose."
+    area: "TCC · lecture"
+    paragraphs:
+      - "La plupart d’entre nous attendent d’être motivés pour agir. Quand le moral est bas ou qu’on est à bout, cette envie ne vient souvent pas, et l’attendre devient un piège en soi : on en fait moins, on a moins de raisons de se sentir bien, et le lendemain repart d’encore plus loin."
+      - "L’activation comportementale, l’une des parties les mieux étudiées des TCC pour la déprime, inverse l’ordre : agir d’abord, un peu et de façon prévue, et laisser l’émotion suivre. La motivation arrive en général quelques minutes après avoir commencé, pas avant."
+      - "Choisis une étape assez petite pour un mauvais jour : mettre tes chaussures, répondre à un message, sortir deux minutes. Prends quelque chose qui compte pour toi, ou qui te faisait plaisir avant, et décide quand tu le feras."
+      - "Ensuite, remarque comment tu te sens, même si le changement est minuscule. Tu ne notes pas le résultat ; tu rassembles la preuve que l’action vient en premier. « Une petite chose », dans les outils TCC, t’aide à en prévoir jusqu’à trois par jour."
+      - "Si tu te sens au plus bas presque tous les jours depuis deux semaines ou plus, ou si tu as des pensées de ne plus vouloir être là, parles-en à quelqu’un : un thérapeute dans l’app, ton médecin, ou « Obtenir de l’aide maintenant » sur l’écran d’accueil."
+    reviewed: false
+  de:
+    title: "Motivation kommt nach dem Anfangen"
+    blurb: "Darauf zu warten, dass du Lust hast, hält dich fest. Fang mit einer kleinen Sache an."
+    area: "KVT · Text"
+    paragraphs:
+      - "Die meisten von uns warten darauf, motiviert zu sein, bevor sie handeln. Wenn du niedergeschlagen oder erschöpft bist, kommt dieses Gefühl oft nicht – und das Warten wird selbst zur Falle: Es wird weniger erledigt, es gibt weniger, worüber du dich freuen kannst, und der nächste Tag beginnt noch weiter hinten."
+      - "Verhaltensaktivierung, einer der am besten untersuchten Teile der KVT bei gedrückter Stimmung, dreht die Reihenfolge um: zuerst handeln, klein und geplant, und das Gefühl folgen lassen. Motivation stellt sich meist ein paar Minuten nach dem Anfangen ein, nicht vorher."
+      - "Mach den Schritt so klein, dass er auch an einem schlechten Tag geht: Schuhe anziehen, eine Nachricht beantworten, zwei Minuten vor die Tür gehen. Wähl etwas, das dir wichtig ist oder dir früher Freude gemacht hat, und leg fest, wann du es tust."
+      - "Achte danach darauf, wie du dich fühlst, auch wenn sich nur ganz wenig verändert. Du bewertest nicht das Ergebnis; du sammelst Belege dafür, dass das Tun zuerst kommt. „Eine kleine Sache“ in den KVT-Werkzeugen hilft dir, bis zu drei am Tag zu planen."
+      - "Wenn du dich seit zwei Wochen oder länger an den meisten Tagen niedergeschlagen fühlst oder Gedanken hast, nicht mehr da sein zu wollen, sprich bitte mit jemandem: einer Therapeutin oder einem Therapeuten in der App, deiner Ärztin oder deinem Arzt oder über „Hol dir jetzt Hilfe“ auf dem Startbildschirm."
+    reviewed: false
+  es:
+    title: "La motivación llega después de empezar"
+    blurb: "Esperar a tener ganas te deja atascado. Empieza por una cosa pequeña."
+    area: "Lectura · TCC"
+    paragraphs:
+      - "Casi todos esperamos sentirnos motivados antes de actuar. Cuando estás bajo de ánimo o agotado, esa sensación a menudo no llega, y esperarla se convierte en una trampa: haces menos, tienes menos motivos para sentirte bien y el día siguiente empieza desde más atrás."
+      - "La activación conductual, una de las partes más estudiadas de la TCC para el ánimo bajo, invierte el orden: primero actuar, de forma pequeña y planeada, y dejar que la sensación venga después. La motivación suele aparecer unos minutos después de empezar, no antes."
+      - "Haz el paso tan pequeño que puedas darlo en un mal día: ponerte los zapatos, responder un mensaje, salir dos minutos. Elige algo que te importe, o que antes te gustara, y decide cuándo lo harás."
+      - "Después, fíjate en cómo te sientes, aunque el cambio sea mínimo. No estás juzgando el resultado; estás reuniendo pruebas de que actuar va primero. «Una cosa pequeña», en las herramientas de TCC, te ayuda a planear hasta tres al día."
+      - "Si llevas dos semanas o más sintiéndote bajo casi todos los días, o tienes pensamientos de no querer estar aquí, por favor habla con alguien: un terapeuta en la app, tu médico o Pide ayuda ahora en la pantalla de Inicio."
+    reviewed: false
+  zh-Hans:
+    title: "动力在开始之后才来"
+    blurb: "等到想做再做，只会让你停在原地。先做一件小事。"
+    area: "CBT · 短文"
+    paragraphs:
+      - "我们大多会等到有动力了才行动。可当你情绪低落或精疲力竭时，那种感觉常常不会出现，等待本身就成了陷阱：做的事越来越少，能让你感觉好一点的事也越来越少，第二天又从更低的地方开始。"
+      - "行为激活是认知行为疗法里针对情绪低落、研究最充分的方法之一，它把顺序反过来：先行动，以一种小而有计划的方式，再让感觉跟上来。动力往往在开始做事几分钟之后才出现，而不是之前。"
+      - "把这一步定得足够小，小到在糟糕的日子里也能做到：穿上鞋，回一条消息，到外面站两分钟。选一件对你重要的事，或者以前能给你带来一点乐趣的事，并定好什么时候做。"
+      - "做完后，留意一下自己的感受，哪怕变化很小。你不是在给结果打分，而是在收集证据：行动在先。CBT 工具里的“一件小事”可以帮你每天计划最多三件。"
+      - "如果你在两周或更长时间里大多数日子都情绪低落，或者有不想活下去的念头，请和人聊聊：App 里的咨询师、你的医生，或者首页上的“立即求助”。"
+    reviewed: false
+body:
+  type: lesson
+  art: activity

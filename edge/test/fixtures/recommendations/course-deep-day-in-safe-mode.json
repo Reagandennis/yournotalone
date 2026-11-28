@@ -44,6 +44,6 @@
         "reasonKey": "fallback"
       }
     ],
-    "rules": "v2"
+    "rules": "v3"
   }
 }

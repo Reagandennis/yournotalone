@@ -142,6 +142,7 @@ export function parseSnapshot(raw: any, version: number, path: string): Catalog 
       intensity: str(tags.intensity),
       calmingSafe: tags.calmingSafe === true,
       support: tags.support === true,
+      minutes: Number.isInteger(it.minutes) && it.minutes > 0 ? it.minutes : null,
       media: refs,
     });
   }

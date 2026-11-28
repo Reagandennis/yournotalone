@@ -6,10 +6,12 @@ import '../brand.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
+import '../discover/recs_cohort.dart';
 import '../discover/taste_store.dart';
 import '../engagement/next_step.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
+import '../onboarding/plan_answers.dart';
 import 'health_data.dart';
 import 'health_screen.dart';
 import 'health_service.dart';
@@ -145,6 +147,8 @@ class _HealthCardState extends State<HealthCard> {
       premium: isPremiumUser(),
       signals: healthSignals(history, now),
       goals: userGoals(),
+      answers: PlanAnswers.current(),
+      personalise: personaliseSuggestions(),
     );
     final locale = Localizations.localeOf(context).toString();
     final sleep = today?.sleepMinutes;

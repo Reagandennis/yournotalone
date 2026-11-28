@@ -27,6 +27,34 @@
 //      for a free user at most 2 premium items, never in the first two
 //      places while there's something free to put there.
 //
+// v3 adds what onboarding and the device know about the person. All of it
+// is optional; without it the list is exactly v2's.
+//   - Gentle mode: a hard onboarding check-in (struggling, dark place), a
+//     low or falling run of check-ins, or someone new to all this. Deep
+//     items are then not eligible at all, whatever the person has shown
+//     (and the course day is skipped if it's a deep one). This is safety:
+//     it holds in the holdout group too. On a hard check-in or a low run,
+//     calming-safe items also get WEIGHTS.gentle.
+//   - Time: an item longer than the daily budget (more than a minute over;
+//     a 10-minute budget fits anything, an item with no length fits any
+//     budget) gets WEIGHTS.overTime. Not removed: when little fits, the
+//     list still fills.
+//   - Style: someone new leans to lessons, breathing and meditation;
+//     someone practised to tools and prompts (EXPERIENCE_BOOST).
+//   - Format: "listen" leans to meditation, sound and breathing; "do" to
+//     tools, prompts and recovery; "mix" to nothing (FORMAT_BOOST).
+//   - Abandoned: a timed practice started and not finished in the last 14
+//     days (the device counts them) gets WEIGHTS.abandoned per time, at
+//     most twice. Support items are never ranked down.
+//   - personalise: false is the recommendations holdout group. Goals,
+//     feelings, history, saves, the okay-or-better check-in, habit, time,
+//     style, format and abandoned are all ignored, and anything that waits
+//     for a shown need waits as for a new user. Safety, the course in
+//     progress, the time of day, fresh, popular, starters and the caps
+//     stay. The route reports it as `personalised`.
+//   None of the v3 terms gives a reason, so none of them alone makes an
+//   item "relevant" (step 3): they reorder what has earned its place.
+//
 // Every suggestion carries a reason twice: an English line (`reason`, for
 // older apps) and a code with arguments (`reasonKey`, `reasonArgs`) that
 // the app turns into its own language. Arguments are ids, never English:
@@ -35,7 +63,7 @@
 // Support items (crisis content) are always free, skip the caps and never
 // get a negative term.
 
-export const RULES = 'v2';
+export const RULES = 'v3';
 
 /** The window the diversity and premium caps apply to. */
 export const TOP = 6;
@@ -72,16 +100,39 @@ export const WEIGHTS = {
   checkIn: 1,
   /** Finished in the last 24 hours. */
   recent: -3,
+  /** v3: a calming-safe item, on a hard onboarding check-in or a low run of check-ins. */
+  gentle: 1,
+  /** v3: longer than the person's daily time budget. */
+  overTime: -1.5,
+  /** v3: per time started and not finished in the last 14 days, at most two. */
+  abandoned: -1,
 } as const;
 
+/** v3: kinds that suit someone's experience. */
+export const EXPERIENCE_BOOST: Record<Experience, Record<string, number>> = {
+  new: { lesson: 0.3, breathing: 0.3, meditation: 0.2 },
+  practised: { tool: 0.3, prompt: 0.2 },
+};
+
+/** v3: kinds that suit how someone likes to practise. */
+export const FORMAT_BOOST: Record<Format, Record<string, number>> = {
+  listen: { meditation: 0.5, sound: 0.5, breathing: 0.5 },
+  do: { tool: 0.5, prompt: 0.5, recovery: 0.5 },
+  mix: {},
+};
+
+/** The onboarding check-in answers that mean a hard time. */
+const HARD_CHECKINS = new Set(['struggling', 'dark_place']);
+
 // In Need order (lib/discover/content_index.dart).
-const NEEDS = ['sleep', 'anxious', 'panic', 'low', 'stressed', 'angry', 'urges', 'focus', 'reflect', 'good'];
+const NEEDS = ['sleep', 'anxious', 'panic', 'low', 'motivation', 'stressed', 'angry', 'urges', 'focus', 'reflect', 'good'];
 
 const NEED_LABEL: Record<string, string> = {
   sleep: 'sleep',
   anxious: 'anxiety',
   panic: 'panic',
   low: 'low moods',
+  motivation: 'motivation',
   stressed: 'stress',
   angry: 'anger',
   urges: 'urges',
@@ -133,13 +184,30 @@ export const REASONS = {
 
 /** Broad needs a cold start can be offered, by the part of the day. */
 const STARTER_NEEDS: Record<DayPart, string[]> = {
-  morning: ['anxious', 'stressed', 'focus'],
-  afternoon: ['anxious', 'stressed', 'focus'],
+  morning: ['anxious', 'stressed', 'focus', 'motivation'],
+  afternoon: ['anxious', 'stressed', 'focus', 'motivation'],
   evening: ['anxious', 'stressed', 'sleep'],
   night: ['anxious', 'stressed', 'sleep'],
 };
 
 // ------------------------------------------------------------------ types
+
+export type TimeBudget = 2 | 5 | 10;
+export type Experience = 'new' | 'practised';
+export type Format = 'listen' | 'do' | 'mix';
+export type Checkin = 'steady' | 'stressed' | 'struggling' | 'dark_place';
+export type MoodTrend = 'rising' | 'steady' | 'falling' | 'low';
+
+export const TIME_BUDGETS: readonly TimeBudget[] = [2, 5, 10];
+export const EXPERIENCES: readonly Experience[] = ['new', 'practised'];
+export const FORMATS: readonly Format[] = ['listen', 'do', 'mix'];
+export const CHECKINS: readonly Checkin[] = ['steady', 'stressed', 'struggling', 'dark_place'];
+export const MOOD_TRENDS: readonly MoodTrend[] = ['rising', 'steady', 'falling', 'low'];
+
+/** [x] if it's one of [values], else null. */
+export function oneOf<T>(x: unknown, values: readonly T[]): T | null {
+  return values.includes(x as T) ? (x as T) : null;
+}
 
 export interface ScoreItem {
   id: string;
@@ -154,6 +222,8 @@ export interface ScoreItem {
   intensity?: string | null;
   calmingSafe?: boolean;
   support?: boolean;
+  /** How long it takes; absent for things with no set length. */
+  minutes?: number | null;
 }
 
 export interface ScoreCourse {
@@ -189,6 +259,18 @@ export interface Signals {
   /** Item id -> people who did it in the last 30 days. */
   popularity?: Record<string, number>;
   limit?: number;
+  /** v3: minutes a day the person said they have. */
+  timeBudget?: TimeBudget | null;
+  experience?: Experience | null;
+  format?: Format | null;
+  /** v3: the onboarding wellbeing check-in. */
+  checkin?: Checkin | null;
+  /** v3: the last 7 days of check-ins, as the device reads them. */
+  moodTrend?: MoodTrend | null;
+  /** v3: item id -> times started and not finished in the last 14 days. */
+  abandoned?: Record<string, number>;
+  /** v3: false for the recommendations holdout group. Default true. */
+  personalise?: boolean;
 }
 
 /**
@@ -292,6 +374,8 @@ const wrongTime = (item: ScoreItem, c: Context) => item.dayParts.length > 0 && !
  */
 function eligible(item: ScoreItem, c: Context): boolean {
   if (item.support) return true;
+  // v3 gentle mode: no deep work at all, whatever has been shown.
+  if (c.gentle && item.intensity === 'deep') return false;
   if (wrongTime(item, c)) return false;
   const shown = (n: string) => c.interest.has(n) || c.moodNeeds.has(n);
   // Sleep-only content belongs to the evening and night, unless sleep is
@@ -330,7 +414,22 @@ function starter(item: ScoreItem, c: Context): boolean {
 // ------------------------------------------------------------------ score
 
 interface Term {
-  name: 'felt' | 'goal' | 'interest' | 'checkIn' | 'mood' | 'dayPart' | 'fresh' | 'saved' | 'popular' | 'habit';
+  name:
+    | 'felt'
+    | 'goal'
+    | 'interest'
+    | 'checkIn'
+    | 'mood'
+    | 'dayPart'
+    | 'fresh'
+    | 'saved'
+    | 'popular'
+    | 'habit'
+    | 'gentle'
+    | 'overTime'
+    | 'style'
+    | 'format'
+    | 'abandoned';
   value: number;
   /** Null when the term can't be put into words. */
   reason: Reason | null;
@@ -369,6 +468,16 @@ interface Context {
   topPopularity: number;
   opens: Record<string, number>;
   topOpens: number;
+  /** v3: false in the holdout group. */
+  personalise: boolean;
+  /** v3: no deep items at all. */
+  gentle: boolean;
+  /** v3: calming-safe items get WEIGHTS.gentle. */
+  soothe: boolean;
+  timeBudget: TimeBudget | null;
+  experience: Experience | null;
+  format: Format | null;
+  abandoned: Record<string, number>;
 }
 
 function context(catalog: ScoreCatalog, s: Signals): Context {
@@ -376,6 +485,21 @@ function context(catalog: ScoreCatalog, s: Signals): Context {
   if (Number.isNaN(now)) throw new Error('now must be an ISO time');
   const { day: today, hour } = parseLocal(s.localTime);
   const byId = new Map(catalog.items.map((i) => [i.id, i]));
+  // v3 holdout: none of the person's own signals, as for someone new.
+  const personalise = s.personalise !== false;
+  if (!personalise) {
+    s = {
+      ...s,
+      goals: [],
+      feelings: [],
+      // Kept only to avoid repeating what was just done (WEIGHTS.recent).
+      sessions: (s.sessions ?? []).filter((x) => within(x.at, now, RECENT_WINDOW)),
+      saved: [],
+      opensByKind: {},
+      // Only a distressed check-in still counts (safety).
+      ...(isDistressed(s, now) ? {} : { lastMood: null, lastMoodAt: null }),
+    };
+  }
 
   const sums = new Map<string, number>();
   const betterAfter = new Map<string, ScoreItem>();
@@ -397,10 +521,9 @@ function context(catalog: ScoreCatalog, s: Signals): Context {
   const distressed = isDistressed(s, now);
 
   const interest = new Set(s.goals ?? []);
-  const shown = [
-    ...(s.sessions ?? []).filter((x) => within(x.at, now, FEELINGS_WINDOW)).map((x) => x.id),
-    ...(s.saved ?? []),
-  ];
+  const shown = personalise
+    ? [...(s.sessions ?? []).filter((x) => within(x.at, now, FEELINGS_WINDOW)).map((x) => x.id), ...(s.saved ?? [])]
+    : [];
   for (const id of shown) for (const n of byId.get(id)?.needs ?? []) interest.add(n);
   for (const n of betterAfter.keys()) interest.add(n);
 
@@ -426,7 +549,25 @@ function context(catalog: ScoreCatalog, s: Signals): Context {
     topPopularity: Math.max(0, ...Object.values(popularity).filter(Number.isFinite)),
     opens,
     topOpens: Math.max(0, ...Object.values(opens).filter(Number.isFinite)),
+    personalise,
+    gentle:
+      HARD_CHECKINS.has(s.checkin ?? '') ||
+      s.moodTrend === 'low' ||
+      s.moodTrend === 'falling' ||
+      s.experience === 'new',
+    soothe: HARD_CHECKINS.has(s.checkin ?? '') || s.moodTrend === 'low',
+    timeBudget: personalise ? (s.timeBudget ?? null) : null,
+    experience: personalise ? (s.experience ?? null) : null,
+    format: personalise ? (s.format ?? null) : null,
+    abandoned: personalise ? (s.abandoned ?? {}) : {},
   };
+}
+
+/** v3: whether [item] fits in a day of [budget] minutes. */
+export function fitsTime(item: ScoreItem, budget: TimeBudget | null): boolean {
+  const m = item.minutes;
+  if (budget === null || budget === 10 || m === null || m === undefined) return true;
+  return m <= budget + 1;
 }
 
 function terms(item: ScoreItem, c: Context): Term[] {
@@ -507,8 +648,23 @@ function terms(item: ScoreItem, c: Context): Term[] {
   if (c.topOpens > 0 && Number.isFinite(opened) && opened > 0) {
     out.push({ name: 'habit', value: (opened / c.topOpens) * WEIGHTS.habit, reason: null });
   }
+
+  // v3. None of these gives a reason.
+  if (c.soothe && item.calmingSafe) out.push({ name: 'gentle', value: WEIGHTS.gentle, reason: null });
+  if (!fitsTime(item, c.timeBudget)) out.push({ name: 'overTime', value: WEIGHTS.overTime, reason: null });
+  const style = c.experience ? EXPERIENCE_BOOST[c.experience][item.kind] : undefined;
+  if (style) out.push({ name: 'style', value: style, reason: null });
+  const format = c.format ? FORMAT_BOOST[c.format][item.kind] : undefined;
+  if (format) out.push({ name: 'format', value: format, reason: null });
+  const dropped = c.abandoned[item.id];
+  if (Number.isFinite(dropped) && dropped > 0) {
+    out.push({ name: 'abandoned', value: Math.min(2, Math.floor(dropped)) * WEIGHTS.abandoned, reason: null });
+  }
   return out;
 }
+
+/** Terms that reorder but never, on their own, make an item worth suggesting. */
+const ORDER_ONLY = new Set<Term['name']>(['habit', 'gentle', 'style', 'format']);
 
 function score(item: ScoreItem, c: Context, day: number): Scored {
   let all = terms(item, c);
@@ -530,7 +686,7 @@ function score(item: ScoreItem, c: Context, day: number): Scored {
     relevant: all.some(
       (t) =>
         t.value > 0 &&
-        t.name !== 'habit' &&
+        !ORDER_ONLY.has(t.name) &&
         (t.reason !== null || (item.intensity !== 'deep' && !item.support)),
     ),
     tie: (stableHash(item.id) + day * 7919) % 1009,
@@ -608,7 +764,7 @@ export function recommend(catalog: ScoreCatalog, s: Signals): Recommendations {
   if (current && nextDay) {
     const day = s.course!.day;
     const item = (c.distressed ? pool : catalog.items).find((i) => i.id === nextDay);
-    if (item) {
+    if (item && !(c.gentle && item.intensity === 'deep')) {
       add(item, {
         reason: `Day ${day + 1} of ${current.title}`,
         reasonKey: 'course',

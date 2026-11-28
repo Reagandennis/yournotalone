@@ -2,6 +2,7 @@ import { createRemoteJWKSet, jwtVerify, errors, type JWTPayload } from 'jose';
 import type { MiddlewareHandler } from 'hono';
 import type { AppEnv } from './env';
 import { jsonError } from './http';
+import { CHECKINS, EXPERIENCES, FORMATS, TIME_BUDGETS, oneOf } from './recommend/score';
 
 // One JWKS fetcher per Supabase URL, kept for the life of the isolate. jose
 // caches the keys (10 min, design §5) and refetches when it sees an unknown kid.
@@ -27,7 +28,13 @@ export function resetAuthState(): void {
 
 interface SupabaseClaims extends JWTPayload {
   app_metadata?: { premium_comp?: unknown };
-  user_metadata?: { goals?: unknown };
+  user_metadata?: {
+    goals?: unknown;
+    time_budget?: unknown;
+    experience?: unknown;
+    format_pref?: unknown;
+    wellbeing_checkin?: unknown;
+  };
 }
 
 /** Requires `Authorization: Bearer <Supabase access token>`; sets c.var.user. */
@@ -56,11 +63,18 @@ export const requireAuth: MiddlewareHandler<AppEnv> = async (c, next) => {
     return jsonError(c, 401, 'invalid_token');
   }
 
-  const goals = payload.user_metadata?.goals;
+  const meta = payload.user_metadata ?? {};
+  const goals = meta.goals;
   c.set('user', {
     id: payload.sub,
     premiumComp: payload.app_metadata?.premium_comp === true,
     goals: Array.isArray(goals) ? goals.filter((g): g is string => typeof g === 'string').slice(0, 20) : [],
+    // Onboarding answers (v3 recommendations). The request body wins when it
+    // has them: the token can be up to an hour behind a change in Settings.
+    timeBudget: oneOf(meta.time_budget, TIME_BUDGETS),
+    experience: oneOf(meta.experience, EXPERIENCES),
+    format: oneOf(meta.format_pref, FORMATS),
+    checkin: oneOf(meta.wellbeing_checkin, CHECKINS),
     token: match[1],
   });
 

@@ -417,12 +417,6 @@ abstract class AppLocalizations {
   /// **'What would help most?'**
   String get onboardingGoalsTitle;
 
-  /// Hint under onboardingGoalsTitle: any number of goals can be picked and matching suggestions are shown first.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick any. We\'ll put these first for you.'**
-  String get onboardingGoalsHint;
-
   /// Notification permission screen: first kind of notification we send. Short title.
   ///
   /// In en, this message translates to:
@@ -9441,7 +9435,7 @@ abstract class AppLocalizations {
   /// Small line under a suggestion on Home: it fits one of the goals the person chose in onboarding. {need} picks the goal; translate each sentence whole. Shown on two lines at most.
   ///
   /// In en, this message translates to:
-  /// **'{need, select, sleep{Because you\'re working on sleep} anxious{Because you\'re working on anxiety} panic{Because you\'re working on panic} low{Because you\'re working on low moods} stressed{Because you\'re working on stress} angry{Because you\'re working on anger} urges{Because you\'re working on urges} focus{Because you\'re working on focus} reflect{Because you\'re working on reflection} good{Because you want to keep the good days going} other{Because of what you\'re working on}}'**
+  /// **'{need, select, sleep{Because you\'re working on sleep} anxious{Because you\'re working on anxiety} panic{Because you\'re working on panic} low{Because you\'re working on low moods} motivation{Because you\'re working on motivation} stressed{Because you\'re working on stress} angry{Because you\'re working on anger} urges{Because you\'re working on urges} focus{Because you\'re working on focus} reflect{Because you\'re working on reflection} good{Because you want to keep the good days going} other{Because of what you\'re working on}}'**
   String homeReasonGoal(String need);
 
   /// Small line under a suggestion on Home: the item is new in the app.
@@ -10505,6 +10499,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What stayed with me from my session: '**
   String get homeAfterSessionJournalSeed;
+
+  /// Title of the onboarding step asking about time, practice time and experience.
+  ///
+  /// In en, this message translates to:
+  /// **'Your routine'**
+  String get routineTitle;
+
+  /// Intro under the routine step title.
+  ///
+  /// In en, this message translates to:
+  /// **'Three quick questions, so your plan fits your day.'**
+  String get routineIntro;
+
+  /// Routine step question; also the title of the Settings sheet for it.
+  ///
+  /// In en, this message translates to:
+  /// **'How much time do you have on a normal day?'**
+  String get routineTimeQuestion;
+
+  /// Answer: two minutes a day. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'2 minutes'**
+  String get routineTimeTwo;
+
+  /// Line under the 2-minute answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Something quick between everything else.'**
+  String get routineTimeTwoDetail;
+
+  /// Answer: five minutes a day. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'5 minutes'**
+  String get routineTimeFive;
+
+  /// Line under the 5-minute answer.
+  ///
+  /// In en, this message translates to:
+  /// **'A short practice most days.'**
+  String get routineTimeFiveDetail;
+
+  /// Answer: ten minutes or more a day. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes or more'**
+  String get routineTimeTen;
+
+  /// Line under the 10-minute answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to go deeper, like a full course day.'**
+  String get routineTimeTenDetail;
+
+  /// Routine step question; also the title of the Settings sheet for it.
+  ///
+  /// In en, this message translates to:
+  /// **'When would you like to practise?'**
+  String get routinePracticeQuestion;
+
+  /// Practice time answer, on a chip. One or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get routinePracticeMorning;
+
+  /// Practice time answer, on a chip. One or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'Midday'**
+  String get routinePracticeMidday;
+
+  /// Practice time answer, on a chip. One or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get routinePracticeEvening;
+
+  /// Practice time answer, on a chip. One or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get routinePracticeBedtime;
+
+  /// Switch under the practice time chips: a daily reminder at that time, once notifications are allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at this time'**
+  String get routinePracticeRemind;
+
+  /// Routine step question; also the title of the Settings sheet for it.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you tried meditation or CBT before?'**
+  String get routineExperienceQuestion;
+
+  /// Experience answer: never done it. Also shown as a tag on the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m new to this'**
+  String get routineExperienceNew;
+
+  /// Line under the "new to this" answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the basics, one step at a time.'**
+  String get routineExperienceNewDetail;
+
+  /// Experience answer: has done some before. Also shown as a tag on the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve done some before'**
+  String get routineExperiencePractised;
+
+  /// Line under the "done some before" answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip ahead to the hands-on tools.'**
+  String get routineExperiencePractisedDetail;
+
+  /// Under "What would help most?" in onboarding: pick several; the first one picked leads the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any. The first one you pick leads your plan.'**
+  String get onboardingGoalsHintTop;
+
+  /// Under the goal chips once one is picked. {need} is the first goal picked, like "Can't sleep".
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan starts with: {need}'**
+  String onboardingGoalsTop(String need);
+
+  /// On the notifications step, when they asked to be reminded during the day. {time} is a time of day, like 8:00.
+  ///
+  /// In en, this message translates to:
+  /// **'A check-in nudge at {time}, as you asked. The others stay off until you switch them on in Settings.'**
+  String onboardingNotificationsCheckinAt(String time);
+
+  /// On the notifications step, when they asked to be reminded at bedtime. {time} is a time of day, like 22:00.
+  ///
+  /// In en, this message translates to:
+  /// **'A wind-down nudge at {time}, as you asked. The others stay off until you switch them on in Settings.'**
+  String onboardingNotificationsWindDownAt(String time);
+
+  /// Title of the plan screen at the end of onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week'**
+  String get planTitle;
+
+  /// Intro on the plan screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Built from what you told us. Start with one thing today; the rest will be waiting.'**
+  String get planIntro;
+
+  /// Intro on the plan screen after a "struggling" or "in a dark place" check-in. Warm, never clinical.
+  ///
+  /// In en, this message translates to:
+  /// **'Built from what you told us, and kept gentle: short, calming, nothing heavy. Do as much or as little as you can.'**
+  String get planIntroGentle;
+
+  /// Tag on the plan screen: their daily time. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min a day'**
+  String planTagMinutes(int minutes);
+
+  /// Small label above the course in the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your course'**
+  String get planYourCourse;
+
+  /// Under day 1 of the course in the plan. {note} is the day's one-line reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 · {note}'**
+  String planCourseDayOne(String note);
+
+  /// Under day 1 of the course in the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One day in all.} other{Then a new step each day, {count} days in all.}}'**
+  String planCourseThen(int count);
+
+  /// Heading over the plan's sessions when there is no course.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sessions this week'**
+  String get planSessionsTitle;
+
+  /// Heading over the plan's sessions besides the course.
+  ///
+  /// In en, this message translates to:
+  /// **'Also for you this week'**
+  String get planAlsoTitle;
+
+  /// Marks the first session of the plan. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get planStartHere;
+
+  /// Note on the plan after a hard check-in, above the crisis line.
+  ///
+  /// In en, this message translates to:
+  /// **'If things feel like too much, you don\'t have to get through this alone. Help is one tap away, any time.'**
+  String get planGentleNote;
+
+  /// Small print at the end of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change any of your answers in Settings → Your plan.'**
+  String get planChangeLater;
+
+  /// Button on the plan at the end of onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my plan'**
+  String get planStart;
+
+  /// Button on the plan opened from Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this plan'**
+  String get planUseThis;
+
+  /// Snackbar after starting the plan from Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is updated.'**
+  String get planStarted;
+
+  /// Paywall headline right after the plan, when the plan has no course.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week is ready'**
+  String get paywallPlanHeadline;
+
+  /// Paywall headline right after the plan. {course} is the course name, like "7 days to better sleep".
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is ready: {course}'**
+  String paywallPlanHeadlineCourse(String course);
+
+  /// Line on the paywall after the plan: how many of the plan's sessions Premium opens.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Premium opens the 1 locked session in your plan.} other{Premium opens the {count} locked sessions in your plan.}} Day 1 is free either way.'**
+  String paywallPlanUnlocks(int count);
+
+  /// Home card a week after onboarding, asking the check-in again; also the Settings sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'How are things now?'**
+  String get recheckTitle;
+
+  /// Under the Home re-check title.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s been a little while since you told us. Your answer keeps your plan up to date.'**
+  String get recheckIntro;
+
+  /// Puts the Home re-check off for a few days.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get recheckNotNow;
+
+  /// Snackbar after answering the re-check.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for telling us. Your plan is updated.'**
+  String get recheckThanks;
+
+  /// Shown in the re-check card after a "struggling" or "in a dark place" answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for telling us'**
+  String get recheckHardTitle;
+
+  /// Under recheckHardTitle. Warm, never alarming.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have to carry this alone. A therapist can help, and if you\'re not safe right now, help is there any time.'**
+  String get recheckHardBody;
+
+  /// Button after a hard re-check answer: opens therapy.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a real therapist'**
+  String get recheckTalkToSomeone;
+
+  /// Button after a hard re-check answer: opens crisis help.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help now'**
+  String get recheckHelpNow;
+
+  /// Settings section label for the onboarding answers and the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get settingsYourPlan;
+
+  /// Settings row: opens the plan for the current answers.
+  ///
+  /// In en, this message translates to:
+  /// **'See my plan'**
+  String get settingsSeePlan;
+
+  /// Settings row: the check-in answer.
+  ///
+  /// In en, this message translates to:
+  /// **'How you\'re doing'**
+  String get settingsHowYouAre;
+
+  /// Settings row: daily time budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per day'**
+  String get settingsTimePerDay;
+
+  /// Settings row: when they practise.
+  ///
+  /// In en, this message translates to:
+  /// **'When you practise'**
+  String get settingsPracticeTime;
+
+  /// Settings row: experience with meditation or CBT.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get settingsExperience;
+
+  /// A 'need' chip on Explore, Home and in Settings ('What would help most'): no motivation, can't get going, wants to build consistency. Short, fits on a chip; also used as a list title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmotivated'**
+  String get needMotivation;
+
+  /// Intro under the title of the list for the needMotivation chip. Gentle, one sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Small, doable steps. Motivation tends to come once you\'ve started, not before.'**
+  String get needMotivationIntro;
+
+  /// Routine step question (onboarding), also the Settings sheet title: whether they prefer audio or hands-on exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you like to practise?'**
+  String get routineFormatQuestion;
+
+  /// Answer: prefers listening. Also a tag on the plan and a Settings value. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get routineFormatListen;
+
+  /// Line under the "Listening" answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided audio, breathing and sounds.'**
+  String get routineFormatListenDetail;
+
+  /// Answer: prefers doing (interactive). Also a tag on the plan and a Settings value. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Doing'**
+  String get routineFormatDo;
+
+  /// Line under the "Doing" answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands-on tools, writing and short exercises.'**
+  String get routineFormatDoDetail;
+
+  /// Answer: no preference. Also a Settings value. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'A mix of both'**
+  String get routineFormatMix;
+
+  /// Line under the "A mix of both" answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatever fits the moment.'**
+  String get routineFormatMixDetail;
+
+  /// Settings row: whether they prefer listening or doing.
+  ///
+  /// In en, this message translates to:
+  /// **'How you practise'**
+  String get settingsFormat;
 }
 
 class _AppLocalizationsDelegate

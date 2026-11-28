@@ -80,9 +80,12 @@ class _WelcomeScreenState extends State<WelcomeScreen>
         end: 1.0,
         drift: 0,
         child: ElevatedButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const FeaturesScreen()),
-          ),
+          onPressed: () {
+            countOnboardingStep('welcome');
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const FeaturesScreen()),
+            );
+          },
           child: Text(l10n.commonContinue),
         ),
       ),

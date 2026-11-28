@@ -157,7 +157,11 @@ class Suggestion {
 /// The hour nudges go out: the hour this person usually opens the app,
 /// kept between 9:00 and 20:00 so nothing arrives at night or before
 /// people are up. [openHours] are recent opens, newest first.
-int nudgeHour(List<int> openHours) {
+///
+/// Until there are a few opens to go on, [preferred] (the hour of the
+/// practice time they chose at onboarding) is used when there is one.
+int nudgeHour(List<int> openHours, {int? preferred}) {
+  if (preferred != null && openHours.length < 3) return preferred.clamp(9, 20);
   if (openHours.isEmpty) return 18;
   final clamped = [for (final h in openHours) h.clamp(9, 20)]..sort();
   return clamped[clamped.length ~/ 2];

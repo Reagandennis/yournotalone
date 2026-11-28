@@ -20,10 +20,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../content/content_catalog.dart';
 import '../courses/course_catalog.dart';
 import '../courses/course_progress.dart';
+import '../home/mood_repository.dart';
 import '../l10n/l10n.dart';
 import '../media/media_links.dart';
+import '../onboarding/plan_answers.dart';
 import 'content_index.dart';
 import 'content_tags.dart';
+import 'mood_trend.dart';
+import 'recs_cohort.dart';
 import 'usage_store.dart';
 
 /// The Worker's base URL, shared with media signing. Empty means off.
@@ -125,14 +129,29 @@ class RecommendationRequest {
     this.courseId,
     this.courseDay,
     this.catalogVersion,
+    this.answers = PlanAnswers.none,
+    this.trend,
+    this.abandoned = const {},
+    this.personalise = true,
   });
 
-  /// Gathers it from the stores Home already uses.
-  static Future<RecommendationRequest> current({DateTime? now}) async {
+  /// Gathers it from the stores Home already uses. [moods] are the week's
+  /// check-ins, for the trend, when the caller has them.
+  static Future<RecommendationRequest> current({
+    DateTime? now,
+    List<MoodEntry>? moods,
+  }) async {
     final at = now ?? DateTime.now();
     final mood = await RecommendationsClient.lastMood();
     final course = CourseStore.instance.active;
+    final personalise = personaliseSuggestions();
     return RecommendationRequest(
+      answers: PlanAnswers.current(),
+      trend: moods == null ? null : moodTrend(moods, at),
+      abandoned: personalise
+          ? await UsageStore.instance.abandoned(now: at)
+          : const {},
+      personalise: personalise,
       now: at,
       account: Supabase.instance.client.auth.currentUser?.id,
       lastMood: mood?.$1,
@@ -157,12 +176,35 @@ class RecommendationRequest {
   final int? courseDay;
   final int? catalogVersion;
 
+  /// What onboarding (or Settings) was told: time, experience, format and
+  /// the wellbeing check-in. The Worker also reads these from the token,
+  /// but the token can be an hour behind a change.
+  final PlanAnswers answers;
+
+  /// The week's check-ins: a low or falling week is kept gentle.
+  final MoodTrend? trend;
+
+  /// Timed practices started and not finished lately, by item id.
+  final Map<String, int> abandoned;
+
+  /// False for the recommendations holdout (see recs_cohort.dart).
+  final bool personalise;
+
   /// Awful or low within the last 2 hours: the server's safety rules apply.
   bool get distressed =>
       lastMood != null &&
       lastMood! <= 1 &&
       (lastMoodAt == null ||
           now.difference(lastMoodAt!) <= const Duration(hours: 2));
+
+  /// No deep work: a distressed check-in, a hard onboarding answer, a low
+  /// or falling week, or someone new to all this. The Worker's own rule;
+  /// applied here too, so it never depends on the server.
+  bool get gentle =>
+      distressed ||
+      answers.hardTime ||
+      answers.experience == Experience.newcomer ||
+      (trend?.gentle ?? false);
 
   /// Everything a cached answer depends on, apart from its age.
   String get cacheKey => [
@@ -172,6 +214,13 @@ class RecommendationRequest {
     courseId ?? '',
     courseDay ?? '',
     catalogVersion ?? '',
+    answers.time?.minutes ?? '',
+    answers.experience?.key ?? '',
+    answers.format?.key ?? '',
+    answers.checkin ?? '',
+    trend?.name ?? '',
+    abandoned.length,
+    '$personalise',
   ].join('|');
 
   Map<String, Object?> toJson() => {
@@ -184,6 +233,16 @@ class RecommendationRequest {
     'opensByKind': opensByKind,
     if (courseId != null && courseDay != null)
       'course': {'id': courseId, 'day': courseDay},
+    'timeBudget': ?answers.time?.minutes,
+    'experience': ?answers.experience?.key,
+    'format': ?answers.format?.key,
+    'checkin': ?answers.checkin,
+    'moodTrend': ?trend?.name,
+    if (abandoned.isNotEmpty)
+      'abandoned': {
+        for (final e in abandoned.entries.take(50)) e.key: e.value,
+      },
+    'personalise': personalise,
     'limit': 6,
   };
 
@@ -260,8 +319,9 @@ class RecommendationsClient {
   /// The Worker's list for [request], a recent cached one, or null when
   /// Home should use its own order. Never throws.
   ///
-  /// After an awful or low check-in ([RecommendationRequest.distressed])
-  /// deep work is taken out here whatever the Worker sent, as Home's own
+  /// After an awful or low check-in, and whenever else the request is
+  /// [RecommendationRequest.gentle], deep work is taken out here whatever
+  /// the Worker sent, as Home's own
   /// suggestion does: the safety rule mustn't depend on the server (an
   /// older Worker, or an answer cached from before the check-in).
   Future<List<Recommendation>?> fetch(RecommendationRequest request) async {
@@ -284,7 +344,7 @@ class RecommendationsClient {
   static List<Recommendation> _safe(
     RecommendationRequest request,
     List<Recommendation> picks,
-  ) => request.distressed
+  ) => request.gentle
       ? [
           for (final p in picks)
             if (!deepContent.contains(p.id)) p,

@@ -35,6 +35,7 @@ import '../stress/stress_content.dart';
 import '../toolkit/toolkit_content.dart';
 import '../toolkit/toolkit_lesson_screen.dart';
 import 'content_tags.dart';
+import 'recs_cohort.dart';
 import 'taste_store.dart';
 import 'usage_store.dart';
 
@@ -45,6 +46,7 @@ enum Need {
   anxious(Icons.spa_rounded, Pillars.blue),
   panic(Icons.air_rounded, Pillars.red),
   low(Icons.cloud_rounded, Pillars.black),
+  motivation(Icons.bolt_rounded, Pillars.yellow),
   stressed(Icons.speed_rounded, Pillars.yellow),
   angry(Icons.local_fire_department_rounded, Pillars.red),
   urges(Icons.surfing_rounded, Pillars.black),
@@ -63,6 +65,7 @@ enum Need {
     anxious => l10n.needAnxious,
     panic => l10n.needPanic,
     low => l10n.needLow,
+    motivation => l10n.needMotivation,
     stressed => l10n.needStressed,
     angry => l10n.needAngry,
     urges => l10n.needUrges,
@@ -77,6 +80,7 @@ enum Need {
     anxious => l10n.needAnxiousIntro,
     panic => l10n.needPanicIntro,
     low => l10n.needLowIntro,
+    motivation => l10n.needMotivationIntro,
     stressed => l10n.needStressedIntro,
     angry => l10n.needAngryIntro,
     urges => l10n.needUrgesIntro,
@@ -255,6 +259,7 @@ bool openContent(
       'source': SentryAttribute.string(source),
       'kind': SentryAttribute.string(item.kind.name),
       'locked': SentryAttribute.string('$locked'),
+      'recs': SentryAttribute.string(recommendationsCohort()),
     },
   );
   if (locked) {
@@ -268,6 +273,7 @@ bool openContent(
     return false;
   }
   UsageStore.instance.recordOpen(item.kind);
+  UsageStore.instance.noteStarted(item);
   item.open(context);
   return true;
 }
@@ -560,6 +566,7 @@ List<ContentItem> recommend({
   Set<Need> goals = const {},
   Map<ContentKind, double> kindBoost = const {},
   Taste? taste,
+  Map<String, int> abandoned = const {},
 }) {
   final day = dayNumber(now);
   // What they felt better after, and what they've turned down.
@@ -574,7 +581,9 @@ List<ContentItem> recommend({
       match(item) +
       item.needs.intersection(goals).length +
       (kindBoost[item.kind] ?? 0) * 2 +
-      liked.boost(item);
+      liked.boost(item) -
+      // Started and left unfinished lately: once costs a little, twice more.
+      (abandoned[item.id] ?? 0).clamp(0, 2);
   final scored = [
     for (final item in from ?? contentIndex)
       if (!exclude.contains(item.id) &&

@@ -15,6 +15,7 @@ import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/journal/journal_repository.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
+import 'package:yournotalone/onboarding/plan_screen.dart';
 import 'package:yournotalone/onboarding/therapy_offer_screen.dart';
 
 import 'fake_packages.dart';
@@ -188,8 +189,26 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
+    // Their routine, then the therapy offer, then their plan.
+    for (final answer in [
+      '5 minutes',
+      'Evening',
+      "I'm new to this",
+      'A mix of both',
+    ]) {
+      await tester.ensureVisible(find.text(answer));
+      await tester.tap(find.text(answer));
+      await tester.pump();
+    }
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
     expect(find.byType(TherapyOfferScreen), findsOneWidget);
     await tester.tap(find.text('Not right now'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PlanScreen), findsOneWidget);
+    await tester.tap(find.text('Start my plan'));
     await tester.pumpAndSettle();
 
     expect(find.byType(PaywallScreen), findsOneWidget);

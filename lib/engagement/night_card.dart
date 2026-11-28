@@ -4,8 +4,10 @@ import '../brand.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
+import '../discover/recs_cohort.dart';
 import '../discover/taste_store.dart';
 import '../l10n/l10n.dart';
+import '../onboarding/plan_answers.dart';
 import 'next_step.dart';
 
 /// Home between midnight and five, in place of the health card and the
@@ -25,6 +27,8 @@ class NightCard extends StatelessWidget {
         now: now,
         premium: premium,
         goals: userGoals(),
+        answers: PlanAnswers.current(),
+        personalise: personaliseSuggestions(),
       );
       if (step == null) return const SizedBox.shrink();
       final c = context.brand;

@@ -7,7 +7,7 @@ minutes: 3
 icon: menu_book_rounded
 accent: cbt
 tags:
-  needs: [anxious, low]
+  needs: [anxious, low, motivation]
   dayParts: []
 text:
   en:

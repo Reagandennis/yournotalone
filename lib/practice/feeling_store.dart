@@ -5,6 +5,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../discover/recs_cohort.dart';
 import '../l10n/l10n.dart';
 import 'practice_repository.dart';
 
@@ -102,6 +103,7 @@ class FeelingStore {
       attributes: {
         'feeling': SentryAttribute.string(feeling.name),
         'kind': SentryAttribute.string(kind.key),
+        'recs': SentryAttribute.string(recommendationsCohort()),
       },
     );
     try {

@@ -7,7 +7,7 @@ minutes: 3
 icon: air_rounded
 accent: yellow
 tags:
-  needs: [low, focus]
+  needs: [low, focus, motivation]
   dayParts: [morning]
 text:
   en:

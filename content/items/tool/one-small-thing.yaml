@@ -7,7 +7,7 @@ minutes: 4
 icon: wb_sunny_rounded
 accent: cbt
 tags:
-  needs: [low]
+  needs: [low, motivation]
   dayParts: [morning]
 text:
   en:

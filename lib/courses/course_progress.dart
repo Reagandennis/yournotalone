@@ -8,13 +8,24 @@ import 'course_catalog.dart';
 
 /// Where someone is in one course: the date each day was done.
 class CourseProgress {
-  const CourseProgress({this.done = const {}, this.lastTouched});
+  const CourseProgress({
+    this.done = const {},
+    this.lastTouched,
+    this.enrolledAt,
+  });
 
   /// Day index → the calendar day it was done.
   final Map<int, DateTime> done;
   final DateTime? lastTouched;
 
+  /// When the onboarding plan (or Settings) started it for them, before
+  /// any day was done. Home then opens on day 1 instead of suggesting it.
+  final DateTime? enrolledAt;
+
   bool get started => done.isNotEmpty;
+
+  /// Started, or set up to start: what makes it the course in progress.
+  bool get underway => started || enrolledAt != null;
 
   bool finished(Course course) => done.length >= course.days.length;
 
@@ -42,6 +53,7 @@ class CourseProgress {
       for (final e in done.entries) '${e.key}': e.value.toIso8601String(),
     },
     if (lastTouched != null) 'touched': lastTouched!.toIso8601String(),
+    if (enrolledAt != null) 'enrolled': enrolledAt!.toIso8601String(),
   };
 
   factory CourseProgress.fromJson(Map<String, dynamic> json) => CourseProgress(
@@ -52,6 +64,9 @@ class CourseProgress {
     lastTouched: json['touched'] == null
         ? null
         : DateTime.parse(json['touched'] as String),
+    enrolledAt: json['enrolled'] == null
+        ? null
+        : DateTime.parse(json['enrolled'] as String),
   );
 }
 
@@ -92,6 +107,7 @@ class CourseStore extends ValueNotifier<Map<String, CourseProgress>> {
       course.id: CourseProgress(
         done: {...current.done, day: at},
         lastTouched: at,
+        enrolledAt: current.enrolledAt,
       ),
     };
     Sentry.metrics.count(
@@ -102,6 +118,30 @@ class CourseStore extends ValueNotifier<Map<String, CourseProgress>> {
         'day': SentryAttribute.string('${day + 1}'),
       },
     );
+    await _save();
+  }
+
+  /// Sets [course] up as the one in progress, from day 1, without marking
+  /// anything done. Courses only set up by an earlier plan, and never
+  /// begun, are let go, so only one waits on Home. Does nothing when
+  /// [course] is already underway.
+  Future<void> enroll(Course course, {DateTime? now}) async {
+    final at = now ?? DateTime.now();
+    if (of(course).underway) return;
+    value = {
+      for (final e in value.entries)
+        if (e.value.started) e.key: e.value,
+      course.id: CourseProgress(lastTouched: at, enrolledAt: at),
+    };
+    Sentry.metrics.count(
+      'course.enrolled',
+      1,
+      attributes: {'course': SentryAttribute.string(course.id)},
+    );
+    await _save();
+  }
+
+  Future<void> _save() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(
@@ -119,7 +159,7 @@ class CourseStore extends ValueNotifier<Map<String, CourseProgress>> {
     DateTime? bestAt;
     for (final course in courses) {
       final p = of(course);
-      if (!p.started || p.finished(course)) continue;
+      if (!p.underway || p.finished(course)) continue;
       final at = p.lastTouched ?? DateTime(2000);
       if (bestAt == null || at.isAfter(bestAt)) {
         best = course;

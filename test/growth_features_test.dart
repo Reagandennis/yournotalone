@@ -274,7 +274,8 @@ void main() {
     test('go first in the need order', () {
       final order = needsInGoalOrder({Need.urges});
       expect(order.first, Need.urges);
-      expect(order, hasLength(Need.values.length));
+      // Every need there's content for: one isn't offered before then.
+      expect(order, hasLength(Need.values.where(needOffered).length));
     });
   });
 

@@ -9,10 +9,12 @@ import '../brand.dart';
 import '../brand_layout.dart';
 import '../discover/content_index.dart';
 import '../discover/goals.dart';
+import '../discover/recs_cohort.dart';
 import '../engagement/next_step.dart';
 import '../home/home_ui.dart';
 import '../home/mood_repository.dart';
 import '../l10n/l10n.dart';
+import '../onboarding/plan_answers.dart';
 import '../practice/practice_repository.dart';
 import 'health_data.dart';
 import 'health_service.dart';
@@ -236,6 +238,8 @@ class _HealthScreenState extends State<HealthScreen> {
       premium: isPremiumUser(),
       signals: signals,
       goals: userGoals(),
+      answers: PlanAnswers.current(),
+      personalise: personaliseSuggestions(),
     );
     final locale = Localizations.localeOf(context).toString();
     String sleep(num minutes) =>

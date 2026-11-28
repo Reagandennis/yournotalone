@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../brand.dart';
 import '../calendar_days.dart';
+import '../discover/usage_store.dart';
 import '../engagement/engagement_service.dart';
 import '../health/health_service.dart';
 import '../l10n/l10n.dart';
@@ -192,6 +193,8 @@ class PracticeRepository {
   }) async {
     final userId = _userId;
     if (userId == null || minutes <= 0) return;
+    // Seen through: it isn't an abandoned start.
+    unawaited(UsageStore.instance.noteFinished(kind.key, title));
     // Mindful minutes in Apple Health / Health Connect, if connected. Not
     // waited for, and independent of the history row.
     unawaited(HealthService.instance.recordMindful(kind, minutes));

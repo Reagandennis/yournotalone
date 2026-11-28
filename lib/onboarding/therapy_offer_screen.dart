@@ -5,7 +5,8 @@ import '../l10n/l10n.dart';
 import '../support/crisis_screen.dart';
 import '../therapy/therapy_repository.dart';
 import 'onboarding_ui.dart';
-import 'paywall_screen.dart';
+import 'plan_answers.dart';
+import 'plan_screen.dart';
 
 /// Shown when the check-in suggests the user needs real support: the app
 /// offers sessions with licensed therapists. Nothing is booked here — a
@@ -15,11 +16,15 @@ class TherapyOfferScreen extends StatefulWidget {
   const TherapyOfferScreen({
     super.key,
     required this.checkin,
+    this.answers,
     this.repository,
   });
 
   /// The wellbeing check-in answer, saved when onboarding completes.
   final String checkin;
+
+  /// Everything answered so far, for the plan that comes next.
+  final PlanAnswers? answers;
 
   /// Where the session price comes from; injectable for tests.
   final TherapyRepository? repository;
@@ -46,15 +51,16 @@ class _TherapyOfferScreenState extends State<TherapyOfferScreen> {
 
   Future<void> _finish({required bool interested}) async {
     setState(() => _loading = true);
-    // Onboarding finishes on the paywall, for everyone. Sending this branch
-    // straight to Home meant the users who said they were struggling — half
-    // of all answers — never saw what Premium was.
+    countOnboardingStep('therapy_offer', {'interested': '$interested'});
+    // Then their plan, and onboarding finishes on the paywall, for
+    // everyone. Sending this branch straight to Home meant the users who
+    // said they were struggling — half of all answers — never saw what
+    // Premium was. The plan comes after this offer, never before it.
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => PaywallScreen(
-          checkin: widget.checkin,
+        builder: (_) => PlanScreen(
+          answers: widget.answers ?? PlanAnswers(checkin: widget.checkin),
           fromOnboarding: true,
-          source: 'onboarding',
           extraData: {'therapy_interested': interested},
         ),
       ),

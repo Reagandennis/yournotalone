@@ -185,10 +185,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingGoalsTitle => 'Qu’est-ce qui t’aiderait le plus ?';
 
   @override
-  String get onboardingGoalsHint =>
-      'Choisis-en autant que tu veux. On les mettra en avant pour toi.';
-
-  @override
   String get onboardingNotificationsSessionsTitle => 'Tes séances de thérapie';
 
   @override
@@ -6068,6 +6064,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'anxious': 'Parce que tu travailles sur l\'anxiété',
       'panic': 'Parce que tu travailles sur la panique',
       'low': 'Parce que tu travailles sur les baisses de moral',
+      'motivation': 'Parce que tu travailles sur ta motivation',
       'stressed': 'Parce que tu travailles sur le stress',
       'angry': 'Parce que tu travailles sur la colère',
       'urges': 'Parce que tu travailles sur les envies',
@@ -6748,4 +6745,245 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeAfterSessionJournalSeed => 'Ce que je retiens de ma séance : ';
+
+  @override
+  String get routineTitle => 'Ta routine';
+
+  @override
+  String get routineIntro =>
+      'Trois petites questions, pour que ton plan s\'adapte à ta journée.';
+
+  @override
+  String get routineTimeQuestion => 'Combien de temps as-tu, un jour normal ?';
+
+  @override
+  String get routineTimeTwo => '2 minutes';
+
+  @override
+  String get routineTimeTwoDetail => 'Un petit moment entre deux choses.';
+
+  @override
+  String get routineTimeFive => '5 minutes';
+
+  @override
+  String get routineTimeFiveDetail =>
+      'Une courte pratique presque tous les jours.';
+
+  @override
+  String get routineTimeTen => '10 minutes ou plus';
+
+  @override
+  String get routineTimeTenDetail =>
+      'Le temps d\'aller plus loin, comme une journée de parcours complète.';
+
+  @override
+  String get routinePracticeQuestion => 'Quand aimerais-tu pratiquer ?';
+
+  @override
+  String get routinePracticeMorning => 'Le matin';
+
+  @override
+  String get routinePracticeMidday => 'À midi';
+
+  @override
+  String get routinePracticeEvening => 'Le soir';
+
+  @override
+  String get routinePracticeBedtime => 'Au coucher';
+
+  @override
+  String get routinePracticeRemind => 'Me le rappeler à ce moment-là';
+
+  @override
+  String get routineExperienceQuestion =>
+      'As-tu déjà essayé la méditation ou les TCC ?';
+
+  @override
+  String get routineExperienceNew => 'C’est nouveau pour moi';
+
+  @override
+  String get routineExperienceNewDetail =>
+      'Commencer par les bases, pas à pas.';
+
+  @override
+  String get routineExperiencePractised => 'J’en ai déjà fait un peu';
+
+  @override
+  String get routineExperiencePractisedDetail =>
+      'Passer directement aux outils pratiques.';
+
+  @override
+  String get onboardingGoalsHintTop =>
+      'Choisis-en autant que tu veux. Le premier choisi guide ton plan.';
+
+  @override
+  String onboardingGoalsTop(String need) {
+    return 'Ton plan commence par : $need';
+  }
+
+  @override
+  String onboardingNotificationsCheckinAt(String time) {
+    return 'Un rappel pour faire le point à $time, comme tu l’as demandé. Les autres restent désactivés tant que tu ne les actives pas dans les Réglages.';
+  }
+
+  @override
+  String onboardingNotificationsWindDownAt(String time) {
+    return 'Un rappel pour décompresser à $time, comme tu l’as demandé. Les autres restent désactivés tant que tu ne les actives pas dans les Réglages.';
+  }
+
+  @override
+  String get planTitle => 'Ta première semaine';
+
+  @override
+  String get planIntro =>
+      'Construit à partir de ce que tu nous as dit. Commence par une chose aujourd’hui ; le reste t’attendra.';
+
+  @override
+  String get planIntroGentle =>
+      'Construit à partir de ce que tu nous as dit, et tout en douceur : court, apaisant, rien de lourd. Fais ce que tu peux.';
+
+  @override
+  String planTagMinutes(int minutes) {
+    return '$minutes min par jour';
+  }
+
+  @override
+  String get planYourCourse => 'Ton parcours';
+
+  @override
+  String planCourseDayOne(String note) {
+    return 'Jour 1 · $note';
+  }
+
+  @override
+  String planCourseThen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Puis une nouvelle étape chaque jour, $count jours en tout.',
+      one: 'Un jour en tout.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSessionsTitle => 'Tes séances de la semaine';
+
+  @override
+  String get planAlsoTitle => 'Aussi pour toi cette semaine';
+
+  @override
+  String get planStartHere => 'Commence ici';
+
+  @override
+  String get planGentleNote =>
+      'Si c’est trop lourd, tu n’as pas à traverser ça sans soutien. L’aide est à portée de main, à tout moment.';
+
+  @override
+  String get planChangeLater =>
+      'Tu peux modifier tes réponses dans Réglages → Ton plan.';
+
+  @override
+  String get planStart => 'Commencer mon plan';
+
+  @override
+  String get planUseThis => 'Utiliser ce plan';
+
+  @override
+  String get planStarted => 'Ton plan est à jour.';
+
+  @override
+  String get paywallPlanHeadline => 'Ta première semaine est prête';
+
+  @override
+  String paywallPlanHeadlineCourse(String course) {
+    return 'Ton plan est prêt : $course';
+  }
+
+  @override
+  String paywallPlanUnlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Premium débloque les $count séances verrouillées de ton plan.',
+      one: 'Premium débloque la séance verrouillée de ton plan.',
+    );
+    return '$_temp0 Le jour 1 est gratuit dans tous les cas.';
+  }
+
+  @override
+  String get recheckTitle => 'Comment ça va, maintenant ?';
+
+  @override
+  String get recheckIntro =>
+      'Ça fait un moment que tu nous l’as dit. Ta réponse garde ton plan à jour.';
+
+  @override
+  String get recheckNotNow => 'Pas maintenant';
+
+  @override
+  String get recheckThanks => 'Merci de nous l’avoir dit. Ton plan est à jour.';
+
+  @override
+  String get recheckHardTitle => 'Merci de nous l’avoir dit';
+
+  @override
+  String get recheckHardBody =>
+      'Tu n’as pas à porter ça sans soutien. Un thérapeute peut t’aider, et si tu n’es pas en sécurité en ce moment, de l’aide est là à tout moment.';
+
+  @override
+  String get recheckTalkToSomeone => 'Parle à un vrai thérapeute';
+
+  @override
+  String get recheckHelpNow => 'Obtenir de l’aide maintenant';
+
+  @override
+  String get settingsYourPlan => 'Ton plan';
+
+  @override
+  String get settingsSeePlan => 'Voir mon plan';
+
+  @override
+  String get settingsHowYouAre => 'Comment tu vas';
+
+  @override
+  String get settingsTimePerDay => 'Temps par jour';
+
+  @override
+  String get settingsPracticeTime => 'Quand tu pratiques';
+
+  @override
+  String get settingsExperience => 'Expérience';
+
+  @override
+  String get needMotivation => 'Sans motivation';
+
+  @override
+  String get needMotivationIntro =>
+      'Des petits pas faisables. La motivation vient plutôt une fois qu’on a commencé, pas avant.';
+
+  @override
+  String get routineFormatQuestion => 'Comment préfères-tu pratiquer ?';
+
+  @override
+  String get routineFormatListen => 'En écoutant';
+
+  @override
+  String get routineFormatListenDetail => 'Audio guidé, respiration et sons.';
+
+  @override
+  String get routineFormatDo => 'En faisant';
+
+  @override
+  String get routineFormatDoDetail =>
+      'Outils pratiques, écriture et petits exercices.';
+
+  @override
+  String get routineFormatMix => 'Un peu des deux';
+
+  @override
+  String get routineFormatMixDetail => 'Selon le moment.';
+
+  @override
+  String get settingsFormat => 'Ta façon de pratiquer';
 }
