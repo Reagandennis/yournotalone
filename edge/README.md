@@ -145,7 +145,7 @@ curl -s -X POST $API/v1/recommendations \
   -d '{"surface":"home","localTime":"2026-11-02T21:14","lastMood":0,"lastMoodAt":"2026-11-02T18:05:00Z","opensByKind":{"sound":12}}'
 # {"items":[{"id":"tool:Grounding: 5-4-3-2-1","reason":"For right now","reasonKey":"lead"},
 #           {"id":"support-crisis-lines","reason":"Here whenever you need it","reasonKey":"support"}, …],
-#  "rules":"v1","catalogVersion":7}
+#  "rules":"v3","personalised":true,"catalogVersion":7}
 ```
 
 ### `POST /v1/recommendations`
@@ -160,7 +160,29 @@ Every field is optional:
 | `opensByKind` | Opens per kind on this device; a small tie-breaker |
 | `course` | `{"id": "sleep7", "day": 2}`: the course in progress and its next day (0-based), which goes first |
 | `limit` | 1–20, default 6 |
-| `surface`, `catalogVersion`, `locale`, `downloaded`, `offline` | Checked and accepted; not used by v1 |
+| `timeBudget` | v3. `2`, `5` or `10`: minutes a day. Longer items rank down (not removed) |
+| `experience` | v3. `"new"` or `"practised"`. New: lessons, breathing and meditation first, and no deep work |
+| `format` | v3. `"listen"`, `"do"` or `"mix"`: leans to listening or to hands-on kinds |
+| `checkin` | v3. The onboarding answer: `steady`, `stressed`, `struggling`, `dark_place`. The last two mean gentle mode |
+| `moodTrend` | v3. `rising`, `steady`, `falling` or `low`, from the device's last 7 days of check-ins. `falling` and `low` mean gentle mode |
+| `abandoned` | v3. `{"<item id>": count}`, at most 50: timed practices started and not finished in the last 14 days. Each ranks down, at most twice over |
+| `personalise` | v3. `false` for the recommendations holdout group (default `true`) |
+| `surface`, `catalogVersion`, `locale`, `downloaded`, `offline` | Checked and accepted; not used for scoring |
+
+`timeBudget`, `experience`, `format` and `checkin` fall back to the JWT's `user_metadata`
+(`time_budget`, `experience`, `format_pref`, `wellbeing_checkin`) when the body leaves them out;
+the body wins, since the token can be up to an hour behind a change in Settings. Unknown values
+in the token are ignored; unknown values in the body are a 400.
+
+**Gentle mode** (a hard onboarding check-in, a falling or low run of check-ins, or someone new):
+deep items aren't eligible at all, and a deep course day is skipped. On a hard check-in or a low
+run, calming-safe items also rank up. This is safety, so it applies in the holdout too.
+
+**Holdout** (`personalise: false`): goals, feelings, history, saves, the okay-or-better check-in,
+habit, time, experience, format and abandoned are all ignored, as for a new user. The safety
+rules, the course in progress, the time of day, new, popular, the starters and the caps stay.
+The response says which it was in `personalised`. None of the v3 terms gives a reason, so none
+of them on its own makes an item worth suggesting: they only reorder.
 
 The Worker adds the last 90 days of `practice_sessions` and `session_feelings`, the
 `saved_items`, goals from the JWT (`user_metadata.goals`), premium (as for signing) and the
@@ -177,7 +199,7 @@ codes. `reasonKey` and `reasonArgs` are what the app renders in its own language
 | `support` | — | Here whenever you need it |
 | `course` | `{"course": "sleep7", "day": 2}` (1-based) | Day 2 of 7 days to better sleep |
 | `feltBetter` | `{"title": "meditation:Body scan"}` (an item id) | Because you felt better after Body scan |
-| `goal` | `{"need": "anxious"}` | Because you're working on anxiety |
+| `goal` | `{"need": "anxious"}` (any need, including `motivation` since v3) | Because you're working on anxiety |
 | `dayPart` | `{"part": "night"}` (`morning`, `afternoon`, `evening`, `night`) | For tonight |
 | `fresh`, `popular`, `saved`, `fallback` | — | Just added, Popular this month, One you saved, Something to try |
 

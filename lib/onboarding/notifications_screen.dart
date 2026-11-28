@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../home/home_shell.dart';
 import '../notifications/notification_permission.dart';
 import 'onboarding_ui.dart';
+import 'plan_answers.dart';
 
 /// The last onboarding step: ask for notifications while the person still
 /// has the context to say yes. It explains the three things we'll ever
@@ -42,7 +43,9 @@ class _NotificationsSetupScreenState extends State<NotificationsSetupScreen> {
   Future<void> _allow() async {
     setState(() => _loading = true);
     try {
-      await _permission.request();
+      if (await _permission.request()) {
+        await applyPracticeReminder(PlanAnswers.current());
+      }
     } catch (e) {
       // Asking failed (the plugin didn't start): carry on, rather than leave
       // the last step of onboarding spinning. Settings can ask again.
@@ -53,9 +56,16 @@ class _NotificationsSetupScreenState extends State<NotificationsSetupScreen> {
     _done();
   }
 
-  static List<(IconData, Color, String, String)> _points(
-    AppLocalizations l10n,
-  ) => [
+  List<(IconData, Color, String, String)> _points(AppLocalizations l10n) {
+    // The reminder they'll get, at the time they said they practise.
+    final answers = PlanAnswers.current();
+    final practice = answers.practiceReminder ? answers.practiceTime : null;
+    final at = practice == null
+        ? null
+        : MaterialLocalizations.of(context).formatTimeOfDay(
+            practice.reminderTime,
+          );
+    return [
     (
       Icons.favorite_rounded,
       Pillars.red,
@@ -66,7 +76,12 @@ class _NotificationsSetupScreenState extends State<NotificationsSetupScreen> {
       Icons.notifications_active_rounded,
       Pillars.blue,
       l10n.onboardingNotificationsRemindersTitle,
-      l10n.onboardingNotificationsRemindersDetail,
+      switch (practice) {
+        null => l10n.onboardingNotificationsRemindersDetail,
+        PracticeTime.bedtime =>
+          l10n.onboardingNotificationsWindDownAt(at!),
+        _ => l10n.onboardingNotificationsCheckinAt(at!),
+      },
     ),
     (
       Icons.block_rounded,
@@ -74,7 +89,8 @@ class _NotificationsSetupScreenState extends State<NotificationsSetupScreen> {
       l10n.onboardingNotificationsNothingElseTitle,
       l10n.onboardingNotificationsNothingElseDetail,
     ),
-  ];
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {

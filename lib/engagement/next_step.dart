@@ -9,9 +9,12 @@ import '../courses/course_catalog.dart';
 import '../courses/course_progress.dart';
 import '../discover/content_index.dart';
 import '../discover/content_tags.dart';
+import '../discover/mood_trend.dart';
 import '../discover/taste_store.dart';
 import '../health/health_data.dart';
 import '../l10n/l10n.dart';
+import '../onboarding/first_week_plan.dart';
+import '../onboarding/plan_answers.dart';
 
 /// Why [NextStep.item] was picked, which is also the line shown with it.
 enum NextStepReason {
@@ -124,6 +127,14 @@ bool fitsTheNight(ContentItem item) =>
 /// quiet for sleep. Otherwise a night or a body reading that's off the
 /// person's usual comes first — that's what the moment needs — then the
 /// day of their course, then their goals, then the time of day.
+///
+/// [answers] are what they told the app about themselves: picks fit the
+/// time they said they have (when anything does), lean to the kinds of
+/// practice that suit their experience, and leave out deep work while
+/// their latest check-in says it's a hard time or their week ([trend]) is
+/// low or falling. Practices they've started and not finished lately
+/// ([abandoned]) are put further back. [personalise] false is the
+/// recommendations holdout.
 NextStep? chooseNextStep({
   required DateTime now,
   required bool premium,
@@ -131,20 +142,50 @@ NextStep? chooseNextStep({
   Set<Need> goals = const {},
   List<ContentItem>? from,
   Taste? taste,
+  PlanAnswers answers = PlanAnswers.none,
+  MoodTrend? trend,
+  Map<String, int> abandoned = const {},
+  bool personalise = true,
 }) {
+  // The recommendations holdout (see recs_cohort.dart): the time of day and
+  // the course they're in, kept safe, and nothing personal.
+  if (!personalise) {
+    goals = const {};
+    signals = const [];
+    answers = answers.safetyOnly;
+    abandoned = const {};
+  }
   final part = DayPart.of(now);
-  final liked = taste ?? TasteStore.instance.current;
+  final base = taste ?? TasteStore.instance.current;
+  // What they turned down stays turned down for everyone; what helped
+  // them only steers personal suggestions.
+  final liked = personalise
+      ? base
+      : Taste(dismissed: base.dismissed, dismissedKinds: base.dismissedKinds);
+  final budget = answers.time;
+  final boost = answerBoost(answers);
+  final gentle = answers.hardTime || (trend?.gentle ?? false);
   ContentItem? best(Set<Need> needs, {List<ContentItem>? pool}) {
-    final picks = recommend(
+    final base = [
+      for (final i in pool ?? from ?? contentIndex)
+        if (!(gentle && deepContent.contains(i.id))) i,
+    ];
+    final fitting = budget == null ? base : base.where(budget.fits).toList();
+    List<ContentItem> pickFrom(List<ContentItem> items) => recommend(
       needs: needs,
       dayPart: part,
       count: 1,
       now: now,
       premium: premium,
       goals: goals,
-      from: pool ?? from,
+      from: items,
       taste: liked,
+      kindBoost: boost,
+      abandoned: abandoned,
     );
+    // Something that fits their time, else the best there is.
+    var picks = pickFrom(fitting);
+    if (picks.isEmpty && fitting.length != base.length) picks = pickFrom(base);
     // Free first for the free plan (see recommend); a locked pick would
     // only open the paywall from a widget or a notification.
     final pick = picks.firstOrNull;

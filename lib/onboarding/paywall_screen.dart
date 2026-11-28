@@ -14,6 +14,7 @@ import '../home/mood_scale.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
 import '../legal/legal_screen.dart';
+import 'first_week_plan.dart';
 import 'onboarding_ui.dart';
 
 class _PlanRow {
@@ -67,7 +68,12 @@ class PaywallScreen extends StatefulWidget {
     this.extraData = const {},
     this.source = 'settings',
     this.packages,
+    this.plan,
   });
+
+  /// The plan onboarding just built: when given, the paywall offers to
+  /// open all of *it*, not Premium in the abstract.
+  final FirstWeekPlan? plan;
 
   /// The wellbeing check-in answer: saved when onboarding completes, and
   /// what the headline speaks to.
@@ -129,6 +135,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
     Sentry.metrics.count(name, 1, attributes: {
       'source': SentryAttribute.string(widget.source),
       'checkin': SentryAttribute.string(widget.checkin),
+      if (widget.plan != null)
+        'first_week': SentryAttribute.string(
+          widget.plan!.course?.id ?? 'sessions',
+        ),
       if (plan != null) 'plan': SentryAttribute.string(plan),
       if (trial != null) 'trial': SentryAttribute.string(trial ? 'yes' : 'no'),
     });
@@ -815,7 +825,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
         _faces(),
         const SizedBox(height: 18),
         Text(
-          copy.headline,
+          switch (widget.plan) {
+            final p? when p.course != null =>
+              l10n.paywallPlanHeadlineCourse(p.course!.title),
+            _? => l10n.paywallPlanHeadline,
+            null => copy.headline,
+          },
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w600,
@@ -834,6 +849,27 @@ class _PaywallScreenState extends State<PaywallScreen> {
             height: 1.55,
           ),
         ),
+        if (widget.plan case final p? when p.lockedCount > 0) ...[
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.lock_open_rounded, size: 18, color: c.accent(Pillars.yellow)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.paywallPlanUnlocks(p.lockedCount),
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: c.ink,
+                    height: 1.45,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 16),
         _trust(),
         if (_packages.isNotEmpty) ...[

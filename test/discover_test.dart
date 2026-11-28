@@ -12,6 +12,7 @@ import 'package:yournotalone/content/catalog_snapshot.dart';
 import 'package:yournotalone/content/content_catalog.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/discover/content_tags.dart';
+import 'package:yournotalone/discover/goals.dart';
 import 'package:yournotalone/discover/usage_store.dart';
 import 'package:yournotalone/engagement/next_step.dart';
 import 'package:yournotalone/home/home_shell.dart';
@@ -96,8 +97,10 @@ void main() {
       expect(ids.toSet().length, ids.length);
     });
 
-    test('every need has something free behind it', () {
-      for (final need in Need.values) {
+    test('every need on offer has something free behind it', () {
+      // A need only shows once the catalogue has content for it (see
+      // needOffered); once it does, a free user must be able to open some.
+      for (final need in Need.values.where(needOffered)) {
         expect(
           contentIndex.any((i) => i.needs.contains(need) && !i.premium),
           isTrue,

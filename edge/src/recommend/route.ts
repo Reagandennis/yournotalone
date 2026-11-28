@@ -4,12 +4,17 @@
 //   { "surface": "home", "tz": "Africa/Nairobi", "localTime": "2026-11-02T21:14",
 //     "catalogVersion": 42, "locale": "en", "lastMood": 0, "lastMoodAt": "…",
 //     "opensByKind": {"sound": 12}, "downloaded": ["…"], "offline": false,
-//     "course": {"id": "sleep7", "day": 2}, "limit": 6 }
+//     "course": {"id": "sleep7", "day": 2}, "limit": 6,
+//     v3: "timeBudget": 5, "experience": "new", "format": "listen",
+//         "checkin": "stressed", "moodTrend": "falling",
+//         "abandoned": {"meditation:Body scan": 2}, "personalise": true }
+//   timeBudget, experience, format and checkin fall back to the token's
+//   user_metadata when the body leaves them out.
 // response
 //   { "items": [{"id": "breathing:Panic reset", "reason": "For right now", "reasonKey": "lead"},
 //               {"id": "…", "reason": "Because you felt better after Body scan",
 //                "reasonKey": "feltBetter", "reasonArgs": {"title": "meditation:Body scan"}}, …],
-//     "rules": "v2", "catalogVersion": 42 }
+//     "rules": "v3", "personalised": true, "catalogVersion": 42 }
 //   `reason` is English, for apps older than reasonKey; see Reason in score.ts.
 //
 // Supabase history, the premium check and popularity are fetched in
@@ -20,7 +25,10 @@ import { getCatalog } from '../catalog';
 import { isPremium } from '../premium';
 import { jsonError } from '../http';
 import { getPopularity, popularityByItem } from './popularity';
-import { recommend, MAX_LIMIT } from './score';
+import {
+  CHECKINS, EXPERIENCES, FORMATS, MOOD_TRENDS, TIME_BUDGETS, oneOf, recommend, MAX_LIMIT,
+  type Checkin, type Experience, type Format, type MoodTrend, type TimeBudget,
+} from './score';
 import { fetchSignals } from './signals';
 
 interface RecommendRequest {
@@ -31,7 +39,16 @@ interface RecommendRequest {
   opensByKind: Record<string, number>;
   course: { id: string; day: number } | null;
   limit: number | undefined;
+  timeBudget: TimeBudget | null;
+  experience: Experience | null;
+  format: Format | null;
+  checkin: Checkin | null;
+  moodTrend: MoodTrend | null;
+  abandoned: Record<string, number>;
+  personalise: boolean;
 }
+
+const MAX_ABANDONED = 50;
 
 const LOCAL_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 const MAX_STRING = 200;
@@ -66,6 +83,33 @@ export function parseBody(raw: unknown): RecommendRequest | string {
     return `limit must be 1–${MAX_LIMIT}`;
   }
 
+  const choice = <T>(name: string, values: readonly T[]): string | null =>
+    optional(b[name]) || oneOf(b[name], values) !== null ? null : `${name} must be one of ${values.join(', ')}`;
+  for (const error of [
+    choice('timeBudget', TIME_BUDGETS),
+    choice('experience', EXPERIENCES),
+    choice('format', FORMATS),
+    choice('checkin', CHECKINS),
+    choice('moodTrend', MOOD_TRENDS),
+  ]) {
+    if (error) return error;
+  }
+  if (!optional(b.personalise) && typeof b.personalise !== 'boolean') return 'personalise must be a boolean';
+
+  const abandoned: Record<string, number> = {};
+  if (!optional(b.abandoned)) {
+    const a = b.abandoned;
+    if (!a || typeof a !== 'object' || Array.isArray(a) || Object.keys(a).length > MAX_ABANDONED) {
+      return `abandoned must be an object of at most ${MAX_ABANDONED} counts`;
+    }
+    for (const [id, n] of Object.entries(a)) {
+      if (!shortString(id) || !Number.isInteger(n) || (n as number) < 1) {
+        return `abandoned must be an object of at most ${MAX_ABANDONED} counts`;
+      }
+      abandoned[id] = n as number;
+    }
+  }
+
   const opensByKind: Record<string, number> = {};
   if (!optional(b.opensByKind)) {
     const o = b.opensByKind;
@@ -97,6 +141,13 @@ export function parseBody(raw: unknown): RecommendRequest | string {
     opensByKind,
     course,
     limit: (b.limit as number | undefined) ?? undefined,
+    timeBudget: oneOf(b.timeBudget, TIME_BUDGETS),
+    experience: oneOf(b.experience, EXPERIENCES),
+    format: oneOf(b.format, FORMATS),
+    checkin: oneOf(b.checkin, CHECKINS),
+    moodTrend: oneOf(b.moodTrend, MOOD_TRENDS),
+    abandoned,
+    personalise: b.personalise !== false,
   };
 }
 
@@ -144,6 +195,7 @@ export function registerRecommendations(app: Hono<AppEnv>): void {
       isPremium(c.var.user, c.env),
     ]);
 
+    const user = c.var.user;
     const result = recommend(catalog.scoring, {
       now: new Date(now).toISOString(),
       localTime: req.localTime ?? wallClock(now, req.tz),
@@ -156,9 +208,17 @@ export function registerRecommendations(app: Hono<AppEnv>): void {
       ...history,
       popularity: popularityByItem(popularity, has),
       limit: req.limit,
+      // The body is the device's latest; the token can lag a Settings change.
+      timeBudget: req.timeBudget ?? user.timeBudget,
+      experience: req.experience ?? user.experience,
+      format: req.format ?? user.format,
+      checkin: req.checkin ?? user.checkin,
+      moodTrend: req.moodTrend,
+      abandoned: req.abandoned,
+      personalise: req.personalise,
     });
     // Per-person: never cached anywhere on the way back.
     c.header('Cache-Control', 'private, no-store');
-    return c.json({ ...result, catalogVersion: catalog.version });
+    return c.json({ ...result, personalised: req.personalise, catalogVersion: catalog.version });
   });
 }

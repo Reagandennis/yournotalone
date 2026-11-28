@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../brand.dart';
 import '../discover/content_index.dart';
@@ -6,8 +7,8 @@ import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
 import '../l10n/l10n.dart';
 import 'onboarding_ui.dart';
-import 'paywall_screen.dart';
-import 'therapy_offer_screen.dart';
+import 'plan_answers.dart';
+import 'routine_screen.dart';
 
 class _CheckinOption {
   const _CheckinOption(this.key, this.icon, this.label, this.detail,
@@ -51,8 +52,9 @@ final _options = [
   ),
 ];
 
-/// Third onboarding step — the wellbeing check-in. The answer decides
-/// whether we lead with human therapy or with the premium offer.
+/// Third onboarding step — the wellbeing check-in, and what they're here
+/// for. The answer decides whether we lead with human therapy, and the
+/// goals (the first one above all) are what the plan is built around.
 class CheckinScreen extends StatefulWidget {
   const CheckinScreen({super.key});
 
@@ -62,23 +64,34 @@ class CheckinScreen extends StatefulWidget {
 
 class _CheckinScreenState extends State<CheckinScreen> {
   _CheckinOption? _selected;
-  final _goals = <Need>{};
+
+  /// In the order picked: the first leads the plan.
+  final _goals = <Need>[];
 
   void _continue() {
     final choice = _selected;
     if (choice == null) return;
-    // Shapes Home's suggestions and Explore's order from the first visit.
-    if (_goals.isNotEmpty) {
-      saveOnboardingAnswers({goalKey: [for (final g in _goals) g.name]});
-    }
-    final next = choice.needsSupport
-        ? TherapyOfferScreen(checkin: choice.key)
-        : PaywallScreen(
-            checkin: choice.key,
-            fromOnboarding: true,
-            source: 'onboarding',
-          );
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => next));
+    // Saved now, not at the paywall: someone who leaves there still has
+    // their answers shaping Home. Goals shape Home's suggestions and
+    // Explore's order from the first visit.
+    final previous = Supabase.instance.client.auth.currentUser?.userMetadata;
+    saveOnboardingAnswers({
+      ...checkinMetadata(choice.key, DateTime.now(), previous: previous),
+      if (_goals.isNotEmpty) goalKey: [for (final g in _goals) g.name],
+    });
+    countOnboardingStep('checkin', {
+      'checkin': choice.key,
+      'goals': '${_goals.length}',
+    });
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RoutineScreen(
+          checkin: choice.key,
+          goals: List.of(_goals),
+          needsSupport: choice.needsSupport,
+        ),
+      ),
+    );
   }
 
   Widget _optionCard(_CheckinOption option) {
@@ -179,7 +192,7 @@ class _CheckinScreenState extends State<CheckinScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          context.l10n.onboardingGoalsHint,
+          context.l10n.onboardingGoalsHintTop,
           style: TextStyle(fontSize: 13, color: c.textMuted),
         ),
         const SizedBox(height: 12),
@@ -187,7 +200,7 @@ class _CheckinScreenState extends State<CheckinScreen> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final need in goalChoices)
+            for (final need in offeredGoalChoices)
               FilterPill(
                 label: need.label(context.l10n),
                 icon: need.icon,
@@ -199,6 +212,27 @@ class _CheckinScreenState extends State<CheckinScreen> {
               ),
           ],
         ),
+        if (_goals.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Icon(Icons.flag_rounded, size: 16, color: c.accent(_goals.first.color)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  context.l10n.onboardingGoalsTop(
+                    _goals.first.label(context.l10n),
+                  ),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: c.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

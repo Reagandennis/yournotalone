@@ -121,6 +121,7 @@ void main() {
         'lastMoodAt': '2026-11-02T16:00:00.000Z',
         'opensByKind': {'sound': 4},
         'course': {'id': 'sleep7', 'day': 2},
+        'personalise': true,
         'limit': 6,
       });
     });
@@ -271,6 +272,7 @@ void main() {
         'localTime',
         'locale',
         'opensByKind',
+        'personalise',
         'limit',
       ]);
     });

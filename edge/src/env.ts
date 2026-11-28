@@ -1,3 +1,4 @@
+import type { Checkin, Experience, Format, TimeBudget } from './recommend/score';
 /** Bindings, vars and secrets. See wrangler.toml and README.md. */
 export interface Env {
   // vars
@@ -40,6 +41,14 @@ export interface AuthUser {
   premiumComp: boolean;
   /** `user_metadata.goals`: the needs picked at onboarding or in Settings. */
   goals: string[];
+  /** `user_metadata.time_budget`: minutes a day, from onboarding (v3). */
+  timeBudget: TimeBudget | null;
+  /** `user_metadata.experience`. */
+  experience: Experience | null;
+  /** `user_metadata.format_pref`. */
+  format: Format | null;
+  /** `user_metadata.wellbeing_checkin`. */
+  checkin: Checkin | null;
   /** The verified access token, for Supabase reads under the user's own RLS. Never log it. */
   token: string;
 }

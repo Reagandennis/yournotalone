@@ -798,20 +798,21 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
                 runSpacing: 8,
                 children: [
                   for (final need in Need.values)
-                    FilterPill(
-                      label: need.label(context.l10n),
-                      icon: need.icon,
-                      color: need.color,
-                      selected: false,
-                      onTap: () {
-                        close(context, null);
-                        Navigator.of(context).push(
-                          ContentListScreen.route(
-                            ContentListScreen.forNeed(need),
-                          ),
-                        );
-                      },
-                    ),
+                    if (needOffered(need))
+                      FilterPill(
+                        label: need.label(context.l10n),
+                        icon: need.icon,
+                        color: need.color,
+                        selected: false,
+                        onTap: () {
+                          close(context, null);
+                          Navigator.of(context).push(
+                            ContentListScreen.route(
+                              ContentListScreen.forNeed(need),
+                            ),
+                          );
+                        },
+                      ),
                 ],
               ),
             ),

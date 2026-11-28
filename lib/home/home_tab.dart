@@ -16,7 +16,9 @@ import '../discover/content_index.dart';
 import '../discover/content_tags.dart';
 import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
+import '../discover/mood_trend.dart';
 import '../discover/recommendations.dart';
+import '../discover/recs_cohort.dart';
 import '../discover/saved_store.dart';
 import '../discover/taste_store.dart';
 import '../discover/usage_store.dart';
@@ -26,6 +28,9 @@ import '../health/health_card.dart';
 import '../journal/journal_screen.dart';
 import '../journal/new_entry.dart';
 import '../meditation/meditations_screen.dart';
+import '../onboarding/first_week_plan.dart';
+import '../onboarding/plan_answers.dart';
+import '../onboarding/recheck_card.dart';
 import '../practice/feeling_store.dart';
 import '../practice/practice_repository.dart';
 import '../practice/practice_screen.dart';
@@ -201,6 +206,14 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
   int _moodSaving = 0;
   (int?, DateTime?, List<MoodEntry>?, Rhythm?)? _moodConfirmed;
 
+  /// A week (then a month) on from the last check-in answer: Home asks
+  /// "How are things now?" so the plan can follow.
+  bool _recheck = false;
+
+  /// Timed practices started and not finished lately, by item id: they go
+  /// further back in Home's own order.
+  Map<String, int> _abandoned = const {};
+
   /// When Home last fetched what it shows. Home stays alive under the
   /// screens opened from it and behind the other tabs, so it fetches again
   /// when it's back in view; this keeps that from happening over and over.
@@ -293,6 +306,12 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
         _moodDay = null;
       });
     }
+    recheckDueNow(now: asked).then((due) {
+      if (mounted && due != _recheck) setState(() => _recheck = due);
+    });
+    UsageStore.instance.abandoned(now: asked).then((ids) {
+      if (mounted) setState(() => _abandoned = ids);
+    });
     // Re-light today's mood if one was already saved.
     _moodRepo
         .fetchTodayMoodIndex()
@@ -372,7 +391,9 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     if (!client.enabled) return;
     final gen = ++_suggestionsGen;
     try {
-      final picks = await client.fetch(await RecommendationRequest.current());
+      final picks = await client.fetch(
+        await RecommendationRequest.current(moods: _week),
+      );
       if (gen != _suggestionsGen) return;
       if (mounted && picks != null) setState(() => _suggested = picks);
     } catch (e) {
@@ -479,6 +500,8 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     if (suggestions.enabled) {
       unawaited(suggestions.noteMood(index).then((_) => _loadSuggestions()));
     }
+    // An outcome the recommendations holdout is compared on.
+    countOutcome('mood.checkin', {'mood': '$index'});
     final after = (_mood, _moodDay, _week, _rhythm);
     try {
       try {
@@ -686,8 +709,9 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
       count: 1,
       now: DateTime.now(),
       premium: isPremiumUser(),
-      goals: userGoals(),
-      kindBoost: _kindBoost,
+      goals: personaliseSuggestions() ? userGoals() : const {},
+      kindBoost: personaliseSuggestions() ? _kindBoost : const {},
+      abandoned: personaliseSuggestions() ? _abandoned : const {},
     );
     if (picks.isEmpty) return const SizedBox.shrink();
     final need = needs.first;
@@ -1080,16 +1104,19 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     );
   }
 
-  /// Help, one tap away, on the screen people open first.
-  Widget _crisisLink() {
+  /// Help, one tap away, on the screen people open first. [prominent]
+  /// while their check-in says it's a hard time: a tinted button rather
+  /// than a link, so it can't be missed.
+  Widget _crisisLink({bool prominent = false}) {
     final c = context.brand;
     return Align(
       alignment: Alignment.centerRight,
       child: TextButton.icon(
         style: TextButton.styleFrom(
           foregroundColor: c.accent(Pillars.red),
+          backgroundColor: prominent ? c.tint(Pillars.red, 0.10) : null,
           visualDensity: VisualDensity.compact,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: EdgeInsets.symmetric(horizontal: prominent ? 14 : 8),
         ),
         onPressed: () {
           Sentry.metrics.count(
@@ -1438,6 +1465,53 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     );
   }
 
+  /// The time-of-day strip in Home's own order: things that fit the time
+  /// they said they have first, then (when that's too few) the rest.
+  List<ContentItem> _forNow(
+    PlanAnswers answers, {
+    required DayPart dayPart,
+    required DateTime now,
+    required bool premium,
+    required Set<String> exclude,
+    required Set<Need> goals,
+    required bool personalise,
+  }) {
+    final taste = TasteStore.instance.current;
+    List<ContentItem> pick(List<ContentItem>? from, Set<String> skip, int n) =>
+        recommend(
+          dayPart: dayPart,
+          count: n,
+          now: now,
+          premium: premium,
+          exclude: skip,
+          goals: personalise ? goals : const {},
+          from: from,
+          // The holdout keeps only what they turned down.
+          taste: personalise
+              ? taste
+              : Taste(
+                  dismissed: taste.dismissed,
+                  dismissedKinds: taste.dismissedKinds,
+                ),
+          kindBoost: personalise
+              ? {
+                  ..._kindBoost,
+                  for (final e in answerBoost(answers).entries)
+                    e.key: (_kindBoost[e.key] ?? 0) + e.value,
+                }
+              : const {},
+          abandoned: personalise ? _abandoned : const {},
+        );
+    final budget = personalise ? answers.time : null;
+    if (budget == null) return pick(null, exclude, 5);
+    final fitting = pick(contentIndex.where(budget.fits).toList(), exclude, 5);
+    if (fitting.length >= 5) return fitting;
+    return [
+      ...fitting,
+      ...pick(null, {...exclude, for (final i in fitting) i.id}, 5 - fitting.length),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) =>
       PremiumBuilder(builder: (context, premium) => _page(context, premium));
@@ -1448,11 +1522,19 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     final today = dailyPick(now: now, premium: premium);
     final dayPart = DayPart.of(now);
     final goals = userGoals();
+    final answers = PlanAnswers.current();
+    final personalise = personaliseSuggestions();
+    final trend = _week == null ? null : moodTrend(_week!, now);
     final night = dayPart == DayPart.night;
-    // After an awful or low check-in, nothing deep in the strip, whoever
+    // After an awful or low check-in, or while their latest onboarding
+    // answer says it's a hard time, nothing deep in the strip, whoever
     // ordered it — the same rule as the check-in's own suggestion. And not
     // what they turned down here, which the server doesn't know about.
-    final hard = (_todaysMood ?? 2) <= 1;
+    final hard =
+        (_todaysMood ?? 2) <= 1 ||
+        answers.hardTime ||
+        answers.experience == Experience.newcomer ||
+        (trend?.gentle ?? false);
     final exclude = {
       ?today?.id,
       if (hard) ...deepContent,
@@ -1464,22 +1546,28 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     );
     final forNow =
         fromWorker ??
-        recommend(
+        _forNow(
+          answers,
           dayPart: dayPart,
-          count: 5,
           now: now,
           premium: premium,
           exclude: exclude,
           goals: goals,
-          kindBoost: _kindBoost,
+          personalise: personalise,
         );
     // The course they're in, else the one that fits their goals if they
     // haven't started it.
     final active = CourseStore.instance.active;
-    final suggested = courseForGoals(goals);
+    // Not one the plan ruled out: too long for their day, or with deep work
+    // in it while they're new or having a hard time.
+    final forGoals = personalise ? courseForGoals(goals) : null;
+    final suggested =
+        forGoals != null && courseFits(forGoals, answers, contentIndex)
+        ? forGoals
+        : null;
     final course =
         active ??
-        (suggested != null && !CourseStore.instance.of(suggested).started
+        (suggested != null && !CourseStore.instance.of(suggested).underway
             ? suggested
             : null);
     // Where there's room for two columns (an iPad, an open iPhone Duo),
@@ -1519,9 +1607,23 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
           ),
           const SizedBox(height: 12),
           const PillarStripe(),
-          _crisisLink(),
+          _crisisLink(prominent: answers.hardTime),
         ];
         final mood = <Widget>[
+          if (_recheck) ...[
+            const SizedBox(height: 12),
+            RecheckCard(
+              onDone: () {
+                setState(() => _recheck = false);
+                _load();
+              },
+            ),
+          ],
+          // A hard time: people first, before any practice.
+          if (answers.hardTime) ...[
+            const SizedBox(height: 12),
+            _therapyBanner(),
+          ],
           const SizedBox(height: 12),
           _moodCard(),
           if (_rhythm case final rhythm?) ...[
@@ -1584,7 +1686,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
         ];
         final therapy = <Widget>[
           ..._therapyNotes(),
-          _therapyBanner(),
+          if (!answers.hardTime) _therapyBanner(),
         ];
         return ListView(
           padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),

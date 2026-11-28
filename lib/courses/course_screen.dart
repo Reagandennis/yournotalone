@@ -269,7 +269,7 @@ class CourseCard extends StatelessWidget {
         final l10n = context.l10n;
         final days = course.days.length;
         final String line;
-        if (!progress.started) {
+        if (!progress.underway) {
           line = suggested
               ? l10n.courseCardPickedForYou(days)
               : l10n.courseCardStepADay(days);

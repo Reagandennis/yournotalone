@@ -40,7 +40,12 @@ import 'package:yournotalone/meditation/meditation_screen.dart';
 import 'package:yournotalone/meditation/meditations_screen.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
 import 'package:yournotalone/onboarding/features_screen.dart';
+import 'package:yournotalone/onboarding/first_week_plan.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
+import 'package:yournotalone/onboarding/plan_answers.dart';
+import 'package:yournotalone/onboarding/plan_screen.dart';
+import 'package:yournotalone/onboarding/recheck_card.dart';
+import 'package:yournotalone/onboarding/routine_screen.dart';
 import 'package:yournotalone/onboarding/welcome_screen.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
 import 'package:yournotalone/practice/practice_screen.dart';
@@ -285,6 +290,28 @@ void main() {
     'CheckinScreen': () => const CheckinScreen(),
     'PaywallScreen': () =>
         const PaywallScreen(checkin: 'steady', fromOnboarding: true),
+    'RoutineScreen': () => const RoutineScreen(checkin: 'steady'),
+    'PlanScreen': () => const PlanScreen(answers: _longAnswers),
+    'PlanScreen (hard time)': () => const PlanScreen(
+          answers: PlanAnswers(checkin: 'dark_place', goals: [Need.low]),
+          fromOnboarding: true,
+        ),
+    'PaywallScreen (plan)': () => PaywallScreen(
+          checkin: 'steady',
+          fromOnboarding: true,
+          plan: buildFirstWeekPlan(_longAnswers, now: DateTime(2026, 11, 25)),
+        ),
+    // A card in one of Home's columns, at a column's width.
+    'RecheckCard': () => Scaffold(
+          body: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: SingleChildScrollView(
+                child: RecheckCard(onDone: () {}),
+              ),
+            ),
+          ),
+        ),
     'LoginScreen': () => const LoginScreen(),
     'SignupScreen': () => const SignupScreen(),
     'CbtScreen': () => const CbtScreen(),
@@ -705,3 +732,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
+
+/// The plan with the most on it: a course, sessions and every tag.
+const _longAnswers = PlanAnswers(
+  checkin: 'stressed',
+  goals: [Need.sleep, Need.anxious, Need.stressed],
+  time: TimeBudget.ten,
+  practiceTime: PracticeTime.bedtime,
+  experience: Experience.practised,
+);

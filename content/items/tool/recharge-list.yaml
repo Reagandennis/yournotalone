@@ -7,7 +7,7 @@ minutes: 4
 icon: battery_charging_full_rounded
 accent: stress
 tags:
-  needs: [low, stressed]
+  needs: [low, stressed, motivation]
   dayParts: [afternoon]
 text:
   en:

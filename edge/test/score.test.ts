@@ -356,3 +356,161 @@ describe('v2: every pick has to earn its place', () => {
     expect(good.some((i) => i.needs.includes('good'))).toBe(true);
   });
 });
+
+describe('v3: what onboarding and the device know', () => {
+  const MORNING = { now: '2026-11-02T05:00:00Z', localTime: '2026-11-02T08:00' };
+  const it_ = (
+    id: string,
+    kind: string,
+    order: number,
+    extra: Partial<ScoreItem> = {},
+  ): ScoreItem => ({ id, kind, title: id, order, premium: false, needs: ['stressed'], dayParts: [], ...extra });
+  const hand: ScoreCatalog = {
+    items: [
+      it_('meditation:Long', 'meditation', 1, { minutes: 12, calmingSafe: true }),
+      it_('breathing:Short', 'breathing', 2, { minutes: 2, calmingSafe: true }),
+      it_('tool:Deep', 'tool', 3, { minutes: 5, intensity: 'deep' }),
+      it_('tool:Plain', 'tool', 4, { minutes: 3 }),
+      it_('prompt:Write', 'prompt', 5),
+      it_('lesson:Read', 'lesson', 6, { minutes: 3 }),
+      it_('sound:Hum', 'sound', 7),
+      it_('support:Lines', 'tool', 8, { needs: ['panic'], support: true, calmingSafe: true }),
+    ],
+    courses: [{ id: 'c1', title: 'Course', days: ['tool:Deep', 'tool:Plain'] }],
+  };
+  const base: Signals = { ...MORNING, premium: true, goals: ['stressed'], limit: 20 };
+  const run = (s: Partial<Signals>, catalog = hand) => ids(recommend(catalog, { ...base, ...s }));
+  const kindOf = (id: string) => id.slice(0, id.indexOf(':'));
+
+  it('with none of the new fields, nothing changes from v2 (the fixtures above pass)', () => {
+    expect(run({})).toContain('tool:Deep');
+  });
+
+  it.each([
+    ['a struggling check-in', { checkin: 'struggling' }],
+    ['a dark-place check-in', { checkin: 'dark_place' }],
+    ['a low run of check-ins', { moodTrend: 'low' }],
+    ['a falling run of check-ins', { moodTrend: 'falling' }],
+    ['someone new', { experience: 'new' }],
+    ['the holdout on a hard check-in', { checkin: 'struggling', personalise: false }],
+  ] as [string, Partial<Signals>][])('gentle mode leaves deep work out: %s', (_name, s) => {
+    expect(run(s)).not.toContain('tool:Deep');
+  });
+
+  it('a steady or rising check-in is not gentle mode', () => {
+    expect(run({ checkin: 'steady', moodTrend: 'rising', experience: 'practised' })).toContain('tool:Deep');
+  });
+
+  it("gentle mode skips a deep course day; otherwise it leads", () => {
+    expect(run({ course: { id: 'c1', day: 0 } })[0]).toBe('tool:Deep');
+    expect(run({ course: { id: 'c1', day: 0 }, checkin: 'dark_place' })).not.toContain('tool:Deep');
+  });
+
+  it('a hard check-in lifts calming-safe items to the top', () => {
+    expect(run({ checkin: 'struggling' }).slice(0, 2).sort()).toEqual(['breathing:Short', 'meditation:Long']);
+  });
+
+  it('longer than the time budget ranks down but stays', () => {
+    const list = run({ timeBudget: 2 });
+    expect(list).toContain('meditation:Long');
+    for (const fits of ['breathing:Short', 'tool:Plain', 'prompt:Write', 'lesson:Read', 'sound:Hum']) {
+      expect(list.indexOf(fits), fits).toBeLessThan(list.indexOf('meditation:Long'));
+    }
+    // A 10-minute budget fits anything.
+    expect(run({ timeBudget: 10 })).toEqual(run({}));
+  });
+
+  it('format: listen leans to listening, do to doing', () => {
+    expect(run({ format: 'listen' }).slice(0, 3).map(kindOf).sort()).toEqual(['breathing', 'meditation', 'sound']);
+    expect(run({ format: 'do' }).slice(0, 3).map(kindOf).every((k) => ['tool', 'prompt', 'recovery'].includes(k))).toBe(true);
+    expect(run({ format: 'mix' })).toEqual(run({}));
+  });
+
+  it('experience: someone practised gets tools first; someone new the basics', () => {
+    expect(kindOf(run({ experience: 'practised' })[0])).toBe('tool');
+    expect(['lesson', 'breathing']).toContain(kindOf(run({ experience: 'new' })[0]));
+  });
+
+  it('a practice started and not finished ranks down, at most twice over', () => {
+    const list = run({ abandoned: { 'breathing:Short': 5 } });
+    expect(list[list.length - 1]).toBe('breathing:Short');
+  });
+
+  it('support items are never ranked down for being abandoned', () => {
+    const r = recommend(hand, { ...base, ...AWFUL, now: NIGHT.now, localTime: NIGHT.localTime, abandoned: { 'support:Lines': 2 } });
+    expect(ids(r)).toContain('support:Lines');
+  });
+
+  it('a reorder-only term never makes an item relevant on its own', () => {
+    // At night a focus meditation has no reason to be there; a sleep tool
+    // is a starter. Leaning to listening mustn't put the meditation first.
+    const night: ScoreCatalog = {
+      items: [
+        it_('meditation:Focus', 'meditation', 1, { needs: ['focus'] }),
+        it_('tool:Sleep', 'tool', 2, { needs: ['sleep'] }),
+      ],
+      courses: [],
+    };
+    const s: Signals = { ...NIGHT, premium: true, format: 'listen', experience: 'practised' };
+    expect(ids(recommend(night, s))[0]).toBe('tool:Sleep');
+  });
+
+  it('motivation is a need: a goal for it is a reason, and it starts mornings', () => {
+    const c: ScoreCatalog = { items: [it_('tool:Small step', 'tool', 1, { needs: ['motivation'] })], courses: [] };
+    expect(recommend(c, { ...MORNING, premium: true, goals: ['motivation'] }).items[0]).toMatchObject({
+      reasonKey: 'goal',
+      reasonArgs: { need: 'motivation' },
+    });
+    expect(ids(recommend(c, { ...MORNING, premium: true }))).toEqual(['tool:Small step']);
+  });
+
+  describe('holdout (personalise: false)', () => {
+    it('ignores goals: no goal reasons, and nothing that waits for a shown need', () => {
+      const r = recommend(real, { ...MORNING, premium: true, goals: ['urges', 'sleep'], limit: 20, personalise: false });
+      expect(r.items.some((x) => x.reasonKey === 'goal')).toBe(false);
+      const map = byId(real);
+      expect(r.items.some((x) => map.get(x.id)!.kind === 'recovery')).toBe(false);
+      expect(r).toEqual(recommend(real, { ...MORNING, premium: true, limit: 20 }));
+    });
+
+    it('ignores what helped, saves, habit, time, style, format and abandoned', () => {
+      const personal: Partial<Signals> = {
+        feelings: [{ id: 'meditation:Body scan', feeling: 1, at: '2026-11-01T10:00:00Z' }],
+        saved: ['sound:Rainfall'],
+        opensByKind: { sound: 9 },
+        timeBudget: 2,
+        experience: 'practised',
+        format: 'do',
+        abandoned: { 'breathing:Box breathing': 2 },
+      };
+      const s: Signals = { ...MORNING, premium: true, limit: 20 };
+      expect(recommend(real, { ...s, ...personal, personalise: false })).toEqual(recommend(real, s));
+    });
+
+    it('keeps the safety rules', () => {
+      const s: Signals = { ...NIGHT, ...AWFUL, premium: false, personalise: false, goals: ['good'] };
+      const first = itemsOf(real, s)[0];
+      expect(first.calmingSafe).toBe(true);
+      expect(first.needs).toContain('panic');
+      for (const item of itemsOf(real, s)) expect(isCalmingSafe(item), item.id).toBe(true);
+    });
+
+    it('keeps the course in progress', () => {
+      const course = { id: 'anxiety7', day: 2 };
+      const r = recommend(fixture, { ...MORNING, premium: true, course, personalise: false });
+      expect(r.items[0]).toMatchObject({ reasonKey: 'course', reasonArgs: { course: 'anxiety7', day: 3 } });
+    });
+  });
+
+  it('minutes come from the snapshot', () => {
+    const c = parseSnapshot(
+      { items: [{ id: 'a', kind: 'tool', minutes: 4 }, { id: 'b', kind: 'tool', minutes: 0 }, { id: 'c', kind: 'tool' }] },
+      1,
+      'x',
+    );
+    expect(c.items.get('a')!.minutes).toBe(4);
+    expect(c.items.get('b')!.minutes).toBeNull();
+    expect(c.items.get('c')!.minutes).toBeNull();
+    expect(real.items.some((i) => typeof i.minutes === 'number')).toBe(true);
+  });
+});

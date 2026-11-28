@@ -36,6 +36,10 @@ import '../legal/legal_screen.dart';
 import '../media/download_strings.dart';
 import '../media/downloads_screen.dart';
 import '../onboarding/paywall_screen.dart';
+import '../onboarding/plan_answers.dart';
+import '../onboarding/plan_screen.dart';
+import '../onboarding/recheck_card.dart';
+import '../onboarding/onboarding_ui.dart';
 import '../profile/edit_profile_screen.dart';
 import '../reminders/reminders_screen.dart';
 import '../reminders/reminders_service.dart';
@@ -524,6 +528,175 @@ class _SettingsTabState extends State<SettingsTab> {
     );
   }
 
+  /// Your plan: every answer onboarding asked, editable, and the plan
+  /// they make.
+  List<Widget> _planSection(BuildContext context) {
+    final l10n = context.l10n;
+    final answers = PlanAnswers.current();
+    String checkinLabel(String answer) => switch (answer) {
+      'steady' => l10n.onboardingCheckinSteady,
+      'stressed' => l10n.onboardingCheckinStressed,
+      'struggling' => l10n.onboardingCheckinStruggling,
+      _ => l10n.onboardingCheckinDarkPlace,
+    };
+    return [
+      _sectionLabel(l10n.settingsYourPlan),
+      _row(
+        context,
+        Icons.event_note_rounded,
+        l10n.settingsSeePlan,
+        onTap: () async {
+          await Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => PlanScreen(answers: answers)),
+          );
+          if (mounted) setState(() {});
+        },
+      ),
+      _row(
+        context,
+        Icons.sentiment_satisfied_alt_rounded,
+        l10n.settingsHowYouAre,
+        value: answers.checkin == null ? null : checkinLabel(answers.checkin!),
+        onTap: () async {
+          final picked = await _chooseOne<String>(
+            context,
+            title: l10n.recheckTitle,
+            options: checkinAnswers,
+            label: checkinLabel,
+            current: answers.checkin,
+          );
+          if (picked == null) return;
+          await applyCheckin(picked);
+          if (mounted) setState(() {});
+        },
+      ),
+      _row(
+        context,
+        Icons.flag_outlined,
+        l10n.settingsGoals,
+        value: _goalsSummary(),
+        onTap: () => _chooseGoals(context),
+      ),
+      _row(
+        context,
+        Icons.timer_outlined,
+        l10n.settingsTimePerDay,
+        value: answers.time?.label(l10n),
+        onTap: () async {
+          final picked = await _chooseOne<TimeBudget>(
+            context,
+            title: l10n.routineTimeQuestion,
+            options: TimeBudget.values,
+            label: (t) => t.label(l10n),
+            current: answers.time,
+          );
+          if (picked == null) return;
+          await saveOnboardingAnswers({timeBudgetKey: picked.minutes});
+          if (mounted) setState(() {});
+        },
+      ),
+      _row(
+        context,
+        Icons.schedule_rounded,
+        l10n.settingsPracticeTime,
+        value: answers.practiceTime?.label(l10n),
+        onTap: () async {
+          final picked = await _chooseOne<PracticeTime>(
+            context,
+            title: l10n.routinePracticeQuestion,
+            options: PracticeTime.values,
+            label: (p) => p.label(l10n),
+            current: answers.practiceTime,
+          );
+          if (picked == null) return;
+          await saveOnboardingAnswers({practiceTimeKey: picked.name});
+          if (mounted) setState(() {});
+        },
+      ),
+      _row(
+        context,
+        Icons.eco_outlined,
+        l10n.settingsExperience,
+        value: answers.experience?.label(l10n),
+        onTap: () async {
+          final picked = await _chooseOne<Experience>(
+            context,
+            title: l10n.routineExperienceQuestion,
+            options: Experience.values,
+            label: (e) => e.label(l10n),
+            current: answers.experience,
+          );
+          if (picked == null) return;
+          await saveOnboardingAnswers({experienceKey: picked.key});
+          if (mounted) setState(() {});
+        },
+      ),
+      _row(
+        context,
+        Icons.headphones_rounded,
+        l10n.settingsFormat,
+        value: answers.format?.label(l10n),
+        onTap: () async {
+          final picked = await _chooseOne<PracticeFormat>(
+            context,
+            title: l10n.routineFormatQuestion,
+            options: PracticeFormat.values,
+            label: (f) => f.label(l10n),
+            current: answers.format,
+          );
+          if (picked == null) return;
+          await saveOnboardingAnswers({formatKey: picked.key});
+          if (mounted) setState(() {});
+        },
+      ),
+    ];
+  }
+
+  /// A sheet with one answer to pick; null when closed without one.
+  Future<T?> _chooseOne<T>(
+    BuildContext context, {
+    required String title,
+    required List<T> options,
+    required String Function(T) label,
+    T? current,
+  }) => showModalBottomSheet<T>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheetContext) {
+      final c = sheetContext.brand;
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: c.ink,
+                  ),
+                ),
+              ),
+              for (final option in options)
+                ListTile(
+                  title: Text(label(option)),
+                  trailing: option == current
+                      ? Icon(Icons.check_rounded, color: c.ink)
+                      : null,
+                  onTap: () => Navigator.of(sheetContext).pop(option),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+
   /// "Sleep, Anxious", or "+3" past two, for the settings row.
   String? _goalsSummary() {
     final goals = userGoals();
@@ -572,7 +745,7 @@ class _SettingsTabState extends State<SettingsTab> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final need in goalChoices)
+                      for (final need in offeredGoalChoices)
                         FilterPill(
                           label: need.label(sheetContext.l10n),
                           icon: need.icon,
@@ -716,6 +889,8 @@ class _SettingsTabState extends State<SettingsTab> {
             _planCard(context),
             _careSection(context),
             const SizedBox(height: 28),
+            ..._planSection(context),
+            const SizedBox(height: 22),
             _sectionLabel(context.l10n.settingsAccount),
             _row(
               context,
@@ -748,13 +923,6 @@ class _SettingsTabState extends State<SettingsTab> {
                     : context.l10n.healthStatusNotConnected,
                 onTap: () => Navigator.of(context).push(HealthScreen.route()),
               ),
-            ),
-            _row(
-              context,
-              Icons.flag_outlined,
-              context.l10n.settingsGoals,
-              value: _goalsSummary(),
-              onTap: () => _chooseGoals(context),
             ),
             ValueListenableBuilder<ThemeMode>(
               valueListenable: AppearanceSetting.instance,

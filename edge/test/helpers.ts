@@ -32,6 +32,8 @@ export interface TokenOptions {
   expiresIn?: number; // seconds from now; negative = already expired
   comp?: boolean;
   goals?: unknown;
+  /** More user_metadata, merged with goals. */
+  meta?: Record<string, unknown>;
   forged?: boolean; // signed by a key not in the JWKS (same kid)
 }
 
@@ -39,7 +41,9 @@ export async function token(o: TokenOptions = {}): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const claims: Record<string, unknown> = { role: 'authenticated' };
   if (o.comp !== undefined) claims.app_metadata = { provider: 'email', premium_comp: o.comp };
-  if (o.goals !== undefined) claims.user_metadata = { goals: o.goals };
+  if (o.goals !== undefined || o.meta !== undefined) {
+    claims.user_metadata = { ...(o.goals !== undefined ? { goals: o.goals } : {}), ...o.meta };
+  }
   return new SignJWT(claims)
     .setProtectedHeader({ alg: 'ES256', kid: 'test-kid', typ: 'JWT' })
     .setSubject(o.sub ?? crypto.randomUUID())

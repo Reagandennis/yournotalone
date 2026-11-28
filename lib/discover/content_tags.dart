@@ -43,7 +43,7 @@ const contentTags = <String, ContentTags>{
   'breathing:Triangle breath': ContentTags({Need.anxious, Need.angry}),
   'breathing:Panic reset': ContentTags({Need.panic, Need.anxious}),
   'breathing:Morning lift': ContentTags(
-    {Need.low, Need.focus},
+    {Need.low, Need.focus, Need.motivation},
     dayParts: {DayPart.morning},
   ),
 
@@ -104,10 +104,15 @@ const contentTags = <String, ContentTags>{
   'tool:Grounding: 5-4-3-2-1': ContentTags({Need.panic, Need.anxious}),
   'tool:Thought record': ContentTags({Need.anxious, Need.low}),
   'tool:Thinking traps': ContentTags({Need.anxious, Need.low}),
-  'tool:One small thing': ContentTags({Need.low}, dayParts: {DayPart.morning}),
+  'tool:One small thing': ContentTags(
+    {Need.low, Need.motivation},
+    dayParts: {DayPart.morning},
+  ),
   'tool:Worry window': ContentTags({Need.anxious}),
   'tool:Problem solving': ContentTags({Need.stressed, Need.anxious}),
-  'lesson:What CBT actually is': ContentTags({Need.anxious, Need.low}),
+  'lesson:What CBT actually is': ContentTags(
+    {Need.anxious, Need.low, Need.motivation},
+  ),
   'lesson:Why avoiding things keeps anxiety alive': ContentTags({Need.anxious}),
   'lesson:How to talk back to a thought': ContentTags({Need.anxious, Need.low}),
 
@@ -137,7 +142,7 @@ const contentTags = <String, ContentTags>{
   'tool:Stress check-in': ContentTags({Need.stressed}),
   'tool:What\'s in your hands': ContentTags({Need.stressed, Need.anxious}),
   'tool:Recharge list': ContentTags(
-    {Need.stressed, Need.low},
+    {Need.stressed, Need.low, Need.motivation},
     dayParts: {DayPart.afternoon},
   ),
   'lesson:Stress isn\'t the enemy': ContentTags({Need.stressed}),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -7,6 +8,7 @@ import '../home/home_shell.dart';
 import '../l10n/l10n.dart';
 import '../notifications/notification_permission.dart';
 import 'notifications_screen.dart';
+import 'plan_answers.dart';
 
 /// Shared layout for the onboarding screens: optional step dots up top,
 /// scrollable content, and a pinned button area at the bottom.
@@ -77,8 +79,12 @@ class OnboardingScaffold extends StatelessWidget {
   }
 }
 
-/// Three-step progress indicator; the active dot stretches into a pill
-/// tinted with a pillar colour.
+/// How many steps the dots show: welcome, what's inside, check-in, your
+/// routine, your plan.
+const onboardingSteps = 5;
+
+/// Step progress indicator; the active dot stretches into a pill tinted
+/// with a pillar colour.
 class OnboardingDots extends StatelessWidget {
   const OnboardingDots({super.key, required this.step});
 
@@ -92,7 +98,7 @@ class OnboardingDots extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < onboardingSteps; i++)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: AnimatedContainer(
@@ -100,7 +106,9 @@ class OnboardingDots extends StatelessWidget {
               width: i == step ? 26 : 7,
               height: 7,
               decoration: BoxDecoration(
-                color: i == step ? c.art(_accents[i]) : c.border,
+                color: i == step
+                    ? c.art(_accents[i % _accents.length])
+                    : c.border,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -135,6 +143,15 @@ Future<void> initOnboardingFlags() async {
 
 bool onboardingDoneLocally(String userId) =>
     _prefs?.getBool(_onboardingKey(userId)) ?? false;
+
+/// Counts a step of onboarding reached, so the funnel shows where people
+/// leave and whether the extra questions cost more than they bring.
+void countOnboardingStep(String step, [Map<String, String> extra = const {}]) {
+  Sentry.metrics.count('onboarding.step', 1, attributes: {
+    'step': SentryAttribute.string(step),
+    for (final e in extra.entries) e.key: SentryAttribute.string(e.value),
+  });
+}
 
 /// Saves onboarding answers without navigating anywhere.
 Future<void> saveOnboardingAnswers(Map<String, dynamic> data) async {
@@ -171,6 +188,11 @@ Future<void> completeOnboarding(
   // Last stop before Home: the notification ask, while the person still
   // has the context to say yes. Skipped when the phone already allows them.
   final notificationsOn = await NotificationPermission.instance.isEnabled();
+  // Already allowed: the reminder for the time they practise goes on now
+  // (otherwise the notifications step does it once they say yes).
+  if (notificationsOn) {
+    await applyPracticeReminder(PlanAnswers.current());
+  }
   if (!context.mounted) return;
   Navigator.of(context).pushAndRemoveUntil(
     MaterialPageRoute(

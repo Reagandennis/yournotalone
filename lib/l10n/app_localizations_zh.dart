@@ -168,9 +168,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingGoalsTitle => '什么对你最有帮助？';
 
   @override
-  String get onboardingGoalsHint => '可多选。我们会把它们优先放在前面。';
-
-  @override
   String get onboardingNotificationsSessionsTitle => '你的心理咨询';
 
   @override
@@ -5662,6 +5659,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'anxious': '因为你在关注焦虑',
       'panic': '因为你在关注惊恐',
       'low': '因为你在关注情绪低落',
+      'motivation': '因为你在关注动力',
       'stressed': '因为你在关注压力',
       'angry': '因为你在关注愤怒',
       'urges': '因为你在关注冲动',
@@ -6288,6 +6286,230 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeAfterSessionJournalSeed => '这次咨询让我印象深的是：';
+
+  @override
+  String get routineTitle => '你的节奏';
+
+  @override
+  String get routineIntro => '三个小问题，让你的计划贴合你的一天。';
+
+  @override
+  String get routineTimeQuestion => '平常一天里，你有多少时间？';
+
+  @override
+  String get routineTimeTwo => '2 分钟';
+
+  @override
+  String get routineTimeTwoDetail => '在忙碌间隙里的片刻。';
+
+  @override
+  String get routineTimeFive => '5 分钟';
+
+  @override
+  String get routineTimeFiveDetail => '大多数日子里做一次简短练习。';
+
+  @override
+  String get routineTimeTen => '10 分钟或更多';
+
+  @override
+  String get routineTimeTenDetail => '有时间深入一些，比如完整的一天课程。';
+
+  @override
+  String get routinePracticeQuestion => '你想在什么时候练习？';
+
+  @override
+  String get routinePracticeMorning => '早上';
+
+  @override
+  String get routinePracticeMidday => '中午';
+
+  @override
+  String get routinePracticeEvening => '傍晚';
+
+  @override
+  String get routinePracticeBedtime => '睡前';
+
+  @override
+  String get routinePracticeRemind => '在这个时间提醒我';
+
+  @override
+  String get routineExperienceQuestion => '你以前尝试过冥想或认知行为疗法（CBT）吗？';
+
+  @override
+  String get routineExperienceNew => '我是新手';
+
+  @override
+  String get routineExperienceNewDetail => '从基础开始，一步一步来。';
+
+  @override
+  String get routineExperiencePractised => '我有一些经验';
+
+  @override
+  String get routineExperiencePractisedDetail => '直接进入实用工具。';
+
+  @override
+  String get onboardingGoalsHintTop => '可多选。你选的第一项会作为计划的重点。';
+
+  @override
+  String onboardingGoalsTop(String need) {
+    return '你的计划从这里开始：$need';
+  }
+
+  @override
+  String onboardingNotificationsCheckinAt(String time) {
+    return '按你的要求，在 $time 提醒你记录心情。其他提醒在你于设置中打开之前都不会开启。';
+  }
+
+  @override
+  String onboardingNotificationsWindDownAt(String time) {
+    return '按你的要求，在 $time 提醒你睡前放松。其他提醒在你于设置中打开之前都不会开启。';
+  }
+
+  @override
+  String get planTitle => '你的第一周';
+
+  @override
+  String get planIntro => '根据你告诉我们的内容制定。今天先从一件事开始，其余的会一直在这里等你。';
+
+  @override
+  String get planIntroGentle => '根据你告诉我们的内容制定，并且尽量温和：简短、舒缓，没有沉重的内容。能做多少就做多少。';
+
+  @override
+  String planTagMinutes(int minutes) {
+    return '每天 $minutes 分钟';
+  }
+
+  @override
+  String get planYourCourse => '你的课程';
+
+  @override
+  String planCourseDayOne(String note) {
+    return '第 1 天 · $note';
+  }
+
+  @override
+  String planCourseThen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '之后每天一个新步骤，共 $count 天。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSessionsTitle => '本周的练习';
+
+  @override
+  String get planAlsoTitle => '本周也为你准备了';
+
+  @override
+  String get planStartHere => '从这里开始';
+
+  @override
+  String get planGentleNote => '如果一切让你觉得难以承受，你不必独自面对。随时轻点一下就能获得帮助。';
+
+  @override
+  String get planChangeLater => '你可以在“设置 → 你的计划”中修改任何回答。';
+
+  @override
+  String get planStart => '开始我的计划';
+
+  @override
+  String get planUseThis => '使用这个计划';
+
+  @override
+  String get planStarted => '你的计划已更新。';
+
+  @override
+  String get paywallPlanHeadline => '你的第一周已准备好';
+
+  @override
+  String paywallPlanHeadlineCourse(String course) {
+    return '你的计划已准备好：$course';
+  }
+
+  @override
+  String paywallPlanUnlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Premium 可解锁你计划中 $count 个锁定的练习。',
+    );
+    return '$_temp0第 1 天无论如何都免费。';
+  }
+
+  @override
+  String get recheckTitle => '现在感觉怎么样？';
+
+  @override
+  String get recheckIntro => '距离你上次告诉我们已经有一段时间了。你的回答会让计划保持最新。';
+
+  @override
+  String get recheckNotNow => '以后再说';
+
+  @override
+  String get recheckThanks => '谢谢你告诉我们。你的计划已更新。';
+
+  @override
+  String get recheckHardTitle => '谢谢你告诉我们';
+
+  @override
+  String get recheckHardBody => '你不必独自承受这些。咨询师可以帮助你；如果你现在感到不安全，随时都有人可以帮你。';
+
+  @override
+  String get recheckTalkToSomeone => '和真人咨询师聊聊';
+
+  @override
+  String get recheckHelpNow => '立即求助';
+
+  @override
+  String get settingsYourPlan => '你的计划';
+
+  @override
+  String get settingsSeePlan => '查看我的计划';
+
+  @override
+  String get settingsHowYouAre => '你的近况';
+
+  @override
+  String get settingsTimePerDay => '每天的时间';
+
+  @override
+  String get settingsPracticeTime => '练习时间';
+
+  @override
+  String get settingsExperience => '经验';
+
+  @override
+  String get needMotivation => '没有动力';
+
+  @override
+  String get needMotivationIntro => '小而可行的步骤。动力往往在开始之后才来，而不是之前。';
+
+  @override
+  String get routineFormatQuestion => '你喜欢怎样练习？';
+
+  @override
+  String get routineFormatListen => '听';
+
+  @override
+  String get routineFormatListenDetail => '引导音频、呼吸练习和声音。';
+
+  @override
+  String get routineFormatDo => '动手';
+
+  @override
+  String get routineFormatDoDetail => '实用工具、书写和简短练习。';
+
+  @override
+  String get routineFormatMix => '两者都要';
+
+  @override
+  String get routineFormatMixDetail => '看当下适合什么。';
+
+  @override
+  String get settingsFormat => '练习方式';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

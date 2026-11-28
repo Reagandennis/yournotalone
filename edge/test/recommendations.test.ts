@@ -77,6 +77,17 @@ describe('POST /v1/recommendations: auth and input', () => {
     ['downloaded as a string', { downloaded: 'sound:Rainfall' }],
     ['offline as a string', { offline: 'no' }],
     ['a surface with spaces', { surface: 'home page' }],
+    ['timeBudget 3', { timeBudget: 3 }],
+    ['timeBudget as a string', { timeBudget: '5' }],
+    ['an unknown experience', { experience: 'expert' }],
+    ['an unknown format', { format: 'video' }],
+    ['an unknown checkin', { checkin: 'fine' }],
+    ['an unknown moodTrend', { moodTrend: 'up' }],
+    ['personalise as a string', { personalise: 'no' }],
+    ['abandoned as a list', { abandoned: ['meditation:Body scan'] }],
+    ['abandoned with a zero count', { abandoned: { 'meditation:Body scan': 0 } }],
+    ['abandoned with a fractional count', { abandoned: { 'meditation:Body scan': 1.5 } }],
+    ['abandoned with too many ids', { abandoned: Object.fromEntries(Array.from({ length: 51 }, (_, i) => [`x:${i}`, 1])) }],
   ])('400 for %s', async (_name, body) => {
     const res = await recommendations(await token(), body);
     expect(res.status).toBe(400);
@@ -99,7 +110,7 @@ describe('POST /v1/recommendations: auth and input', () => {
         course: null,
       }),
     );
-    expect(body.rules).toBe('v2');
+    expect(body.rules).toBe('v3');
     expect(body.catalogVersion).toBe(7);
     expect(body.items.length).toBeGreaterThan(0);
     for (const x of body.items) expect(typeof x.reason).toBe('string');
@@ -304,5 +315,63 @@ describe('helpers', () => {
   it('trims seconds off localTime', () => {
     const parsed = parseBody({ localTime: '2026-11-02T21:14:59' });
     expect(typeof parsed !== 'string' && parsed.localTime).toBe('2026-11-02T21:14');
+  });
+});
+
+describe('POST /v1/recommendations: v3 fields', () => {
+  it('parses every v3 field', () => {
+    expect(
+      parseBody({
+        timeBudget: 5,
+        experience: 'new',
+        format: 'listen',
+        checkin: 'struggling',
+        moodTrend: 'falling',
+        abandoned: { 'meditation:Body scan': 2 },
+        personalise: false,
+      }),
+    ).toMatchObject({
+      timeBudget: 5,
+      experience: 'new',
+      format: 'listen',
+      checkin: 'struggling',
+      moodTrend: 'falling',
+      abandoned: { 'meditation:Body scan': 2 },
+      personalise: false,
+    });
+    expect(parseBody({})).toMatchObject({
+      timeBudget: null,
+      experience: null,
+      format: null,
+      checkin: null,
+      moodTrend: null,
+      abandoned: {},
+      personalise: true,
+    });
+  });
+
+  it('says whether the answer was personalised', async () => {
+    expect(((await ok(await recommendations(await token(), MORNING))) as any).personalised).toBe(true);
+    const holdout = await ok(await recommendations(await token(), { ...MORNING, personalise: false }));
+    expect((holdout as any).personalised).toBe(false);
+  });
+
+  // "prompt:Worst case" is deep and for anxiety: a goal for anxiety lets
+  // it in, unless gentle mode is on.
+  const deep = 'prompt:Worst case';
+  const list = async (o: Parameters<typeof token>[0], body: Record<string, unknown> = {}) =>
+    (await ok(await recommendations(await token(o), { ...MORNING, limit: 20, ...body }))).items.map((x) => x.id);
+
+  it('reads the onboarding answers from the token', async () => {
+    expect(await list({ goals: ['anxious'] })).toContain(deep);
+    expect(await list({ goals: ['anxious'], meta: { experience: 'new' } })).not.toContain(deep);
+    expect(await list({ goals: ['anxious'], meta: { wellbeing_checkin: 'dark_place' } })).not.toContain(deep);
+    // Junk in the token is ignored, not an error.
+    expect(await list({ goals: ['anxious'], meta: { experience: 42, time_budget: 'lots' } })).toContain(deep);
+  });
+
+  it("the body's answers win over the token's", async () => {
+    expect(await list({ goals: ['anxious'], meta: { experience: 'new' } }, { experience: 'practised' })).toContain(deep);
+    expect(await list({ goals: ['anxious'], meta: { experience: 'practised' } }, { checkin: 'struggling' })).not.toContain(deep);
   });
 });

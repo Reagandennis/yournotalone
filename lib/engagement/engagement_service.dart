@@ -12,8 +12,11 @@ import '../courses/course_catalog.dart';
 import '../courses/course_progress.dart';
 import '../courses/course_screen.dart';
 import '../discover/content_index.dart';
-import '../discover/taste_store.dart';
 import '../discover/goals.dart';
+import '../discover/mood_trend.dart';
+import '../discover/recs_cohort.dart';
+import '../discover/taste_store.dart';
+import '../discover/usage_store.dart';
 import '../health/health_data.dart';
 import '../health/health_service.dart';
 import '../home/home_shell.dart';
@@ -23,6 +26,7 @@ import '../home_widgets/home_widget_sync.dart';
 import '../l10n/l10n.dart';
 import '../notifications/local_notifications.dart';
 import '../notifications/session_notifications.dart';
+import '../onboarding/plan_answers.dart';
 import '../practice/practice_repository.dart';
 import '../reminders/reminders_service.dart';
 import '../rhythm/rhythm.dart';
@@ -151,6 +155,10 @@ class EngagementService {
         premium: premium,
         signals: signals,
         goals: goals,
+        answers: PlanAnswers.current(),
+        trend: moodTrend(moods, now),
+        abandoned: await UsageStore.instance.abandoned(now: now),
+        personalise: personaliseSuggestions(),
       );
 
       final snapshot = rhythm == null
@@ -174,7 +182,10 @@ class EngagementService {
           rhythm: rhythm!,
           now: now,
           holdout: holdout,
-          hour: nudgeHour(hours),
+          hour: nudgeHour(
+            hours,
+            preferred: PlanAnswers.current().practiceTime?.nudgeHour,
+          ),
           lowMood: _lowMood(moods, now),
           premium: premium,
           goals: goals,

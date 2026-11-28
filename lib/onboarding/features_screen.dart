@@ -157,9 +157,12 @@ class _FeaturesScreenState extends State<FeaturesScreen>
     return OnboardingScaffold(
       step: 1,
       bottom: ElevatedButton(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const CheckinScreen()),
-        ),
+        onPressed: () {
+          countOnboardingStep('features');
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const CheckinScreen()),
+          );
+        },
         child: Text(context.l10n.commonContinue),
       ),
       children: [
