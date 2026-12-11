@@ -51,6 +51,15 @@ android/fastlane/test_output/
 android/fastlane/.env
 android/fastlane/.env.*
 !android/fastlane/.env.default
+# fastlane (ios/fastlane) — generated output and local secrets
+ios/fastlane/report.xml
+ios/fastlane/Preview.html
+ios/fastlane/test_output/
+ios/fastlane/.env
+ios/fastlane/.env.*
+!ios/fastlane/.env.default
+# App Store Connect / APNs private keys
+*.p8
 android/play-service-account.json
 *service-account*.json
 

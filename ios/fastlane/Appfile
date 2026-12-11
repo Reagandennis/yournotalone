@@ -1,0 +1,8 @@
+# App Store Connect app for this project.
+app_identifier("com.techgetafrica.yournotalone")
+team_id("J564F672ZL") # TECHGET AFRICA LIMITED
+
+# The App Store Connect API key is read from the environment so nothing secret
+# lives in git: ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (or ASC_KEY_CONTENT,
+# the .p8 text, for CI). Put the local values in ios/fastlane/.env (gitignored);
+# see .env.default.

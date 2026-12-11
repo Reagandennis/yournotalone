@@ -1,4 +1,4 @@
-# Releasing to Google Play with fastlane
+# Releasing with fastlane (Google Play and the App Store)
 
 Everything lives in `android/fastlane/`. Lanes are run from the `android/` directory.
 
@@ -39,7 +39,8 @@ reach Play by accident.
 
 ### 2. Google Play service account (lets fastlane talk to the Play Console)
 
-1. Play Console → **Setup → API access**. Link (or create) a Google Cloud project.
+1. In Google Cloud, turn on the **Google Play Android Developer API** for the project
+   (Play Console no longer has an "API access" page to link one).
 2. In Google Cloud → **IAM & Admin → Service accounts → Create service account**
    (name it e.g. `fastlane-play`). No project roles are needed.
 3. Open the service account → **Keys → Add key → JSON**. Download it.
@@ -182,3 +183,52 @@ git commit -am "Release 1.0.1" && git tag v1.0.1 && git push --tags
 ```
 
 CI derives the versionCode from Play, so only the version name needs to be in git.
+
+## iOS (App Store Connect)
+
+Everything lives in `ios/fastlane/`. Lanes are run from the `ios/` directory and use the
+same pinned fastlane (`bundle exec fastlane lanes`).
+
+### One-time setup
+
+1. App Store Connect → **Users and Access → Integrations → App Store Connect API → Team
+   Keys → +**. Name it `fastlane`, access **App Manager**, Generate, then **Download** the
+   `.p8` (Apple allows one download). Note the **Key ID** and the **Issuer ID** above the list.
+2. Keep the key out of the repo:
+   ```bash
+   mkdir -p ~/.appstoreconnect/private_keys
+   mv ~/Downloads/AuthKey_<KEY ID>.p8 ~/.appstoreconnect/private_keys/
+   chmod 600 ~/.appstoreconnect/private_keys/AuthKey_<KEY ID>.p8
+   ```
+3. Create `ios/fastlane/.env` (gitignored):
+   ```
+   ASC_KEY_ID=<key id>
+   ASC_ISSUER_ID=<issuer id>
+   ASC_KEY_PATH=~/.appstoreconnect/private_keys/AuthKey_<key id>.p8
+   ```
+   For CI, set `ASC_KEY_CONTENT` (the `.p8` text) instead of `ASC_KEY_PATH`.
+4. Verify: `cd ios && bundle exec fastlane validate_key`
+
+Signing stays as it is: Xcode's automatic signing with team `J564F672ZL` and
+`ios/ExportOptions.plist`. The Mac needs Xcode signed in to that team.
+
+### Lanes
+
+| Lane | What it does |
+|------|--------------|
+| `fastlane validate_key` | checks the API key by reading the latest App Store Connect build |
+| `fastlane build` | signed, obfuscated IPA in `build/ios/ipa/`. Build number: pubspec's if it's already ahead of App Store Connect (Android went first), otherwise App Store Connect's latest + 1 |
+| `fastlane beta changelog:"..."` | test + build + upload to **TestFlight** (doesn't wait for processing) |
+| `fastlane release` | same, waits for processing, then attaches the build to the App Store version |
+| `fastlane release submit:true` | ... and submits it for App Review (manual release after approval) |
+
+Options: `build_number:N`, `version_name:x.y.z`, `skip_tests:true`, `skip_build:true` (upload the
+last IPA again). Commit the `pubspec.yaml` version change afterwards.
+
+### Both stores, one version
+
+```bash
+cd android && bundle exec fastlane internal changelog:"..."   # sets pubspec to Play's max + 1
+cd ../ios  && bundle exec fastlane beta skip_tests:true         # reuses that build number
+```
+

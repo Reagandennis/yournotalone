@@ -1,0 +1,195 @@
+# fastlane configuration for yournotalone (iOS / App Store Connect).
+#
+# Run from the ios/ directory:
+#   bundle exec fastlane validate_key    # check the App Store Connect API key
+#   bundle exec fastlane build           # signed IPA, build number = TestFlight's latest + 1
+#   bundle exec fastlane beta            # test, build, upload to TestFlight
+#   bundle exec fastlane release         # same, then attach to the App Store version
+#   bundle exec fastlane release submit:true   # ... and submit it for review
+#
+# Full setup guide: docs/RELEASING.md (iOS section)
+
+require "shellwords"
+
+opt_out_usage
+default_platform(:ios)
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+
+def locate_project_root
+  candidates = [
+    (File.expand_path("../..", __dir__) if __dir__),
+    File.expand_path("..", Dir.pwd),
+    Dir.pwd,
+  ].compact
+  candidates.find { |c| File.exist?(File.join(c, "pubspec.yaml")) } ||
+    UI.user_error!("Could not find pubspec.yaml above #{Dir.pwd}")
+end
+
+PROJECT_ROOT   = locate_project_root
+IOS_DIR        = File.join(PROJECT_ROOT, "ios")
+PUBSPEC        = File.join(PROJECT_ROOT, "pubspec.yaml")
+BUILD_DIR      = File.join(PROJECT_ROOT, "build")
+IPA_DIR        = File.join(BUILD_DIR, "ios/ipa")
+SYMBOLS_DIR    = File.join(BUILD_DIR, "symbols")
+EXPORT_OPTIONS = File.join(IOS_DIR, "ExportOptions.plist")
+APP_ID         = "com.techgetafrica.yournotalone".freeze
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def run_in_root(cmd)
+  sh("cd #{Shellwords.escape(PROJECT_ROOT)} && #{cmd}")
+end
+
+def flutter(args)
+  run_in_root("flutter #{args}")
+end
+
+def pubspec_version
+  match = File.read(PUBSPEC).match(/^version:[ \t]*(\d+\.\d+\.\d+)\+(\d+)[ \t]*$/)
+  UI.user_error!("pubspec.yaml has no 'version: x.y.z+N' line") unless match
+  { name: match[1], code: match[2].to_i }
+end
+
+def write_pubspec_version(name:, code:)
+  content = File.read(PUBSPEC)
+  File.write(PUBSPEC, content.sub(/^version:[ \t]*\d+\.\d+\.\d+\+\d+[ \t]*$/, "version: #{name}+#{code}"))
+  UI.success("pubspec.yaml version -> #{name}+#{code}")
+end
+
+# Loads the App Store Connect API key into lane_context, where every
+# App Store action (upload_to_testflight, deliver, latest_testflight_build_number)
+# picks it up.
+def asc_api_key!
+  return lane_context[SharedValues::APP_STORE_CONNECT_API_KEY] if lane_context[SharedValues::APP_STORE_CONNECT_API_KEY]
+  key_id = ENV["ASC_KEY_ID"].to_s
+  issuer = ENV["ASC_ISSUER_ID"].to_s
+  path = File.expand_path(ENV["ASC_KEY_PATH"].to_s) unless ENV["ASC_KEY_PATH"].to_s.empty?
+  content = ENV["ASC_KEY_CONTENT"].to_s
+  if key_id.empty? || issuer.empty? || (content.empty? && (path.nil? || !File.exist?(path)))
+    UI.user_error!(
+      "App Store Connect API key not configured. Set ASC_KEY_ID, ASC_ISSUER_ID and " \
+      "ASC_KEY_PATH (or ASC_KEY_CONTENT) in ios/fastlane/.env. See docs/RELEASING.md."
+    )
+  end
+  params = { key_id: key_id, issuer_id: issuer, duration: 1200, in_house: false }
+  content.empty? ? params[:key_filepath] = path : params[:key_content] = content
+  app_store_connect_api_key(params)
+end
+
+# Apple wants every upload's build number higher than the last. pubspec's
+# number is shared with Android: keep it when it's already ahead of
+# TestFlight (Android was released first), otherwise TestFlight's + 1.
+def next_build_number(version_name)
+  local = pubspec_version[:code]
+  remote = latest_testflight_build_number(app_identifier: APP_ID, version: version_name, initial_build_number: 0)
+  remote = [remote.to_i, latest_testflight_build_number(app_identifier: APP_ID, initial_build_number: 0).to_i].max
+  UI.message("Latest build on App Store Connect: #{remote} (pubspec has #{local})")
+  local > remote ? local : remote + 1
+end
+
+def ipa_path
+  Dir[File.join(IPA_DIR, "*.ipa")].max_by { |f| File.mtime(f) } ||
+    UI.user_error!("No IPA in #{IPA_DIR}; run the build lane first")
+end
+
+# ---------------------------------------------------------------------------
+# Lanes
+# ---------------------------------------------------------------------------
+
+platform :ios do
+  desc "Check the App Store Connect API key works (reads the latest TestFlight build)"
+  lane :validate_key do
+    asc_api_key!
+    latest = latest_testflight_build_number(app_identifier: APP_ID, initial_build_number: 0)
+    UI.success("App Store Connect API key works. Latest TestFlight build: #{latest}")
+  end
+
+  desc "Static analysis and unit/widget tests (flutter analyze + flutter test)"
+  lane :test do
+    flutter("pub get")
+    flutter("analyze --no-fatal-infos")
+    flutter("test")
+  end
+
+  desc "Build a signed release IPA (obfuscated). Options: build_number:N version_name:x.y.z"
+  lane :build do |options|
+    asc_api_key!
+    v = pubspec_version
+    name = options[:version_name] || v[:name]
+    code = (options[:build_number] || next_build_number(name)).to_i
+    write_pubspec_version(name: name, code: code) if name != v[:name] || code != v[:code]
+    FileUtils.rm_rf(IPA_DIR)
+    flutter(
+      "build ipa --release --obfuscate --split-debug-info=#{Shellwords.escape(SYMBOLS_DIR)} " \
+      "--export-options-plist=#{Shellwords.escape(EXPORT_OPTIONS)} " \
+      "--build-name=#{name} --build-number=#{code}"
+    )
+    lane_context[:VERSION_NAME] = name
+    lane_context[:BUILD_NUMBER] = code
+    UI.success("Built #{ipa_path} (#{name} (#{code}))")
+  end
+
+  # Release builds are obfuscated; without the symbols Sentry shows Dart
+  # stack traces as hashes. Never fails the release.
+  private_lane :upload_symbols_to_sentry do
+    has_token = !ENV["SENTRY_AUTH_TOKEN"].to_s.empty? ||
+                File.exist?(File.join(PROJECT_ROOT, "sentry.properties"))
+    unless has_token
+      UI.important("Skipping Sentry symbol upload: set SENTRY_AUTH_TOKEN or add sentry.properties.")
+      next
+    end
+    begin
+      run_in_root("dart run sentry_dart_plugin")
+      UI.success("Uploaded symbols to Sentry")
+    rescue => e
+      UI.important("Sentry symbol upload failed (release is unaffected): #{e.message}")
+    end
+  end
+
+  desc "Test, build and upload to TestFlight. Options: changelog:'...' build_number:N version_name:x.y.z skip_tests:true skip_build:true"
+  lane :beta do |options|
+    asc_api_key!
+    test unless options[:skip_tests] || options[:skip_build]
+    build(build_number: options[:build_number], version_name: options[:version_name]) unless options[:skip_build]
+    params = {
+      ipa: ipa_path,
+      app_identifier: APP_ID,
+      # release needs the processed build to attach; beta doesn't wait.
+      skip_waiting_for_build_processing: !options[:wait_for_processing],
+    }
+    params[:changelog] = options[:changelog] if options[:changelog]
+    upload_to_testflight(params)
+    UI.success("Uploaded #{lane_context[:VERSION_NAME]} (#{lane_context[:BUILD_NUMBER]}) to TestFlight")
+    upload_symbols_to_sentry unless options[:skip_build]
+    UI.important("Remember to commit the pubspec.yaml version bump.") unless options[:skip_build]
+  end
+
+  desc "Upload to App Store Connect and attach it to the App Store version. Options: submit:true (send for review), plus the beta lane options"
+  lane :release do |options|
+    asc_api_key!
+    beta(options.merge(wait_for_processing: true))
+    deliver(
+      app_identifier: APP_ID,
+      app_version: lane_context[:VERSION_NAME] || pubspec_version[:name],
+      build_number: (lane_context[:BUILD_NUMBER] || pubspec_version[:code]).to_s,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      force: true, # no HTML preview to confirm
+      precheck_include_in_app_purchases: false,
+      submit_for_review: !!options[:submit],
+      automatic_release: false,
+      submission_information: { add_id_info_uses_idfa: false },
+    )
+    if options[:submit]
+      UI.success("Submitted #{lane_context[:VERSION_NAME]} for App Review")
+    else
+      UI.success("Build attached. Submit it for review in App Store Connect, or rerun with submit:true.")
+    end
+  end
+end
