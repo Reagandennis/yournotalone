@@ -19,6 +19,7 @@ import '../reminders/reminders_service.dart';
 import '../supabase_config.dart';
 import '../therapy/session_format.dart';
 import '../therapy/therapy_repository.dart';
+import 'ios_push.dart';
 import 'local_notifications.dart';
 
 /// How long before a session the phone reminds you. The reminder email uses
@@ -33,6 +34,11 @@ const _userPref = 'session_notifications_user';
 const _afterPref = 'session_notifications_after';
 const _scheduledPref = 'session_notifications_scheduled';
 const _companionsPref = 'session_notifications_companions';
+const _pushPref = 'session_notifications_push';
+
+/// How often an unchanged push registration is sent again anyway, so the
+/// server's copy can't drift for long (a time zone set by hand, a restore).
+const _pushRefresh = Duration(days: 7);
 
 /// Tapping the note before a session opens a journal page for what to
 /// bring to it; the one after, a page for what stayed with them.
@@ -305,6 +311,42 @@ bool isStaleSessionNotification(
   return now.isAfter(start.add(Duration(minutes: minutes + 60)));
 }
 
+/// What this install's push registration says, minus the moment it was
+/// sent. The key is part of it, so a new sign-in registers afresh.
+Map<String, String?> pushRegistration({
+  required String key,
+  required String token,
+  required String environment,
+  required String locale,
+  String? timeZone,
+}) => {
+  'key_hash': _stableHash(key).toRadixString(16),
+  'token': token,
+  'env': environment,
+  'locale': locale,
+  'time_zone': timeZone,
+};
+
+/// Whether [registration] needs sending: never sent, something changed, or
+/// the last send is a week old. [sent] is the JSON stored after the last.
+bool pushRegistrationDue(
+  String? sent,
+  Map<String, String?> registration,
+  DateTime now,
+) {
+  if (sent == null) return true;
+  try {
+    final last = Map<String, dynamic>.from(jsonDecode(sent) as Map);
+    for (final entry in registration.entries) {
+      if (last[entry.key] != entry.value) return true;
+    }
+    final at = DateTime.tryParse(last['sent_at'] as String? ?? '');
+    return at == null || now.difference(at) >= _pushRefresh;
+  } catch (_) {
+    return true;
+  }
+}
+
 /// Keeps the phone's own reminders in step with the sessions coming up.
 ///
 /// [scheduled] maps session id → start key for reminders already scheduled.
@@ -418,13 +460,17 @@ class SessionNotifications {
     try {
       if (askPermission) await RemindersService.instance.requestPermission();
       await _register(user.id);
+      if (IosPush.supported) await _registerPush();
       final active = await _sync();
-      if (Platform.isAndroid) {
+      if (Platform.isAndroid || Platform.isIOS) {
         if (active) {
+          // On iOS this is background app refresh, which runs when iOS
+          // decides; pushes are what get news there on time.
           await Workmanager().registerPeriodicTask(
             sessionCheckTask,
             sessionCheckTask,
             frequency: const Duration(minutes: 15),
+            initialDelay: Platform.isIOS ? const Duration(minutes: 15) : null,
             constraints: Constraints(networkType: NetworkType.connected),
             existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
           );
@@ -495,6 +541,52 @@ class SessionNotifications {
     await _prefs.setInt(_afterPref, (after as num).toInt());
   }
 
+  /// Tells the server where to push this install's session news on iOS,
+  /// and in which language and time zone to write it. Sent when any of it
+  /// changes, and once a week regardless. Never fatal: without it, news
+  /// still arrives when the app opens.
+  Future<void> _registerPush() async {
+    final key = await _prefs.getString(_keyPref);
+    if (key == null) return;
+    final token = await IosPush.token();
+    if (token == null) return;
+    String? zone;
+    try {
+      await LocalNotifications.ensureInitialized();
+      zone = tz.local.name;
+    } catch (_) {}
+    final registration = pushRegistration(
+      key: key,
+      token: token,
+      environment: IosPush.environment,
+      locale: currentL10n().localeName,
+      timeZone: zone == null || zone == 'UTC' ? null : zone,
+    );
+    final sent = await _prefs.getString(_pushPref);
+    if (!pushRegistrationDue(sent, registration, DateTime.now())) return;
+    try {
+      await Supabase.instance.client.rpc(
+        'set_notification_device_push',
+        params: {
+          'p_key': key,
+          'p_token': token,
+          'p_env': registration['env'],
+          'p_locale': registration['locale'],
+          'p_time_zone': registration['time_zone'],
+        },
+      );
+      await _prefs.setString(
+        _pushPref,
+        jsonEncode({
+          ...registration,
+          'sent_at': DateTime.now().toUtc().toIso8601String(),
+        }),
+      );
+    } catch (e) {
+      debugPrint('Push registration not sent: $e');
+    }
+  }
+
   /// With [ifKey], only if that's still this install's key: the background
   /// isolate and the app share these preferences but not the lock above,
   /// so a check that started before a sign-out or sign-in must not throw
@@ -521,6 +613,7 @@ class SessionNotifications {
       _afterPref,
       _scheduledPref,
       _companionsPref,
+      _pushPref,
     ]) {
       await _prefs.remove(pref);
     }
@@ -654,7 +747,11 @@ class SessionNotifications {
             await _cancelCompanions(sessionId);
           }
         }
-        await _showNews(notification, plan.remembered, now);
+        // Already on the phone's screen: the server pushed it the moment
+        // it happened.
+        if (notification['pushed'] != true) {
+          await _showNews(notification, plan.remembered, now);
+        }
       } catch (e) {
         debugPrint('Skipped a session notification: $e');
       }

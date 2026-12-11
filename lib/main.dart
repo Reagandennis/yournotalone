@@ -23,6 +23,7 @@ import 'content/content_catalog.dart';
 import 'courses/course_progress.dart';
 import 'discover/saved_store.dart';
 import 'engagement/engagement_service.dart';
+import 'engagement/review_prompt.dart';
 import 'media/download_store.dart';
 import 'media/media_links.dart';
 import 'media/now_playing.dart';
@@ -33,6 +34,8 @@ import 'notifications/local_notifications.dart';
 import 'notifications/session_notifications.dart';
 import 'onboarding/onboarding_ui.dart';
 import 'practice/practice_repository.dart';
+import 'privacy/app_lock.dart';
+import 'privacy/lock_screens.dart';
 import 'reminders/reminders_service.dart';
 import 'sounds/sound_player.dart';
 import 'splash_screen.dart';
@@ -126,6 +129,9 @@ Future<void> _start() async {
   await LocalData.instance.init();
   final signedInAs = Supabase.instance.client.auth.currentUser?.id;
   if (signedInAs != null) LocalData.instance.signedIn(signedInAs);
+  // After LocalData: the lock is the signed-in person's own setting.
+  await AppLock.instance.load();
+  unawaited(ReviewPrompt.instance.noteOpened());
   await AppearanceSetting.instance.load();
   await LocaleSetting.instance.load();
   await CrisisCountrySetting.instance.load();
@@ -145,13 +151,14 @@ Future<void> _start() async {
   runApp(SentryWidget(child: const MyApp()));
 }
 
-/// Notification taps open the session they're about, and on Android a
-/// background task checks for session news. Never fatal.
+/// Notification taps open the session they're about, and a background
+/// task checks for session news (WorkManager on Android, background app
+/// refresh on iOS, where pushes are the main way news arrives). Never fatal.
 Future<void> _initSessionNotifications() async {
   try {
     await LocalNotifications.ensureInitialized();
     LocalNotifications.onOpen = openSessionScreen;
-    if (Platform.isAndroid) {
+    if (Platform.isAndroid || Platform.isIOS) {
       await Workmanager().initialize(sessionNotificationsCallback);
     }
   } catch (error, stackTrace) {
@@ -207,6 +214,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             CourseStore.instance.reset();
             unawaited(RemindersService.instance.cancelScheduled());
             unawaited(EngagementService.instance.signedOut());
+            AppLock.instance.signedOut();
             _toLogin();
           default:
             break;
@@ -251,6 +259,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       );
       // Their own session reminders and news, not the last person's.
       unawaited(SessionNotifications.instance.start());
+      // Their own lock setting, which LocalData has just put back.
+      unawaited(AppLock.instance.load());
     }
     // Practice finished offline, or as the app was killed, is written once
     // there's a signed-in user to write it for.
@@ -318,7 +328,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         // light on navy. An AppBar sets its own over this.
         builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
           value: context.brand.systemOverlayStyle,
-          child: child!,
+          // With the journal lock on, the app switcher sees the logo.
+          child: PrivacyCover(child: child!),
         ),
         home: const SplashScreen(next: AuthGate()),
       ),

@@ -20,6 +20,7 @@ import 'server_messages.dart';
 import 'session_widgets.dart';
 import 'therapy_art.dart';
 import 'therapy_repository.dart';
+import '../engagement/review_prompt.dart';
 
 /// Talk to a real therapist: pay for and request a private session, see
 /// who you've been matched with and when, join the video call, and rate it
@@ -580,6 +581,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
   }
 
   Future<void> _rate(TherapyRequest request) async {
+    var given = 0;
     final therapist = _therapists[request.therapistId];
     final l10n = context.l10n;
     final saved = await showSessionRatingSheet(
@@ -590,13 +592,18 @@ class _TherapyScreenState extends State<TherapyScreen> {
           : l10n.therapyRateSubtitleNamed(therapist.firstName),
       commentLabel: l10n.therapyRateComment,
       initialRating: _myRatings[request.id] ?? 0,
-      onSubmit: (rating, comment) =>
-          _repo.rateSession(request.id, rating: rating, comment: comment),
+      onSubmit: (rating, comment) {
+        given = rating;
+        return _repo.rateSession(request.id, rating: rating, comment: comment);
+      },
       describeError: (e) =>
           errorMessage(e, l10n.therapyRateFailed),
     );
     if (saved == true && mounted) {
       _say(l10n.therapyRateThanks);
+      if (given >= 4) {
+        unawaited(ReviewPrompt.instance.goodMoment(GoodMoment.goodSession));
+      }
       await _load(quiet: true);
     }
   }

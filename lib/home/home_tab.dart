@@ -22,6 +22,7 @@ import '../discover/recs_cohort.dart';
 import '../discover/saved_store.dart';
 import '../discover/taste_store.dart';
 import '../discover/usage_store.dart';
+import '../engagement/review_prompt.dart';
 import '../engagement/engagement_service.dart';
 import '../engagement/night_card.dart';
 import '../health/health_card.dart';
@@ -31,6 +32,7 @@ import '../meditation/meditations_screen.dart';
 import '../onboarding/first_week_plan.dart';
 import '../onboarding/plan_answers.dart';
 import '../onboarding/recheck_card.dart';
+import '../privacy/app_lock.dart';
 import '../practice/feeling_store.dart';
 import '../practice/practice_repository.dart';
 import '../practice/practice_screen.dart';
@@ -511,6 +513,13 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
       }
       _moodConfirmed = after;
       unawaited(EngagementService.instance.noteActivity());
+      // A hard day keeps the rating question away for a while; a good one
+      // counts towards it.
+      if (index <= 1) {
+        unawaited(ReviewPrompt.instance.noteHardMoment());
+      } else if (index >= 3) {
+        unawaited(ReviewPrompt.instance.goodMoment(GoodMoment.goodCheckIn));
+      }
       if (!mounted) return;
       if (index != 0 && firstTime) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -757,8 +766,52 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
   }
 
   /// The last seven days as small faces, today on the right. Shown once
-  /// there's at least one check-in to put in it.
-  Widget _weekStrip() {
+  /// there's at least one check-in to put in it. Behind the journal and
+  /// mood lock, when that's on: then only a line saying it's locked.
+  Widget _weekStrip() => ListenableBuilder(
+    listenable: AppLock.instance,
+    builder: (context, _) =>
+        AppLock.instance.locked ? _lockedWeekStrip() : _openWeekStrip(),
+  );
+
+  Widget _lockedWeekStrip() {
+    final c = context.brand;
+    final week = _week;
+    if (week == null || week.isEmpty) return const SizedBox.shrink();
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: _openMoodHistory,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Divider(color: c.border, height: 1),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Icon(Icons.lock_outline_rounded, size: 16, color: c.textMuted),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.l10n.lockWeekLocked,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textMuted,
+                    ),
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded, size: 18, color: c.blue),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _openWeekStrip() {
     final c = context.brand;
     final week = _week;
     if (week == null || week.isEmpty) return const SizedBox.shrink();

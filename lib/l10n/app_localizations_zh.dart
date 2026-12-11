@@ -6510,6 +6510,245 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsFormat => '练习方式';
+
+  @override
+  String get lockReason => '解锁你的日记和心情记录';
+
+  @override
+  String get lockLockedTitle => '你的日记和心情记录已上锁';
+
+  @override
+  String get lockLockedBody => '使用 Face ID、指纹或手机密码解锁。';
+
+  @override
+  String get lockUnlock => '解锁';
+
+  @override
+  String get lockSettingsRow => '日记与心情锁';
+
+  @override
+  String get lockStatusOn => '已开启';
+
+  @override
+  String get lockStatusOff => '已关闭';
+
+  @override
+  String get lockScreenTitle => '日记与心情锁';
+
+  @override
+  String get lockScreenIntro =>
+      '用 Face ID、指纹或手机密码保护你写下的内容和你最近的心情，这样即使有人借用你的手机，也看不到这些。';
+
+  @override
+  String get lockSwitchLabel => '锁定我的日记和心情记录';
+
+  @override
+  String get lockRelockTitle => '重新上锁';
+
+  @override
+  String get lockRelockImmediately => '一离开 App 就上锁';
+
+  @override
+  String get lockRelockOneMinute => '离开 1 分钟后';
+
+  @override
+  String get lockRelockFifteenMinutes => '离开 15 分钟后';
+
+  @override
+  String get lockWhatStaysOpen => '危机求助电话、你的安全计划和你的咨询永远不会上锁，需要帮助时，一点就能找到。';
+
+  @override
+  String get lockUnavailableTitle => '请先设置锁屏';
+
+  @override
+  String get lockUnavailableBody =>
+      '这部手机没有设置密码、PIN 码或图案，所以无法上锁。请先在手机设置里设置一个，再回到这里。';
+
+  @override
+  String get lockEnableReason => '请确认是你本人，以开启锁定';
+
+  @override
+  String get lockDisableReason => '请确认是你本人，以关闭锁定';
+
+  @override
+  String get lockWeekLocked => '这一周的心情已上锁 · 点按解锁';
+
+  @override
+  String get settingsRateApp => '给 yournotalone 评分';
+
+  @override
+  String get settingsRateAppFailed => '无法打开应用商店，请稍后再试。';
+
+  @override
+  String get safetyPlanTitle => '我的安全计划';
+
+  @override
+  String get safetyPlanSubtitle => '留给那些让你难以承受的时刻。按顺序一步一步来，直到你觉得安全一些。';
+
+  @override
+  String get safetyPlanIntroTitle => '趁心情比较平静时，先做一份计划';
+
+  @override
+  String get safetyPlanIntroBody =>
+      '安全计划是一份简短的清单，用你自己的话写下在非常艰难的时刻该怎么做：需要留意哪些信号、什么对你有帮助、可以联系谁。危机干预人员和咨询师都会和求助的人一起制定这样的计划，因为事先写下的计划，在那一刻更容易照着做。';
+
+  @override
+  String get safetyPlanIntroTime => '大约需要十分钟。你也可以和你的咨询师一起完成。';
+
+  @override
+  String get safetyPlanMake => '制定我的计划';
+
+  @override
+  String get safetyPlanPrivate => '只保存在这部手机上，与你的账号绑定。';
+
+  @override
+  String get safetyPlanEdit => '编辑我的计划';
+
+  @override
+  String safetyPlanUpdated(String date) {
+    return '更新于 $date';
+  }
+
+  @override
+  String get safetyPlanReachPeople => '联系我信任的人';
+
+  @override
+  String get safetyPlanReachSheetTitle => '你想联系谁？';
+
+  @override
+  String safetyPlanReachSheetBody(String message) {
+    return '消息会以“$message”开头，发送前你可以修改。';
+  }
+
+  @override
+  String get safetyPlanCall => '打电话';
+
+  @override
+  String get safetyPlanText => '发短信';
+
+  @override
+  String get safetyPlanWhatsApp => 'WhatsApp';
+
+  @override
+  String get safetyPlanDefaultMessage => '我现在真的很难受。你能给我打个电话，或者过来陪陪我吗？';
+
+  @override
+  String get safetyPlanWarningTitle => '我的预警信号';
+
+  @override
+  String get safetyPlanWarningHint => '提醒我危机可能正在开始的想法、感受或情境。';
+
+  @override
+  String get safetyPlanWarningIdeas =>
+      '睡不着觉|疏远身边的人|感到绝望|饮酒或使用成瘾物质增多|总想“这有什么意义？”|觉得自己是个负担';
+
+  @override
+  String get safetyPlanCopingTitle => '我自己可以做的事';
+
+  @override
+  String get safetyPlanCopingHint => '不用联系任何人，也能帮我转移注意力的方法。';
+
+  @override
+  String get safetyPlanCopingIdeas => '慢慢呼吸|出门走走|洗个澡|舒缓的音乐或声音|把它写下来|祈祷|握住冰凉的东西';
+
+  @override
+  String get safetyPlanDistractTitle => '能让我转移注意力的人和地方';
+
+  @override
+  String get safetyPlanDistractHint => '和别人待在一起，即使不谈我的感受。';
+
+  @override
+  String get safetyPlanDistractIdeas => '朋友家|我常去的宗教场所|咖啡馆|健身房|亲戚家|公园';
+
+  @override
+  String get safetyPlanPeopleTitle => '我可以求助的人';
+
+  @override
+  String get safetyPlanPeopleHint => '我信任、愿意告诉他们我真实状况的人。把他们的号码存在这里，一点就能联系上。';
+
+  @override
+  String get safetyPlanProsTitle => '我可以拨打的专业人员和热线';
+
+  @override
+  String get safetyPlanProsHint => '你所在国家或地区的危机热线已经帮你加好了。也把你的医生、心理咨询师或诊所加进来吧。';
+
+  @override
+  String get safetyPlanSafeTitle => '让我的环境更安全';
+
+  @override
+  String get safetyPlanSafeHint => '这些步骤能让我远离任何可能被我用来伤害自己的东西。';
+
+  @override
+  String get safetyPlanSafeIdeas => '把我的药交给别人保管|把尖锐的东西收起来|待在有其他人的地方|请人陪着我|不喝酒';
+
+  @override
+  String get safetyPlanReasonsTitle => '我活下去的理由';
+
+  @override
+  String get safetyPlanReasonsHint => '对我最重要的人、计划和事情。';
+
+  @override
+  String get safetyPlanReasonsIdeas => '我的家人|我的孩子|我的朋友|我的信仰|我的宠物|我还想做的事';
+
+  @override
+  String get safetyPlanTherapist => '在 App 里找咨询师聊聊';
+
+  @override
+  String get safetyPlanEditorIntro => '用你自己的话来写。能填多少就填多少，之后随时可以回来补充。';
+
+  @override
+  String get safetyPlanAddItem => '自己写一条';
+
+  @override
+  String get safetyPlanItemHint => '用你自己的话写';
+
+  @override
+  String get safetyPlanIdeas => '一些想法——点按即可添加';
+
+  @override
+  String get safetyPlanAddPerson => '添加一个人';
+
+  @override
+  String get safetyPlanAddContact => '添加联系方式';
+
+  @override
+  String get safetyPlanName => '名字';
+
+  @override
+  String get safetyPlanPhone => '电话号码';
+
+  @override
+  String get safetyPlanPhoneHint => '号码前加上 + 和国家或地区代码，就能同时用 WhatsApp 给对方发消息。';
+
+  @override
+  String get safetyPlanMessageLabel => '发给信任的人的消息';
+
+  @override
+  String get safetyPlanMessageHelp => '点按“发短信”或“WhatsApp”时会自动填好，每次都可以修改。';
+
+  @override
+  String get safetyPlanSaved => '你的安全计划已保存。';
+
+  @override
+  String get safetyPlanSaveFailed => '计划没能保存，请再试一次。';
+
+  @override
+  String get safetyPlanDelete => '删除我的计划';
+
+  @override
+  String get safetyPlanDeleteTitle => '删除你的安全计划？';
+
+  @override
+  String get safetyPlanDeleteBody => '它只保存在这部手机上，删除后无法恢复。';
+
+  @override
+  String get safetyPlanCrisisEmpty => '用你自己的话，为非常艰难的时刻做一份计划。';
+
+  @override
+  String get safetyPlanCrisisFilled => '你的步骤和你信任的人，都用你自己的话写下。';
+
+  @override
+  String get safetyPlanOpen => '打开我的安全计划';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

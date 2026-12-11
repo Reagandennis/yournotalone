@@ -6889,4 +6889,268 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsFormat => 'How you practise';
+
+  @override
+  String get lockReason => 'Unlock your journal and mood history';
+
+  @override
+  String get lockLockedTitle => 'Your journal and moods are locked';
+
+  @override
+  String get lockLockedBody =>
+      'Unlock with Face ID, your fingerprint or your phone\'s passcode.';
+
+  @override
+  String get lockUnlock => 'Unlock';
+
+  @override
+  String get lockSettingsRow => 'Journal & mood lock';
+
+  @override
+  String get lockStatusOn => 'On';
+
+  @override
+  String get lockStatusOff => 'Off';
+
+  @override
+  String get lockScreenTitle => 'Journal & mood lock';
+
+  @override
+  String get lockScreenIntro =>
+      'Keep what you write and how you\'ve been feeling behind Face ID, your fingerprint or your phone\'s passcode, so someone borrowing your phone can\'t read it.';
+
+  @override
+  String get lockSwitchLabel => 'Lock my journal and mood history';
+
+  @override
+  String get lockRelockTitle => 'Lock again';
+
+  @override
+  String get lockRelockImmediately => 'As soon as I leave the app';
+
+  @override
+  String get lockRelockOneMinute => 'After a minute away';
+
+  @override
+  String get lockRelockFifteenMinutes => 'After 15 minutes away';
+
+  @override
+  String get lockWhatStaysOpen =>
+      'Crisis numbers, your safety plan and your therapy sessions are never locked, so help is always one tap away.';
+
+  @override
+  String get lockUnavailableTitle => 'Set a screen lock first';
+
+  @override
+  String get lockUnavailableBody =>
+      'This phone has no passcode, PIN or pattern, so there\'s nothing to lock with. Set one in your phone\'s settings, then come back.';
+
+  @override
+  String get lockEnableReason => 'Confirm it\'s you to turn on the lock';
+
+  @override
+  String get lockDisableReason => 'Confirm it\'s you to turn off the lock';
+
+  @override
+  String get lockWeekLocked => 'Your week is locked · tap to unlock';
+
+  @override
+  String get settingsRateApp => 'Rate yournotalone';
+
+  @override
+  String get settingsRateAppFailed =>
+      'Couldn\'t open the store. Please try again later.';
+
+  @override
+  String get safetyPlanTitle => 'My safety plan';
+
+  @override
+  String get safetyPlanSubtitle =>
+      'For the moments that feel like too much. Go through the steps in order until you feel safer.';
+
+  @override
+  String get safetyPlanIntroTitle => 'Make a plan while things feel calmer';
+
+  @override
+  String get safetyPlanIntroBody =>
+      'A safety plan is a short list, in your own words, of what to do when things get very hard: the signs to watch for, what helps, and who you can reach. Crisis counsellors and therapists make them with people, because a plan written down beforehand is much easier to follow in the moment.';
+
+  @override
+  String get safetyPlanIntroTime =>
+      'It takes about ten minutes. You can also make it with your therapist.';
+
+  @override
+  String get safetyPlanMake => 'Make my plan';
+
+  @override
+  String get safetyPlanPrivate => 'Kept only on this phone, for your account.';
+
+  @override
+  String get safetyPlanEdit => 'Edit my plan';
+
+  @override
+  String safetyPlanUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get safetyPlanReachPeople => 'Reach my people';
+
+  @override
+  String get safetyPlanReachSheetTitle => 'Who would you like to reach?';
+
+  @override
+  String safetyPlanReachSheetBody(String message) {
+    return 'Texts start with “$message”. You can change it before sending.';
+  }
+
+  @override
+  String get safetyPlanCall => 'Call';
+
+  @override
+  String get safetyPlanText => 'Text';
+
+  @override
+  String get safetyPlanWhatsApp => 'WhatsApp';
+
+  @override
+  String get safetyPlanDefaultMessage =>
+      'I\'m having a really hard time right now. Could you call me or come and be with me?';
+
+  @override
+  String get safetyPlanWarningTitle => 'My warning signs';
+
+  @override
+  String get safetyPlanWarningHint =>
+      'Thoughts, feelings or situations that tell me a crisis may be starting.';
+
+  @override
+  String get safetyPlanWarningIdeas =>
+      'Not sleeping|Pulling away from people|Feeling hopeless|Drinking or using more|Thinking “what\'s the point?”|Feeling like a burden';
+
+  @override
+  String get safetyPlanCopingTitle => 'Things I can do on my own';
+
+  @override
+  String get safetyPlanCopingHint =>
+      'Ways to take my mind off things without contacting anyone.';
+
+  @override
+  String get safetyPlanCopingIdeas =>
+      'Slow breathing|A walk outside|A shower|Calming music or sounds|Writing it down|Praying|Holding something cold';
+
+  @override
+  String get safetyPlanDistractTitle =>
+      'People and places that take my mind off things';
+
+  @override
+  String get safetyPlanDistractHint =>
+      'Being around others, even without talking about how I feel.';
+
+  @override
+  String get safetyPlanDistractIdeas =>
+      'A friend\'s place|My place of worship|A café|The gym|A relative\'s home|A park';
+
+  @override
+  String get safetyPlanPeopleTitle => 'People I can ask for help';
+
+  @override
+  String get safetyPlanPeopleHint =>
+      'People I trust to tell how I\'m really doing. With their numbers here, they\'re one tap away.';
+
+  @override
+  String get safetyPlanProsTitle => 'Professionals and lines I can call';
+
+  @override
+  String get safetyPlanProsHint =>
+      'Your country\'s crisis lines are added for you. Add your doctor, counsellor or clinic too.';
+
+  @override
+  String get safetyPlanSafeTitle => 'Making my space safer';
+
+  @override
+  String get safetyPlanSafeHint =>
+      'Steps that put distance between me and anything I could use to hurt myself.';
+
+  @override
+  String get safetyPlanSafeIdeas =>
+      'Give my medicines to someone to keep|Put away anything sharp|Stay where other people are|Ask someone to stay with me|Don\'t drink alcohol';
+
+  @override
+  String get safetyPlanReasonsTitle => 'What I\'m living for';
+
+  @override
+  String get safetyPlanReasonsHint =>
+      'The people, plans and things that matter most to me.';
+
+  @override
+  String get safetyPlanReasonsIdeas =>
+      'My family|My children|My friends|My faith|My pets|Things I still want to do';
+
+  @override
+  String get safetyPlanTherapist => 'Talk to a therapist in the app';
+
+  @override
+  String get safetyPlanEditorIntro =>
+      'Write it in your own words. Fill in what you can; you can come back and add more any time.';
+
+  @override
+  String get safetyPlanAddItem => 'Add your own';
+
+  @override
+  String get safetyPlanItemHint => 'In your own words';
+
+  @override
+  String get safetyPlanIdeas => 'Ideas — tap to add';
+
+  @override
+  String get safetyPlanAddPerson => 'Add a person';
+
+  @override
+  String get safetyPlanAddContact => 'Add a contact';
+
+  @override
+  String get safetyPlanName => 'Name';
+
+  @override
+  String get safetyPlanPhone => 'Phone number';
+
+  @override
+  String get safetyPlanPhoneHint =>
+      'Start a number with + and the country code to message them on WhatsApp too.';
+
+  @override
+  String get safetyPlanMessageLabel => 'Message for your people';
+
+  @override
+  String get safetyPlanMessageHelp =>
+      'Ready to send when you tap Text or WhatsApp. You can change it each time.';
+
+  @override
+  String get safetyPlanSaved => 'Your safety plan is saved.';
+
+  @override
+  String get safetyPlanSaveFailed =>
+      'Couldn\'t save your plan. Please try again.';
+
+  @override
+  String get safetyPlanDelete => 'Delete my plan';
+
+  @override
+  String get safetyPlanDeleteTitle => 'Delete your safety plan?';
+
+  @override
+  String get safetyPlanDeleteBody =>
+      'It\'s only on this phone, so it can\'t be brought back.';
+
+  @override
+  String get safetyPlanCrisisEmpty =>
+      'Make a plan, in your own words, for when things get very hard.';
+
+  @override
+  String get safetyPlanCrisisFilled =>
+      'Your steps and your people, in your own words.';
+
+  @override
+  String get safetyPlanOpen => 'Open my safety plan';
 }

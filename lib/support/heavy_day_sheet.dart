@@ -5,6 +5,8 @@ import '../brand.dart';
 import '../home/mood_face.dart';
 import '../l10n/l10n.dart';
 import '../home/mood_scale.dart';
+import '../safety_plan/safety_plan.dart';
+import '../safety_plan/safety_plan_screen.dart';
 import '../therapy/therapy_screen.dart';
 import 'crisis_resources.dart';
 import 'crisis_screen.dart';
@@ -33,15 +35,26 @@ Future<void> showHeavyDaySheet(BuildContext context) {
           MaterialPageRoute(builder: (_) => const CrisisScreen()),
         );
       },
+      onSafetyPlan: () {
+        Navigator.of(sheetContext).pop();
+        Navigator.of(context).push(SafetyPlanScreen.route());
+      },
     ),
   );
 }
 
 class _HeavyDaySheet extends StatelessWidget {
-  const _HeavyDaySheet({required this.onBook, required this.onMoreHelp});
+  const _HeavyDaySheet({
+    required this.onBook,
+    required this.onMoreHelp,
+    required this.onSafetyPlan,
+  });
 
   final VoidCallback onBook;
   final VoidCallback onMoreHelp;
+
+  /// Only offered once there's a plan: this is no moment to make one.
+  final VoidCallback onSafetyPlan;
 
   Future<void> _call(BuildContext context, String number) async {
     final uri = Uri(scheme: 'tel', path: dialable(number));
@@ -185,6 +198,23 @@ class _HeavyDaySheet extends StatelessWidget {
                   style: TextStyle(fontSize: 12, color: c.textMuted),
                 ),
               ),
+            FutureBuilder<SafetyPlan>(
+              future: SafetyPlanStore.instance.load(),
+              builder: (context, snapshot) {
+                if (snapshot.data?.isEmpty ?? true) {
+                  return const SizedBox.shrink();
+                }
+                return Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: onSafetyPlan,
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    icon: const Icon(Icons.shield_outlined, size: 18),
+                    label: Text(l10n.safetyPlanOpen),
+                  ),
+                );
+              },
+            ),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(

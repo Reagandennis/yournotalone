@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
+import '../engagement/review_prompt.dart';
 import '../l10n/l10n.dart';
+import '../safety_plan/safety_plan.dart';
+import '../safety_plan/safety_plan_screen.dart';
 import '../therapy/therapy_screen.dart';
 import 'crisis_resources.dart';
 
@@ -28,6 +33,13 @@ class _CrisisScreenState extends State<CrisisScreen> {
   /// [CrisisCountrySetting] changes: a country chosen, or where the phone is
   /// found out after the screen opened.
   CrisisRegion get _region => defaultCrisisRegion();
+
+  @override
+  void initState() {
+    super.initState();
+    // Nobody who just needed this page should be asked to rate the app.
+    unawaited(ReviewPrompt.instance.noteHardMoment());
+  }
 
   Future<void> _open(Uri uri) async {
     try {
@@ -153,6 +165,68 @@ class _CrisisScreenState extends State<CrisisScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  late final Future<SafetyPlan> _plan = SafetyPlanStore.instance.load();
+
+  Widget _safetyPlanCard() {
+    final c = context.brand;
+    final l10n = context.l10n;
+    return FutureBuilder<SafetyPlan>(
+      future: _plan,
+      builder: (context, snapshot) {
+        final plan = snapshot.data;
+        if (plan == null) return const SizedBox.shrink();
+        return Material(
+          color: c.card,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(color: c.border, width: 1.2),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () => Navigator.of(context).push(SafetyPlanScreen.route()),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Icon(Icons.shield_outlined,
+                      size: 26, color: c.accent(Pillars.blue)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.safetyPlanTitle,
+                          style: TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w600,
+                            color: c.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          plan.isEmpty
+                              ? l10n.safetyPlanCrisisEmpty
+                              : l10n.safetyPlanCrisisFilled,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: c.textMuted,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: c.textMuted),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -287,6 +361,13 @@ class _CrisisScreenState extends State<CrisisScreen> {
                 ),
                 const SizedBox(height: 22),
                 _emergencyCard(),
+                // Someone's own plan, if they made one: their steps and their
+                // people come before strangers' numbers. Without one, a quiet
+                // offer to make one for next time.
+                if (widget.offerBooking) ...[
+                  const SizedBox(height: 12),
+                  _safetyPlanCard(),
+                ],
                 const SizedBox(height: 22),
                 Row(
                   children: [

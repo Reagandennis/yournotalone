@@ -54,6 +54,10 @@ class LocalData {
     // health data itself is never stored.
     'engagement.',
     'health.',
+    // The journal and mood lock (lib/privacy), and the safety plan, which
+    // holds the names and numbers of the people someone would call.
+    'privacy.',
+    'safety_plan.',
   ];
 
   static bool isPersonal(String key) =>

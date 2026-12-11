@@ -33,7 +33,7 @@
     <span style="background:#E12D23"></span><span style="background:#3764CD"></span>
     <span style="background:#191919"></span><span style="background:#FAB414"></span>
   </div>
-  <p class="updated">yournotalone ("You're not alone") · Last updated: 25 November 2026</p>
+  <p class="updated">yournotalone ("You're not alone") · Last updated: 11 December 2026</p>
 
   <p>yournotalone is a mental-wellness app. The nature of what you share with us —
   moods, journal entries, recovery progress — is deeply personal, and we treat it that
@@ -73,7 +73,15 @@
   handled entirely by Apple or Google.</p>
   <p><strong>Technical data</strong> — the minimum needed to run a secure service, such
   as authentication tokens and server logs, and a random key for this installation that
-  lets it collect notifications about your therapy sessions.</p>
+  lets it collect notifications about your therapy sessions. On an iPhone, session news (a
+  booking, a change, a cancellation, a reminder) is delivered through Apple's push
+  notification service: we keep the push token Apple gives the app, with your app language
+  and time zone so the message reads right, and the message itself — your therapist's or
+  client's first name and the session time, never what the session is about — passes
+  through Apple to reach your phone.</p>
+  <p><strong>Kept only on your phone</strong> — your safety plan, including the names and
+  numbers of the people on it, and the journal and mood lock setting. Face ID, fingerprints
+  and your passcode are checked by your phone; the app is only told yes or no.</p>
   <p><strong>App activity</strong> — the days you open the app. We use them to tell how
   long you've been away, to send at most two emails when you have been (see
   <a href="#emails">Emails when you've been away</a>), and, without names, to see whether

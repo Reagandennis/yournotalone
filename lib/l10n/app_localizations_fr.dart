@@ -6986,4 +6986,277 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsFormat => 'Ta façon de pratiquer';
+
+  @override
+  String get lockReason =>
+      'Déverrouille ton journal et ton historique d’humeur';
+
+  @override
+  String get lockLockedTitle => 'Ton journal et tes humeurs sont verrouillés';
+
+  @override
+  String get lockLockedBody =>
+      'Déverrouille avec Face ID, ton empreinte digitale ou le code de ton téléphone.';
+
+  @override
+  String get lockUnlock => 'Déverrouiller';
+
+  @override
+  String get lockSettingsRow => 'Verrouillage journal et humeur';
+
+  @override
+  String get lockStatusOn => 'Activé';
+
+  @override
+  String get lockStatusOff => 'Désactivé';
+
+  @override
+  String get lockScreenTitle => 'Verrouillage journal et humeur';
+
+  @override
+  String get lockScreenIntro =>
+      'Protège ce que tu écris et ce que tu as ressenti ces derniers temps avec Face ID, ton empreinte digitale ou le code de ton téléphone, pour que personne ne puisse le lire si on t’emprunte ton téléphone.';
+
+  @override
+  String get lockSwitchLabel =>
+      'Verrouiller mon journal et mon historique d’humeur';
+
+  @override
+  String get lockRelockTitle => 'Verrouiller à nouveau';
+
+  @override
+  String get lockRelockImmediately => 'Dès que je quitte l’app';
+
+  @override
+  String get lockRelockOneMinute => 'Après une minute d’absence';
+
+  @override
+  String get lockRelockFifteenMinutes => 'Après 15 minutes d’absence';
+
+  @override
+  String get lockWhatStaysOpen =>
+      'Les numéros d’aide en cas de crise, ton plan de sécurité et tes séances de thérapie ne sont jamais verrouillés, pour que l’aide soit toujours à portée d’un geste.';
+
+  @override
+  String get lockUnavailableTitle =>
+      'Configure d’abord un verrouillage d’écran';
+
+  @override
+  String get lockUnavailableBody =>
+      'Ce téléphone n’a ni code, ni PIN, ni schéma : sans l’un d’eux, impossible de verrouiller. Définis-en un dans les réglages de ton téléphone, puis reviens ici.';
+
+  @override
+  String get lockEnableReason =>
+      'Confirme que c’est bien toi pour activer le verrouillage';
+
+  @override
+  String get lockDisableReason =>
+      'Confirme que c’est bien toi pour désactiver le verrouillage';
+
+  @override
+  String get lockWeekLocked =>
+      'Ta semaine est verrouillée · touche pour déverrouiller';
+
+  @override
+  String get settingsRateApp => 'Noter yournotalone';
+
+  @override
+  String get settingsRateAppFailed =>
+      'Impossible d’ouvrir la boutique d’applications. Réessaie plus tard.';
+
+  @override
+  String get safetyPlanTitle => 'Mon plan de sécurité';
+
+  @override
+  String get safetyPlanSubtitle =>
+      'Pour les moments où c’est trop. Suis les étapes dans l’ordre jusqu’à te sentir plus en sécurité.';
+
+  @override
+  String get safetyPlanIntroTitle => 'Prépare ton plan à un moment plus calme';
+
+  @override
+  String get safetyPlanIntroBody =>
+      'Un plan de sécurité, c’est une courte liste, avec tes propres mots, de ce que tu peux faire quand ça devient très dur : les signes à surveiller, ce qui t’aide et les personnes que tu peux joindre. Les écoutants des lignes de crise et les thérapeutes en préparent avec les personnes qu’ils accompagnent, car un plan écrit à l’avance est bien plus facile à suivre sur le moment.';
+
+  @override
+  String get safetyPlanIntroTime =>
+      'Ça prend une dizaine de minutes. Tu peux aussi le faire avec ton thérapeute.';
+
+  @override
+  String get safetyPlanMake => 'Créer mon plan';
+
+  @override
+  String get safetyPlanPrivate =>
+      'Enregistré uniquement sur ce téléphone, pour ton compte.';
+
+  @override
+  String get safetyPlanEdit => 'Modifier mon plan';
+
+  @override
+  String safetyPlanUpdated(String date) {
+    return 'Mis à jour le $date';
+  }
+
+  @override
+  String get safetyPlanReachPeople => 'Contacter mes proches';
+
+  @override
+  String get safetyPlanReachSheetTitle => 'Qui aimerais-tu contacter ?';
+
+  @override
+  String safetyPlanReachSheetBody(String message) {
+    return 'Tes messages commencent par « $message ». Tu peux le modifier avant de l’envoyer.';
+  }
+
+  @override
+  String get safetyPlanCall => 'Appeler';
+
+  @override
+  String get safetyPlanText => 'SMS';
+
+  @override
+  String get safetyPlanWhatsApp => 'WhatsApp';
+
+  @override
+  String get safetyPlanDefaultMessage =>
+      'Je passe un moment vraiment difficile. Est-ce que tu pourrais m’appeler ou venir me voir ?';
+
+  @override
+  String get safetyPlanWarningTitle => 'Mes signaux d’alerte';
+
+  @override
+  String get safetyPlanWarningHint =>
+      'Les pensées, émotions ou situations qui me montrent qu’une crise pourrait commencer.';
+
+  @override
+  String get safetyPlanWarningIdeas =>
+      'Ne plus dormir|M’isoler des autres|Me sentir sans espoir|Boire ou consommer davantage|Me dire « à quoi bon ? »|Me sentir comme un fardeau';
+
+  @override
+  String get safetyPlanCopingTitle => 'Ce que je peux faire par moi-même';
+
+  @override
+  String get safetyPlanCopingHint =>
+      'Des façons de me changer les idées sans contacter personne.';
+
+  @override
+  String get safetyPlanCopingIdeas =>
+      'Respirer lentement|Marcher dehors|Prendre une douche|Musique ou sons apaisants|Écrire ce que je ressens|Prier|Tenir quelque chose de froid';
+
+  @override
+  String get safetyPlanDistractTitle =>
+      'Personnes et lieux qui me changent les idées';
+
+  @override
+  String get safetyPlanDistractHint =>
+      'Être avec d’autres personnes, même sans parler de ce que je ressens.';
+
+  @override
+  String get safetyPlanDistractIdeas =>
+      'Chez des amis|Dans mon lieu de culte|Dans un café|À la salle de sport|Chez quelqu’un de ma famille|Dans un parc';
+
+  @override
+  String get safetyPlanPeopleTitle =>
+      'Personnes à qui je peux demander de l’aide';
+
+  @override
+  String get safetyPlanPeopleHint =>
+      'Des personnes de confiance à qui je peux dire comment je vais vraiment. Avec leur numéro ici, je peux les joindre en un geste.';
+
+  @override
+  String get safetyPlanProsTitle =>
+      'Professionnels et lignes d’écoute que je peux appeler';
+
+  @override
+  String get safetyPlanProsHint =>
+      'Les lignes d’aide de ton pays sont déjà ajoutées. Ajoute aussi ton médecin, ton psy ou ton centre de soins.';
+
+  @override
+  String get safetyPlanSafeTitle => 'Rendre mon environnement plus sûr';
+
+  @override
+  String get safetyPlanSafeHint =>
+      'Des mesures pour mettre de la distance entre moi et tout ce que je pourrais utiliser pour me faire du mal.';
+
+  @override
+  String get safetyPlanSafeIdeas =>
+      'Confier mes médicaments à quelqu’un|Ranger tout objet tranchant|Rester là où il y a du monde|Demander à quelqu’un de rester avec moi|Ne pas boire d’alcool';
+
+  @override
+  String get safetyPlanReasonsTitle => 'Mes raisons de vivre';
+
+  @override
+  String get safetyPlanReasonsHint =>
+      'Les personnes, les projets et les choses qui comptent le plus pour moi.';
+
+  @override
+  String get safetyPlanReasonsIdeas =>
+      'Ma famille|Mes enfants|Mes amis|Ma foi|Mes animaux|Ce que j’ai encore envie de faire';
+
+  @override
+  String get safetyPlanTherapist => 'Parler à un thérapeute dans l’app';
+
+  @override
+  String get safetyPlanEditorIntro =>
+      'Écris-le avec tes propres mots. Remplis ce que tu peux ; tu pourras revenir le compléter quand tu veux.';
+
+  @override
+  String get safetyPlanAddItem => 'Ajouter autre chose';
+
+  @override
+  String get safetyPlanItemHint => 'Avec tes propres mots';
+
+  @override
+  String get safetyPlanIdeas => 'Idées — touche pour ajouter';
+
+  @override
+  String get safetyPlanAddPerson => 'Ajouter une personne';
+
+  @override
+  String get safetyPlanAddContact => 'Ajouter un contact';
+
+  @override
+  String get safetyPlanName => 'Nom';
+
+  @override
+  String get safetyPlanPhone => 'Numéro de téléphone';
+
+  @override
+  String get safetyPlanPhoneHint =>
+      'Commence le numéro par + et l’indicatif du pays pour pouvoir aussi leur écrire sur WhatsApp.';
+
+  @override
+  String get safetyPlanMessageLabel => 'Message pour tes proches';
+
+  @override
+  String get safetyPlanMessageHelp =>
+      'Prêt à partir quand tu touches « SMS » ou « WhatsApp ». Tu peux le modifier à chaque fois.';
+
+  @override
+  String get safetyPlanSaved => 'Ton plan de sécurité est enregistré.';
+
+  @override
+  String get safetyPlanSaveFailed =>
+      'Impossible d’enregistrer ton plan. Réessaie.';
+
+  @override
+  String get safetyPlanDelete => 'Supprimer mon plan';
+
+  @override
+  String get safetyPlanDeleteTitle => 'Supprimer ton plan de sécurité ?';
+
+  @override
+  String get safetyPlanDeleteBody =>
+      'Il n’existe que sur ce téléphone : il ne pourra pas être récupéré.';
+
+  @override
+  String get safetyPlanCrisisEmpty =>
+      'Prépare un plan, avec tes propres mots, pour les moments où ça devient très dur.';
+
+  @override
+  String get safetyPlanCrisisFilled =>
+      'Tes étapes et tes proches, avec tes propres mots.';
+
+  @override
+  String get safetyPlanOpen => 'Ouvrir mon plan de sécurité';
 }

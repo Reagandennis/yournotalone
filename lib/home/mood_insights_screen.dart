@@ -10,6 +10,7 @@ import '../practice/practice_repository.dart';
 import 'home_ui.dart';
 import 'mood_insights.dart';
 import 'mood_repository.dart';
+import '../privacy/lock_screens.dart';
 
 /// Opens the insights for Premium members; shows the upgrade sheet
 /// otherwise. Every way in goes through here.
@@ -136,8 +137,12 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
     );
   }
 
+  /// Behind the journal and mood lock, when it's on.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LockGate(child: Builder(builder: _buildPage));
+
+  Widget _buildPage(BuildContext context) {
     final c = context.brand;
     return Scaffold(
       body: SafeArea(

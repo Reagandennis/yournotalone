@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.telephony.TelephonyManager
+import com.google.android.play.core.review.ReviewManagerFactory
 import com.ryanheise.audioservice.AudioServiceFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -40,6 +41,29 @@ class MainActivity : AudioServiceFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // Play's own review sheet, at a good moment
+        // (lib/engagement/review_prompt.dart). Play decides whether it
+        // shows, and doesn't say.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "yournotalone/review")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "request" -> requestReview(result)
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun requestReview(result: MethodChannel.Result) {
+        val manager = ReviewManagerFactory.create(this)
+        manager.requestReviewFlow().addOnCompleteListener { request ->
+            if (!request.isSuccessful) {
+                // No Play Store, or not installed from Play.
+                result.error("unavailable", request.exception?.message, null)
+                return@addOnCompleteListener
+            }
+            manager.launchReviewFlow(this, request.result)
+                .addOnCompleteListener { result.success(null) }
+        }
     }
 
     private fun telephonyCountries(): Map<String, String?> {

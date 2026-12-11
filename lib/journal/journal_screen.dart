@@ -9,6 +9,7 @@ import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'journal_editor_screen.dart';
 import 'journal_repository.dart';
+import '../privacy/lock_screens.dart';
 
 /// The journal: every entry the user has written, newest first.
 /// Free plan includes [_freeLimit] entries; Premium is unlimited.
@@ -205,8 +206,12 @@ class _JournalScreenState extends State<JournalScreen> {
     );
   }
 
+  /// Behind the journal and mood lock, when it's on.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LockGate(child: Builder(builder: _buildPage));
+
+  Widget _buildPage(BuildContext context) {
     final c = context.brand;
     final l10n = context.l10n;
     final count = _entries?.length ?? 0;
