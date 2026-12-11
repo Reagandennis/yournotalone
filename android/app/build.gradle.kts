@@ -73,4 +73,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Play's own review sheet (MainActivity.kt, lib/engagement/store_review.dart).
+    implementation("com.google.android.play:review:2.0.2")
 }

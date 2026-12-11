@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:yournotalone/notifications/session_notifications.dart';
@@ -285,6 +287,56 @@ void main() {
         expect(t, isNot(contains('Tess')));
         expect(t, isNot(contains('Low mood')));
       }
+    });
+  });
+
+  group('iPhone push registration', () {
+    final now = DateTime.utc(2026, 12, 11, 9);
+    Map<String, String?> registration({
+      String token = 'ab12',
+      String locale = 'en',
+      String? zone = 'Africa/Nairobi',
+    }) => pushRegistration(
+      key: 'install-key-0123456789-0123456789-0123',
+      token: token,
+      environment: 'production',
+      locale: locale,
+      timeZone: zone,
+    );
+    String sent(Map<String, String?> r, DateTime at) =>
+        jsonEncode({...r, 'sent_at': at.toIso8601String()});
+
+    test('sent the first time', () {
+      expect(pushRegistrationDue(null, registration(), now), isTrue);
+    });
+
+    test('not sent again while nothing changed', () {
+      final r = registration();
+      expect(pushRegistrationDue(sent(r, now), r, now), isFalse);
+    });
+
+    test('sent again when the token, language or time zone changes', () {
+      final last = sent(registration(), now);
+      expect(pushRegistrationDue(last, registration(token: 'cd34'), now), isTrue);
+      expect(pushRegistrationDue(last, registration(locale: 'fr'), now), isTrue);
+      expect(
+        pushRegistrationDue(last, registration(zone: 'Europe/Athens'), now),
+        isTrue,
+      );
+    });
+
+    test('sent again after a week regardless', () {
+      final r = registration();
+      final weekAgo = now.subtract(const Duration(days: 7));
+      expect(pushRegistrationDue(sent(r, weekAgo), r, now), isTrue);
+    });
+
+    test('a damaged record is sent again', () {
+      expect(pushRegistrationDue('{not json', registration(), now), isTrue);
+    });
+
+    test('the install key itself is never stored', () {
+      expect(registration().values, isNot(contains(contains('install-key'))));
     });
   });
 }

@@ -11,6 +11,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_timezone
   flutter_webrtc
   livekit_client
+  local_auth_windows
   sentry_flutter
   url_launcher_windows
 )

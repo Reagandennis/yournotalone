@@ -9241,5 +9241,325 @@
   "settingsFormat": "How you practise",
   "@settingsFormat": {
     "description": "Settings row: whether they prefer listening or doing."
+  },
+  "lockReason": "Unlock your journal and mood history",
+  "@lockReason": {
+    "description": "Shown by the phone's own Face ID / fingerprint / passcode prompt when unlocking the journal."
+  },
+  "lockLockedTitle": "Your journal and moods are locked",
+  "@lockLockedTitle": {
+    "description": "Heading on the page shown instead of the journal or mood history while the lock is on."
+  },
+  "lockLockedBody": "Unlock with Face ID, your fingerprint or your phone's passcode.",
+  "@lockLockedBody": {
+    "description": "Under the locked heading."
+  },
+  "lockUnlock": "Unlock",
+  "@lockUnlock": {
+    "description": "Button on the locked page."
+  },
+  "lockSettingsRow": "Journal & mood lock",
+  "@lockSettingsRow": {
+    "description": "Settings row that opens the lock settings. Short."
+  },
+  "lockStatusOn": "On",
+  "@lockStatusOn": {
+    "description": "Value shown at the end of the lock settings row when the lock is on."
+  },
+  "lockStatusOff": "Off",
+  "@lockStatusOff": {
+    "description": "Value shown at the end of the lock settings row when the lock is off."
+  },
+  "lockScreenTitle": "Journal & mood lock",
+  "@lockScreenTitle": {
+    "description": "Title of the lock settings page."
+  },
+  "lockScreenIntro": "Keep what you write and how you've been feeling behind Face ID, your fingerprint or your phone's passcode, so someone borrowing your phone can't read it.",
+  "@lockScreenIntro": {
+    "description": "Intro on the lock settings page."
+  },
+  "lockSwitchLabel": "Lock my journal and mood history",
+  "@lockSwitchLabel": {
+    "description": "Switch on the lock settings page."
+  },
+  "lockRelockTitle": "Lock again",
+  "@lockRelockTitle": {
+    "description": "Heading above the choices of when the lock comes back on after leaving the app."
+  },
+  "lockRelockImmediately": "As soon as I leave the app",
+  "@lockRelockImmediately": {
+    "description": "Choice: lock again immediately."
+  },
+  "lockRelockOneMinute": "After a minute away",
+  "@lockRelockOneMinute": {
+    "description": "Choice: lock again after one minute in the background."
+  },
+  "lockRelockFifteenMinutes": "After 15 minutes away",
+  "@lockRelockFifteenMinutes": {
+    "description": "Choice: lock again after fifteen minutes in the background."
+  },
+  "lockWhatStaysOpen": "Crisis numbers, your safety plan and your therapy sessions are never locked, so help is always one tap away.",
+  "@lockWhatStaysOpen": {
+    "description": "Note at the bottom of the lock settings page."
+  },
+  "lockUnavailableTitle": "Set a screen lock first",
+  "@lockUnavailableTitle": {
+    "description": "Dialog title when the phone has no passcode/biometrics, so the lock can't be turned on."
+  },
+  "lockUnavailableBody": "This phone has no passcode, PIN or pattern, so there's nothing to lock with. Set one in your phone's settings, then come back.",
+  "@lockUnavailableBody": {
+    "description": "Dialog body for the above."
+  },
+  "lockEnableReason": "Confirm it's you to turn on the lock",
+  "@lockEnableReason": {
+    "description": "Shown by the phone's own authentication prompt when turning the lock on."
+  },
+  "lockDisableReason": "Confirm it's you to turn off the lock",
+  "@lockDisableReason": {
+    "description": "Shown by the phone's own authentication prompt when turning the lock off."
+  },
+  "lockWeekLocked": "Your week is locked · tap to unlock",
+  "@lockWeekLocked": {
+    "description": "On Home, in place of the week's mood faces while the lock is on."
+  },
+  "settingsRateApp": "Rate yournotalone",
+  "@settingsRateApp": {
+    "description": "Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'yournotalone' as is."
+  },
+  "settingsRateAppFailed": "Couldn't open the store. Please try again later.",
+  "@settingsRateAppFailed": {
+    "description": "Snackbar when the store page can't be opened."
+  },
+  "safetyPlanTitle": "My safety plan",
+  "@safetyPlanTitle": {
+    "description": "Title of the safety plan feature (a personal crisis plan, Stanley-Brown style). Also a Settings row."
+  },
+  "safetyPlanSubtitle": "For the moments that feel like too much. Go through the steps in order until you feel safer.",
+  "@safetyPlanSubtitle": {
+    "description": "Under the title once a plan exists."
+  },
+  "safetyPlanIntroTitle": "Make a plan while things feel calmer",
+  "@safetyPlanIntroTitle": {
+    "description": "Heading of the explanation shown before a plan exists."
+  },
+  "safetyPlanIntroBody": "A safety plan is a short list, in your own words, of what to do when things get very hard: the signs to watch for, what helps, and who you can reach. Crisis counsellors and therapists make them with people, because a plan written down beforehand is much easier to follow in the moment.",
+  "@safetyPlanIntroBody": {
+    "description": "Explanation of what a safety plan is."
+  },
+  "safetyPlanIntroTime": "It takes about ten minutes. You can also make it with your therapist.",
+  "@safetyPlanIntroTime": {
+    "description": "Under the explanation."
+  },
+  "safetyPlanMake": "Make my plan",
+  "@safetyPlanMake": {
+    "description": "Button that opens the editor for a new plan."
+  },
+  "safetyPlanPrivate": "Kept only on this phone, for your account.",
+  "@safetyPlanPrivate": {
+    "description": "Privacy note under the plan."
+  },
+  "safetyPlanEdit": "Edit my plan",
+  "@safetyPlanEdit": {
+    "description": "Button under an existing plan."
+  },
+  "safetyPlanUpdated": "Updated {date}",
+  "@safetyPlanUpdated": {
+    "description": "When the plan was last saved.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Tue 3 Dec"
+      }
+    }
+  },
+  "safetyPlanReachPeople": "Reach my people",
+  "@safetyPlanReachPeople": {
+    "description": "Main button on the plan: opens a sheet to call or text the people on the plan."
+  },
+  "safetyPlanReachSheetTitle": "Who would you like to reach?",
+  "@safetyPlanReachSheetTitle": {
+    "description": "Title of the sheet listing the people on the plan."
+  },
+  "safetyPlanReachSheetBody": "Texts start with “{message}”. You can change it before sending.",
+  "@safetyPlanReachSheetBody": {
+    "description": "Under the sheet title; message is the text that will be pre-filled.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "I'm having a really hard time right now."
+      }
+    }
+  },
+  "safetyPlanCall": "Call",
+  "@safetyPlanCall": {
+    "description": "Button: phone this person. Very short."
+  },
+  "safetyPlanText": "Text",
+  "@safetyPlanText": {
+    "description": "Button: send this person an SMS. Very short."
+  },
+  "safetyPlanWhatsApp": "WhatsApp",
+  "@safetyPlanWhatsApp": {
+    "description": "Button: message this person on WhatsApp. Brand name, don't translate."
+  },
+  "safetyPlanDefaultMessage": "I'm having a really hard time right now. Could you call me or come and be with me?",
+  "@safetyPlanDefaultMessage": {
+    "description": "The text message pre-filled when texting someone from the safety plan, unless the person wrote their own. First person, plain and warm."
+  },
+  "safetyPlanWarningTitle": "My warning signs",
+  "@safetyPlanWarningTitle": {
+    "description": "Step 1 of the plan."
+  },
+  "safetyPlanWarningHint": "Thoughts, feelings or situations that tell me a crisis may be starting.",
+  "@safetyPlanWarningHint": {
+    "description": "Explains step 1."
+  },
+  "safetyPlanWarningIdeas": "Not sleeping|Pulling away from people|Feeling hopeless|Drinking or using more|Thinking “what's the point?”|Feeling like a burden",
+  "@safetyPlanWarningIdeas": {
+    "description": "Ideas the person can tap to add to step 1, separated by | (keep the | separators; translate each idea)."
+  },
+  "safetyPlanCopingTitle": "Things I can do on my own",
+  "@safetyPlanCopingTitle": {
+    "description": "Step 2 of the plan."
+  },
+  "safetyPlanCopingHint": "Ways to take my mind off things without contacting anyone.",
+  "@safetyPlanCopingHint": {
+    "description": "Explains step 2."
+  },
+  "safetyPlanCopingIdeas": "Slow breathing|A walk outside|A shower|Calming music or sounds|Writing it down|Praying|Holding something cold",
+  "@safetyPlanCopingIdeas": {
+    "description": "Ideas for step 2, separated by |."
+  },
+  "safetyPlanDistractTitle": "People and places that take my mind off things",
+  "@safetyPlanDistractTitle": {
+    "description": "Step 3 of the plan."
+  },
+  "safetyPlanDistractHint": "Being around others, even without talking about how I feel.",
+  "@safetyPlanDistractHint": {
+    "description": "Explains step 3."
+  },
+  "safetyPlanDistractIdeas": "A friend's place|My place of worship|A café|The gym|A relative's home|A park",
+  "@safetyPlanDistractIdeas": {
+    "description": "Ideas for step 3, separated by |."
+  },
+  "safetyPlanPeopleTitle": "People I can ask for help",
+  "@safetyPlanPeopleTitle": {
+    "description": "Step 4 of the plan."
+  },
+  "safetyPlanPeopleHint": "People I trust to tell how I'm really doing. With their numbers here, they're one tap away.",
+  "@safetyPlanPeopleHint": {
+    "description": "Explains step 4."
+  },
+  "safetyPlanProsTitle": "Professionals and lines I can call",
+  "@safetyPlanProsTitle": {
+    "description": "Step 5 of the plan."
+  },
+  "safetyPlanProsHint": "Your country's crisis lines are added for you. Add your doctor, counsellor or clinic too.",
+  "@safetyPlanProsHint": {
+    "description": "Explains step 5."
+  },
+  "safetyPlanSafeTitle": "Making my space safer",
+  "@safetyPlanSafeTitle": {
+    "description": "Step 6 of the plan."
+  },
+  "safetyPlanSafeHint": "Steps that put distance between me and anything I could use to hurt myself.",
+  "@safetyPlanSafeHint": {
+    "description": "Explains step 6."
+  },
+  "safetyPlanSafeIdeas": "Give my medicines to someone to keep|Put away anything sharp|Stay where other people are|Ask someone to stay with me|Don't drink alcohol",
+  "@safetyPlanSafeIdeas": {
+    "description": "Ideas for step 6, separated by |."
+  },
+  "safetyPlanReasonsTitle": "What I'm living for",
+  "@safetyPlanReasonsTitle": {
+    "description": "Step 7 of the plan: reasons for living."
+  },
+  "safetyPlanReasonsHint": "The people, plans and things that matter most to me.",
+  "@safetyPlanReasonsHint": {
+    "description": "Explains step 7."
+  },
+  "safetyPlanReasonsIdeas": "My family|My children|My friends|My faith|My pets|Things I still want to do",
+  "@safetyPlanReasonsIdeas": {
+    "description": "Ideas for step 7, separated by |."
+  },
+  "safetyPlanTherapist": "Talk to a therapist in the app",
+  "@safetyPlanTherapist": {
+    "description": "Link in step 5 to the therapy screen."
+  },
+  "safetyPlanEditorIntro": "Write it in your own words. Fill in what you can; you can come back and add more any time.",
+  "@safetyPlanEditorIntro": {
+    "description": "Intro at the top of the plan editor."
+  },
+  "safetyPlanAddItem": "Add your own",
+  "@safetyPlanAddItem": {
+    "description": "Button adding an empty line to a step."
+  },
+  "safetyPlanItemHint": "In your own words",
+  "@safetyPlanItemHint": {
+    "description": "Placeholder in an empty line of a step."
+  },
+  "safetyPlanIdeas": "Ideas — tap to add",
+  "@safetyPlanIdeas": {
+    "description": "Label above the idea chips."
+  },
+  "safetyPlanAddPerson": "Add a person",
+  "@safetyPlanAddPerson": {
+    "description": "Button in step 4."
+  },
+  "safetyPlanAddContact": "Add a contact",
+  "@safetyPlanAddContact": {
+    "description": "Button in step 5."
+  },
+  "safetyPlanName": "Name",
+  "@safetyPlanName": {
+    "description": "Field label."
+  },
+  "safetyPlanPhone": "Phone number",
+  "@safetyPlanPhone": {
+    "description": "Field label."
+  },
+  "safetyPlanPhoneHint": "Start a number with + and the country code to message them on WhatsApp too.",
+  "@safetyPlanPhoneHint": {
+    "description": "Note under the people in step 4."
+  },
+  "safetyPlanMessageLabel": "Message for your people",
+  "@safetyPlanMessageLabel": {
+    "description": "Label of the field holding the pre-filled text message."
+  },
+  "safetyPlanMessageHelp": "Ready to send when you tap Text or WhatsApp. You can change it each time.",
+  "@safetyPlanMessageHelp": {
+    "description": "Help under that field."
+  },
+  "safetyPlanSaved": "Your safety plan is saved.",
+  "@safetyPlanSaved": {
+    "description": "Snackbar after saving."
+  },
+  "safetyPlanSaveFailed": "Couldn't save your plan. Please try again.",
+  "@safetyPlanSaveFailed": {
+    "description": "Snackbar when saving fails."
+  },
+  "safetyPlanDelete": "Delete my plan",
+  "@safetyPlanDelete": {
+    "description": "Button at the bottom of the editor."
+  },
+  "safetyPlanDeleteTitle": "Delete your safety plan?",
+  "@safetyPlanDeleteTitle": {
+    "description": "Confirm dialog title."
+  },
+  "safetyPlanDeleteBody": "It's only on this phone, so it can't be brought back.",
+  "@safetyPlanDeleteBody": {
+    "description": "Confirm dialog body."
+  },
+  "safetyPlanCrisisEmpty": "Make a plan, in your own words, for when things get very hard.",
+  "@safetyPlanCrisisEmpty": {
+    "description": "On the crisis page, when no plan exists yet."
+  },
+  "safetyPlanCrisisFilled": "Your steps and your people, in your own words.",
+  "@safetyPlanCrisisFilled": {
+    "description": "On the crisis page, when a plan exists."
+  },
+  "safetyPlanOpen": "Open my safety plan",
+  "@safetyPlanOpen": {
+    "description": "Link on the sheet shown after an 'Awful' check-in, when a plan exists."
   }
 }

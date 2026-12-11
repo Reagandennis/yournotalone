@@ -11,6 +11,7 @@ import '../journal/new_entry.dart';
 import '../l10n/l10n.dart';
 import 'feeling_store.dart';
 import 'practice_repository.dart';
+import '../engagement/review_prompt.dart';
 
 /// What a finished session ends with.
 ///
@@ -89,7 +90,19 @@ class _SessionCloseOutState extends State<SessionCloseOut> {
       feeling: feeling,
     );
     // Suggestions lean on the answer from now on.
-    if (widget.feelings == null) unawaited(TasteStore.instance.load());
+    if (widget.feelings == null) {
+      unawaited(TasteStore.instance.load());
+      // Feeling better after a session is the moment a rating, if it's ever
+      // asked for, belongs to; feeling worse keeps it away for a while.
+      switch (feeling) {
+        case Feeling.better:
+          unawaited(ReviewPrompt.instance.goodMoment(GoodMoment.feltBetter));
+        case Feeling.worse:
+          unawaited(ReviewPrompt.instance.noteHardMoment());
+        case Feeling.same:
+          break;
+      }
+    }
   }
 
   Widget _choice(Feeling feeling, IconData icon) {

@@ -10,6 +10,7 @@ import 'home_ui.dart';
 import 'mood_repository.dart';
 import 'mood_face.dart';
 import 'mood_scale.dart';
+import '../privacy/lock_screens.dart';
 
 /// Everything the daily check-in has added up to: the last month at a
 /// glance, a few numbers worth knowing, then every entry in order.
@@ -288,8 +289,12 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
     );
   }
 
+  /// Behind the journal and mood lock, when it's on.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LockGate(child: Builder(builder: _buildPage));
+
+  Widget _buildPage(BuildContext context) {
     final c = context.brand;
     return Scaffold(
       body: SafeArea(

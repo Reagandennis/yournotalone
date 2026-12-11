@@ -47,6 +47,10 @@ import '../sounds/sound_player.dart';
 import '../support/crisis_screen.dart';
 import '../support/faq_screen.dart';
 import 'home_ui.dart';
+import '../engagement/review_prompt.dart';
+import '../privacy/app_lock.dart';
+import '../privacy/lock_screens.dart';
+import '../safety_plan/safety_plan_screen.dart';
 
 /// Settings tab: profile, plan, account, support, legal, and log out.
 class SettingsTab extends StatefulWidget {
@@ -841,6 +845,20 @@ class _SettingsTabState extends State<SettingsTab> {
     );
   }
 
+  /// The store page, where a review can be written: the store's own
+  /// pop-up only comes at a good moment (lib/engagement/review_prompt.dart).
+  Future<void> _rateApp(BuildContext context) async {
+    try {
+      await ReviewPrompt.instance.openStorePage();
+    } catch (e) {
+      debugPrint('Store page unavailable: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.settingsRateAppFailed)),
+      );
+    }
+  }
+
   Widget _sectionLabel(String label) {
     return Padding(
       padding: const EdgeInsets.only(left: 4, bottom: 4),
@@ -903,6 +921,16 @@ class _SettingsTabState extends State<SettingsTab> {
               Icons.lock_outline_rounded,
               context.l10n.settingsChangePassword,
               onTap: () => _sendPasswordReset(context),
+            ),
+            ListenableBuilder(
+              listenable: AppLock.instance,
+              builder: (context, _) => _row(
+                context,
+                Icons.fingerprint_rounded,
+                context.l10n.lockSettingsRow,
+                value: lockStatusLabel(context.l10n),
+                onTap: () => Navigator.of(context).push(AppLockScreen.route()),
+              ),
             ),
             _row(
               context,
@@ -974,6 +1002,12 @@ class _SettingsTabState extends State<SettingsTab> {
             ),
             _row(
               context,
+              Icons.shield_outlined,
+              context.l10n.safetyPlanTitle,
+              onTap: () => Navigator.of(context).push(SafetyPlanScreen.route()),
+            ),
+            _row(
+              context,
               Icons.mail_outline_rounded,
               context.l10n.settingsContactUs,
               onTap: () => _contactSupport(context),
@@ -985,6 +1019,12 @@ class _SettingsTabState extends State<SettingsTab> {
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const FaqScreen())),
+            ),
+            _row(
+              context,
+              Icons.star_outline_rounded,
+              context.l10n.settingsRateApp,
+              onTap: () => _rateApp(context),
             ),
             const SizedBox(height: 22),
             _sectionLabel(context.l10n.settingsLegal),

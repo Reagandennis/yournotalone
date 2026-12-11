@@ -14,7 +14,7 @@ const legalEntityAddress = '179 Runda Drive, Nairobi, Kenya';
 const legalContactEmail = 'reaganprezzo@gmail.com';
 const legalGoverningCountry = 'Kenya';
 
-const legalLastUpdated = '25 November 2026';
+const legalLastUpdated = '11 December 2026';
 
 class LegalDoc {
   const LegalDoc({
@@ -99,7 +99,17 @@ final privacyPolicy = LegalDoc(
           'Technical data — the minimum needed to run a secure service, '
           'such as authentication tokens and server logs, and a random key '
           'for this installation that lets it collect notifications about '
-          'your therapy sessions.\n\n'
+          'your therapy sessions. On an iPhone, session news (a booking, a '
+          'change, a cancellation, a reminder) is delivered through Apple\'s '
+          'push notification service: we keep the push token Apple gives the '
+          'app, with your app language and time zone so the message reads '
+          'right, and the message itself — your therapist\'s or client\'s '
+          'first name and the session time, never what the session is about '
+          '— passes through Apple to reach your phone.\n\n'
+          'Kept only on your phone — your safety plan, including the names '
+          'and numbers of the people on it, and the journal and mood lock '
+          'setting. Face ID, fingerprints and your passcode are checked by '
+          'your phone; the app is only told yes or no.\n\n'
           'What we do NOT collect: we run no advertising, no third-party '
           'analytics, and no tracking across other apps or websites. We do '
           'not collect your precise location, contacts, or browsing '

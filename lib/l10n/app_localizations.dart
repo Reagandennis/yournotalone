@@ -10895,6 +10895,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How you practise'**
   String get settingsFormat;
+
+  /// Shown by the phone's own Face ID / fingerprint / passcode prompt when unlocking the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your journal and mood history'**
+  String get lockReason;
+
+  /// Heading on the page shown instead of the journal or mood history while the lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal and moods are locked'**
+  String get lockLockedTitle;
+
+  /// Under the locked heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Face ID, your fingerprint or your phone\'s passcode.'**
+  String get lockLockedBody;
+
+  /// Button on the locked page.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// Settings row that opens the lock settings. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal & mood lock'**
+  String get lockSettingsRow;
+
+  /// Value shown at the end of the lock settings row when the lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get lockStatusOn;
+
+  /// Value shown at the end of the lock settings row when the lock is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get lockStatusOff;
+
+  /// Title of the lock settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal & mood lock'**
+  String get lockScreenTitle;
+
+  /// Intro on the lock settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep what you write and how you\'ve been feeling behind Face ID, your fingerprint or your phone\'s passcode, so someone borrowing your phone can\'t read it.'**
+  String get lockScreenIntro;
+
+  /// Switch on the lock settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock my journal and mood history'**
+  String get lockSwitchLabel;
+
+  /// Heading above the choices of when the lock comes back on after leaving the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock again'**
+  String get lockRelockTitle;
+
+  /// Choice: lock again immediately.
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as I leave the app'**
+  String get lockRelockImmediately;
+
+  /// Choice: lock again after one minute in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'After a minute away'**
+  String get lockRelockOneMinute;
+
+  /// Choice: lock again after fifteen minutes in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'After 15 minutes away'**
+  String get lockRelockFifteenMinutes;
+
+  /// Note at the bottom of the lock settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisis numbers, your safety plan and your therapy sessions are never locked, so help is always one tap away.'**
+  String get lockWhatStaysOpen;
+
+  /// Dialog title when the phone has no passcode/biometrics, so the lock can't be turned on.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a screen lock first'**
+  String get lockUnavailableTitle;
+
+  /// Dialog body for the above.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no passcode, PIN or pattern, so there\'s nothing to lock with. Set one in your phone\'s settings, then come back.'**
+  String get lockUnavailableBody;
+
+  /// Shown by the phone's own authentication prompt when turning the lock on.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to turn on the lock'**
+  String get lockEnableReason;
+
+  /// Shown by the phone's own authentication prompt when turning the lock off.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to turn off the lock'**
+  String get lockDisableReason;
+
+  /// On Home, in place of the week's mood faces while the lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week is locked · tap to unlock'**
+  String get lockWeekLocked;
+
+  /// Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'yournotalone' as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate yournotalone'**
+  String get settingsRateApp;
+
+  /// Snackbar when the store page can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the store. Please try again later.'**
+  String get settingsRateAppFailed;
+
+  /// Title of the safety plan feature (a personal crisis plan, Stanley-Brown style). Also a Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'My safety plan'**
+  String get safetyPlanTitle;
+
+  /// Under the title once a plan exists.
+  ///
+  /// In en, this message translates to:
+  /// **'For the moments that feel like too much. Go through the steps in order until you feel safer.'**
+  String get safetyPlanSubtitle;
+
+  /// Heading of the explanation shown before a plan exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a plan while things feel calmer'**
+  String get safetyPlanIntroTitle;
+
+  /// Explanation of what a safety plan is.
+  ///
+  /// In en, this message translates to:
+  /// **'A safety plan is a short list, in your own words, of what to do when things get very hard: the signs to watch for, what helps, and who you can reach. Crisis counsellors and therapists make them with people, because a plan written down beforehand is much easier to follow in the moment.'**
+  String get safetyPlanIntroBody;
+
+  /// Under the explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes about ten minutes. You can also make it with your therapist.'**
+  String get safetyPlanIntroTime;
+
+  /// Button that opens the editor for a new plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Make my plan'**
+  String get safetyPlanMake;
+
+  /// Privacy note under the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone, for your account.'**
+  String get safetyPlanPrivate;
+
+  /// Button under an existing plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my plan'**
+  String get safetyPlanEdit;
+
+  /// When the plan was last saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String safetyPlanUpdated(String date);
+
+  /// Main button on the plan: opens a sheet to call or text the people on the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach my people'**
+  String get safetyPlanReachPeople;
+
+  /// Title of the sheet listing the people on the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Who would you like to reach?'**
+  String get safetyPlanReachSheetTitle;
+
+  /// Under the sheet title; message is the text that will be pre-filled.
+  ///
+  /// In en, this message translates to:
+  /// **'Texts start with “{message}”. You can change it before sending.'**
+  String safetyPlanReachSheetBody(String message);
+
+  /// Button: phone this person. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get safetyPlanCall;
+
+  /// Button: send this person an SMS. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get safetyPlanText;
+
+  /// Button: message this person on WhatsApp. Brand name, don't translate.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get safetyPlanWhatsApp;
+
+  /// The text message pre-filled when texting someone from the safety plan, unless the person wrote their own. First person, plain and warm.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m having a really hard time right now. Could you call me or come and be with me?'**
+  String get safetyPlanDefaultMessage;
+
+  /// Step 1 of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'My warning signs'**
+  String get safetyPlanWarningTitle;
+
+  /// Explains step 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoughts, feelings or situations that tell me a crisis may be starting.'**
+  String get safetyPlanWarningHint;
+
+  /// Ideas the person can tap to add to step 1, separated by | (keep the | separators; translate each idea).
+  ///
+  /// In en, this message translates to:
+  /// **'Not sleeping|Pulling away from people|Feeling hopeless|Drinking or using more|Thinking “what\'s the point?”|Feeling like a burden'**
+  String get safetyPlanWarningIdeas;
+
+  /// Step 2 of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Things I can do on my own'**
+  String get safetyPlanCopingTitle;
+
+  /// Explains step 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to take my mind off things without contacting anyone.'**
+  String get safetyPlanCopingHint;
+
+  /// Ideas for step 2, separated by |.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow breathing|A walk outside|A shower|Calming music or sounds|Writing it down|Praying|Holding something cold'**
+  String get safetyPlanCopingIdeas;
+
+  /// Step 3 of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'People and places that take my mind off things'**
+  String get safetyPlanDistractTitle;
+
+  /// Explains step 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Being around others, even without talking about how I feel.'**
+  String get safetyPlanDistractHint;
+
+  /// Ideas for step 3, separated by |.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend\'s place|My place of worship|A café|The gym|A relative\'s home|A park'**
+  String get safetyPlanDistractIdeas;
+
+  /// Step 4 of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'People I can ask for help'**
+  String get safetyPlanPeopleTitle;
+
+  /// Explains step 4.
+  ///
+  /// In en, this message translates to:
+  /// **'People I trust to tell how I\'m really doing. With their numbers here, they\'re one tap away.'**
+  String get safetyPlanPeopleHint;
+
+  /// Step 5 of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Professionals and lines I can call'**
+  String get safetyPlanProsTitle;
+
+  /// Explains step 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Your country\'s crisis lines are added for you. Add your doctor, counsellor or clinic too.'**
+  String get safetyPlanProsHint;
+
+  /// Step 6 of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Making my space safer'**
+  String get safetyPlanSafeTitle;
+
+  /// Explains step 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps that put distance between me and anything I could use to hurt myself.'**
+  String get safetyPlanSafeHint;
+
+  /// Ideas for step 6, separated by |.
+  ///
+  /// In en, this message translates to:
+  /// **'Give my medicines to someone to keep|Put away anything sharp|Stay where other people are|Ask someone to stay with me|Don\'t drink alcohol'**
+  String get safetyPlanSafeIdeas;
+
+  /// Step 7 of the plan: reasons for living.
+  ///
+  /// In en, this message translates to:
+  /// **'What I\'m living for'**
+  String get safetyPlanReasonsTitle;
+
+  /// Explains step 7.
+  ///
+  /// In en, this message translates to:
+  /// **'The people, plans and things that matter most to me.'**
+  String get safetyPlanReasonsHint;
+
+  /// Ideas for step 7, separated by |.
+  ///
+  /// In en, this message translates to:
+  /// **'My family|My children|My friends|My faith|My pets|Things I still want to do'**
+  String get safetyPlanReasonsIdeas;
+
+  /// Link in step 5 to the therapy screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a therapist in the app'**
+  String get safetyPlanTherapist;
+
+  /// Intro at the top of the plan editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it in your own words. Fill in what you can; you can come back and add more any time.'**
+  String get safetyPlanEditorIntro;
+
+  /// Button adding an empty line to a step.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own'**
+  String get safetyPlanAddItem;
+
+  /// Placeholder in an empty line of a step.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get safetyPlanItemHint;
+
+  /// Label above the idea chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas — tap to add'**
+  String get safetyPlanIdeas;
+
+  /// Button in step 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get safetyPlanAddPerson;
+
+  /// Button in step 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact'**
+  String get safetyPlanAddContact;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get safetyPlanName;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get safetyPlanPhone;
+
+  /// Note under the people in step 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a number with + and the country code to message them on WhatsApp too.'**
+  String get safetyPlanPhoneHint;
+
+  /// Label of the field holding the pre-filled text message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message for your people'**
+  String get safetyPlanMessageLabel;
+
+  /// Help under that field.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to send when you tap Text or WhatsApp. You can change it each time.'**
+  String get safetyPlanMessageHelp;
+
+  /// Snackbar after saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your safety plan is saved.'**
+  String get safetyPlanSaved;
+
+  /// Snackbar when saving fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your plan. Please try again.'**
+  String get safetyPlanSaveFailed;
+
+  /// Button at the bottom of the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my plan'**
+  String get safetyPlanDelete;
+
+  /// Confirm dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your safety plan?'**
+  String get safetyPlanDeleteTitle;
+
+  /// Confirm dialog body.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s only on this phone, so it can\'t be brought back.'**
+  String get safetyPlanDeleteBody;
+
+  /// On the crisis page, when no plan exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a plan, in your own words, for when things get very hard.'**
+  String get safetyPlanCrisisEmpty;
+
+  /// On the crisis page, when a plan exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Your steps and your people, in your own words.'**
+  String get safetyPlanCrisisFilled;
+
+  /// Link on the sheet shown after an 'Awful' check-in, when a plan exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my safety plan'**
+  String get safetyPlanOpen;
 }
 
 class _AppLocalizationsDelegate

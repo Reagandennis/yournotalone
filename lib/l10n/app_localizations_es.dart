@@ -6958,4 +6958,274 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsFormat => 'Cómo practicas';
+
+  @override
+  String get lockReason => 'Desbloquea tu diario y tu historial de ánimo';
+
+  @override
+  String get lockLockedTitle =>
+      'Tu diario y tus registros de ánimo están bloqueados';
+
+  @override
+  String get lockLockedBody =>
+      'Desbloquéalos con Face ID, tu huella o el código de tu teléfono.';
+
+  @override
+  String get lockUnlock => 'Desbloquear';
+
+  @override
+  String get lockSettingsRow => 'Bloqueo de diario y ánimo';
+
+  @override
+  String get lockStatusOn => 'Activado';
+
+  @override
+  String get lockStatusOff => 'Desactivado';
+
+  @override
+  String get lockScreenTitle => 'Bloqueo de diario y ánimo';
+
+  @override
+  String get lockScreenIntro =>
+      'Protege lo que escribes y cómo te has sentido con Face ID, tu huella o el código de tu teléfono, para que nadie que tome prestado tu teléfono pueda leerlo.';
+
+  @override
+  String get lockSwitchLabel => 'Bloquear mi diario y mi historial de ánimo';
+
+  @override
+  String get lockRelockTitle => 'Volver a bloquear';
+
+  @override
+  String get lockRelockImmediately => 'En cuanto salga de la app';
+
+  @override
+  String get lockRelockOneMinute => 'Después de un minuto fuera';
+
+  @override
+  String get lockRelockFifteenMinutes => 'Después de 15 minutos fuera';
+
+  @override
+  String get lockWhatStaysOpen =>
+      'Los números de crisis, tu plan de seguridad y tus sesiones de terapia nunca se bloquean, para que la ayuda esté siempre a un toque.';
+
+  @override
+  String get lockUnavailableTitle => 'Primero configura un bloqueo de pantalla';
+
+  @override
+  String get lockUnavailableBody =>
+      'Este teléfono no tiene código, PIN ni patrón, así que no hay con qué bloquear. Configura uno en los ajustes del teléfono y luego vuelve aquí.';
+
+  @override
+  String get lockEnableReason => 'Confirma que eres tú para activar el bloqueo';
+
+  @override
+  String get lockDisableReason =>
+      'Confirma que eres tú para desactivar el bloqueo';
+
+  @override
+  String get lockWeekLocked =>
+      'Tu semana está bloqueada · toca para desbloquear';
+
+  @override
+  String get settingsRateApp => 'Valorar yournotalone';
+
+  @override
+  String get settingsRateAppFailed =>
+      'No se pudo abrir la tienda. Inténtalo de nuevo más tarde.';
+
+  @override
+  String get safetyPlanTitle => 'Mi plan de seguridad';
+
+  @override
+  String get safetyPlanSubtitle =>
+      'Para los momentos en que todo se vuelve demasiado. Sigue los pasos en orden hasta que te sientas más a salvo.';
+
+  @override
+  String get safetyPlanIntroTitle =>
+      'Haz un plan ahora que las cosas están más en calma';
+
+  @override
+  String get safetyPlanIntroBody =>
+      'Un plan de seguridad es una lista corta, con tus propias palabras, de qué hacer cuando las cosas se ponen muy difíciles: las señales a las que prestar atención, lo que te ayuda y a quién puedes acudir. Los equipos de atención en crisis y los terapeutas los preparan junto con las personas a las que acompañan, porque un plan escrito de antemano es mucho más fácil de seguir en el momento.';
+
+  @override
+  String get safetyPlanIntroTime =>
+      'Se tarda unos diez minutos. También puedes hacerlo con tu terapeuta.';
+
+  @override
+  String get safetyPlanMake => 'Crear mi plan';
+
+  @override
+  String get safetyPlanPrivate =>
+      'Se guarda solo en este teléfono, para tu cuenta.';
+
+  @override
+  String get safetyPlanEdit => 'Editar mi plan';
+
+  @override
+  String safetyPlanUpdated(String date) {
+    return 'Actualizado el $date';
+  }
+
+  @override
+  String get safetyPlanReachPeople => 'Llamar o escribir a mi gente';
+
+  @override
+  String get safetyPlanReachSheetTitle => '¿A quién quieres llamar o escribir?';
+
+  @override
+  String safetyPlanReachSheetBody(String message) {
+    return 'Los mensajes empiezan con “$message”. Puedes cambiarlo antes de enviarlo.';
+  }
+
+  @override
+  String get safetyPlanCall => 'Llamar';
+
+  @override
+  String get safetyPlanText => 'SMS';
+
+  @override
+  String get safetyPlanWhatsApp => 'WhatsApp';
+
+  @override
+  String get safetyPlanDefaultMessage =>
+      'Lo estoy pasando muy mal ahora mismo. ¿Puedes llamarme o venir a estar conmigo?';
+
+  @override
+  String get safetyPlanWarningTitle => 'Mis señales de alerta';
+
+  @override
+  String get safetyPlanWarningHint =>
+      'Pensamientos, sentimientos o situaciones que me avisan de que puede estar empezando una crisis.';
+
+  @override
+  String get safetyPlanWarningIdeas =>
+      'No dormir|Alejarme de la gente|Sentirme sin esperanza|Beber o consumir más|Pensar “¿qué sentido tiene?”|Sentirme una carga';
+
+  @override
+  String get safetyPlanCopingTitle => 'Cosas que puedo hacer por mi cuenta';
+
+  @override
+  String get safetyPlanCopingHint =>
+      'Formas de distraerme sin necesidad de hablar con nadie.';
+
+  @override
+  String get safetyPlanCopingIdeas =>
+      'Respirar despacio|Salir a caminar|Darme una ducha|Música o sonidos tranquilos|Escribir lo que siento|Rezar|Tener algo frío en las manos';
+
+  @override
+  String get safetyPlanDistractTitle =>
+      'Personas y lugares que me ayudan a distraerme';
+
+  @override
+  String get safetyPlanDistractHint =>
+      'Estar con otras personas, aunque no hable de cómo me siento.';
+
+  @override
+  String get safetyPlanDistractIdeas =>
+      'La casa de un amigo|Mi lugar de culto|Una cafetería|El gimnasio|La casa de un familiar|Un parque';
+
+  @override
+  String get safetyPlanPeopleTitle => 'Personas a las que puedo pedir ayuda';
+
+  @override
+  String get safetyPlanPeopleHint =>
+      'Personas de confianza a quienes puedo contarles cómo estoy de verdad. Con sus números aquí, están a un toque.';
+
+  @override
+  String get safetyPlanProsTitle =>
+      'Profesionales y líneas de ayuda a los que puedo llamar';
+
+  @override
+  String get safetyPlanProsHint =>
+      'Ya incluimos las líneas de crisis de tu país. Añade también a tu médico, tu psicólogo o tu clínica.';
+
+  @override
+  String get safetyPlanSafeTitle => 'Hacer mi espacio más seguro';
+
+  @override
+  String get safetyPlanSafeHint =>
+      'Pasos que me alejan de cualquier cosa que pudiera usar para hacerme daño.';
+
+  @override
+  String get safetyPlanSafeIdeas =>
+      'Darle mis medicamentos a alguien para que los guarde|Apartar los objetos afilados|Quedarme donde haya otras personas|Pedirle a alguien que se quede conmigo|No beber alcohol';
+
+  @override
+  String get safetyPlanReasonsTitle => 'Mis razones para vivir';
+
+  @override
+  String get safetyPlanReasonsHint =>
+      'Las personas, los planes y las cosas que más me importan.';
+
+  @override
+  String get safetyPlanReasonsIdeas =>
+      'Mi familia|Mis hijos|Mis amigos|Mi fe|Mis mascotas|Lo que todavía quiero hacer';
+
+  @override
+  String get safetyPlanTherapist => 'Hablar con un terapeuta en la app';
+
+  @override
+  String get safetyPlanEditorIntro =>
+      'Escríbelo con tus propias palabras. Completa lo que puedas; puedes volver y añadir más cuando quieras.';
+
+  @override
+  String get safetyPlanAddItem => 'Añadir algo propio';
+
+  @override
+  String get safetyPlanItemHint => 'Con tus propias palabras';
+
+  @override
+  String get safetyPlanIdeas => 'Ideas: toca para añadir';
+
+  @override
+  String get safetyPlanAddPerson => 'Añadir una persona';
+
+  @override
+  String get safetyPlanAddContact => 'Añadir un contacto';
+
+  @override
+  String get safetyPlanName => 'Nombre';
+
+  @override
+  String get safetyPlanPhone => 'Número de teléfono';
+
+  @override
+  String get safetyPlanPhoneHint =>
+      'Empieza el número con + y el código del país para poder escribirle también por WhatsApp.';
+
+  @override
+  String get safetyPlanMessageLabel => 'Mensaje para tu gente';
+
+  @override
+  String get safetyPlanMessageHelp =>
+      'Listo para enviar cuando toques SMS o WhatsApp. Puedes cambiarlo cada vez.';
+
+  @override
+  String get safetyPlanSaved => 'Tu plan de seguridad está guardado.';
+
+  @override
+  String get safetyPlanSaveFailed =>
+      'No se pudo guardar tu plan. Inténtalo de nuevo.';
+
+  @override
+  String get safetyPlanDelete => 'Eliminar mi plan';
+
+  @override
+  String get safetyPlanDeleteTitle => '¿Eliminar tu plan de seguridad?';
+
+  @override
+  String get safetyPlanDeleteBody =>
+      'Solo está en este teléfono, así que no se podrá recuperar.';
+
+  @override
+  String get safetyPlanCrisisEmpty =>
+      'Haz un plan, con tus propias palabras, para cuando las cosas se pongan muy difíciles.';
+
+  @override
+  String get safetyPlanCrisisFilled =>
+      'Tus pasos y tu gente, con tus propias palabras.';
+
+  @override
+  String get safetyPlanOpen => 'Abrir mi plan de seguridad';
 }

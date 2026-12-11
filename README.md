@@ -79,6 +79,10 @@ explains who can see and do what.
   per-install key (`lib/notifications/`). Each session's 10-minute reminder is
   also scheduled on the phone, and pg_cron emails both people 10 minutes
   before (`send_session_reminders()`).
+- **iPhones** are also pushed each piece of session news the moment it's
+  queued, through Apple's push service directly — still no Firebase or push
+  SDK (migration 0041, Edge Function `session-push`). Setup and checks:
+  [docs/IOS_PUSH.md](docs/IOS_PUSH.md).
 
 ## Checks
 

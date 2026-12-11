@@ -81,6 +81,7 @@ Security practices to declare:
 | `MODIFY_AUDIO_SETTINGS`, `BLUETOOTH_CONNECT` | Routing call audio to the speaker or a headset |
 | `ACCESS_NETWORK_STATE`, `CHANGE_NETWORK_STATE` | Keeping a call connected across network changes |
 | `health.READ_SLEEP`, `READ_STEPS`, `READ_HEART_RATE_VARIABILITY`, `READ_RESTING_HEART_RATE`, `WRITE_MINDFULNESS` | Health Connect, once the person connects it — see "Health Connect" below |
+| `USE_BIOMETRIC` | The optional journal and mood lock (Settings → Journal & mood lock): fingerprint, face or the phone's screen lock. The app only learns yes or no |
 
 The camera is declared `required="false"`, so phones without one can still
 install the app and join a call on audio.
@@ -177,6 +178,28 @@ Not requested, on purpose: history beyond 30 days, background reads, and
   unsubscribe. One account in ten (the holdout group) gets no nudges or
   emails, to measure the effect: `select * from
   public.admin_engagement_retention();` in the SQL Editor.
+
+## Journal lock, safety plan and review prompt (December 2026)
+
+- **Journal & mood lock** (`lib/privacy/`). Optional; uses the phone's own
+  biometrics or screen lock through `local_auth`. Nothing is collected: the
+  phone checks the face, finger or passcode and tells the app yes or no. On
+  iOS this is `NSFaceIDUsageDescription` in Info.plist.
+- **Safety plan** (`lib/safety_plan/`). The person's own crisis plan, with the
+  names and numbers of people they'd call. Kept only on the phone, per
+  account, deleted with the account; never sent to us, so it isn't
+  "collected" for the Data safety form. The app doesn't read the phone's
+  contacts: numbers are typed in.
+- **Review prompt** (`lib/engagement/review_prompt.dart`). The stores' own
+  review sheets (Play In-App Review, StoreKit; no plugin, see
+  `lib/engagement/store_review.dart`), only after good moments, never within
+  days of a hard check-in or the crisis page. Counts are kept on the phone.
+  Play only shows the sheet to an app installed from Play: test it with an
+  internal-testing build, not a sideloaded APK.
+- **iPhone session pushes** (`docs/IOS_PUSH.md`). App Store Connect → App
+  Privacy: the push token is stored with the install key (Identifiers →
+  Device ID, App Functionality, linked to the user, not tracking), as is the
+  app language and time zone used to write the message.
 
 ## Content rating
 

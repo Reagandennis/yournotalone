@@ -12,6 +12,7 @@ import 'journal_prompts.dart';
 import 'journal_repository.dart';
 import 'new_entry.dart';
 import 'journal_screen.dart';
+import '../privacy/lock_screens.dart';
 
 /// Hub for the journal & mood section: the entry list and a blank page up
 /// top, then guided prompts to pick from.
@@ -149,8 +150,10 @@ class JournalHubScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => PremiumBuilder(
-        builder: (context, _) => _buildContent(context),
+  Widget build(BuildContext context) => LockGate(
+        child: PremiumBuilder(
+          builder: (context, _) => _buildContent(context),
+        ),
       );
 
   /// Wrapped by [PremiumBuilder] above, so this repaints the moment the
