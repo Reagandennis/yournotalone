@@ -2,7 +2,7 @@ id: sound-evening-drift
 kind: sound
 status: published
 order: 360
-premium: false
+premium: true
 addedOn: 2026-12-24
 icon: all_inclusive_rounded
 accent: blue
