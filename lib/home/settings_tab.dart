@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:math';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import '../adaptive/sheets.dart';
 import '../billing/pricing_copy.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -9,6 +12,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../account/account_repository.dart';
 import '../account/local_data.dart';
+import '../adaptive/dialogs.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/menus.dart';
+import '../adaptive/message.dart';
 import '../appearance.dart';
 import '../auth/auth_redirect.dart';
 import '../auth/auth_ui.dart';
@@ -65,9 +72,7 @@ class _SettingsTabState extends State<SettingsTab> {
       Supabase.instance.client.auth.currentUser?.userMetadata;
 
   Future<void> _openEditProfile(BuildContext context) async {
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const EditProfileScreen()));
+    await pushEditor<bool>(context, (_) => const EditProfileScreen());
     // Name or photo may have changed — re-read the auth metadata.
     if (mounted) setState(() {});
   }
@@ -92,22 +97,14 @@ class _SettingsTabState extends State<SettingsTab> {
     try {
       final pro = await PurchasesService.instance.restore();
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              pro
+        showAppMessage(context, pro
                   ? context.l10n.settingsPremiumRestored
-                  : context.l10n.settingsNoPurchasesFound,
-            ),
-          ),
-        );
+                  : context.l10n.settingsNoPurchasesFound);
       }
     } catch (e) {
       final message = purchaseErrorMessage(e);
       if (message != null && context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message)));
+        showAppMessage(context, message);
       }
     }
   }
@@ -121,9 +118,7 @@ class _SettingsTabState extends State<SettingsTab> {
         redirectTo: authRedirectUrl,
       );
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.settingsPasswordResetSent(email))),
-        );
+        showAppMessage(context, context.l10n.settingsPasswordResetSent(email));
       }
     } catch (e) {
       if (context.mounted) showAuthError(context, e);
@@ -148,34 +143,23 @@ class _SettingsTabState extends State<SettingsTab> {
       // No mail app configured — hand over the address instead of failing.
       await Clipboard.setData(const ClipboardData(text: legalContactEmail));
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.settingsEmailCopied(legalContactEmail)),
-        ),
+      showAppMessage(
+        context,
+        context.l10n.settingsEmailCopied(legalContactEmail),
       );
     }
   }
 
   Future<void> _confirmLogout(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.settingsLogOutTitle),
-        content: Text(context.l10n.settingsLogOutBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: context.brand.red),
-            child: Text(context.l10n.settingsLogOut),
-          ),
-        ],
-      ),
+    final confirmed = await confirmAction(
+      context,
+      title: context.l10n.settingsLogOutTitle,
+      body: context.l10n.settingsLogOutBody,
+      cancelLabel: context.l10n.commonCancel,
+      confirmLabel: context.l10n.settingsLogOut,
+      destructive: true,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     // A sleep sound or meditation left playing would carry on, on the lock
     // screen, for whoever signs in next on a shared phone.
     await stopAudioForSignOut();
@@ -197,29 +181,18 @@ class _SettingsTabState extends State<SettingsTab> {
   /// policy, the terms and the FAQ all promise this works — so it has to
   /// either finish or say plainly that it didn't.
   Future<void> _confirmDelete(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (_) => const _DeleteAccountDialog(),
-    );
+    final confirmed = context.isCupertino
+        ? await showCupertinoDialog<bool>(
+            context: context,
+            builder: (_) => const _DeleteAccountDialog(),
+          )
+        : await showDialog<bool>(
+            context: context,
+            builder: (_) => const _DeleteAccountDialog(),
+          );
     if (confirmed != true || !context.mounted) return;
 
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => AlertDialog(
-        content: Row(
-          children: [
-            const SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.4),
-            ),
-            const SizedBox(width: 16),
-            Expanded(child: Text(context.l10n.settingsDeleting)),
-          ],
-        ),
-      ),
-    );
+    showAppProgress(context, context.l10n.settingsDeleting);
 
     final userId = Supabase.instance.client.auth.currentUser?.id;
     try {
@@ -227,15 +200,9 @@ class _SettingsTabState extends State<SettingsTab> {
     } on Object catch (e) {
       if (!context.mounted) return;
       Navigator.of(context).pop(); // the progress dialog
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            e is DeletionNotRecorded
+      showAppMessage(context, e is DeletionNotRecorded
                 ? context.l10n.settingsDeleteNotRecorded
-                : context.l10n.settingsDeleteFailed,
-          ),
-        ),
-      );
+                : context.l10n.settingsDeleteFailed);
       return;
     }
 
@@ -338,7 +305,7 @@ class _SettingsTabState extends State<SettingsTab> {
           ),
           IconButton(
             onPressed: () => _openEditProfile(context),
-            icon: Icon(Icons.edit_outlined, size: 20, color: c.textMuted),
+            icon: Icon(SysIcons.edit, size: 20, color: c.textMuted),
           ),
         ],
       ),
@@ -397,11 +364,9 @@ class _SettingsTabState extends State<SettingsTab> {
             )
           else
             TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      PaywallScreen(checkin: checkin, source: 'settings'),
-                ),
+              onPressed: () => pushEditor<void>(
+                context,
+                (_) => PaywallScreen(checkin: checkin, source: 'settings'),
               ),
               child: Text(context.l10n.settingsUpgrade),
             ),
@@ -422,14 +387,13 @@ class _SettingsTabState extends State<SettingsTab> {
         }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: 28),
-            _sectionLabel(context.l10n.settingsCareTeam),
+          children: _group(context, context.l10n.settingsCareTeam, gap: 28, [
             if (roles.isAdmin)
               _row(
                 context,
                 Icons.space_dashboard_outlined,
                 context.l10n.settingsCareDashboard,
+                badge: Pillars.blue,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const CareDashboardScreen(),
@@ -441,17 +405,19 @@ class _SettingsTabState extends State<SettingsTab> {
                 context,
                 Icons.video_call_outlined,
                 context.l10n.settingsMyTherapySessions,
+                badge: context.brand.green,
                 onTap: () =>
                     Navigator.of(context).push(TherapistSessionsScreen.route()),
               ),
-          ],
+          ]),
         );
       },
     );
   }
 
   /// A settings row. [color] tints a warning row (log out, delete);
-  /// [value] shows the current choice, as for Appearance.
+  /// [value] shows the current choice, as for Appearance. On iPhone it's
+  /// an iOS list row, its icon white on a [badge] of that colour.
   Widget _row(
     BuildContext context,
     IconData icon,
@@ -459,8 +425,34 @@ class _SettingsTabState extends State<SettingsTab> {
     VoidCallback? onTap,
     Color? color,
     String? value,
+    Color? badge,
   }) {
     final c = context.brand;
+    if (context.isCupertino) {
+      // Log out and delete: red words alone, as iOS shows them.
+      final warning = color != null;
+      return CupertinoListTile(
+        leading: warning ? null : _badge(icon, badge),
+        title: Text(label, style: TextStyle(color: color ?? c.ink)),
+        additionalInfo: value == null
+            ? null
+            : ConstrainedBox(
+                // Shortened rather than squeezing the label, with large
+                // text or a long choice.
+                constraints: BoxConstraints(
+                  maxWidth: min(MediaQuery.sizeOf(context).width * 0.38, 180),
+                ),
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: c.textMuted),
+                ),
+              ),
+        trailing: warning ? null : const CupertinoListTileChevron(),
+        onTap: onTap ?? () => showComingSoon(context, label),
+      );
+    }
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: onTap ?? () => showComingSoon(context, label),
@@ -490,10 +482,109 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
               const SizedBox(width: 8),
             ],
-            Icon(Icons.arrow_forward_ios_rounded, size: 14, color: c.border),
+            Icon(SysIcons.forward, size: 14, color: c.border),
           ],
         ),
       ),
+    );
+  }
+
+  /// iPhone: a row's icon, white on a rounded square of [color], as in
+  /// the iPhone's own Settings.
+  Widget _badge(IconData icon, Color? color) => Container(
+    width: 28,
+    height: 28,
+    decoration: BoxDecoration(
+      color: color ?? CupertinoColors.systemGrey,
+      borderRadius: BorderRadius.circular(7),
+    ),
+    child: Icon(icon, size: 18, color: Colors.white),
+  );
+
+  /// A titled group of [rows]: a label over them, [gap] below what came
+  /// before, or on iPhone an iOS inset-grouped section.
+  /// [hasLeading] is false for a group whose rows have no badge.
+  List<Widget> _group(
+    BuildContext context,
+    String label,
+    List<Widget> rows, {
+    double gap = 22,
+    bool hasLeading = true,
+  }) {
+    if (!context.isCupertino) {
+      return [SizedBox(height: gap), _sectionLabel(label), ...rows];
+    }
+    final c = context.brand;
+    return [
+      CupertinoListSection.insetGrouped(
+        header: Text(
+          label.toUpperCase(),
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w400,
+            color: c.textMuted,
+          ),
+        ),
+        margin: const EdgeInsets.only(bottom: 10),
+        backgroundColor: Colors.transparent,
+        decoration: BoxDecoration(color: c.card),
+        separatorColor: c.border,
+        hasLeading: hasLeading,
+        children: rows,
+      ),
+    ];
+  }
+
+  /// A row with a few answers to pick from: a sheet titled [title], or on
+  /// iPhone a pull-down menu from the row. [onPicked] saves the answer.
+  Widget _choiceRow<T>(
+    BuildContext context,
+    IconData icon,
+    String label, {
+    Color? badge,
+    String? value,
+    required String title,
+    required List<T> options,
+    required String Function(T) labelOf,
+    T? current,
+    required FutureOr<void> Function(T) onPicked,
+  }) {
+    Future<void> pick(T picked) async {
+      await onPicked(picked);
+      if (mounted) setState(() {});
+    }
+
+    if (context.isCupertino) {
+      return ChoiceMenu<T>(
+        choices: [for (final o in options) ListChoice(o, labelOf(o))],
+        selected: current,
+        onSelected: pick,
+        builder: (context, open) => _row(
+          context,
+          icon,
+          label,
+          badge: badge,
+          value: value,
+          onTap: open,
+        ),
+      );
+    }
+    return _row(
+      context,
+      icon,
+      label,
+      value: value,
+      onTap: () async {
+        final picked = await _chooseOne<T>(
+          context,
+          title: title,
+          options: options,
+          label: labelOf,
+          current: current,
+        );
+        if (picked == null) return;
+        await pick(picked);
+      },
     );
   }
 
@@ -502,6 +593,25 @@ class _SettingsTabState extends State<SettingsTab> {
   Widget _calmVisualsRow(BuildContext context) {
     final c = context.brand;
     final setting = CalmVisualsSetting.instance;
+    if (context.isCupertino) {
+      return ListenableBuilder(
+        listenable: setting,
+        builder: (context, _) => MergeSemantics(
+          child: CupertinoListTile(
+            leading: _badge(Icons.blur_on_rounded, c.green),
+            title: Text(
+              BackgroundStrings.calmVisuals,
+              style: TextStyle(color: c.ink),
+            ),
+            trailing: Switch.adaptive(
+              value: setting.enabled,
+              onChanged: setting.setEnabled,
+            ),
+            onTap: () => setting.setEnabled(!setting.enabled),
+          ),
+        ),
+      );
+    }
     return ListenableBuilder(
       listenable: setting,
       builder: (context, _) => MergeSemantics(
@@ -534,7 +644,7 @@ class _SettingsTabState extends State<SettingsTab> {
 
   /// Your plan: every answer onboarding asked, editable, and the plan
   /// they make.
-  List<Widget> _planSection(BuildContext context) {
+  List<Widget> _planRows(BuildContext context) {
     final l10n = context.l10n;
     final answers = PlanAnswers.current();
     String checkinLabel(String answer) => switch (answer) {
@@ -544,11 +654,11 @@ class _SettingsTabState extends State<SettingsTab> {
       _ => l10n.onboardingCheckinDarkPlace,
     };
     return [
-      _sectionLabel(l10n.settingsYourPlan),
       _row(
         context,
         Icons.event_note_rounded,
         l10n.settingsSeePlan,
+        badge: Pillars.blue,
         onTap: () async {
           await Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => PlanScreen(answers: answers)),
@@ -556,102 +666,72 @@ class _SettingsTabState extends State<SettingsTab> {
           if (mounted) setState(() {});
         },
       ),
-      _row(
+      _choiceRow<String>(
         context,
         Icons.sentiment_satisfied_alt_rounded,
         l10n.settingsHowYouAre,
+        badge: Pillars.yellow,
         value: answers.checkin == null ? null : checkinLabel(answers.checkin!),
-        onTap: () async {
-          final picked = await _chooseOne<String>(
-            context,
-            title: l10n.recheckTitle,
-            options: checkinAnswers,
-            label: checkinLabel,
-            current: answers.checkin,
-          );
-          if (picked == null) return;
-          await applyCheckin(picked);
-          if (mounted) setState(() {});
-        },
+        title: l10n.recheckTitle,
+        options: checkinAnswers,
+        labelOf: checkinLabel,
+        current: answers.checkin,
+        onPicked: applyCheckin,
       ),
       _row(
         context,
         Icons.flag_outlined,
         l10n.settingsGoals,
+        badge: Pillars.red,
         value: _goalsSummary(),
         onTap: () => _chooseGoals(context),
       ),
-      _row(
+      _choiceRow<TimeBudget>(
         context,
         Icons.timer_outlined,
         l10n.settingsTimePerDay,
+        badge: Pillars.blue,
         value: answers.time?.label(l10n),
-        onTap: () async {
-          final picked = await _chooseOne<TimeBudget>(
-            context,
-            title: l10n.routineTimeQuestion,
-            options: TimeBudget.values,
-            label: (t) => t.label(l10n),
-            current: answers.time,
-          );
-          if (picked == null) return;
-          await saveOnboardingAnswers({timeBudgetKey: picked.minutes});
-          if (mounted) setState(() {});
-        },
+        title: l10n.routineTimeQuestion,
+        options: TimeBudget.values,
+        labelOf: (t) => t.label(l10n),
+        current: answers.time,
+        onPicked: (t) => saveOnboardingAnswers({timeBudgetKey: t.minutes}),
       ),
-      _row(
+      _choiceRow<PracticeTime>(
         context,
         Icons.schedule_rounded,
         l10n.settingsPracticeTime,
         value: answers.practiceTime?.label(l10n),
-        onTap: () async {
-          final picked = await _chooseOne<PracticeTime>(
-            context,
-            title: l10n.routinePracticeQuestion,
-            options: PracticeTime.values,
-            label: (p) => p.label(l10n),
-            current: answers.practiceTime,
-          );
-          if (picked == null) return;
-          await saveOnboardingAnswers({practiceTimeKey: picked.name});
-          if (mounted) setState(() {});
-        },
+        title: l10n.routinePracticeQuestion,
+        options: PracticeTime.values,
+        labelOf: (p) => p.label(l10n),
+        current: answers.practiceTime,
+        onPicked: (p) => saveOnboardingAnswers({practiceTimeKey: p.name}),
       ),
-      _row(
+      _choiceRow<Experience>(
         context,
         Icons.eco_outlined,
         l10n.settingsExperience,
+        badge: context.brand.green,
         value: answers.experience?.label(l10n),
-        onTap: () async {
-          final picked = await _chooseOne<Experience>(
-            context,
-            title: l10n.routineExperienceQuestion,
-            options: Experience.values,
-            label: (e) => e.label(l10n),
-            current: answers.experience,
-          );
-          if (picked == null) return;
-          await saveOnboardingAnswers({experienceKey: picked.key});
-          if (mounted) setState(() {});
-        },
+        title: l10n.routineExperienceQuestion,
+        options: Experience.values,
+        labelOf: (e) => e.label(l10n),
+        current: answers.experience,
+        onPicked: (e) => saveOnboardingAnswers({experienceKey: e.key}),
       ),
-      _row(
+      _choiceRow<PracticeFormat>(
         context,
         Icons.headphones_rounded,
         l10n.settingsFormat,
+        badge: Pillars.red,
         value: answers.format?.label(l10n),
-        onTap: () async {
-          final picked = await _chooseOne<PracticeFormat>(
-            context,
-            title: l10n.routineFormatQuestion,
-            options: PracticeFormat.values,
-            label: (f) => f.label(l10n),
-            current: answers.format,
-          );
-          if (picked == null) return;
-          await saveOnboardingAnswers({formatKey: picked.key});
-          if (mounted) setState(() {});
-        },
+        title: l10n.routineFormatQuestion,
+        options: PracticeFormat.values,
+        labelOf: (f) => f.label(l10n),
+        current: answers.format,
+        onPicked: (f) => saveOnboardingAnswers({formatKey: f.key}),
       ),
     ];
   }
@@ -690,7 +770,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 ListTile(
                   title: Text(label(option)),
                   trailing: option == current
-                      ? Icon(Icons.check_rounded, color: c.ink)
+                      ? Icon(SysIcons.check, color: c.ink)
                       : null,
                   onTap: () => Navigator.of(sheetContext).pop(option),
                 ),
@@ -831,7 +911,7 @@ class _SettingsTabState extends State<SettingsTab> {
                             )
                           : null,
                       trailing: mode == current
-                          ? Icon(Icons.check_rounded, color: c.blue)
+                          ? Icon(SysIcons.check, color: c.blue)
                           : null,
                       selected: mode == current,
                       onTap: () => AppearanceSetting.instance.choose(mode),
@@ -853,9 +933,7 @@ class _SettingsTabState extends State<SettingsTab> {
     } catch (e) {
       debugPrint('Store page unavailable: $e');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.settingsRateAppFailed)),
-      );
+      showAppMessage(context, context.l10n.settingsRateAppFailed);
     }
   }
 
@@ -883,6 +961,262 @@ class _SettingsTabState extends State<SettingsTab> {
   /// screen you bought from still locked.
   Widget _buildContent(BuildContext context) {
     final c = context.brand;
+    // Side by side where there's room: you and your settings on the
+    // left, help and the small print on the right.
+    final columns = TwoColumns(
+      first: [
+        _profileCard(context),
+        const SizedBox(height: 14),
+        _planCard(context),
+        _careSection(context),
+        ..._group(
+          context,
+          context.l10n.settingsYourPlan,
+          _planRows(context),
+          gap: 28,
+        ),
+        ..._group(context, context.l10n.settingsAccount, [
+          _row(
+            context,
+            Icons.person_outline_rounded,
+            context.l10n.settingsEditProfile,
+            badge: Pillars.blue,
+            onTap: () => _openEditProfile(context),
+          ),
+          _row(
+            context,
+            Icons.lock_outline_rounded,
+            context.l10n.settingsChangePassword,
+            onTap: () => _sendPasswordReset(context),
+          ),
+          ListenableBuilder(
+            listenable: AppLock.instance,
+            builder: (context, _) => _row(
+              context,
+              Icons.fingerprint_rounded,
+              context.l10n.lockSettingsRow,
+              badge: context.brand.green,
+              value: lockStatusLabel(context.l10n),
+              onTap: () => Navigator.of(context).push(AppLockScreen.route()),
+            ),
+          ),
+          _row(
+            context,
+            Icons.notifications_none_rounded,
+            context.l10n.settingsReminders,
+            badge: Pillars.red,
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const RemindersScreen())),
+          ),
+          ListenableBuilder(
+            listenable: HealthService.instance,
+            builder: (context, _) => _row(
+              context,
+              Icons.favorite_border_rounded,
+              HealthService.platformName,
+              badge: Pillars.red,
+              value: HealthService.instance.connected
+                  ? context.l10n.healthStatusConnected
+                  : context.l10n.healthStatusNotConnected,
+              onTap: () => Navigator.of(context).push(HealthScreen.route()),
+            ),
+          ),
+          ValueListenableBuilder<ThemeMode>(
+            valueListenable: AppearanceSetting.instance,
+            builder: (context, mode, _) => context.isCupertino
+                // iPhone: a pull-down menu; the app changes as one's
+                // picked.
+                ? ChoiceMenu<ThemeMode>(
+                    choices: [
+                      for (final m in ThemeMode.values)
+                        ListChoice(
+                          m,
+                          appearanceLabel(context.l10n, m),
+                          subtitle: m == ThemeMode.system
+                              ? context.l10n.settingsAppearanceSystemHint
+                              : null,
+                        ),
+                    ],
+                    selected: mode,
+                    onSelected: AppearanceSetting.instance.choose,
+                    builder: (context, open) => _row(
+                      context,
+                      Icons.contrast_rounded,
+                      context.l10n.settingsAppearance,
+                      badge: Pillars.blue,
+                      value: appearanceLabel(context.l10n, mode),
+                      onTap: open,
+                    ),
+                  )
+                : _row(
+                    context,
+                    Icons.contrast_rounded,
+                    context.l10n.settingsAppearance,
+                    value: appearanceLabel(context.l10n, mode),
+                    onTap: () => _chooseAppearance(context),
+                  ),
+          ),
+          ValueListenableBuilder<String?>(
+            valueListenable: LocaleSetting.instance,
+            builder: (context, tag, _) => _row(
+              context,
+              Icons.translate_rounded,
+              context.l10n.languageTitle,
+              value: languageSummary(context, tag),
+              onTap: () => showLanguagePicker(context),
+            ),
+          ),
+          _calmVisualsRow(context),
+          // Only with the catalogue snapshot on: before that, all audio ships
+          // inside the app and there's nothing to download.
+          if (catalogSnapshotEnabled)
+            _row(
+              context,
+              Icons.download_for_offline_outlined,
+              DownloadStrings.settingsRow,
+              badge: Pillars.blue,
+              onTap: () => Navigator.of(context).push(DownloadsScreen.route()),
+            ),
+          _row(
+            context,
+            Icons.restore_rounded,
+            context.l10n.settingsRestorePurchases,
+            badge: context.brand.green,
+            onTap: () => _restorePurchases(context),
+          ),
+        ]),
+      ],
+      second: [
+        ..._group(context, context.l10n.settingsSupport, [
+          _row(
+            context,
+            Icons.health_and_safety_outlined,
+            context.l10n.settingsCrisisResources,
+            badge: Pillars.red,
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const CrisisScreen())),
+          ),
+          _row(
+            context,
+            Icons.shield_outlined,
+            context.l10n.safetyPlanTitle,
+            badge: context.brand.green,
+            onTap: () => Navigator.of(context).push(SafetyPlanScreen.route()),
+          ),
+          _row(
+            context,
+            Icons.mail_outline_rounded,
+            context.l10n.settingsContactUs,
+            badge: Pillars.blue,
+            onTap: () => _contactSupport(context),
+          ),
+          _row(
+            context,
+            SysIcons.help,
+            context.l10n.settingsFaq,
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const FaqScreen())),
+          ),
+          _row(
+            context,
+            Icons.star_outline_rounded,
+            context.l10n.settingsRateApp,
+            badge: Pillars.yellow,
+            onTap: () => _rateApp(context),
+          ),
+        ]),
+        ..._group(context, context.l10n.settingsLegal, [
+          _row(
+            context,
+            Icons.privacy_tip_outlined,
+            context.l10n.settingsPrivacyPolicy,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => LegalScreen(doc: privacyPolicy)),
+            ),
+          ),
+          _row(
+            context,
+            Icons.description_outlined,
+            context.l10n.settingsTerms,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => LegalScreen(doc: termsOfService)),
+            ),
+          ),
+        ]),
+        ..._group(
+          context,
+          context.l10n.settingsAccountActions,
+          hasLeading: false,
+          [
+            _row(
+              context,
+              SysIcons.logout,
+              context.l10n.settingsLogOut,
+              color: c.red,
+              onTap: () => _confirmLogout(context),
+            ),
+            _row(
+              context,
+              SysIcons.delete,
+              context.l10n.settingsDeleteAccount,
+              color: c.red,
+              onTap: () => _confirmDelete(context),
+            ),
+          ],
+        ),
+      ],
+    );
+    final footer = [
+      const SizedBox(height: 30),
+      const Center(child: PillarStripe(width: 90, height: 4)),
+      const SizedBox(height: 10),
+      Center(
+        child: FutureBuilder<PackageInfo>(
+          future: PackageInfo.fromPlatform(),
+          builder: (context, snapshot) {
+            final info = snapshot.data;
+            final version = info == null
+                ? ''
+                : ' · v${info.version} (${info.buildNumber})';
+            return Text(
+              'yournotalone$version',
+              style: TextStyle(fontSize: 12, color: c.textMuted),
+            );
+          },
+        ),
+      ),
+    ];
+
+    // iPhone: an iOS large title that shrinks into the bar on scroll, the
+    // list running on under the tab bar.
+    if (context.isCupertino) {
+      return CustomScrollView(
+        slivers: [
+          CupertinoSliverNavigationBar(
+            largeTitle: Text(context.l10n.settingsTitle),
+            automaticallyImplyLeading: false,
+            // Explore and Settings both have a bar and both stay built,
+            // so neither flies into the next page.
+            transitionBetweenRoutes: false,
+            backgroundColor: c.background.withValues(alpha: 0.86),
+            border: null,
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              4,
+              16,
+              28 + MediaQuery.paddingOf(context).bottom,
+            ),
+            sliver: SliverList.list(children: [columns, ...footer]),
+          ),
+        ],
+      );
+    }
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
       children: [
@@ -898,192 +1232,14 @@ class _SettingsTabState extends State<SettingsTab> {
         const SizedBox(height: 12),
         const PillarStripe(),
         const SizedBox(height: 24),
-        // Side by side where there's room: you and your settings on the
-        // left, help and the small print on the right.
-        TwoColumns(
-          first: [
-            _profileCard(context),
-            const SizedBox(height: 14),
-            _planCard(context),
-            _careSection(context),
-            const SizedBox(height: 28),
-            ..._planSection(context),
-            const SizedBox(height: 22),
-            _sectionLabel(context.l10n.settingsAccount),
-            _row(
-              context,
-              Icons.person_outline_rounded,
-              context.l10n.settingsEditProfile,
-              onTap: () => _openEditProfile(context),
-            ),
-            _row(
-              context,
-              Icons.lock_outline_rounded,
-              context.l10n.settingsChangePassword,
-              onTap: () => _sendPasswordReset(context),
-            ),
-            ListenableBuilder(
-              listenable: AppLock.instance,
-              builder: (context, _) => _row(
-                context,
-                Icons.fingerprint_rounded,
-                context.l10n.lockSettingsRow,
-                value: lockStatusLabel(context.l10n),
-                onTap: () => Navigator.of(context).push(AppLockScreen.route()),
-              ),
-            ),
-            _row(
-              context,
-              Icons.notifications_none_rounded,
-              context.l10n.settingsReminders,
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const RemindersScreen())),
-            ),
-            ListenableBuilder(
-              listenable: HealthService.instance,
-              builder: (context, _) => _row(
-                context,
-                Icons.favorite_border_rounded,
-                HealthService.platformName,
-                value: HealthService.instance.connected
-                    ? context.l10n.healthStatusConnected
-                    : context.l10n.healthStatusNotConnected,
-                onTap: () => Navigator.of(context).push(HealthScreen.route()),
-              ),
-            ),
-            ValueListenableBuilder<ThemeMode>(
-              valueListenable: AppearanceSetting.instance,
-              builder: (context, mode, _) => _row(
-                context,
-                Icons.contrast_rounded,
-                context.l10n.settingsAppearance,
-                value: appearanceLabel(context.l10n, mode),
-                onTap: () => _chooseAppearance(context),
-              ),
-            ),
-            ValueListenableBuilder<String?>(
-              valueListenable: LocaleSetting.instance,
-              builder: (context, tag, _) => _row(
-                context,
-                Icons.translate_rounded,
-                context.l10n.languageTitle,
-                value: languageSummary(context, tag),
-                onTap: () => showLanguagePicker(context),
-              ),
-            ),
-            _calmVisualsRow(context),
-            // Only with the catalogue snapshot on: before that, all audio ships
-            // inside the app and there's nothing to download.
-            if (catalogSnapshotEnabled)
-              _row(
-                context,
-                Icons.download_for_offline_outlined,
-                DownloadStrings.settingsRow,
-                onTap: () => Navigator.of(context).push(DownloadsScreen.route()),
-              ),
-            _row(
-              context,
-              Icons.restore_rounded,
-              context.l10n.settingsRestorePurchases,
-              onTap: () => _restorePurchases(context),
-            ),
-          ],
-          second: [
-            const SizedBox(height: 22),
-            _sectionLabel(context.l10n.settingsSupport),
-            _row(
-              context,
-              Icons.health_and_safety_outlined,
-              context.l10n.settingsCrisisResources,
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const CrisisScreen())),
-            ),
-            _row(
-              context,
-              Icons.shield_outlined,
-              context.l10n.safetyPlanTitle,
-              onTap: () => Navigator.of(context).push(SafetyPlanScreen.route()),
-            ),
-            _row(
-              context,
-              Icons.mail_outline_rounded,
-              context.l10n.settingsContactUs,
-              onTap: () => _contactSupport(context),
-            ),
-            _row(
-              context,
-              Icons.help_outline_rounded,
-              context.l10n.settingsFaq,
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const FaqScreen())),
-            ),
-            _row(
-              context,
-              Icons.star_outline_rounded,
-              context.l10n.settingsRateApp,
-              onTap: () => _rateApp(context),
-            ),
-            const SizedBox(height: 22),
-            _sectionLabel(context.l10n.settingsLegal),
-            _row(
-              context,
-              Icons.privacy_tip_outlined,
-              context.l10n.settingsPrivacyPolicy,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => LegalScreen(doc: privacyPolicy)),
-              ),
-            ),
-            _row(
-              context,
-              Icons.description_outlined,
-              context.l10n.settingsTerms,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => LegalScreen(doc: termsOfService)),
-              ),
-            ),
-            const SizedBox(height: 22),
-            _sectionLabel(context.l10n.settingsAccountActions),
-            _row(
-              context,
-              Icons.logout_rounded,
-              context.l10n.settingsLogOut,
-              color: c.red,
-              onTap: () => _confirmLogout(context),
-            ),
-            _row(
-              context,
-              Icons.delete_outline_rounded,
-              context.l10n.settingsDeleteAccount,
-              color: c.red,
-              onTap: () => _confirmDelete(context),
-            ),
-          ],
-        ),
-        const SizedBox(height: 30),
-        const Center(child: PillarStripe(width: 90, height: 4)),
-        const SizedBox(height: 10),
-        Center(
-          child: FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
-            builder: (context, snapshot) {
-              final info = snapshot.data;
-              final version = info == null
-                  ? ''
-                  : ' · v${info.version} (${info.buildNumber})';
-              return Text(
-                'yournotalone$version',
-                style: TextStyle(fontSize: 12, color: c.textMuted),
-              );
-            },
-          ),
-        ),
+        columns,
+        ...footer,
       ],
     );
   }
 }
+
+
 
 /// Confirmation for deleting an account. It's a widget rather than an
 /// inline builder so the text controller is disposed with the route — a
@@ -1107,6 +1263,36 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   @override
   Widget build(BuildContext context) {
     final armed = _controller.text.trim().toUpperCase() == 'DELETE';
+    if (context.isCupertino) {
+      return CupertinoAlertDialog(
+        title: Text(context.l10n.settingsDeleteTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(context.l10n.settingsDeleteBody),
+            const SizedBox(height: 12),
+            CupertinoTextField(
+              controller: _controller,
+              autocorrect: false,
+              placeholder: context.l10n.settingsTypeToConfirm('DELETE'),
+              onChanged: (_) => setState(() {}),
+            ),
+          ],
+        ),
+        actions: [
+          CupertinoDialogAction(
+            isDefaultAction: true,
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.settingsKeepAccount),
+          ),
+          CupertinoDialogAction(
+            isDestructiveAction: true,
+            onPressed: armed ? () => Navigator.of(context).pop(true) : null,
+            child: Text(context.l10n.settingsDeleteForGood),
+          ),
+        ],
+      );
+    }
     return AlertDialog(
       title: Text(context.l10n.settingsDeleteTitle),
       content: Column(

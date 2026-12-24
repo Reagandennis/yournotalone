@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../toolkit/toolkit_ui.dart';
@@ -154,7 +156,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
         labelText: label,
         counterText: '',
         suffixIcon: IconButton(
-          icon: const Icon(Icons.add_rounded),
+          icon: Icon(SysIcons.add),
           onPressed: () => _add(to, c),
         ),
       ),
@@ -169,7 +171,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
       return ToolkitScaffold(
         accent: stressAccent,
         title: l10n.rechargeTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     final c = context.brand;

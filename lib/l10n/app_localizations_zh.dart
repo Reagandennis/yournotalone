@@ -5886,6 +5886,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalEntrySaveAsNew => '保存为新日记';
 
   @override
+  String get journalNewEntry => '新日记';
+
+  @override
   String get journalEntryConflictTitle => '这篇日记已在另一台设备上更改';
 
   @override

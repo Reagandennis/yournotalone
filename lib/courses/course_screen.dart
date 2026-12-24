@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -88,8 +89,8 @@ class _CourseScreenState extends State<CourseScreen> {
                   ),
                   child: Center(
                     child: done
-                        ? const Icon(
-                            Icons.check_rounded,
+                        ? Icon(
+                            SysIcons.check,
                             size: 20,
                             color: Colors.white,
                           )
@@ -334,7 +335,7 @@ class CourseCard extends StatelessWidget {
                     ),
                   ),
                   Icon(
-                    Icons.arrow_forward_ios_rounded,
+                    SysIcons.forward,
                     size: 14,
                     color: c.textMuted,
                   ),

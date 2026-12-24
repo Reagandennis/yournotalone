@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../cbt/problem_solving_screen.dart';
@@ -137,7 +139,7 @@ class _ControlCircleScreenState extends State<ControlCircleScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, size: 18),
+                    icon: Icon(SysIcons.close, size: 18),
                     color: c.textMuted,
                     tooltip: context.l10n.commonRemove,
                     onPressed: () => _remove(s),
@@ -246,7 +248,7 @@ class _ControlCircleScreenState extends State<ControlCircleScreen> {
       return ToolkitScaffold(
         accent: stressAccent,
         title: l10n.controlCircleTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     final sorted = items.where((s) => s.zone != null).length;
@@ -267,7 +269,7 @@ class _ControlCircleScreenState extends State<ControlCircleScreen> {
             labelText: l10n.controlCircleInputLabel,
             counterText: '',
             suffixIcon: IconButton(
-              icon: const Icon(Icons.add_rounded),
+              icon: Icon(SysIcons.add),
               onPressed: _add,
             ),
           ),

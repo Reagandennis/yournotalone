@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../adaptive/dialogs.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
@@ -34,9 +37,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
   bool _changed = false;
 
   void _say(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAppMessage(context, message, replace: true);
   }
 
   Future<void> _reload() async {
@@ -68,25 +69,13 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
     String action, {
     bool destructive = false,
   }) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonBack),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: destructive
-                ? TextButton.styleFrom(foregroundColor: context.brand.red)
-                : null,
-            child: Text(action),
-          ),
-        ],
-      ),
+    final ok = await confirmAction(
+      context,
+      title: title,
+      body: body,
+      cancelLabel: context.l10n.commonBack,
+      confirmLabel: action,
+      destructive: destructive,
     );
     return ok == true;
   }
@@ -230,7 +219,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
                         tooltip: l10n.careCopyEmail,
                         visualDensity: VisualDensity.compact,
                         icon: Icon(
-                          Icons.copy_rounded,
+                          SysIcons.copy,
                           size: 18,
                           color: c.textMuted,
                         ),

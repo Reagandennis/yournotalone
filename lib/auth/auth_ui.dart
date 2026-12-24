@@ -1,10 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/sheets.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
@@ -110,6 +115,31 @@ class BackChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.brand;
+    if (context.isCupertino) {
+      // In a sheet iOS closes with Cancel; on a page, the bare chevron.
+      if (isEditorSheet(context)) {
+        return CupertinoButton(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          minimumSize: const Size(44, 44),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: Text(
+            context.l10n.commonCancel,
+            style: const TextStyle(fontSize: 17),
+          ),
+        );
+      }
+      return Semantics(
+        button: true,
+        label: MaterialLocalizations.of(context).backButtonTooltip,
+        excludeSemantics: true,
+        child: CupertinoButton(
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(44, 44),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: Icon(CupertinoIcons.chevron_back, size: 26, color: c.ink),
+        ),
+      );
+    }
     return Material(
       color: c.card,
       shape: RoundedRectangleBorder(
@@ -122,7 +152,7 @@ class BackChip extends StatelessWidget {
         child: SizedBox(
           width: 42,
           height: 42,
-          child: Icon(Icons.arrow_back_ios_new_rounded,
+          child: Icon(SysIcons.backIos,
               size: 17, color: c.ink),
         ),
       ),
@@ -218,7 +248,7 @@ class AuthSubmitButton extends StatelessWidget {
           ? SizedBox(
               width: 22,
               height: 22,
-              child: CircularProgressIndicator(
+              child: AppSpinner(
                 strokeWidth: 2.4,
                 color: c.onInk,
               ),
@@ -262,9 +292,7 @@ class AuthDivider extends StatelessWidget {
 
 /// Shows an auth failure as a snackbar, in plain words.
 void showAuthError(BuildContext context, Object error) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(authErrorMessage(context.l10n, error))));
+  showAppMessage(context, authErrorMessage(context.l10n, error), replace: true);
 }
 
 /// What to tell someone when signing in or up fails, in their language.

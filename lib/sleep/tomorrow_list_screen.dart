@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../journal/journal_repository.dart';
 import '../l10n/l10n.dart';
@@ -110,9 +112,7 @@ class _TomorrowListScreenState extends State<TomorrowListScreen> {
         repository: widget.journal,
       );
     } else {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(context.l10n.tomorrowListSaved)));
+      showAppMessage(context, context.l10n.tomorrowListSaved, replace: true);
     }
     if (!mounted) return;
     setState(() => _saving = false);
@@ -140,7 +140,7 @@ class _TomorrowListScreenState extends State<TomorrowListScreen> {
       return ToolkitScaffold(
         accent: sleepAccent,
         title: l10n.tomorrowListTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     return ToolkitScaffold(

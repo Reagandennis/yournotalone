@@ -1,7 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/haptics.dart';
+import '../adaptive/icons.dart';
 import '../app_navigation.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -208,15 +211,21 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   final _tabsKey = GlobalKey();
 
   List<(IconData, IconData, String)> _destinations(BuildContext context) => [
-    (Icons.home_outlined, Icons.home_rounded, context.l10n.shellTabHome),
+    context.isCupertino
+        ? (CupertinoIcons.house, CupertinoIcons.house_fill,
+            context.l10n.shellTabHome)
+        : (Icons.home_outlined, Icons.home_rounded, context.l10n.shellTabHome),
+    context.isCupertino
+        ? (CupertinoIcons.compass, CupertinoIcons.compass_fill,
+            context.l10n.shellTabExplore)
+        : (
+            Icons.explore_outlined,
+            Icons.explore_rounded,
+            context.l10n.shellTabExplore,
+          ),
     (
-      Icons.explore_outlined,
-      Icons.explore_rounded,
-      context.l10n.shellTabExplore,
-    ),
-    (
-      Icons.settings_outlined,
-      Icons.settings_rounded,
+      SysIcons.settings,
+      SysIcons.settingsFilled,
       context.l10n.shellTabSettings,
     ),
   ];
@@ -283,6 +292,36 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 ),
               ),
             ),
+          ],
+        ),
+      );
+    }
+
+    // iPhone: the iOS tab bar, translucent, with the page scrolling on
+    // under it — each tab adds the bar's height (the bottom padding it
+    // sees) to the end of its list.
+    if (context.isCupertino) {
+      final c = context.brand;
+      return Scaffold(
+        extendBody: true,
+        body: SafeArea(bottom: false, child: tabs),
+        bottomNavigationBar: CupertinoTabBar(
+          currentIndex: _index,
+          onTap: (i) {
+            if (i != _index) Haptics.selection();
+            _select(i);
+          },
+          backgroundColor: c.card.withValues(alpha: 0.86),
+          activeColor: c.ink,
+          inactiveColor: c.textMuted,
+          border: Border(top: BorderSide(color: c.border, width: 0.5)),
+          items: [
+            for (final (icon, selected, label) in _destinations(context))
+              BottomNavigationBarItem(
+                icon: Icon(icon),
+                activeIcon: Icon(selected),
+                label: label,
+              ),
           ],
         ),
       );

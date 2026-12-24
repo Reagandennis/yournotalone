@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'auth_gate.dart';
@@ -60,8 +61,8 @@ class _GoogleAuthButtonState extends State<GoogleAuthButton> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
-        textStyle: const TextStyle(
-          fontFamily: 'Poppins',
+        textStyle: TextStyle(
+          fontFamily: context.appFont,
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
@@ -70,7 +71,7 @@ class _GoogleAuthButtonState extends State<GoogleAuthButton> {
           ? SizedBox(
               width: 22,
               height: 22,
-              child: CircularProgressIndicator(
+              child: AppSpinner(
                 strokeWidth: 2.4,
                 color: c.textMuted,
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
 import '../backgrounds/background_picker.dart';
 import '../backgrounds/scene_background.dart';
@@ -303,7 +304,7 @@ class _BreathingScreenState extends State<BreathingScreen>
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.check_rounded,
+            SysIcons.check,
             size: 42,
             color: c.accent(pattern.accent),
           ),
@@ -414,7 +415,7 @@ class _BreathingScreenState extends State<BreathingScreen>
                     tooltip: context.l10n.breathingEndSession,
                     onPressed: _end,
                     icon: Icon(
-                      Icons.stop_rounded,
+                      SysIcons.stop,
                       size: 30,
                       color: c.textMuted,
                     ),
@@ -435,8 +436,8 @@ class _BreathingScreenState extends State<BreathingScreen>
                         height: 68,
                         child: Icon(
                           session.isAnimating
-                              ? Icons.pause_rounded
-                              : Icons.play_arrow_rounded,
+                              ? SysIcons.pause
+                              : SysIcons.play,
                           size: 36,
                           color: inkButton ? c.onInk : Colors.white,
                         ),

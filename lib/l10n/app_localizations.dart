@@ -9798,6 +9798,12 @@ abstract class AppLocalizations {
   /// **'Save as a new entry'**
   String get journalEntrySaveAsNew;
 
+  /// The compose button at the top of the journal on iPhone, read by VoiceOver: starts a blank entry.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get journalNewEntry;
+
   /// Dialog title when saving a journal entry that was changed on another device since editing began.
   ///
   /// In en, this message translates to:

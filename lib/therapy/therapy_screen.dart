@@ -1,8 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../adaptive/dialogs.dart';
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../billing/session_payments.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -221,9 +225,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
   }
 
   void _say(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAppMessage(context, message, replace: true);
   }
 
   /// Opens the request flow; once a request is paid for, makes sure the
@@ -395,23 +397,13 @@ class _TherapyScreenState extends State<TherapyScreen> {
                     : l10n.therapyCancelRequestBodyNoCharge,
                 l10n.therapyCancelRequestAction,
               );
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.therapyKeepIt),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: context.brand.red),
-            child: Text(action),
-          ),
-        ],
-      ),
+    final confirmed = await confirmAction(
+      context,
+      title: title,
+      body: body,
+      cancelLabel: l10n.therapyKeepIt,
+      confirmLabel: action,
+      destructive: true,
     );
     if (confirmed != true) return;
     try {
@@ -528,11 +520,16 @@ class _TherapyScreenState extends State<TherapyScreen> {
   /// Shown over the screen while Paystack's page is open, until the
   /// payment is found or the person gives up.
   Future<bool> _waitForCheckout(Future<bool> Function() checkPaid) async {
-    final paid = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => _CheckoutWaitDialog(checkPaid: checkPaid),
-    );
+    final paid = context.isCupertino
+        ? await showCupertinoDialog<bool>(
+            context: context,
+            builder: (_) => _CheckoutWaitDialog(checkPaid: checkPaid),
+          )
+        : await showDialog<bool>(
+            context: context,
+            barrierDismissible: false,
+            builder: (_) => _CheckoutWaitDialog(checkPaid: checkPaid),
+          );
     return paid ?? false;
   }
 
@@ -1061,7 +1058,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
     final spinner = const SizedBox(
       width: 22,
       height: 22,
-      child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
+      child: AppSpinner(strokeWidth: 2.4, color: Colors.white),
     );
     return Container(
       padding: const EdgeInsets.all(16),
@@ -1270,7 +1267,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                 ),
               )
             : requests == null
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(child: AppSpinner())
                 : ReadableWidth(child: _body(requests)),
       ),
     );
@@ -1285,50 +1282,70 @@ class _TherapyScreenState extends State<TherapyScreen> {
     final past = [
       ...requests.where((r) => !r.isCurrent && r.submittedAt != null),
     ];
+    final children = <Widget>[
+      const TherapyArt(height: 156),
+      const SizedBox(height: 18),
+      Text(
+        l10n.therapyHeadline,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.w600,
+          color: c.ink,
+          height: 1.25,
+        ),
+      ),
+      const SizedBox(height: 12),
+      const Center(child: PillarStripe()),
+      const SizedBox(height: 16),
+      Text(
+        l10n.therapyIntro,
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
+      ),
+      const SizedBox(height: 24),
+      if (active != null)
+        _activeCard(active)
+      else ...[
+        _requestCard(),
+        const SizedBox(height: 28),
+        _howItWorks(),
+        const SizedBox(height: 24),
+        _reassurance(),
+      ],
+      if (past.isNotEmpty) ...[
+        const SizedBox(height: 28),
+        SectionHeader(title: l10n.therapyPastSessions),
+        const SizedBox(height: 12),
+        for (final request in past) _pastRow(request),
+      ],
+      const SizedBox(height: 24),
+      CrisisFooter(trailing: l10n.therapyCrisisTrailing),
+    ];
+    const padding = EdgeInsets.fromLTRB(28, 12, 28, 28);
+    // iPhone: iOS's pull-to-refresh, its spinner drawn above the list as it
+    // comes down. Android keeps Material's ring.
+    if (context.isCupertino) {
+      return CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
+        slivers: [
+          CupertinoSliverRefreshControl(
+            onRefresh: () => _load(quiet: true),
+          ),
+          SliverPadding(
+            padding: padding,
+            sliver: SliverList.list(children: children),
+          ),
+        ],
+      );
+    }
     return RefreshIndicator(
       onRefresh: () => _load(quiet: true),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(28, 12, 28, 28),
-        children: [
-          const TherapyArt(height: 156),
-          const SizedBox(height: 18),
-          Text(
-            l10n.therapyHeadline,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-              height: 1.25,
-            ),
-          ),
-          const SizedBox(height: 12),
-          const Center(child: PillarStripe()),
-          const SizedBox(height: 16),
-          Text(
-            l10n.therapyIntro,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
-          ),
-          const SizedBox(height: 24),
-          if (active != null)
-            _activeCard(active)
-          else ...[
-            _requestCard(),
-            const SizedBox(height: 28),
-            _howItWorks(),
-            const SizedBox(height: 24),
-            _reassurance(),
-          ],
-          if (past.isNotEmpty) ...[
-            const SizedBox(height: 28),
-            SectionHeader(title: l10n.therapyPastSessions),
-            const SizedBox(height: 12),
-            for (final request in past) _pastRow(request),
-          ],
-          const SizedBox(height: 24),
-          CrisisFooter(trailing: l10n.therapyCrisisTrailing),
-        ],
+        padding: padding,
+        children: children,
       ),
     );
   }
@@ -1398,6 +1415,31 @@ class _CheckoutWaitDialogState extends State<_CheckoutWaitDialog> {
         : _notFoundYet
             ? l10n.therapyCheckoutNotFound
             : l10n.therapyCheckoutHint(l10n.therapyPaymentMethods);
+    if (context.isCupertino) {
+      return CupertinoAlertDialog(
+        title: Text(l10n.therapyCheckoutTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            const CupertinoActivityIndicator(),
+            const SizedBox(height: 12),
+            Text(hint),
+          ],
+        ),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          CupertinoDialogAction(
+            isDefaultAction: true,
+            onPressed: _checking ? null : () => _check(asked: true),
+            child: Text(l10n.therapyIvePaid),
+          ),
+        ],
+      );
+    }
     return AlertDialog(
       title: Text(l10n.therapyCheckoutTitle),
       content: Column(

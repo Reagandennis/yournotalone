@@ -10,6 +10,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:workmanager/workmanager.dart';
 
+import 'adaptive/message.dart';
 import 'app_navigation.dart';
 import 'account/local_data.dart';
 import 'appearance.dart';
@@ -233,11 +234,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         // one) also arrives here. Without a word, the app just opened on the
         // login screen and nothing happened.
         if (error is AuthException && error is! AuthRetryableFetchException) {
-          appMessengerKey.currentState?.showSnackBar(
-            SnackBar(
-              content: Text(currentL10n().authLinkFailed),
-              duration: const Duration(seconds: 8),
-            ),
+          AppMessenger.root()?.show(
+            currentL10n().authLinkFailed,
+            duration: const Duration(seconds: 8),
           );
         }
       },

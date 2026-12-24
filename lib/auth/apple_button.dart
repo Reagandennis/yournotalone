@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'apple_auth.dart';
@@ -59,8 +60,8 @@ class _AppleAuthButtonState extends State<AppleAuthButton> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
-        textStyle: const TextStyle(
-          fontFamily: 'Poppins',
+        textStyle: TextStyle(
+          fontFamily: context.appFont,
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
@@ -69,7 +70,7 @@ class _AppleAuthButtonState extends State<AppleAuthButton> {
           ? SizedBox(
               width: 22,
               height: 22,
-              child: CircularProgressIndicator(
+              child: AppSpinner(
                 strokeWidth: 2.4,
                 color: dimmed,
               ),

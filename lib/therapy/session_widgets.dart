@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'therapy_repository.dart';
@@ -191,7 +193,7 @@ class TherapistCard extends StatelessWidget {
                 ),
               ),
               Icon(
-                Icons.arrow_forward_ios_rounded,
+                SysIcons.forward,
                 size: 14,
                 color: c.border,
               ),
@@ -489,7 +491,7 @@ class _RatingSheetState extends State<_RatingSheet> {
                   ? const SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(
+                      child: AppSpinner(
                         strokeWidth: 2.4,
                         color: Colors.white,
                       ),

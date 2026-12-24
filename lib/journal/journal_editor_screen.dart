@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../adaptive/dialogs.dart';
+import '../adaptive/haptics.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -160,26 +164,17 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
     // A draft of an entry that has been saved again since (on another
     // device) is older than what's saved: say so rather than restoring it.
     final stale = widget.entry != null && _draftIsStale(draft, widget.entry!);
-    final discard = await showDialog<bool>(
-      context: context,
+    final discard = await showAppAlert<bool>(
+      context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.journalDraftTitle),
-        content: Text(stale
-            ? context.l10n.journalDraftStaleBody
-            : context.l10n.journalDraftBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: context.brand.red),
-            child: Text(context.l10n.commonDiscard),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.journalDraftCarryOn),
-          ),
-        ],
-      ),
+      title: context.l10n.journalDraftTitle,
+      body: stale
+          ? context.l10n.journalDraftStaleBody
+          : context.l10n.journalDraftBody,
+      actions: [
+        AlertAction(context.l10n.commonDiscard, true, destructive: true),
+        AlertAction(context.l10n.journalDraftCarryOn, false, cancel: true),
+      ],
     );
     if (!mounted) return;
     if (discard == true) {
@@ -224,6 +219,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
         );
       }
       _forgetDraft();
+      Haptics.success();
       if (mounted) Navigator.of(context).pop(true);
     } on JournalEntryMissing {
       // Deleted elsewhere: nothing was saved, so the words stay here and
@@ -240,12 +236,9 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
       _keepDraft();
       if (mounted) {
         setState(() => _saving = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              errorMessage(e, context.l10n.journalEditorSaveFailed),
-            ),
-          ),
+        showAppMessage(
+          context,
+          errorMessage(e, context.l10n.journalEditorSaveFailed),
         );
       }
     }
@@ -262,17 +255,15 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
         content: _content.text.trim(),
       );
       _forgetDraft();
+      Haptics.success();
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       _keepDraft();
       if (mounted) {
         setState(() => _saving = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              errorMessage(e, context.l10n.journalEditorSaveFailed),
-            ),
-          ),
+        showAppMessage(
+          context,
+          errorMessage(e, context.l10n.journalEditorSaveFailed),
         );
       }
     }
@@ -280,52 +271,29 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
 
   Future<void> _offerSaveAsNew() async {
     if (!mounted) return;
-    final saveAsNew = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.journalEntryGoneTitle),
-        content: Text(context.l10n.journalEntryGoneBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.journalEntrySaveAsNew),
-          ),
-        ],
-      ),
+    final saveAsNew = await confirmAction(
+      context,
+      title: context.l10n.journalEntryGoneTitle,
+      body: context.l10n.journalEntryGoneBody,
+      cancelLabel: context.l10n.commonCancel,
+      confirmLabel: context.l10n.journalEntrySaveAsNew,
     );
-    if (saveAsNew == true && mounted) await _saveAsNew();
+    if (saveAsNew && mounted) await _saveAsNew();
   }
 
   /// The entry was saved elsewhere after this editing began. The person
   /// chooses: replace that version with theirs, or keep both.
   Future<void> _resolveConflict(JournalEntry current) async {
     if (!mounted) return;
-    final choice = await showDialog<_ConflictChoice>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.journalEntryConflictTitle),
-        content: Text(context.l10n.journalEntryConflictBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(context.l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () =>
-                Navigator.of(context).pop(_ConflictChoice.keepBoth),
-            child: Text(context.l10n.journalEntryKeepBoth),
-          ),
-          TextButton(
-            onPressed: () =>
-                Navigator.of(context).pop(_ConflictChoice.replace),
-            child: Text(context.l10n.journalEntryReplace),
-          ),
-        ],
-      ),
+    final choice = await showAppAlert<_ConflictChoice?>(
+      context,
+      title: context.l10n.journalEntryConflictTitle,
+      body: context.l10n.journalEntryConflictBody,
+      actions: [
+        AlertAction(context.l10n.commonCancel, null, cancel: true),
+        AlertAction(context.l10n.journalEntryKeepBoth, _ConflictChoice.keepBoth),
+        AlertAction(context.l10n.journalEntryReplace, _ConflictChoice.replace),
+      ],
     );
     if (!mounted || choice == null) return;
     switch (choice) {
@@ -339,37 +307,24 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
   }
 
   Future<void> _confirmDelete() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.journalEditorDeleteTitle),
-        content: Text(context.l10n.journalEditorDeleteBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: context.brand.red),
-            child: Text(context.l10n.commonDelete),
-          ),
-        ],
-      ),
+    final confirmed = await confirmAction(
+      context,
+      title: context.l10n.journalEditorDeleteTitle,
+      body: context.l10n.journalEditorDeleteBody,
+      cancelLabel: context.l10n.commonCancel,
+      confirmLabel: context.l10n.commonDelete,
+      destructive: true,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     try {
       await _repo.delete(widget.entry!.id);
       _forgetDraft();
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              errorMessage(e, context.l10n.journalEditorDeleteFailed),
-            ),
-          ),
+        showAppMessage(
+          context,
+          errorMessage(e, context.l10n.journalEditorDeleteFailed),
         );
       }
     }
@@ -402,7 +357,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                             tooltip: l10n.journalEditorDeleteTooltip,
                             onPressed: _saving ? null : _confirmDelete,
                             icon: Icon(
-                              Icons.delete_outline_rounded,
+                              SysIcons.delete,
                               size: 22,
                               color: c.red,
                             ),
@@ -421,6 +376,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                       decoration: InputDecoration(
                         isDense: true,
                         contentPadding: EdgeInsets.zero,
+                        filled: false,
                         border: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
@@ -452,6 +408,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                         decoration: InputDecoration(
                           isDense: true,
                           contentPadding: EdgeInsets.zero,
+                          filled: false,
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,

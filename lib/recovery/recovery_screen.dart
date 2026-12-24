@@ -1,4 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import '../adaptive/dialogs.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/pickers.dart';
+import '../adaptive/segmented.dart';
+import '../adaptive/spinner.dart';
 import '../billing/pricing_copy.dart';
 
 import '../auth/auth_ui.dart';
@@ -167,39 +174,45 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                 style: TextStyle(fontSize: 13, color: c.textMuted),
               ),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final (label, date) in [
-                    (l10n.recoveryToday, DateTime.now()),
-                    (
-                      l10n.recoveryYesterday,
-                      addCalendarDays(DateTime.now(), -1)
+              if (sheetContext.isCupertino)
+                _DayOneChooser(
+                  dayOne: dayOne,
+                  onChanged: (date) => setSheetState(() => dayOne = date),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final (label, date) in [
+                      (l10n.recoveryToday, DateTime.now()),
+                      (
+                        l10n.recoveryYesterday,
+                        addCalendarDays(DateTime.now(), -1)
+                      ),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: dayOne.day == date.day &&
+                            dayOne.month == date.month,
+                        onSelected: (_) => setSheetState(() => dayOne = date),
+                      ),
+                    ActionChip(
+                      label: Text(l10n.recoveryPickADate),
+                      onPressed: () async {
+                        final picked = await pickDate(
+                          sheetContext,
+                          initialDate: dayOne,
+                          firstDate:
+                              DateTime.now().subtract(const Duration(days: 3650)),
+                          lastDate: DateTime.now(),
+                        );
+                        if (picked != null) {
+                          setSheetState(() => dayOne = picked);
+                        }
+                      },
                     ),
-                  ])
-                    ChoiceChip(
-                      label: Text(label),
-                      selected: dayOne.day == date.day &&
-                          dayOne.month == date.month,
-                      onSelected: (_) => setSheetState(() => dayOne = date),
-                    ),
-                  ActionChip(
-                    label: Text(l10n.recoveryPickADate),
-                    onPressed: () async {
-                      final picked = await showDatePicker(
-                        context: sheetContext,
-                        initialDate: dayOne,
-                        firstDate:
-                            DateTime.now().subtract(const Duration(days: 3650)),
-                        lastDate: DateTime.now(),
-                      );
-                      if (picked != null) {
-                        setSheetState(() => dayOne = picked);
-                      }
-                    },
-                  ),
-                ],
-              ),
+                  ],
+                ),
               const SizedBox(height: 22),
               if (error case final message?) ...[
                 _SheetError(message),
@@ -245,9 +258,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
   /// no sheet left to say so in.
   void _showSaveFailed(Object e) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(errorMessage(e, context.l10n.recoverySaveFailed))),
-    );
+    showAppMessage(context, errorMessage(e, context.l10n.recoverySaveFailed));
   }
 
   Future<void> _pledge(RecoveryHabit habit) async {
@@ -256,22 +267,15 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
       if (!mounted) return;
       _load();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              context.l10n.recoveryPledgedSnack(
+        showAppMessage(context, context.l10n.recoveryPledgedSnack(
                 context.l10n.midSentence(habit.name),
-              ),
-            ),
-          ),
-        );
+              ));
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(errorMessage(e, context.l10n.recoverySaveFailed)),
-          ),
+        showAppMessage(
+          context,
+          errorMessage(e, context.l10n.recoverySaveFailed),
         );
       }
     }
@@ -281,22 +285,12 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
     final best = habit.bestStreakDays > habit.daysIn
         ? habit.bestStreakDays
         : habit.daysIn;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.recoveryResetTitle),
-        content: Text(context.l10n.recoveryResetBody(best)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.recoveryResetConfirm),
-          ),
-        ],
-      ),
+    final confirmed = await confirmAction(
+      context,
+      title: context.l10n.recoveryResetTitle,
+      body: context.l10n.recoveryResetBody(best),
+      cancelLabel: context.l10n.commonCancel,
+      confirmLabel: context.l10n.recoveryResetConfirm,
     );
     if (confirmed != true) return;
     try {
@@ -305,33 +299,22 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
       _load();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(errorMessage(e, context.l10n.recoverySaveFailed)),
-          ),
+        showAppMessage(
+          context,
+          errorMessage(e, context.l10n.recoverySaveFailed),
         );
       }
     }
   }
 
   Future<void> _confirmDelete(RecoveryHabit habit) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.recoveryRemoveTitle(habit.name)),
-        content: Text(context.l10n.recoveryRemoveBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: context.brand.red),
-            child: Text(context.l10n.commonRemove),
-          ),
-        ],
-      ),
+    final confirmed = await confirmAction(
+      context,
+      title: context.l10n.recoveryRemoveTitle(habit.name),
+      body: context.l10n.recoveryRemoveBody,
+      cancelLabel: context.l10n.commonCancel,
+      confirmLabel: context.l10n.commonRemove,
+      destructive: true,
     );
     if (confirmed != true) return;
     try {
@@ -340,10 +323,9 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
       _load();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(errorMessage(e, context.l10n.recoveryDeleteFailed)),
-          ),
+        showAppMessage(
+          context,
+          errorMessage(e, context.l10n.recoveryDeleteFailed),
         );
       }
     }
@@ -386,18 +368,51 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                   color: c.blue,
                 ),
               ),
-              PopupMenuButton<String>(
-                icon: Icon(Icons.more_vert_rounded,
-                    size: 20, color: c.textMuted),
-                onSelected: (value) => value == 'reset'
-                    ? _confirmReset(habit)
-                    : _confirmDelete(habit),
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                      value: 'reset', child: Text(l10n.recoveryResetDayOne)),
-                  PopupMenuItem(value: 'remove', child: Text(l10n.commonRemove)),
-                ],
-              ),
+              // iPhone: iOS's pull-down menu from the ellipsis.
+              if (context.isCupertino)
+                CupertinoMenuAnchor(
+                  menuChildren: [
+                    CupertinoMenuItem(
+                      onPressed: () => _confirmReset(habit),
+                      trailing: const Icon(CupertinoIcons.arrow_counterclockwise),
+                      child: Text(l10n.recoveryResetDayOne),
+                    ),
+                    CupertinoMenuItem(
+                      isDestructiveAction: true,
+                      onPressed: () => _confirmDelete(habit),
+                      trailing: Icon(SysIcons.delete),
+                      child: Text(l10n.commonRemove),
+                    ),
+                  ],
+                  builder: (context, controller, _) => Semantics(
+                    button: true,
+                    label: MaterialLocalizations.of(context)
+                        .showMenuTooltip,
+                    excludeSemantics: true,
+                    child: CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(44, 44),
+                      onPressed: () => controller.isOpen
+                          ? controller.close()
+                          : controller.open(),
+                      child: Icon(SysIcons.more, size: 22, color: c.textMuted),
+                    ),
+                  ),
+                )
+              else
+                PopupMenuButton<String>(
+                  icon: Icon(SysIcons.more,
+                      size: 20, color: c.textMuted),
+                  onSelected: (value) => value == 'reset'
+                      ? _confirmReset(habit)
+                      : _confirmDelete(habit),
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                        value: 'reset', child: Text(l10n.recoveryResetDayOne)),
+                    PopupMenuItem(
+                        value: 'remove', child: Text(l10n.commonRemove)),
+                  ],
+                ),
             ],
           ),
           const SizedBox(height: 6),
@@ -441,7 +456,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
           habit.pledgedToday
               ? Row(
                   children: [
-                    Icon(Icons.check_circle_rounded,
+                    Icon(SysIcons.checkCircle,
                         size: 18, color: c.blue),
                     const SizedBox(width: 6),
                     Text(
@@ -463,8 +478,8 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    textStyle: const TextStyle(
-                      fontFamily: 'Poppins',
+                    textStyle: TextStyle(
+                      fontFamily: context.appFont,
                       fontFamilyFallback: appFontFallback,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -621,11 +636,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                     if (sheetContext.mounted) Navigator.of(sheetContext).pop();
                     if (!mounted) return;
                     _load();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(context.l10n.recoveryCravingLogged),
-                      ),
-                    );
+                    showAppMessage(context, context.l10n.recoveryCravingLogged);
                   },
                 ),
               ],
@@ -782,7 +793,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                 if (locked)
                   const PremiumChip()
                 else
-                  Icon(Icons.arrow_forward_ios_rounded,
+                  Icon(SysIcons.forward,
                       size: 14, color: c.accent(accent)),
               ],
             ),
@@ -919,7 +930,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                             ),
                           ),
                           Icon(
-                            Icons.arrow_forward_ios_rounded,
+                            SysIcons.forward,
                             size: 15,
                             color: c.textMuted,
                           ),
@@ -996,7 +1007,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 24),
                         child: Center(
-                          child: CircularProgressIndicator(
+                          child: AppSpinner(
                             color: c.ink,
                             strokeWidth: 2.6,
                           ),
@@ -1122,12 +1133,63 @@ class _SheetError extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.error_outline_rounded, size: 18, color: c.red),
+        Icon(SysIcons.error, size: 18, color: c.red),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
             message,
             style: TextStyle(fontSize: 13, color: c.red, height: 1.4),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+
+/// iPhone: when a streak counts from, as iOS would ask it — Today or
+/// Yesterday in a segmented control, and any other day from the wheels,
+/// shown on the button once picked.
+class _DayOneChooser extends StatelessWidget {
+  const _DayOneChooser({required this.dayOne, required this.onChanged});
+
+  final DateTime dayOne;
+  final ValueChanged<DateTime> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final now = DateTime.now();
+    final days = [now, addCalendarDays(now, -1)];
+    final index = days.indexWhere(
+      (d) => d.day == dayOne.day && d.month == dayOne.month,
+    );
+    return Row(
+      children: [
+        Expanded(
+          child: AppSegmented<int>(
+            segments: {0: l10n.recoveryToday, 1: l10n.recoveryYesterday},
+            selected: index < 0 ? null : index,
+            onChanged: (i) => onChanged(days[i]),
+          ),
+        ),
+        CupertinoButton(
+          padding: const EdgeInsetsDirectional.only(start: 12),
+          minimumSize: const Size(44, 44),
+          onPressed: () async {
+            final picked = await pickDate(
+              context,
+              initialDate: dayOne,
+              firstDate: now.subtract(const Duration(days: 3650)),
+              lastDate: now,
+            );
+            if (picked != null) onChanged(picked);
+          },
+          child: Text(
+            index < 0
+                ? MaterialLocalizations.of(context).formatShortMonthDay(dayOne)
+                : l10n.recoveryPickADate,
+            style: const TextStyle(fontSize: 15),
           ),
         ),
       ],

@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -85,15 +88,9 @@ Future<void> openPlanLink(BuildContext context, Uri uri) async {
     if (!launched) throw Exception('not launched');
   } catch (_) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          context.l10n.crisisCouldNotOpen(
+    showAppMessage(context, context.l10n.crisisCouldNotOpen(
             uri.scheme == 'tel' ? uri.path : '$uri',
-          ),
-        ),
-      ),
-    );
+          ));
   }
 }
 
@@ -300,7 +297,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
               if (plan == null)
                 const Padding(
                   padding: EdgeInsets.only(top: 40),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: AppSpinner()),
                 )
               else if (plan.isEmpty)
                 ..._intro(context)
@@ -544,7 +541,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
         width: double.infinity,
         child: OutlinedButton.icon(
           onPressed: _edit,
-          icon: const Icon(Icons.edit_outlined, size: 18),
+          icon: Icon(SysIcons.edit, size: 18),
           label: Text(l10n.safetyPlanEdit),
         ),
       ),

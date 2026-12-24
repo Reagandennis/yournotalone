@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../meditation/meditation_catalog.dart';
@@ -257,7 +258,7 @@ class _GuidedExerciseScreenState extends State<GuidedExerciseScreen> {
               color: c.tint(accent, 0.08),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.check_rounded, size: 46, color: c.accent(accent)),
+            child: Icon(SysIcons.check, size: 46, color: c.accent(accent)),
           ),
         ),
         const SizedBox(height: 24),
@@ -377,7 +378,7 @@ class _StepTimerState extends State<_StepTimer>
             OutlinedButton.icon(
               onPressed: _toggle,
               icon: Icon(
-                _running ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                _running ? SysIcons.pause : SysIcons.play,
               ),
               label: Text(
                 _running

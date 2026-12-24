@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/dialogs.dart';
+import '../adaptive/haptics.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/sheets.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -19,9 +24,10 @@ class SafetyPlanEditor extends StatefulWidget {
   final SafetyPlanStore? store;
 
   /// Pops with the plan as saved, or null if nothing was saved.
+  /// An iOS card sheet on iPhone.
   static Route<SafetyPlan> route(SafetyPlan initial, {SafetyPlanStore? store}) =>
-      MaterialPageRoute(
-        builder: (_) => SafetyPlanEditor(initial: initial, store: store),
+      editorRoute(
+        (_) => SafetyPlanEditor(initial: initial, store: store),
       );
 
   @override
@@ -122,39 +128,26 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
     try {
       final saved = await _store.save(_plan());
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.safetyPlanSaved)),
-      );
+      Haptics.success();
+      showAppMessage(context, context.l10n.safetyPlanSaved);
       Navigator.of(context).pop(saved);
     } catch (e) {
       debugPrint('Safety plan not saved: $e');
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.safetyPlanSaveFailed)),
-      );
+      showAppMessage(context, context.l10n.safetyPlanSaveFailed);
     }
   }
 
   Future<void> _delete() async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.safetyPlanDeleteTitle),
-        content: Text(l10n.safetyPlanDeleteBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: TextButton.styleFrom(foregroundColor: context.brand.red),
-            child: Text(l10n.commonDelete),
-          ),
-        ],
-      ),
+    final confirmed = await confirmAction(
+      context,
+      title: l10n.safetyPlanDeleteTitle,
+      body: l10n.safetyPlanDeleteBody,
+      cancelLabel: l10n.commonCancel,
+      confirmLabel: l10n.commonDelete,
+      destructive: true,
     );
     if (confirmed != true || !mounted) return;
     await _store.clear();
@@ -318,7 +311,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
                     counterText: '',
                     suffixIcon: IconButton(
                       tooltip: l10n.commonRemove,
-                      icon: const Icon(Icons.close_rounded, size: 19),
+                      icon: Icon(SysIcons.close, size: 19),
                       onPressed: () => _remove(list, controller),
                     ),
                   ),
@@ -340,7 +333,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
               children: [
                 for (final idea in ideas)
                   ActionChip(
-                    avatar: const Icon(Icons.add_rounded, size: 16),
+                    avatar: Icon(SysIcons.add, size: 16),
                     label: Text(idea),
                     onPressed: () => _add(step, idea),
                   ),
@@ -435,7 +428,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
           ),
           IconButton(
             tooltip: l10n.commonRemove,
-            icon: const Icon(Icons.close_rounded, size: 19),
+            icon: Icon(SysIcons.close, size: 19),
             onPressed: () => _remove(list, fields),
           ),
         ],
@@ -447,7 +440,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
     alignment: Alignment.centerLeft,
     child: TextButton.icon(
       onPressed: onPressed,
-      icon: const Icon(Icons.add_rounded, size: 19),
+      icon: Icon(SysIcons.add, size: 19),
       label: Text(label),
     ),
   );

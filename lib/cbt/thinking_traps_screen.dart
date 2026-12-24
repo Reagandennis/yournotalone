@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'cbt_content.dart';
@@ -84,8 +85,8 @@ class _ThinkingTrapsScreenState extends State<ThinkingTrapsScreen> {
                     ),
                     Icon(
                       open
-                          ? Icons.expand_less_rounded
-                          : Icons.expand_more_rounded,
+                          ? SysIcons.expandLess
+                          : SysIcons.expandMore,
                       color: c.textMuted,
                     ),
                   ],

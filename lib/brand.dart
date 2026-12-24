@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -317,9 +319,36 @@ const appFontFallback = <String>[
   'Noto Sans SC',
 ];
 
-/// App-wide theme: Poppins everywhere, navy-ink on paper (or off-white on
-/// navy), with the pillar colours as accents.
-ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
+/// Whether [platform] gets the iPhone look: Apple's system font, iOS
+/// controls, and a press that dims instead of a Material ripple. Android
+/// (and everything else) keeps the Material look as it was.
+bool isCupertinoPlatform(TargetPlatform platform) =>
+    platform == TargetPlatform.iOS;
+
+/// The app's font on [platform]: Poppins, except on iPhone and iPad, which
+/// use Apple's system font (San Francisco), as iOS apps do.
+String fontFamilyFor(TargetPlatform platform) =>
+    isCupertinoPlatform(platform) ? 'CupertinoSystemText' : 'Poppins';
+
+extension AppPlatformContext on BuildContext {
+  /// Whether this part of the app is drawn with the iPhone look. Read from
+  /// the theme, so a test can show either look on any machine.
+  bool get isCupertino => isCupertinoPlatform(Theme.of(this).platform);
+
+  /// The app's font here: see [fontFamilyFor].
+  String get appFont => fontFamilyFor(Theme.of(this).platform);
+}
+
+/// App-wide theme: navy-ink on paper (or off-white on navy), with the
+/// pillar colours as accents. Poppins and Material controls on Android;
+/// on iPhone and iPad, the system font and iOS controls (see
+/// [_withCupertinoLook]).
+ThemeData buildAppTheme([
+  Brightness brightness = Brightness.light,
+  TargetPlatform? platform,
+]) {
+  final os = platform ?? defaultTargetPlatform;
+  final font = fontFamilyFor(os);
   final c = brightness == Brightness.dark ? BrandColors.dark : BrandColors.light;
   final scheme = ColorScheme.fromSeed(
     seedColor: Pillars.blue,
@@ -338,8 +367,9 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
     outlineVariant: c.border,
   );
   final base = ThemeData(
+    platform: os,
     colorScheme: scheme,
-    fontFamily: 'Poppins',
+    fontFamily: font,
     fontFamilyFallback: appFontFallback,
     scaffoldBackgroundColor: c.background,
     canvasColor: c.background,
@@ -352,7 +382,7 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
       centerTitle: true,
       systemOverlayStyle: c.systemOverlayStyle,
       titleTextStyle: TextStyle(
-        fontFamily: 'Poppins',
+        fontFamily: font,
         fontFamilyFallback: appFontFallback,
         fontSize: 17,
         fontWeight: FontWeight.w600,
@@ -401,8 +431,8 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
         minimumSize: const Size.fromHeight(56),
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: const TextStyle(
-          fontFamily: 'Poppins',
+        textStyle: TextStyle(
+          fontFamily: font,
           fontFamilyFallback: appFontFallback,
           fontSize: 16,
           fontWeight: FontWeight.w600,
@@ -415,8 +445,8 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
         padding: const EdgeInsets.symmetric(horizontal: 8),
         minimumSize: const Size(0, 40),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        textStyle: const TextStyle(
-          fontFamily: 'Poppins',
+        textStyle: TextStyle(
+          fontFamily: font,
           fontFamilyFallback: appFontFallback,
           fontSize: 14,
           fontWeight: FontWeight.w600,
@@ -436,7 +466,7 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
       indicatorColor: c.tint(Pillars.black, 0.08),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
-          fontFamily: 'Poppins',
+          fontFamily: font,
           fontFamilyFallback: appFontFallback,
           fontSize: 12,
           fontWeight: states.contains(WidgetState.selected)
@@ -479,14 +509,14 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       titleTextStyle: TextStyle(
-        fontFamily: 'Poppins',
+        fontFamily: font,
         fontFamilyFallback: appFontFallback,
         fontSize: 17,
         fontWeight: FontWeight.w600,
         color: c.ink,
       ),
       contentTextStyle: TextStyle(
-        fontFamily: 'Poppins',
+        fontFamily: font,
         fontFamilyFallback: appFontFallback,
         fontSize: 14,
         color: c.textMuted,
@@ -512,14 +542,275 @@ ThemeData buildAppTheme([Brightness brightness = Brightness.light]) {
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       contentTextStyle: TextStyle(
-        fontFamily: 'Poppins',
+        fontFamily: font,
         fontFamilyFallback: appFontFallback,
         fontSize: 14,
         color: c.onInk,
       ),
     ),
   );
-  return base.copyWith(
+  final theme = base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: c.ink, displayColor: c.ink),
   );
+  return isCupertinoPlatform(os) ? _withCupertinoLook(theme, c, font) : theme;
+}
+
+/// [state] gets [color]; every other state none. For the wash a pressed
+/// control shows on iPhone in place of a ripple.
+WidgetStateProperty<Color?> _whenPressed(Color color) =>
+    WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.pressed) ? color : null,
+    );
+
+/// The iPhone look, laid over the shared theme: the same Paper & Navy
+/// colours, but iOS proportions and behaviour.
+///
+/// * No ink ripples anywhere: a press dims what was pressed, or lays a
+///   soft grey over a row, as iOS does.
+/// * Buttons in iOS sizes (a 50pt main button with 12pt corners, 17pt
+///   labels); a text button fades when pressed instead of filling.
+/// * Text fields as iOS draws them: a soft fill, no outline, and the label
+///   as a placeholder rather than a floating caption.
+/// * Cupertino widgets (alerts, action sheets, pickers, the tab bar,
+///   segmented controls) take the brand colours through
+///   [ThemeData.cupertinoOverrideTheme].
+/// * Switches in the brand green, which is how iOS shows "on".
+/// Apple's tracking for San Francisco at [size] points, from the Human
+/// Interface Guidelines' table: a little open at caption sizes, tighter
+/// through body text, then opening again once the Display cut takes over
+/// at 20pt. Flutter's system fonts don't apply it themselves, and
+/// Material's own spacing (made for Roboto) leaves SF looking loose.
+double iosTracking(double size) {
+  const table = <(double, double)>[
+    (10, 0.12), (11, 0.06), (12, 0), (13, -0.08), (14, -0.15),
+    (15, -0.23), (16, -0.31), (17, -0.43), (18, -0.44), (19, -0.45),
+    (20, -0.45), (21, -0.36), (22, -0.26), (23, -0.10), (24, 0.07),
+    (25, 0.15), (26, 0.22), (27, 0.29), (28, 0.38), (32, 0.41),
+    (36, 0.37), (40, 0.37), (48, 0.35),
+  ];
+  if (size <= table.first.$1) return table.first.$2;
+  for (var i = 1; i < table.length; i++) {
+    final (s1, t1) = table[i];
+    if (size <= s1) {
+      final (s0, t0) = table[i - 1];
+      return t0 + (t1 - t0) * (size - s0) / (s1 - s0);
+    }
+  }
+  return table.last.$2;
+}
+
+/// The system font's cut for [size]: Display from 20pt, as iOS draws it.
+String iosFontFor(double size) =>
+    size >= 20 ? 'CupertinoSystemDisplay' : 'CupertinoSystemText';
+
+/// Every style of [t] in the cut and tracking iOS gives its size. The
+/// theme's styles carry no sizes — Material adds those per script when the
+/// theme is read — so the sizes come from Material's type scale, and only
+/// the font and tracking are set here (size and line height stay
+/// Material's, so Chinese keeps its taller lines).
+TextTheme _iosTextTheme(TextTheme t) {
+  const scale = Typography.englishLike2021;
+  TextStyle? sf(TextStyle? style, TextStyle? geometry) {
+    final size = style?.fontSize ?? geometry?.fontSize;
+    if (style == null || size == null) return style;
+    return style.copyWith(
+      fontFamily: iosFontFor(size),
+      letterSpacing: iosTracking(size),
+    );
+  }
+
+  return t.copyWith(
+    displayLarge: sf(t.displayLarge, scale.displayLarge),
+    displayMedium: sf(t.displayMedium, scale.displayMedium),
+    displaySmall: sf(t.displaySmall, scale.displaySmall),
+    headlineLarge: sf(t.headlineLarge, scale.headlineLarge),
+    headlineMedium: sf(t.headlineMedium, scale.headlineMedium),
+    headlineSmall: sf(t.headlineSmall, scale.headlineSmall),
+    titleLarge: sf(t.titleLarge, scale.titleLarge),
+    titleMedium: sf(t.titleMedium, scale.titleMedium),
+    titleSmall: sf(t.titleSmall, scale.titleSmall),
+    bodyLarge: sf(t.bodyLarge, scale.bodyLarge),
+    bodyMedium: sf(t.bodyMedium, scale.bodyMedium),
+    bodySmall: sf(t.bodySmall, scale.bodySmall),
+    labelLarge: sf(t.labelLarge, scale.labelLarge),
+    labelMedium: sf(t.labelMedium, scale.labelMedium),
+    labelSmall: sf(t.labelSmall, scale.labelSmall),
+  );
+}
+
+ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
+  TextStyle label(double size, FontWeight weight) => TextStyle(
+        fontFamily: font,
+        fontFamilyFallback: appFontFallback,
+        fontSize: size,
+        fontWeight: weight,
+        letterSpacing: iosTracking(size),
+      );
+  const corners = BorderRadius.all(Radius.circular(12));
+  const noRipple = NoSplash.splashFactory;
+  OutlineInputBorder field([BorderSide side = BorderSide.none]) =>
+      OutlineInputBorder(borderRadius: corners, borderSide: side);
+
+  return theme.copyWith(
+    textTheme: _iosTextTheme(theme.textTheme),
+    primaryTextTheme: _iosTextTheme(theme.primaryTextTheme),
+    splashFactory: noRipple,
+    splashColor: Colors.transparent,
+    hoverColor: Colors.transparent,
+    // A row pressed on iOS greys over; this is that grey for every InkWell.
+    highlightColor: c.ink.withValues(alpha: c.isDark ? 0.12 : 0.07),
+    appBarTheme: theme.appBarTheme.copyWith(
+      toolbarHeight: 44,
+      titleTextStyle: theme.appBarTheme.titleTextStyle?.copyWith(
+        letterSpacing: -0.4,
+      ),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: theme.elevatedButtonTheme.style!.copyWith(
+        minimumSize: const WidgetStatePropertyAll(Size.fromHeight(50)),
+        shape: const WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: corners),
+        ),
+        textStyle: WidgetStatePropertyAll(label(17, FontWeight.w600)),
+        overlayColor: _whenPressed(c.onInk.withValues(alpha: 0.18)),
+        splashFactory: noRipple,
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(Size.fromHeight(50)),
+        shape: const WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: corners),
+        ),
+        textStyle: WidgetStatePropertyAll(label(17, FontWeight.w600)),
+        overlayColor: _whenPressed(Colors.white.withValues(alpha: 0.18)),
+        splashFactory: noRipple,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: theme.textButtonTheme.style!.copyWith(
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? c.textMuted
+              : states.contains(WidgetState.pressed)
+                  ? c.blue.withValues(alpha: 0.4)
+                  : c.blue,
+        ),
+        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+        textStyle: WidgetStatePropertyAll(label(15, FontWeight.w500)),
+        splashFactory: noRipple,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.disabled) ? c.textMuted : c.ink,
+        ),
+        side: WidgetStatePropertyAll(BorderSide(color: c.border, width: 1.3)),
+        shape: const WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: corners),
+        ),
+        textStyle: WidgetStatePropertyAll(label(15, FontWeight.w600)),
+        overlayColor: _whenPressed(c.ink.withValues(alpha: 0.08)),
+        splashFactory: noRipple,
+      ),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: ButtonStyle(
+        overlayColor: _whenPressed(c.ink.withValues(alpha: 0.08)),
+        splashFactory: noRipple,
+      ),
+    ),
+    inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+      filled: true,
+      fillColor: c.tint(Pillars.black, 0.06),
+      floatingLabelBehavior: FloatingLabelBehavior.never,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      border: field(),
+      enabledBorder: field(),
+      focusedBorder: field(),
+      errorBorder: field(BorderSide(color: c.red, width: 1.2)),
+      focusedErrorBorder: field(BorderSide(color: c.red, width: 1.2)),
+    ),
+    adaptations: [_CupertinoSwitchColours(c)],
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: Colors.transparent,
+      useIndicator: false,
+      selectedIconTheme: IconThemeData(color: c.ink, size: 24),
+      unselectedIconTheme: IconThemeData(color: c.textMuted, size: 24),
+      selectedLabelTextStyle: label(12, FontWeight.w600).copyWith(
+        color: c.ink,
+        letterSpacing: 0,
+      ),
+      unselectedLabelTextStyle: label(12, FontWeight.w500).copyWith(
+        color: c.textMuted,
+        letterSpacing: 0,
+      ),
+    ),
+    bottomSheetTheme: theme.bottomSheetTheme.copyWith(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+      ),
+      dragHandleSize: const Size(36, 5),
+      dragHandleColor: c.textMuted.withValues(alpha: 0.35),
+    ),
+    dialogTheme: theme.dialogTheme.copyWith(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+    cupertinoOverrideTheme: _cupertinoTheme(c),
+  );
+}
+
+/// The brand colours for the Cupertino widgets: links and actions in the
+/// brand blue, text in ink, bars in the card colour (a little see-through,
+/// so they blur what scrolls under them, as iOS bars do).
+CupertinoThemeData _cupertinoTheme(BrandColors c) {
+  const base = CupertinoTextThemeData();
+  return CupertinoThemeData(
+    brightness: c.brightness,
+    primaryColor: c.blue,
+    primaryContrastingColor: c.isDark ? c.background : Colors.white,
+    scaffoldBackgroundColor: c.background,
+    barBackgroundColor: c.card.withValues(alpha: 0.86),
+    textTheme: CupertinoTextThemeData(
+      primaryColor: c.blue,
+      textStyle: base.textStyle.copyWith(
+        color: c.ink,
+        fontFamilyFallback: appFontFallback,
+      ),
+      actionTextStyle: base.actionTextStyle.copyWith(color: c.blue),
+      navTitleTextStyle: base.navTitleTextStyle.copyWith(color: c.ink),
+      navLargeTitleTextStyle:
+          base.navLargeTitleTextStyle.copyWith(color: c.ink),
+      navActionTextStyle: base.navActionTextStyle.copyWith(color: c.blue),
+      tabLabelTextStyle: base.tabLabelTextStyle,
+      pickerTextStyle: base.pickerTextStyle.copyWith(color: c.ink),
+      dateTimePickerTextStyle:
+          base.dateTimePickerTextStyle.copyWith(color: c.ink),
+    ),
+  );
+}
+
+/// On iPhone an adaptive switch ignores the Material switch colours and
+/// draws iOS's own: a white thumb on a green track. This keeps that, with
+/// the green from the brand palette.
+class _CupertinoSwitchColours extends Adaptation<SwitchThemeData> {
+  const _CupertinoSwitchColours(this.c);
+
+  final BrandColors c;
+
+  @override
+  SwitchThemeData adapt(ThemeData theme, SwitchThemeData defaultValue) {
+    if (!isCupertinoPlatform(theme.platform)) return defaultValue;
+    return SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(Colors.white),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? c.green
+            : c.tint(Pillars.black, 0.16),
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    );
+  }
 }

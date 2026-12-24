@@ -2,6 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../backgrounds/background_picker.dart';
 import '../backgrounds/scene_background.dart';
@@ -61,9 +64,7 @@ class _PlayerScreenState extends State<PlayerScreen>
           MediaUnavailable() => DownloadStrings.needsConnection,
           _ => DownloadStrings.couldNotPlay,
         };
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message)));
+        showAppMessage(context, message);
       }
     }
   }
@@ -299,7 +300,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                                   SizedBox(
                                     width: 14,
                                     height: 14,
-                                    child: CircularProgressIndicator(
+                                    child: AppSpinner(
                                       strokeWidth: 2,
                                       color: c.accent(accent),
                                     ),
@@ -353,7 +354,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                             }
                           },
                           icon: Icon(
-                            Icons.stop_rounded,
+                            SysIcons.stop,
                             size: 30,
                             color: c.textMuted,
                           ),
@@ -370,8 +371,8 @@ class _PlayerScreenState extends State<PlayerScreen>
                               height: 76,
                               child: Icon(
                                 active
-                                    ? Icons.pause_rounded
-                                    : Icons.play_arrow_rounded,
+                                    ? SysIcons.pause
+                                    : SysIcons.play,
                                 size: 40,
                                 color: inkButton ? c.onInk : Colors.white,
                               ),
@@ -392,7 +393,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                       child: Row(
                         children: [
                           Icon(
-                            Icons.volume_down_rounded,
+                            SysIcons.volumeDown,
                             size: 20,
                             color: c.textMuted,
                           ),
@@ -408,7 +409,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                                   enabledThumbRadius: 7,
                                 ),
                               ),
-                              child: Slider(
+                              child: Slider.adaptive(
                                 value: _volume,
                                 onChanged: (v) {
                                   setState(() => _volume = v);
@@ -418,7 +419,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                             ),
                           ),
                           Icon(
-                            Icons.volume_up_rounded,
+                            SysIcons.volumeUp,
                             size: 20,
                             color: c.textMuted,
                           ),

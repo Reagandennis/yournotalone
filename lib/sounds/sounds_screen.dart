@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../billing/pricing_copy.dart';
 
 import '../auth/auth_ui.dart';
@@ -51,9 +54,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
     } catch (e) {
       debugPrint('Sound playback failed for ${sound.asset}: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.soundsPlayError)),
-        );
+        showAppMessage(context, context.l10n.soundsPlayError);
       }
     }
   }
@@ -192,7 +193,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
                             Positioned.fill(
                               child: Padding(
                                 padding: const EdgeInsets.all(3),
-                                child: CircularProgressIndicator(
+                                child: AppSpinner(
                                   strokeWidth: 2,
                                   color: inkButton ? c.onInk : Colors.white,
                                 ),
@@ -200,8 +201,8 @@ class _SoundsScreenState extends State<SoundsScreen> {
                             ),
                           Icon(
                             active
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded,
+                                ? SysIcons.pause
+                                : SysIcons.play,
                             size: 24,
                             color: inkButton ? c.onInk : Colors.white,
                           ),
@@ -301,7 +302,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
                     Center(
                       child: TextButton.icon(
                         onPressed: player.stop,
-                        icon: const Icon(Icons.stop_rounded, size: 18),
+                        icon: Icon(SysIcons.stop, size: 18),
                         label: Text(context.l10n.soundsStop),
                       ),
                     ),

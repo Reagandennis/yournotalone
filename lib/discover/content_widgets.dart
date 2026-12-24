@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/menus.dart';
+import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -15,24 +17,39 @@ Future<void> notForMe(
   ContentItem item, {
   required String source,
 }) async {
-  final messenger = ScaffoldMessenger.maybeOf(context);
+  final messenger = AppMessenger.maybeOf(context);
   final l10n = context.l10n;
   await TasteStore.instance.notForMe(item, source: source);
-  messenger
-    ?..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(l10n.contentNotForMeDone),
-        action: SnackBarAction(
-          label: l10n.contentNotForMeUndo,
-          onPressed: () => TasteStore.instance.undo(item),
-        ),
-      ),
-    );
+  messenger?.show(
+    l10n.contentNotForMeDone,
+    actionLabel: l10n.contentNotForMeUndo,
+    onAction: () => TasteStore.instance.undo(item),
+    replace: true,
+  );
 }
 
-/// What a long press on a suggestion offers.
+/// What a long press on a suggestion offers. iPhone: an iOS action sheet.
 Future<void> _offerNotForMe(
+  BuildContext context,
+  ContentItem item,
+  String source,
+) async {
+  if (context.isCupertino) {
+    final hide = await showActionMenu<bool>(
+      context,
+      title: item.title,
+      message: context.l10n.contentNotForMeSub,
+      actions: [MenuAction(context.l10n.contentNotForMe, true)],
+    );
+    if (hide == true && context.mounted) {
+      await notForMe(context, item, source: source);
+    }
+    return;
+  }
+  await _offerNotForMeSheet(context, item, source);
+}
+
+Future<void> _offerNotForMeSheet(
   BuildContext context,
   ContentItem item,
   String source,

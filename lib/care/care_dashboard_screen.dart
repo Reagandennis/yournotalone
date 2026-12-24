@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
@@ -119,7 +121,7 @@ class _CareDashboardScreenState extends State<CareDashboardScreen> {
                       _load();
                     },
                   )
-                : const Center(child: CircularProgressIndicator())
+                : const Center(child: AppSpinner())
             : TabBarView(
                 children: [
                   ReadableWidth(child: _requestsTab(requests)),
@@ -155,7 +157,7 @@ class _CareDashboardScreenState extends State<CareDashboardScreen> {
     };
     final now = _now();
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: _load,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
@@ -201,7 +203,7 @@ class _CareDashboardScreenState extends State<CareDashboardScreen> {
 
   Widget _therapistsTab() {
     final c = context.brand;
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: _load,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
@@ -439,7 +441,7 @@ class _TherapistTile extends StatelessWidget {
                   ),
                 ),
                 Icon(
-                  Icons.arrow_forward_ios_rounded,
+                  SysIcons.forward,
                   size: 14,
                   color: c.border,
                 ),

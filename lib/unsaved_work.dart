@@ -1,31 +1,18 @@
 import 'package:flutter/material.dart';
 
-import 'brand.dart';
+import 'adaptive/dialogs.dart';
 import 'l10n/l10n.dart';
 
 /// Asks before throwing away something the person wrote and hasn't saved.
 /// True means they chose to discard it; dismissing the dialog keeps it.
-Future<bool> confirmDiscardUnsaved(BuildContext context) async {
-  final discard = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(context.l10n.unsavedLeaveTitle),
-      content: Text(context.l10n.unsavedLeaveBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(context.l10n.unsavedKeepWriting),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          style: TextButton.styleFrom(foregroundColor: context.brand.red),
-          child: Text(context.l10n.commonDiscard),
-        ),
-      ],
-    ),
-  );
-  return discard == true;
-}
+Future<bool> confirmDiscardUnsaved(BuildContext context) => confirmAction(
+      context,
+      title: context.l10n.unsavedLeaveTitle,
+      body: context.l10n.unsavedLeaveBody,
+      cancelLabel: context.l10n.unsavedKeepWriting,
+      confirmLabel: context.l10n.commonDiscard,
+      destructive: true,
+    );
 
 /// Wraps a screen people write on, so leaving it — the back button, a
 /// back swipe, Android's back, or anything that calls `maybePop` — asks

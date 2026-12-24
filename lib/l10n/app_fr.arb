@@ -1610,6 +1610,7 @@
   "journalEntryGoneTitle": "Cette entrée a été supprimée",
   "journalEntryGoneBody": "Elle a peut-être été supprimée sur un autre appareil. Ce que tu as écrit est toujours là — l’enregistrer comme nouvelle entrée ?",
   "journalEntrySaveAsNew": "Enregistrer comme nouvelle entrée",
+  "journalNewEntry": "Nouvelle entrée",
   "journalEntryConflictTitle": "Cette entrée a changé sur un autre appareil",
   "journalEntryConflictBody": "Remplace cette version par la tienne, ou garde les deux en enregistrant la tienne comme nouvelle entrée.",
   "journalEntryReplace": "Remplacer",

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'rhythm.dart';
@@ -84,7 +85,7 @@ class RhythmCard extends StatelessWidget {
                           ),
                         ),
                         Icon(
-                          Icons.arrow_forward_ios_rounded,
+                          SysIcons.forward,
                           size: 14,
                           color: c.blue,
                         ),

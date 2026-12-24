@@ -4,6 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/haptics.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/menus.dart';
+import '../adaptive/message.dart';
+import '../adaptive/sheets.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -78,19 +83,46 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       });
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(source == ImageSource.camera
+      showAppMessage(context, source == ImageSource.camera
               ? context.l10n.profileCameraUnavailable
-              : context.l10n.profileLibraryUnavailable),
-        ),
-      );
+              : context.l10n.profileLibraryUnavailable);
     }
   }
 
-  void _showPhotoSheet() {
+  Future<void> _showPhotoSheet() async {
+    if (context.isCupertino) {
+      final l10n = context.l10n;
+      final choice = await showActionMenu<_PhotoChoice>(
+        context,
+        actions: [
+          MenuAction(l10n.profileChooseFromLibrary, _PhotoChoice.library),
+          MenuAction(l10n.profileTakePhoto, _PhotoChoice.camera),
+          if (_hasPhoto)
+            MenuAction(
+              l10n.profileRemovePhoto,
+              _PhotoChoice.remove,
+              destructive: true,
+            ),
+        ],
+      );
+      if (!mounted) return;
+      switch (choice) {
+        case _PhotoChoice.library:
+          _pick(ImageSource.gallery);
+        case _PhotoChoice.camera:
+          _pick(ImageSource.camera);
+        case _PhotoChoice.remove:
+          setState(() {
+            _pickedBytes = null;
+            _removePhoto = true;
+          });
+        case null:
+          break;
+      }
+      return;
+    }
     final c = context.brand;
-    showModalBottomSheet<void>(
+    await showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -123,7 +155,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               if (_hasPhoto)
                 ListTile(
-                  leading: Icon(Icons.delete_outline_rounded, color: c.red),
+                  leading: Icon(SysIcons.delete, color: c.red),
                   title: Text(sheetContext.l10n.profileRemovePhoto,
                       style: TextStyle(fontSize: 14.5, color: c.red)),
                   onTap: () {
@@ -175,21 +207,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       );
 
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(context.l10n.profileUpdated)),
-        );
+      Haptics.success();
+      showAppMessage(context, context.l10n.profileUpdated, replace: true);
       Navigator.of(context).pop(true);
     } on StorageException catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.profilePhotoSaveFailed(e.message)),
-          ),
-        );
+      showAppMessage(
+        context,
+        context.l10n.profilePhotoSaveFailed(e.message),
+        replace: true,
+      );
     } catch (e) {
       if (mounted) showAuthError(context, e);
     } finally {
@@ -276,7 +303,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final l10n = context.l10n;
     final email = _client.auth.currentUser?.email;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.profileEditTitle)),
+      appBar: AppBar(
+        // iPhone, as a sheet: Cancel rather than a back arrow.
+        leading: isEditorSheet(context) ? const BackChip() : null,
+        leadingWidth: isEditorSheet(context) ? 96 : null,
+        title: Text(l10n.profileEditTitle),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -363,3 +395,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 }
+
+/// What the iPhone photo menu offers.
+enum _PhotoChoice { library, camera, remove }

@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../adaptive/dialogs.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
 import '../billing/paywall_copy.dart';
 import '../billing/pricing_copy.dart';
@@ -167,11 +170,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   Future<void> _alreadyPremium() async {
     if (_done || !mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.l10n.paywallAlreadyPremium),
-      ),
-    );
+    showAppMessage(context, context.l10n.paywallAlreadyPremium);
     await _finish('premium');
   }
 
@@ -235,11 +234,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
   Future<void> _buy() async {
     final package = _selected;
     if (package == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.paywallPurchasesUnavailable),
-        ),
-      );
+      showAppMessage(context, context.l10n.paywallPurchasesUnavailable);
       return;
     }
     setState(() => _loading = true);
@@ -259,11 +254,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       debugPrint('Purchase completed but "$proEntitlementId" is not active. '
           'Check the product\'s Associated Entitlements in RevenueCat.');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.paywallNotActivated),
-          ),
-        );
+        showAppMessage(context, context.l10n.paywallNotActivated);
       }
     } catch (e) {
       if (isAlreadyOwnedError(e) && mounted && await _confirmMoveHere()) {
@@ -284,8 +275,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       final message =
           mounted ? purchaseErrorMessage(e, context.l10n) : null;
       if (message != null && mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(message)));
+        showAppMessage(context, message);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -298,24 +288,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
             defaultTargetPlatform == TargetPlatform.macOS
         ? 'App Store'
         : 'Google Play';
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.paywallAlreadyOwnedTitle),
-        content: Text(l10n.paywallAlreadyOwnedBody(store)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.commonNotNow),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.paywallAlreadyOwnedAction),
-          ),
-        ],
-      ),
+    final yes = await confirmAction(
+      context,
+      title: l10n.paywallAlreadyOwnedTitle,
+      body: l10n.paywallAlreadyOwnedBody(store),
+      cancelLabel: l10n.commonNotNow,
+      confirmLabel: l10n.paywallAlreadyOwnedAction,
     );
-    return yes ?? false;
+    return yes;
   }
 
   Future<void> _restore() async {
@@ -328,16 +308,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
         return;
       }
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.paywallNoPurchases)),
-        );
+        showAppMessage(context, context.l10n.paywallNoPurchases);
       }
     } catch (e) {
       final message =
           mounted ? purchaseErrorMessage(e, context.l10n) : null;
       if (message != null && mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(message)));
+        showAppMessage(context, message);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -418,7 +395,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.check_rounded, size: 14, color: c.blue),
+                Icon(SysIcons.check, size: 14, color: c.blue),
                 const SizedBox(width: 5),
                 Flexible(
                   child: Text(
@@ -622,10 +599,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final c = context.brand;
     final color = premium ? c.ink : c.textMuted;
     if (value == null) {
-      return Icon(Icons.remove_rounded, size: 18, color: c.border);
+      return Icon(SysIcons.remove, size: 18, color: c.border);
     }
     if (value == _PlanRow.included) {
-      return Icon(Icons.check_rounded, size: 19, color: color);
+      return Icon(SysIcons.check, size: 19, color: color);
     }
     return Text(
       value,
@@ -715,8 +692,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
           style: TextButton.styleFrom(padding: EdgeInsets.zero),
           icon: Icon(
             _expanded
-                ? Icons.keyboard_arrow_up_rounded
-                : Icons.keyboard_arrow_down_rounded,
+                ? SysIcons.arrowUp
+                : SysIcons.arrowDown,
             size: 18,
           ),
           label: Text(

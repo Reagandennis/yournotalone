@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/message.dart';
 import '../l10n/l10n.dart';
 import 'auth_gate.dart';
 import 'auth_ui.dart';
@@ -47,8 +48,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
       await Supabase.instance.client.auth
           .updateUser(UserAttributes(password: _password.text));
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.authPasswordUpdated)));
+      showAppMessage(context, context.l10n.authPasswordUpdated);
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (_) => postAuthDestination()),
         (_) => false,

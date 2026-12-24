@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../sounds/sounds_screen.dart';
@@ -57,7 +58,7 @@ class _AwakeScreenState extends State<AwakeScreen>
       detail: detail,
       selected: false,
       onTap: onTap,
-      trailing: Icons.chevron_right_rounded,
+      trailing: SysIcons.chevronRight,
     );
   }
 

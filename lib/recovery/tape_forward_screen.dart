@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/haptics.dart';
+import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -101,18 +103,13 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
         content: body.toString().trim(),
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.tapeForwardSaved)),
-      );
+      Haptics.success();
+      showAppMessage(context, l10n.tapeForwardSaved);
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(errorMessage(e, l10n.recoverySaveFailed)),
-        ),
-      );
+      showAppMessage(context, errorMessage(e, l10n.recoverySaveFailed));
     }
   }
 

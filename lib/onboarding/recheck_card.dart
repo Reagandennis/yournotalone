@@ -3,6 +3,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../courses/course_progress.dart';
 import '../discover/taste_store.dart';
@@ -138,9 +139,7 @@ class _RecheckCardState extends State<RecheckCard> {
       });
       return;
     }
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(context.l10n.recheckThanks)));
+    showAppMessage(context, context.l10n.recheckThanks);
     widget.onDone();
   }
 

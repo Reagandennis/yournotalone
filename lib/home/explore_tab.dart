@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../cbt/cbt_catalog.dart';
@@ -288,7 +290,7 @@ class ExploreTab extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
           child: Row(
             children: [
-              Icon(Icons.search_rounded, size: 22, color: c.ink),
+              Icon(SysIcons.search, size: 22, color: c.ink),
               const SizedBox(width: 12),
               Text(
                 context.l10n.exploreSearch,
@@ -532,7 +534,7 @@ class ExploreTab extends StatelessWidget {
                   ),
                 ),
                 Icon(
-                  Icons.arrow_forward_ios_rounded,
+                  SysIcons.forward,
                   size: 14,
                   color: foreground,
                 ),
@@ -597,13 +599,21 @@ class ExploreTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.isCupertino) {
+      return _CupertinoExplore(
+        sections: _sections(context),
+        bookSession: _bookSession(context),
+      );
+    }
     return Stack(
       children: [
         _list(context),
         Positioned(
           left: 18,
           right: 18,
-          bottom: 12,
+          // Above the iPhone tab bar, which the page runs under (zero on
+          // Android).
+          bottom: 12 + MediaQuery.paddingOf(context).bottom,
           child: ReadableWidth(child: _bookSession(context)),
         ),
       ],
@@ -612,65 +622,77 @@ class ExploreTab extends StatelessWidget {
 
   Widget _list(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, _floatingCardClearance),
+      padding: EdgeInsets.fromLTRB(
+        18,
+        16,
+        18,
+        _floatingCardClearance + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         _searchBar(context),
         const SizedBox(height: 20),
-        _needs(context),
-        const SizedBox(height: 22),
-        _pillarGrid(context),
-        const SizedBox(height: 10),
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 4),
-          child: Text(
-            context.l10n.exploreCoursesTitle,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: context.brand.ink,
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 12),
-          child: Text(
-            context.l10n.exploreCoursesSubtitle,
-            style: TextStyle(fontSize: 12.5, color: context.brand.textMuted),
-          ),
-        ),
-        CardGrid(
-          spacing: 12,
-          children: [
-            for (final course in courses)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: CourseCard(course: course),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        _featuredPanel(context),
-        const SizedBox(height: 22),
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 12),
-          child: Text(
-            context.l10n.exploreCollectionsTitle,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: context.brand.ink,
-            ),
-          ),
-        ),
-        CardGrid(
-          spacing: 12,
-          children: [
-            for (final collection in _collections)
-              _collectionCard(context, collection),
-          ],
-        ),
+        ..._sections(context),
       ],
     );
+  }
+
+  /// Everything under the search bar.
+  List<Widget> _sections(BuildContext context) {
+    return [
+      _needs(context),
+      const SizedBox(height: 22),
+      _pillarGrid(context),
+      const SizedBox(height: 10),
+      Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 4),
+        child: Text(
+          context.l10n.exploreCoursesTitle,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: context.brand.ink,
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 12),
+        child: Text(
+          context.l10n.exploreCoursesSubtitle,
+          style: TextStyle(fontSize: 12.5, color: context.brand.textMuted),
+        ),
+      ),
+      CardGrid(
+        spacing: 12,
+        children: [
+          for (final course in courses)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: CourseCard(course: course),
+            ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      _featuredPanel(context),
+      const SizedBox(height: 22),
+      Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 12),
+        child: Text(
+          context.l10n.exploreCollectionsTitle,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: context.brand.ink,
+          ),
+        ),
+      ),
+      CardGrid(
+        spacing: 12,
+        children: [
+          for (final collection in _collections)
+            _collectionCard(context, collection),
+        ],
+      ),
+    ];
   }
 }
 
@@ -700,7 +722,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
       ),
       textTheme: theme.textTheme.copyWith(
         titleLarge: TextStyle(
-          fontFamily: 'Poppins',
+          fontFamily: context.appFont,
           fontFamilyFallback: appFontFallback,
           fontSize: 16,
           color: c.ink,
@@ -713,14 +735,14 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
   List<Widget> buildActions(BuildContext context) => [
     if (query.isNotEmpty)
       IconButton(
-        icon: const Icon(Icons.close_rounded),
+        icon: Icon(SysIcons.close),
         onPressed: () => query = '',
       ),
   ];
 
   @override
   Widget buildLeading(BuildContext context) => IconButton(
-    icon: const Icon(Icons.arrow_back_rounded),
+    icon: Icon(SysIcons.back),
     onPressed: () => close(context, null),
   );
 
@@ -730,7 +752,51 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
   @override
   Widget buildSuggestions(BuildContext context) => _body(context);
 
-  Widget _body(BuildContext context) =>
+  Widget _body(BuildContext context) => _SearchBody(
+    query: query,
+    onRecent: (recent) {
+      query = recent;
+      showResults(context);
+    },
+    // Rebuild the suggestions with the list gone.
+    onCleared: () {
+      query = '';
+      showSuggestions(context);
+    },
+    onClose: () => close(context, null),
+  );
+
+}
+
+
+/// What search shows: recent searches and needs before anything is typed,
+/// then everything in the index that matches [query]. Drawn by the search
+/// page on Android and inside Explore's iOS search bar on iPhone.
+class _SearchBody extends StatelessWidget {
+  const _SearchBody({
+    required this.query,
+    required this.onRecent,
+    required this.onCleared,
+    required this.onClose,
+    this.bottomInset = 0,
+  });
+
+  final String query;
+
+  /// A recent search was tapped: search for it.
+  final ValueChanged<String> onRecent;
+
+  /// The recent searches were cleared: start again with an empty field.
+  final VoidCallback onCleared;
+
+  /// Called just before something found is opened.
+  final VoidCallback onClose;
+
+  /// Room at the end of the list (the iPhone tab bar).
+  final double bottomInset;
+
+  @override
+  Widget build(BuildContext context) =>
       query.trim().isEmpty ? _start(context) : _list(context);
 
   Widget _heading(BuildContext context, String text, {Widget? trailing}) =>
@@ -761,7 +827,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
       builder: (context, snapshot) {
         final recent = snapshot.data ?? const <String>[];
         return ListView(
-          padding: const EdgeInsets.only(bottom: 24),
+          padding: EdgeInsets.only(bottom: 24 + bottomInset),
           children: [
             if (recent.isNotEmpty) ...[
               _heading(
@@ -770,9 +836,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
                 trailing: TextButton(
                   onPressed: () async {
                     await UsageStore.instance.clearSearches();
-                    // Rebuild the suggestions with the list gone.
-                    query = '';
-                    if (context.mounted) showSuggestions(context);
+                    if (context.mounted) onCleared();
                   },
                   child: Text(
                     context.l10n.exploreSearchClear,
@@ -784,10 +848,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
                 ListTile(
                   leading: Icon(Icons.history_rounded, color: c.textMuted),
                   title: Text(r, style: TextStyle(fontSize: 15, color: c.ink)),
-                  onTap: () {
-                    query = r;
-                    showResults(context);
-                  },
+                  onTap: () => onRecent(r),
                 ),
             ],
             _heading(context, context.l10n.exploreSearchSuggestions),
@@ -805,7 +866,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
                         color: need.color,
                         selected: false,
                         onTap: () {
-                          close(context, null);
+                          onClose();
                           Navigator.of(context).push(
                             ContentListScreen.route(
                               ContentListScreen.forNeed(need),
@@ -841,7 +902,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
       );
     }
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.only(top: 8, bottom: 8 + bottomInset),
       itemCount: hits.length,
       itemBuilder: (context, i) {
         final item = hits[i];
@@ -879,11 +940,106 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
           ),
           onTap: () {
             UsageStore.instance.recordSearch(query);
-            close(context, null);
+            onClose();
             openContent(context, item, source: 'search');
           },
         );
       },
+    );
+  }}
+
+/// iPhone: Explore under an iOS large title, with the search field in the
+/// bar. Tapping it folds the title away and shows search in the page.
+class _CupertinoExplore extends StatefulWidget {
+  const _CupertinoExplore({required this.sections, required this.bookSession});
+
+  final List<Widget> sections;
+  final Widget bookSession;
+
+  @override
+  State<_CupertinoExplore> createState() => _CupertinoExploreState();
+}
+
+class _CupertinoExploreState extends State<_CupertinoExplore> {
+  final _search = TextEditingController();
+  bool _searching = false;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _query(String text) {
+    _search.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.brand;
+    final l10n = context.l10n;
+    // The tab bar's height: the page runs on under it.
+    final inset = MediaQuery.paddingOf(context).bottom;
+    return Stack(
+      children: [
+        CustomScrollView(
+          slivers: [
+            CupertinoSliverNavigationBar.search(
+              largeTitle: Text(l10n.shellTabExplore),
+              automaticallyImplyLeading: false,
+              // Explore and Settings both have a bar and both stay built,
+              // so neither flies into the next page.
+              transitionBetweenRoutes: false,
+              backgroundColor: c.background.withValues(alpha: 0.86),
+              border: null,
+              searchField: CupertinoSearchTextField(
+                controller: _search,
+                autofocus: _searching,
+                placeholder: l10n.exploreSearch,
+                onChanged: (_) => setState(() {}),
+              ),
+              onSearchableBottomTap: (active) => setState(() {
+                _searching = active;
+                if (!active) _search.clear();
+              }),
+            ),
+            if (_searching)
+              SliverFillRemaining(
+                child: PrimaryScrollController.none(
+                  child: _SearchBody(
+                    query: _search.text,
+                    onRecent: _query,
+                    onCleared: () => _query(''),
+                    // Search stays open behind what's opened, as on iOS.
+                    onClose: () {},
+                    bottomInset: inset,
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  18,
+                  8,
+                  18,
+                  ExploreTab._floatingCardClearance + inset,
+                ),
+                sliver: SliverList.list(children: widget.sections),
+              ),
+          ],
+        ),
+        if (!_searching)
+          Positioned(
+            left: 18,
+            right: 18,
+            bottom: 12 + inset,
+            child: ReadableWidth(child: widget.bookSession),
+          ),
+      ],
     );
   }
 }

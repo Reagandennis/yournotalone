@@ -3,6 +3,9 @@ import 'dart:math' as math;
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../billing/pricing_copy.dart';
 
 import '../auth/auth_ui.dart';
@@ -332,15 +335,11 @@ class _MeditationScreenState extends State<MeditationScreen>
       if (!mounted || _ambient != sound.asset) return;
       setState(() => _ambient = null);
       _syncEndNotice();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(switch (e) {
+      showAppMessage(context, switch (e) {
             PremiumRequired() => DownloadStrings.premiumNeeded,
             MediaUnavailable() => DownloadStrings.needsConnection,
             _ => DownloadStrings.couldNotPlay,
-          }),
-        ),
-      );
+          });
     }
   }
 
@@ -435,7 +434,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                             child: SizedBox(
                               width: 10,
                               height: 10,
-                              child: CircularProgressIndicator(
+                              child: AppSpinner(
                                 strokeWidth: 1.6,
                                 color: selected ? c.onInk : c.textMuted,
                               ),
@@ -472,7 +471,7 @@ class _MeditationScreenState extends State<MeditationScreen>
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.check_rounded,
+            SysIcons.check,
             size: 42,
             color: c.accent(meditation.accent),
           ),
@@ -638,8 +637,8 @@ class _MeditationScreenState extends State<MeditationScreen>
                 height: 68,
                 child: Icon(
                   _clock.running
-                      ? Icons.pause_rounded
-                      : Icons.play_arrow_rounded,
+                      ? SysIcons.pause
+                      : SysIcons.play,
                   size: 36,
                   color: inkButton ? c.onInk : Colors.white,
                 ),

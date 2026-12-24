@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../adaptive/haptics.dart';
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../home/home_ui.dart';
@@ -95,7 +97,7 @@ class ToolkitScaffold extends StatelessWidget {
             backgroundColor: accent,
             foregroundColor: onAccent,
             titleTextStyle: TextStyle(
-              fontFamily: 'Poppins',
+              fontFamily: context.appFont,
               fontFamilyFallback: appFontFallback,
               fontSize: 17,
               fontWeight: FontWeight.w600,
@@ -538,27 +540,18 @@ Future<bool> toolkitSaveToJournal(
   JournalRepository? repository,
 }) async {
   final journal = repository ?? JournalRepository();
-  final messenger = ScaffoldMessenger.of(context);
+  final messenger = AppMessenger.of(context);
   final l10n = context.l10n;
   try {
     final count = await journal.countEntries();
     if (!context.mounted) return false;
     if (!journalCapAllows(context, count)) return false;
     await journal.create(title: title, content: content);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.toolkitSavedToJournal)));
+    Haptics.success();
+    messenger.show(l10n.toolkitSavedToJournal, replace: true);
     return true;
   } catch (e) {
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            errorMessage(e, l10n.toolkitSaveFailed),
-          ),
-        ),
-      );
+    messenger.show(errorMessage(e, l10n.toolkitSaveFailed), replace: true);
     return false;
   }
 }
@@ -566,14 +559,12 @@ Future<bool> toolkitSaveToJournal(
 /// Opens an outside link in the browser, saying so if it can't.
 Future<void> toolkitOpenLink(BuildContext context, String url) async {
   final uri = Uri.parse(url);
-  final messenger = ScaffoldMessenger.of(context);
+  final messenger = AppMessenger.of(context);
   final l10n = context.l10n;
   try {
     final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!launched) throw Exception('not launched');
   } catch (_) {
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.toolkitCouldntOpenLink(url))),
-    );
+    messenger.show(l10n.toolkitCouldntOpenLink(url));
   }
 }

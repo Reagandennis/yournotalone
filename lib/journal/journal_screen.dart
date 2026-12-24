@@ -1,6 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/sheets.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -51,13 +55,12 @@ class _JournalScreenState extends State<JournalScreen> {
     String? initialTitle,
     String? initialContent,
   }) async {
-    final changed = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => JournalEditorScreen(
-          entry: entry,
-          initialTitle: initialTitle,
-          initialContent: initialContent,
-        ),
+    final changed = await pushEditor<bool>(
+      context,
+      (_) => JournalEditorScreen(
+        entry: entry,
+        initialTitle: initialTitle,
+        initialContent: initialContent,
       ),
     );
     if (changed == true) _load();
@@ -176,7 +179,7 @@ class _JournalScreenState extends State<JournalScreen> {
       return Padding(
         padding: const EdgeInsets.only(top: 60),
         child: Center(
-          child: CircularProgressIndicator(color: c.ink, strokeWidth: 2.6),
+          child: AppSpinner(color: c.ink, strokeWidth: 2.6),
         ),
       );
     }
@@ -215,14 +218,18 @@ class _JournalScreenState extends State<JournalScreen> {
     final c = context.brand;
     final l10n = context.l10n;
     final count = _entries?.length ?? 0;
+    final ios = context.isCupertino;
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: _newEntry,
-        backgroundColor: c.ink,
-        foregroundColor: c.onInk,
-        shape: const CircleBorder(),
-        child: const Icon(Icons.add_rounded),
-      ),
+      // iOS has no floating button: there a compose button sits at the top.
+      floatingActionButton: ios
+          ? null
+          : FloatingActionButton(
+              onPressed: _newEntry,
+              backgroundColor: c.ink,
+              foregroundColor: c.onInk,
+              shape: const CircleBorder(),
+              child: Icon(SysIcons.add),
+            ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -230,10 +237,29 @@ class _JournalScreenState extends State<JournalScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(28, 12, 28, 100),
               children: [
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackChip(),
-                ),
+                if (ios)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const BackChip(),
+                      Semantics(
+                        button: true,
+                        label: l10n.journalNewEntry,
+                        excludeSemantics: true,
+                        child: CupertinoButton(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(44, 44),
+                          onPressed: _newEntry,
+                          child: Icon(SysIcons.compose, size: 26),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: BackChip(),
+                  ),
                 const SizedBox(height: 20),
                 Text(
                   l10n.journalTitle,

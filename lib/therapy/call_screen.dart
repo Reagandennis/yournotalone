@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
@@ -200,17 +202,11 @@ class _CallScreenState extends State<CallScreen>
       Sentry.metrics.count('therapy.call_joined', 1);
       if (micMissing || cameraMissing) {
         final l10n = context.l10n;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              micMissing && cameraMissing
+        showAppMessage(context, micMissing && cameraMissing
                   ? l10n.callMicAndCameraUnavailable
                   : micMissing
                       ? l10n.callMicUnavailable
-                      : l10n.callCameraUnavailable,
-            ),
-          ),
-        );
+                      : l10n.callCameraUnavailable);
       }
     } on SessionAccessException catch (e) {
       _fail(e.message);
@@ -340,7 +336,7 @@ class _CallScreenState extends State<CallScreen>
                   const SizedBox(
                     width: 34,
                     height: 34,
-                    child: CircularProgressIndicator(
+                    child: AppSpinner(
                       strokeWidth: 2.6,
                       color: Colors.white,
                     ),

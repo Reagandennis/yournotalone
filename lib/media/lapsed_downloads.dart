@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/dialogs.dart';
 import '../discover/content_index.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
@@ -140,22 +141,12 @@ class LapsedDownloads {
       final bytes = await due();
       if (bytes == null || !context.mounted) return;
       final l10n = context.l10n;
-      final remove = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(l10n.downloadsLapsedTitle),
-          content: Text(l10n.downloadsLapsedBody(formatBytes(bytes))),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(l10n.downloadsLapsedKeep),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(l10n.downloadsLapsedRemove),
-            ),
-          ],
-        ),
+      final remove = await confirmAction(
+        context,
+        title: l10n.downloadsLapsedTitle,
+        body: l10n.downloadsLapsedBody(formatBytes(bytes)),
+        cancelLabel: l10n.downloadsLapsedKeep,
+        confirmLabel: l10n.downloadsLapsedRemove,
       );
       // Dismissed without an answer counts as "Keep": never delete
       // unasked, and don't ask again tomorrow.

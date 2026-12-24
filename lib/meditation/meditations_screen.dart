@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../adaptive/icons.dart';
 import '../billing/pricing_copy.dart';
 
 import '../auth/auth_ui.dart';
@@ -107,7 +108,7 @@ class MeditationsScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Icon(
-                  Icons.arrow_forward_ios_rounded,
+                  SysIcons.forward,
                   size: 14,
                   color: c.accent(pattern.accent),
                 ),

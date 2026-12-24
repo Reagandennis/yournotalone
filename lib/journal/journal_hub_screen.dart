@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../adaptive/icons.dart';
 import '../billing/pricing_copy.dart';
 
 import '../auth/auth_ui.dart';
@@ -137,7 +138,7 @@ class JournalHubScreen extends StatelessWidget {
                   const PremiumChip()
                 else
                   Icon(
-                    Icons.arrow_forward_ios_rounded,
+                    SysIcons.forward,
                     size: 14,
                     color: c.accent(accent),
                   ),

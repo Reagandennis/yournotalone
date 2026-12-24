@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/menus.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../support/countries.dart';
@@ -7,17 +9,37 @@ import '../support/countries.dart';
 /// Asks where someone lives, from every country, with a search box. Returns
 /// the chosen ISO code, or null if they close the sheet. [selected] is
 /// ticked.
+/// iPhone: the same list as an iOS sheet with a search field.
 Future<String?> showPriceCountryPicker(
   BuildContext context, {
   String? selected,
-}) => showModalBottomSheet<String>(
-  context: context,
-  isScrollControlled: true,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-  ),
-  builder: (_) => _CountrySheet(selected: selected),
-);
+}) {
+  if (context.isCupertino) {
+    final l10n = context.l10n;
+    final countries = {for (final c in countryChoices()) c.code: c};
+    return chooseFromList<String>(
+      context,
+      title: l10n.therapyPriceCountryTitle,
+      detail: l10n.therapyPriceCountryDetail,
+      searchHint: l10n.therapyPriceCountrySearch,
+      selected: selected,
+      choices: [
+        for (final country in countries.values)
+          ListChoice(country.code, country.name),
+      ],
+      matches: (choice, query) =>
+          countryMatches(countries[choice.value]!, query),
+    );
+  }
+  return showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (_) => _CountrySheet(selected: selected),
+  );
+}
 
 class _CountrySheet extends StatefulWidget {
   const _CountrySheet({this.selected});
@@ -85,7 +107,7 @@ class _CountrySheetState extends State<_CountrySheet> {
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
                     hintText: l10n.therapyPriceCountrySearch,
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: Icon(SysIcons.search),
                     isDense: true,
                   ),
                 ),
@@ -100,7 +122,7 @@ class _CountrySheetState extends State<_CountrySheet> {
                     return ListTile(
                       title: Text(country.name),
                       trailing: country.code == widget.selected
-                          ? Icon(Icons.check_rounded, color: c.blue)
+                          ? Icon(SysIcons.check, color: c.blue)
                           : null,
                       onTap: () => Navigator.of(context).pop(country.code),
                     );
