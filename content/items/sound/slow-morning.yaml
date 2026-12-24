@@ -2,7 +2,7 @@ id: sound-slow-morning
 kind: sound
 status: published
 order: 390
-premium: false
+premium: true
 addedOn: 2026-12-24
 icon: light_mode_rounded
 accent: black
