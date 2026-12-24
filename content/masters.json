@@ -90,6 +90,12 @@
     "sha256": "c5666abeb54ebdfe56270107c10f289a38935e6f2d0a99ebb27b228436136586"
   },
   {
+    "name": "sound-meditation-my1nppct.mp3",
+    "key": "private/masters/sound-meditation-my1nppct.mp3",
+    "bytes": 19244830,
+    "sha256": "620ae3709becd111751c5338521d73189a8e5a784f3ad6c3ba21cec9b4f4dbfa"
+  },
+  {
     "name": "sound-rainy-window-my1nf0pf.mp3",
     "key": "private/masters/sound-rainy-window-my1nf0pf.mp3",
     "bytes": 8153239,

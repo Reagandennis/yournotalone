@@ -1,0 +1,41 @@
+id: sound-meditation
+kind: sound
+status: draft
+order: 400
+premium: false
+addedOn: 2026-12-24
+icon: self_improvement_rounded
+accent: black
+tags:
+  needs:
+    - sleep
+    - anxious
+    - panic
+    - low
+    - motivation
+    - stressed
+    - angry
+    - urges
+    - focus
+    - reflect
+    - good
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: deep
+text:
+  en:
+    title: Meditation
+    blurb: Meditation
+    area: Sound · Calm
+body:
+  type: sound
+  category: calm
+  audio: Sounds/sound-meditation-my1nppct.mp3
+  loop: true
+  waveFreq: 4
+  waveSpeed: 2
+  waveHeight: 0.5
+  pulse: false
