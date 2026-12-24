@@ -102,6 +102,12 @@
     "sha256": "d6570f1d8cee1755757bf7c0996a8e534ea03b5808413dc94b1e73b42cad9337"
   },
   {
+    "name": "sound-slow-morning-my1nnw3s.mp3",
+    "key": "private/masters/sound-slow-morning-my1nnw3s.mp3",
+    "bytes": 8644342,
+    "sha256": "069580a6736c67c8f81e71d7f43831ea2abe446241f637ef1f181937d08aba5e"
+  },
+  {
     "name": "sound-still-water-my1i6ahf.mp3",
     "key": "private/masters/sound-still-water-my1i6ahf.mp3",
     "bytes": 10328714,

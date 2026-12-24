@@ -1,0 +1,33 @@
+id: sound-slow-morning
+kind: sound
+status: draft
+order: 390
+premium: false
+addedOn: 2026-12-24
+icon: light_mode_rounded
+accent: black
+tags:
+  needs:
+    - anxious
+    - low
+    - motivation
+    - focus
+    - reflect
+    - good
+  dayParts:
+    - morning
+    - afternoon
+text:
+  en:
+    title: Slow Morning
+    blurb: This is for Slow Mornings
+    area: Sound · Calm
+body:
+  type: sound
+  category: calm
+  audio: Sounds/sound-slow-morning-my1nnw3s.mp3
+  loop: true
+  waveFreq: 4
+  waveSpeed: 2
+  waveHeight: 0.5
+  pulse: false
