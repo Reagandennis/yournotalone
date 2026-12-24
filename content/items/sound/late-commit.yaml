@@ -1,0 +1,32 @@
+id: sound-late-commit
+kind: sound
+status: draft
+order: 480
+premium: true
+addedOn: 2026-12-24
+icon: coffee_rounded
+accent: yellow
+tags:
+  needs:
+    - motivation
+    - focus
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: gentle
+text:
+  en:
+    title: Late Commit
+    blurb: Late Commit
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-late-commit-my1um8y9.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
