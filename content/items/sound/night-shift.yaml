@@ -1,0 +1,32 @@
+id: sound-night-shift
+kind: sound
+status: draft
+order: 470
+premium: true
+addedOn: 2026-12-24
+icon: psychology_alt_rounded
+accent: yellow
+tags:
+  needs:
+    - motivation
+    - focus
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: gentle
+text:
+  en:
+    title: Night shift
+    blurb: Night shift
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-night-shift-my1t45gc.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false

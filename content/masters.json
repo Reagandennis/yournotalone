@@ -126,6 +126,12 @@
     "sha256": "620ae3709becd111751c5338521d73189a8e5a784f3ad6c3ba21cec9b4f4dbfa"
   },
   {
+    "name": "sound-night-shift-my1t45gc.mp3",
+    "key": "private/masters/sound-night-shift-my1t45gc.mp3",
+    "bytes": 6736485,
+    "sha256": "b14b517c5567d5d021ebf60f6a6e8a48d0cfcbc809fb940d3d2ad0e16284d2f1"
+  },
+  {
     "name": "sound-rainy-window-my1nf0pf.mp3",
     "key": "private/masters/sound-rainy-window-my1nf0pf.mp3",
     "bytes": 8153239,
