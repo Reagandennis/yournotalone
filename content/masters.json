@@ -144,6 +144,12 @@
     "sha256": "432b8974e5517e6040eedf78094411f273336c2c61467756203c46d2a16d9602"
   },
   {
+    "name": "sound-sulit-kitchen-my1t05hl.mp3",
+    "key": "private/masters/sound-sulit-kitchen-my1t05hl.mp3",
+    "bytes": 6204634,
+    "sha256": "2cff00b5526b8b50511a2cc4425855bd661adaa8caf7dd536f9ec99f54227607"
+  },
+  {
     "name": "stream.wav",
     "key": "private/masters/stream.wav",
     "bytes": 34560044,

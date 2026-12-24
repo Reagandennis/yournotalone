@@ -1,0 +1,31 @@
+id: sound-sulit-kitchen
+kind: sound
+status: published
+order: 450
+premium: true
+addedOn: 2026-12-24
+icon: adjust_rounded
+accent: blue
+tags:
+  needs:
+    - motivation
+    - focus
+    - good
+  dayParts:
+    - morning
+    - afternoon
+  intensity: gentle
+text:
+  en:
+    title: Sulit kitchen
+    blurb: Sulit kitchen
+    area: Sound · Calm
+body:
+  type: sound
+  category: calm
+  audio: Sounds/sound-sulit-kitchen-my1t05hl.mp3
+  loop: true
+  waveFreq: 4
+  waveSpeed: 2
+  waveHeight: 0.5
+  pulse: false
