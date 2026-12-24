@@ -1,0 +1,31 @@
+id: sound-relaxing-morning
+kind: sound
+status: published
+order: 340
+premium: true
+addedOn: 2026-12-24
+icon: wb_sunny_rounded
+accent: yellow
+tags:
+  needs:
+    - anxious
+    - stressed
+    - reflect
+  dayParts:
+    - morning
+  intensity: gentle
+  calmingSafe: true
+text:
+  en:
+    title: Relaxing morning
+    blurb: Relaxing morning to sit back and relax
+    area: Sound · Sleep
+body:
+  type: sound
+  category: sleep
+  audio: Sounds/sound-relaxing-morning-my1i3xkv.mp3
+  loop: true
+  waveFreq: 7
+  waveSpeed: 3
+  waveHeight: 0.35
+  pulse: false

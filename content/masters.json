@@ -78,6 +78,12 @@
     "sha256": "ecc9465cdcb7e7f7f5ffb36c01d4acc77536a8bf6c44bda2249123433f744928"
   },
   {
+    "name": "sound-relaxing-morning-my1i3xkv.mp3",
+    "key": "private/masters/sound-relaxing-morning-my1i3xkv.mp3",
+    "bytes": 9361140,
+    "sha256": "d6570f1d8cee1755757bf7c0996a8e534ea03b5808413dc94b1e73b42cad9337"
+  },
+  {
     "name": "stream.wav",
     "key": "private/masters/stream.wav",
     "bytes": 34560044,
