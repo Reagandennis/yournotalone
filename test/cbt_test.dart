@@ -14,8 +14,10 @@ import 'package:yournotalone/cbt/problem_solving_screen.dart';
 import 'package:yournotalone/cbt/thinking_traps_screen.dart';
 import 'package:yournotalone/cbt/thought_record_screen.dart';
 import 'package:yournotalone/cbt/worry_time_screen.dart';
+import 'package:yournotalone/content/content_catalog.dart';
 import 'package:yournotalone/home/explore_tab.dart';
 import 'package:yournotalone/journal/journal_repository.dart';
+import 'package:yournotalone/toolkit/toolkit_hub.dart';
 
 /// A journal that only remembers what was written to it.
 class _FakeJournal extends JournalRepository {
@@ -96,7 +98,7 @@ void main() {
     );
   });
 
-  testWidgets('a free user gets one tool and one read; the rest ask for Premium',
+  testWidgets('a free user gets the free tool and reads; the rest ask for Premium',
       (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(600, 2400);
@@ -104,10 +106,16 @@ void main() {
     await tester.pumpWidget(_wrap(const CbtScreen()));
     await tester.pumpAndSettle();
 
-    // Counted the way Explore counts the other pillars.
+    // Counted the way Explore counts the other pillars. The reads come
+    // from the published catalogue, so they're counted from it: adding a
+    // lesson in the admin page mustn't break this.
+    final reads = [for (final l in toolkitLessons(cbtAccent, cbtLessons)) l.premium];
     expect(find.text('1 free · 5 Premium'), findsOneWidget); // tools
-    expect(find.text('1 free · 2 Premium'), findsOneWidget); // reads
-    expect(find.text('Premium'), findsNWidgets(7));
+    expect(find.text(ToolkitHub.countLine(reads)), findsOneWidget); // reads
+    expect(
+      find.text('Premium'),
+      findsNWidgets(5 + reads.where((p) => p).length),
+    );
 
     // The taste opens…
     await tester.tap(find.text('Grounding: 5-4-3-2-1'));
