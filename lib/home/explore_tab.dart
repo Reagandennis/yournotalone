@@ -706,6 +706,22 @@ bool _matches(ContentItem item, String query) =>
     item.alsoMatches.any((t) => t.toLowerCase().contains(query)) ||
     item.needs.any((n) => n.label(currentL10n()).toLowerCase().contains(query));
 
+/// What a search for [query] (trimmed, lower case) finds in [items], best
+/// first: titles that match, then the rest. Within each, sounds come after
+/// everything else, so a search for a feeling ("panic") leads with the
+/// exercises and tools for it, not the many sounds tagged for it.
+/// Otherwise in the order of [items].
+List<ContentItem> searchContent(Iterable<ContentItem> items, String query) {
+  int rank(ContentItem item) =>
+      (item.title.toLowerCase().contains(query) ? 0 : 2) +
+      (item.kind == ContentKind.sound ? 1 : 0);
+  final hits = [
+    for (final (i, item) in items.indexed)
+      if (_matches(item, query)) (i, rank(item), item),
+  ]..sort((a, b) => a.$2 != b.$2 ? a.$2 - b.$2 : a.$1 - b.$1);
+  return [for (final (_, _, item) in hits) item];
+}
+
 /// Searches the whole index. A result opens the item itself (through the
 /// usual Premium check), not the list it lives in.
 class _ExploreSearchDelegate extends SearchDelegate<void> {
@@ -886,10 +902,7 @@ class _SearchBody extends StatelessWidget {
   Widget _list(BuildContext context) {
     final c = context.brand;
     final q = query.trim().toLowerCase();
-    final hits = [
-      for (final item in contentIndex)
-        if (_matches(item, q)) item,
-    ];
+    final hits = searchContent(contentIndex, q);
     if (hits.isEmpty) {
       return Center(
         child: Padding(

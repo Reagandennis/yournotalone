@@ -120,6 +120,7 @@ class CatalogItem {
     this.minutes,
     this.addedOn,
     this.background,
+    this.deep = false,
   });
 
   /// [CatalogItem.fromJson], or null for an item of a kind this build
@@ -153,6 +154,7 @@ class CatalogItem {
       // older app.
       needs: {for (final n in tags['needs'] as List) ?needs[n]},
       dayParts: {for (final d in tags['dayParts'] as List) ?dayParts[d]},
+      deep: tags['intensity'] == 'deep',
       text: {
         for (final MapEntry(:key, :value)
             in (json['text'] as Map<String, dynamic>).entries)
@@ -173,6 +175,10 @@ class CatalogItem {
   final Color accent;
   final Set<Need> needs;
   final Set<DayPart> dayParts;
+
+  /// Tagged `intensity: deep` ("How heavy it is: Deep" on the admin page):
+  /// it digs into what's hard. See [deepContent].
+  final bool deep;
   final Map<String, ItemText> text;
 
   /// Kind-specific: breathing timings, meditation prompt times, a sound's

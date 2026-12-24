@@ -168,4 +168,33 @@ void main() {
     expect(find.text('Panic reset'), findsOneWidget);
     expect(find.text('Grounding: 5-4-3-2-1'), findsOneWidget);
   });
+
+  test('search puts matching titles first, and sounds after the rest', () {
+    ContentItem item(String title, ContentKind kind, [Set<Need>? needs]) =>
+        ContentItem(
+          kind: kind,
+          title: title,
+          blurb: '',
+          icon: Icons.circle,
+          accent: Colors.black,
+          premium: false,
+          open: (_) {},
+          needs: needs ?? const {},
+        );
+    final items = [
+      item('Rain at night', ContentKind.sound, {Need.panic}),
+      item('Box breathing', ContentKind.breathing, {Need.panic}),
+      item('Panic sound', ContentKind.sound),
+      item('Panic reset', ContentKind.breathing),
+      item('Grounding', ContentKind.tool, {Need.panic}),
+      item('Notebook', ContentKind.prompt),
+    ];
+    expect(searchContent(items, 'panic').map((i) => i.title), [
+      'Panic reset',
+      'Panic sound',
+      'Box breathing',
+      'Grounding',
+      'Rain at night',
+    ]);
+  });
 }

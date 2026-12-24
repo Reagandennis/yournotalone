@@ -25,15 +25,45 @@ void main() {
   )!;
   final byId = {for (final i in snapshot.items) i.id: i};
 
-  test('deepContent is every item tagged intensity: deep', () {
+  test('the built-in deep list is the built-in items tagged deep', () {
+    final builtIn = {for (final i in builtInContentIndex) i.id};
+    final deep = {
+      for (final i in snapshot.items)
+        if (i.deep) i.id,
+    };
+    expect(builtInDeepContent, deep.intersection(builtIn));
+  });
+
+  test('deepContent follows the catalogue, so the admin page needs no '
+      'app update', () {
+    addTearDown(
+      () => catalogSnapshotEnabled
+          ? ContentCatalog.instance.use(snapshot)
+          : ContentCatalog.instance.reset(),
+    );
+    ContentCatalog.instance.use(snapshot);
+    expect(deepContent, {
+      for (final i in snapshot.items)
+        if (i.deep) i.id,
+    });
+    expect(deepContent, contains('prompt:Worst case'));
+
+    // One built-in item marked gentle and another marked deep.
     final raw =
         jsonDecode(File(bundledCatalogAsset).readAsStringSync())
             as Map<String, dynamic>;
-    final deep = {
-      for (final i in (raw['items'] as List).cast<Map<String, dynamic>>())
-        if ((i['tags'] as Map?)?['intensity'] == 'deep') i['id'] as String,
-    };
-    expect(deepContent, deep);
+    for (final i in (raw['items'] as List).cast<Map<String, dynamic>>()) {
+      final tags = i['tags'] as Map<String, dynamic>;
+      if (i['id'] == 'prompt:Worst case') tags['intensity'] = 'gentle';
+      if (i['id'] == 'sound:Rainfall') tags['intensity'] = 'deep';
+    }
+    ContentCatalog.instance.use(CatalogSnapshot.fromJson(raw)!);
+    expect(deepContent, isNot(contains('prompt:Worst case')));
+    expect(deepContent, contains('sound:Rainfall'));
+
+    // No catalogue: the built-in list.
+    ContentCatalog.instance.reset();
+    expect(deepContent, builtInDeepContent);
   });
 
   test('is the bundled copy, in a format this build reads', () {

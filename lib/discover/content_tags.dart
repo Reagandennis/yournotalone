@@ -9,6 +9,7 @@
 /// item.
 library;
 
+import '../content/content_catalog.dart';
 import 'content_index.dart';
 
 class ContentTags {
@@ -155,9 +156,18 @@ const contentTags = <String, ContentTags>{
 
 /// Deep work: content that digs into what's hard (worst-case writing,
 /// thought records). Never the suggestion straight after an awful or low
-/// check-in. The same items as `intensity: deep` in `content/`; a test
-/// keeps the two in step.
-const deepContent = {
+/// check-in, and left out of a gentle plan.
+///
+/// What the catalogue tags `intensity: deep`, so "How heavy it is" on the
+/// admin page reaches the app without an update. With no catalogue loaded,
+/// [builtInDeepContent].
+Set<String> get deepContent =>
+    ContentCatalog.instance.deepIds ?? builtInDeepContent;
+
+/// The built-in items that are deep: [deepContent] with no catalogue. The
+/// same built-in items as `intensity: deep` in `content/`; a test keeps
+/// the two in step.
+const builtInDeepContent = {
   'meditation:Letting go of anger',
   'prompt:Let it out',
   'prompt:After a panic',
