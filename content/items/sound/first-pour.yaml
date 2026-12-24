@@ -1,0 +1,38 @@
+id: sound-first-pour
+kind: sound
+status: draft
+order: 430
+premium: true
+addedOn: 2026-12-24
+icon: light_mode_rounded
+accent: blue
+tags:
+  needs:
+    - anxious
+    - panic
+    - low
+    - motivation
+    - stressed
+    - angry
+    - urges
+    - focus
+    - reflect
+    - good
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+text:
+  en:
+    title: First Pour
+    blurb: First Pour
+    area: Sound · Calm
+body:
+  type: sound
+  category: calm
+  audio: Sounds/sound-first-pour-my1o49ud.mp3
+  loop: true
+  waveFreq: 4
+  waveSpeed: 2
+  waveHeight: 0.5
+  pulse: false
