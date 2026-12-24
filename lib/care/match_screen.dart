@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/pickers.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../home/home_ui.dart';
@@ -77,9 +81,7 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   void _say(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAppMessage(context, message, replace: true);
   }
 
   DateTime? get _scheduledAt {
@@ -92,8 +94,8 @@ class _MatchScreenState extends State<MatchScreen> {
   Future<void> _pickDate() async {
     final today = DateUtils.dateOnly(DateTime.now());
     final current = _date;
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await pickDate(
+      context,
       initialDate:
           current != null && !current.isBefore(today) ? current : today,
       firstDate: today,
@@ -103,8 +105,8 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(
-      context: context,
+    final picked = await pickTime(
+      context,
       initialTime: _time ?? const TimeOfDay(hour: 10, minute: 0),
     );
     if (picked != null) setState(() => _time = picked);
@@ -162,7 +164,7 @@ class _MatchScreenState extends State<MatchScreen> {
                     _load();
                   },
                 )
-              : const Center(child: CircularProgressIndicator())
+              : const Center(child: AppSpinner())
           : ReadableWidth(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
@@ -275,7 +277,7 @@ class _MatchScreenState extends State<MatchScreen> {
                         ? const SizedBox(
                             width: 22,
                             height: 22,
-                            child: CircularProgressIndicator(
+                            child: AppSpinner(
                               strokeWidth: 2.4,
                               color: Colors.white,
                             ),
@@ -375,7 +377,7 @@ class _TherapistOption extends StatelessWidget {
                 ),
                 Icon(
                   selected
-                      ? Icons.check_circle_rounded
+                      ? SysIcons.checkCircle
                       : Icons.radio_button_unchecked_rounded,
                   color: selected ? c.ink : c.border,
                 ),

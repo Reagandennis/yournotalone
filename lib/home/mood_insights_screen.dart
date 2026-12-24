@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../billing/pricing_copy.dart';
 import '../brand.dart';
@@ -183,7 +184,7 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
                   if (snapshot.connectionState != ConnectionState.done)
                     const Padding(
                       padding: EdgeInsets.all(32),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: Center(child: AppSpinner()),
                     )
                   else if (snapshot.data?.isEmpty ?? true)
                     Text(

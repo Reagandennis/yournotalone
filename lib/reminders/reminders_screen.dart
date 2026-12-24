@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/pickers.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -64,9 +67,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
       debugPrint('Email preference not saved: ${e.runtimeType}');
       if (!mounted) return;
       setState(() => _emails = before);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.engagementSaveFailed)),
-      );
+      showAppMessage(context, context.l10n.engagementSaveFailed);
     }
   }
 
@@ -111,7 +112,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
               ],
             ),
           ),
-          Switch(value: value, onChanged: onChanged),
+          Switch.adaptive(value: value, onChanged: onChanged),
         ],
       ),
     );
@@ -131,16 +132,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
     } catch (e) {
       debugPrint('Reminder toggle failed: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.remindersSetFailed)),
-        );
+        showAppMessage(context, context.l10n.remindersSetFailed);
       }
     }
   }
 
   Future<void> _pickTime(ReminderKind kind) async {
-    final picked = await showTimePicker(
-      context: context,
+    final picked = await pickTime(
+      context,
       initialTime: _times[kind]!,
     );
     if (picked == null) return;
@@ -244,7 +243,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
               ],
             ),
           ),
-          Switch(
+          Switch.adaptive(
             value: on,
             onChanged: (value) => _toggle(kind, value),
           ),
@@ -294,7 +293,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Center(
-                      child: CircularProgressIndicator(
+                      child: AppSpinner(
                         color: c.ink,
                         strokeWidth: 2.6,
                       ),

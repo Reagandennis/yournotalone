@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../adaptive/dialogs.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../reminders/reminders_service.dart';
@@ -182,23 +183,32 @@ class NotificationPermission {
     BuildContext context, {
     required String reason,
   }) async {
-    final open = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.notificationOffTitle),
-        content: Text(context.l10n.notificationOffBody(reason)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonNotNow),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.notificationOpenSettings),
-          ),
-        ],
-      ),
-    );
+    // iPhone: iOS's own alert. Android keeps its filled "Open settings".
+    final open = context.isCupertino
+        ? await confirmAction(
+            context,
+            title: context.l10n.notificationOffTitle,
+            body: context.l10n.notificationOffBody(reason),
+            cancelLabel: context.l10n.commonNotNow,
+            confirmLabel: context.l10n.notificationOpenSettings,
+          )
+        : await showDialog<bool>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(context.l10n.notificationOffTitle),
+              content: Text(context.l10n.notificationOffBody(reason)),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: Text(context.l10n.commonNotNow),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  child: Text(context.l10n.notificationOpenSettings),
+                ),
+              ],
+            ),
+          );
     if (open == true) await openSettings();
     return isEnabled();
   }

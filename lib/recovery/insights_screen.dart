@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -193,7 +194,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
     if (logs == null) {
       return const Padding(
         padding: EdgeInsets.only(top: 40),
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2.4)),
+        child: Center(child: AppSpinner(strokeWidth: 2.4)),
       );
     }
     if (logs.isEmpty) {

@@ -10,6 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/sheets.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
@@ -49,7 +53,7 @@ IconData _topicIcon(String topic) => switch (topic) {
   'Relationships' => Icons.people_alt_rounded,
   'Grief & loss' => Icons.local_florist_rounded,
   'Addiction & recovery' => Icons.healing_rounded,
-  _ => Icons.help_outline_rounded,
+  _ => SysIcons.help,
 };
 
 /// What someone asked for.
@@ -90,9 +94,10 @@ class SessionRequestFlow extends StatefulWidget {
   static Route<bool> route({
     required ValueListenable<TherapyPriceQuote> quote,
     required Future<bool> Function(SessionRequestForm form) onSubmit,
-  }) => MaterialPageRoute<bool>(
+  }) => editorRoute<bool>(
+    // An iOS card sheet on iPhone.
     settings: const RouteSettings(name: '/therapy/request'),
-    builder: (_) => SessionRequestFlow(quote: quote, onSubmit: onSubmit),
+    (_) => SessionRequestFlow(quote: quote, onSubmit: onSubmit),
   );
 
   @override
@@ -158,7 +163,7 @@ class _SessionRequestFlowState extends State<SessionRequestFlow> {
           backgroundColor: Colors.transparent,
           leading: IconButton(
             icon: Icon(
-              _step == 0 ? Icons.close_rounded : Icons.arrow_back_rounded,
+              _step == 0 ? SysIcons.close : SysIcons.back,
             ),
             tooltip: _step == 0 ? l10n.commonClose : l10n.commonBack,
             onPressed: _submitting
@@ -218,7 +223,7 @@ class _SessionRequestFlowState extends State<SessionRequestFlow> {
                                 ? const SizedBox(
                                     width: 22,
                                     height: 22,
-                                    child: CircularProgressIndicator(
+                                    child: AppSpinner(
                                       strokeWidth: 2.4,
                                       color: Colors.white,
                                     ),
@@ -491,7 +496,7 @@ class PriceCountryLine extends StatelessWidget {
               ? const SizedBox(
                   width: 14,
                   height: 14,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+                  child: AppSpinner(strokeWidth: 2),
                 )
               : Text(
                   canPick
@@ -585,10 +590,9 @@ Future<void> _emailUs(BuildContext context, TherapyPriceQuote quote) async {
     // No mail app: hand over the address instead.
     await Clipboard.setData(const ClipboardData(text: legalContactEmail));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.l10n.settingsEmailCopied(legalContactEmail)),
-      ),
+    showAppMessage(
+      context,
+      context.l10n.settingsEmailCopied(legalContactEmail),
     );
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../home/home_ui.dart';
@@ -80,9 +82,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
   }
 
   void _say(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAppMessage(context, message, replace: true);
   }
 
   Future<void> _pickPhoto() async {
@@ -303,7 +303,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
                 ],
               ),
               const SizedBox(height: 14),
-              SwitchListTile(
+              SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
                 value: _active,
                 onChanged: (value) => setState(() => _active = value),
@@ -323,7 +323,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
                     ? const SizedBox(
                         width: 22,
                         height: 22,
-                        child: CircularProgressIndicator(
+                        child: AppSpinner(
                           strokeWidth: 2.4,
                           color: Colors.white,
                         ),

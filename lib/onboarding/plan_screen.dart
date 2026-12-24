@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../courses/course_progress.dart';
 import '../discover/content_index.dart';
@@ -67,9 +68,7 @@ class _PlanScreenState extends State<PlanScreen> {
     });
     if (!mounted) return;
     if (!widget.fromOnboarding) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.planStarted)));
+      showAppMessage(context, context.l10n.planStarted);
       Navigator.of(context).pop(true);
       return;
     }

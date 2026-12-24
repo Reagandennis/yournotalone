@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import '../adaptive/sheets.dart';
 import '../billing/pricing_copy.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/message.dart';
 import '../billing/purchases_service.dart';
 import '../brand.dart';
 import '../journal/journal_repository.dart';
@@ -141,11 +143,9 @@ void showUpgradeSheet(
           ElevatedButton(
             onPressed: () {
               Navigator.of(sheetContext).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      PaywallScreen(checkin: checkin, source: source),
-                ),
+              pushEditor<void>(
+                context,
+                (_) => PaywallScreen(checkin: checkin, source: source),
               );
             },
             child: Text(
@@ -194,11 +194,11 @@ bool journalCapAllows(BuildContext context, int entryCount) {
 
 /// Standard placeholder for features that aren't built yet.
 void showComingSoon(BuildContext context, String feature) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(content: Text(context.l10n.homeUiComingSoon(feature))),
-    );
+  showAppMessage(
+    context,
+    context.l10n.homeUiComingSoon(feature),
+    replace: true,
+  );
 }
 
 /// Section heading used across the tabs, with an optional trailing action.

@@ -1,8 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/menus.dart';
+import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -47,12 +51,8 @@ class _CrisisScreenState extends State<CrisisScreen> {
       if (!launched) throw Exception('not launched');
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.crisisCouldNotOpen(
-              uri.scheme == 'tel' ? uri.path : '$uri')),
-        ),
-      );
+      showAppMessage(context, context.l10n.crisisCouldNotOpen(
+              uri.scheme == 'tel' ? uri.path : '$uri'));
     }
   }
 
@@ -62,53 +62,68 @@ class _CrisisScreenState extends State<CrisisScreen> {
     final c = context.brand;
     final following = CrisisCountrySetting.instance.value == null;
     // A region's code, or '' for the phone's region.
-    final picked = await showModalBottomSheet<String>(
-      isScrollControlled: true,
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(sheetContext).size.height * 0.8,
-          ),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              const SizedBox(height: 18),
-              Text(
-                context.l10n.crisisWhereAreYou,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: c.ink,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: const Icon(Icons.my_location_rounded),
-                title: Text(context.l10n.crisisUsePhoneCountry),
-                trailing: following
-                    ? Icon(Icons.check_rounded, color: c.blue)
-                    : null,
-                onTap: () => Navigator.of(sheetContext).pop(''),
+    final picked = context.isCupertino
+        ? await chooseFromList<String>(
+            context,
+            title: context.l10n.crisisWhereAreYou,
+            selected: following ? '' : _region.code,
+            choices: [
+              ListChoice(
+                '',
+                context.l10n.crisisUsePhoneCountry,
+                icon: CupertinoIcons.location,
               ),
               for (final region in availableCrisisRegions())
-                ListTile(
-                  title: Text(region.label),
-                  trailing: !following && region.code == _region.code
-                      ? Icon(Icons.check_rounded, color: c.blue)
-                      : null,
-                  onTap: () => Navigator.of(sheetContext).pop(region.code),
-                ),
-              const SizedBox(height: 12),
+                ListChoice(region.code, region.label),
             ],
+          )
+        : await showModalBottomSheet<String>(
+          isScrollControlled: true,
+          context: context,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-        ),
-      ),
-    );
+          builder: (sheetContext) => SafeArea(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.of(sheetContext).size.height * 0.8,
+              ),
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  const SizedBox(height: 18),
+                  Text(
+                    context.l10n.crisisWhereAreYou,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: c.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ListTile(
+                    leading: const Icon(Icons.my_location_rounded),
+                    title: Text(context.l10n.crisisUsePhoneCountry),
+                    trailing: following
+                        ? Icon(SysIcons.check, color: c.blue)
+                        : null,
+                    onTap: () => Navigator.of(sheetContext).pop(''),
+                  ),
+                  for (final region in availableCrisisRegions())
+                    ListTile(
+                      title: Text(region.label),
+                      trailing: !following && region.code == _region.code
+                          ? Icon(SysIcons.check, color: c.blue)
+                          : null,
+                      onTap: () => Navigator.of(sheetContext).pop(region.code),
+                    ),
+                  const SizedBox(height: 12),
+                ],
+              ),
+            ),
+          ),
+        );
     if (picked == null) return;
     await CrisisCountrySetting.instance.choose(picked.isEmpty ? null : picked);
     // The ListenableBuilder in build follows the new choice.
@@ -220,7 +235,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
                       ],
                     ),
                   ),
-                  Icon(Icons.chevron_right_rounded, color: c.textMuted),
+                  Icon(SysIcons.chevronRight, color: c.textMuted),
                 ],
               ),
             ),
@@ -251,7 +266,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
         ),
       if (line.url != null)
         (
-          icon: Icons.open_in_new_rounded,
+          icon: SysIcons.openInNew,
           label: l10n.crisisOpenSite(Uri.parse(line.url!).host),
           uri: Uri.parse(line.url!),
         ),

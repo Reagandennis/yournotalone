@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/pickers.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../reminders/reminders_screen.dart';
@@ -80,8 +84,8 @@ class _WindDownScreenState extends State<WindDownScreen> {
   }
 
   Future<void> _pickBedtime() async {
-    final picked = await showTimePicker(
-      context: context,
+    final picked = await pickTime(
+      context,
       initialTime: _plan!.bedtime,
       helpText: context.l10n.windDownPickerTitle,
     );
@@ -97,11 +101,7 @@ class _WindDownScreenState extends State<WindDownScreen> {
     );
     plan.save();
     if (plan.done.length == windDownSteps.length) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(context.l10n.windDownAllDone)),
-        );
+      showAppMessage(context, context.l10n.windDownAllDone, replace: true);
     }
   }
 
@@ -113,7 +113,7 @@ class _WindDownScreenState extends State<WindDownScreen> {
       return ToolkitScaffold(
         accent: sleepAccent,
         title: l10n.windDownTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     final c = context.brand;
@@ -243,7 +243,7 @@ class _StepTile extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    done ? Icons.check_rounded : step.icon,
+                    done ? SysIcons.check : step.icon,
                     size: 20,
                     color: done ? c.onInk : c.accent(sleepAccent),
                   ),

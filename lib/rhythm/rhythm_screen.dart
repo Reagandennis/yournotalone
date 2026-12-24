@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/segmented.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'rhythm.dart';
@@ -69,18 +70,28 @@ class _RhythmScreenState extends State<RhythmScreen> {
             style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.4),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (var g = 1; g <= 7; g++)
-                ChoiceChip(
-                  label: Text('$g'),
-                  selected: r.goal == g,
-                  onSelected: (_) => _setGoal(g),
-                ),
-            ],
-          ),
+          if (context.isCupertino)
+            SizedBox(
+              width: double.infinity,
+              child: AppSegmented<int>(
+                segments: {for (var g = 1; g <= 7; g++) g: '$g'},
+                selected: r.goal,
+                onChanged: _setGoal,
+              ),
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var g = 1; g <= 7; g++)
+                  ChoiceChip(
+                    label: Text('$g'),
+                    selected: r.goal == g,
+                    onSelected: (_) => _setGoal(g),
+                  ),
+              ],
+            ),
           const SizedBox(height: 6),
           Text(
             l10n.rhythmDaysAWeek(r.goal),

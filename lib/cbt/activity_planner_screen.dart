@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'cbt_content.dart';
@@ -87,11 +90,11 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
       } else if (plan.picked.length < _max) {
         plan.picked.add(label);
       } else {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(content: Text(context.l10n.activityPlannerTooMany)),
-          );
+        showAppMessage(
+          context,
+          context.l10n.activityPlannerTooMany,
+          replace: true,
+        );
         return;
       }
     });
@@ -107,11 +110,11 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
     });
     plan.save();
     if (plan.done.length == plan.picked.length && plan.picked.isNotEmpty) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(context.l10n.activityPlannerAllDone)),
-        );
+      showAppMessage(
+        context,
+        context.l10n.activityPlannerAllDone,
+        replace: true,
+      );
     }
   }
 
@@ -130,7 +133,7 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
       return ToolkitScaffold(
         accent: cbtAccent,
         title: l10n.activityPlannerTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     final c = context.brand;
@@ -163,7 +166,7 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
                 ),
                 const SizedBox(height: 6),
                 for (final label in plan.picked)
-                  CheckboxListTile(
+                  CheckboxListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     controlAffinity: ListTileControlAffinity.leading,
@@ -183,7 +186,7 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
                       ),
                     ),
                     secondary: IconButton(
-                      icon: const Icon(Icons.close_rounded, size: 18),
+                      icon: Icon(SysIcons.close, size: 18),
                       color: c.textMuted,
                       onPressed: () => _toggle(label),
                       tooltip: l10n.commonRemove,
@@ -252,8 +255,8 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
                       ),
                       Icon(
                         plan.picked.contains(idea.label)
-                            ? Icons.check_rounded
-                            : Icons.add_rounded,
+                            ? SysIcons.check
+                            : SysIcons.add,
                         size: 18,
                         color: plan.picked.contains(idea.label)
                             ? c.onInk
@@ -275,7 +278,7 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
             labelText: l10n.activityPlannerOwnField,
             counterText: '',
             suffixIcon: IconButton(
-              icon: const Icon(Icons.add_rounded),
+              icon: Icon(SysIcons.add),
               onPressed: _addCustom,
             ),
           ),

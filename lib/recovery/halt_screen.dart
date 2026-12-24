@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -210,7 +211,7 @@ class _HaltScreenState extends State<HaltScreen> {
                 const SizedBox(width: 8),
                 Icon(
                   on
-                      ? Icons.check_circle_rounded
+                      ? SysIcons.checkCircle
                       : Icons.circle_outlined,
                   size: 22,
                   color: on ? c.accent(need.accent) : c.border,

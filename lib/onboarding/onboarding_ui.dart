@@ -3,6 +3,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../home/home_shell.dart';
 import '../l10n/l10n.dart';
@@ -47,7 +48,7 @@ class OnboardingScaffold extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.only(top: 8, right: 12),
                       child: IconButton(
-                        icon: const Icon(Icons.close_rounded),
+                        icon: Icon(SysIcons.close),
                         color: c.textMuted,
                         tooltip: context.l10n.commonClose,
                         onPressed: () => Navigator.of(context).maybePop(),

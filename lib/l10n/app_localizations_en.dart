@@ -6212,6 +6212,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalEntrySaveAsNew => 'Save as a new entry';
 
   @override
+  String get journalNewEntry => 'New entry';
+
+  @override
   String get journalEntryConflictTitle =>
       'This entry changed on another device';
 

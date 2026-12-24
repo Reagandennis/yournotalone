@@ -1610,6 +1610,7 @@
   "journalEntryGoneTitle": "Dieser Eintrag wurde gelöscht",
   "journalEntryGoneBody": "Vielleicht wurde er auf einem anderen Gerät gelöscht. Dein Text ist noch da – als neuen Eintrag speichern?",
   "journalEntrySaveAsNew": "Als neuen Eintrag speichern",
+  "journalNewEntry": "Neuer Eintrag",
   "journalEntryConflictTitle": "Dieser Eintrag wurde auf einem anderen Gerät geändert",
   "journalEntryConflictBody": "Ersetze diese Version durch deine oder behalte beide, indem du deine als neuen Eintrag speicherst.",
   "journalEntryReplace": "Ersetzen",

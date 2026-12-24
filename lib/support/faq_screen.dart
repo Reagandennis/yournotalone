@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
@@ -68,11 +70,7 @@ class FaqScreen extends StatelessWidget {
   Future<void> _copyEmail(BuildContext context) async {
     await Clipboard.setData(const ClipboardData(text: legalContactEmail));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(context.l10n.faqEmailCopied)),
-      );
+    showAppMessage(context, context.l10n.faqEmailCopied, replace: true);
   }
 
   Widget _sectionLabel(BuildContext context, String label) {
@@ -92,6 +90,23 @@ class FaqScreen extends StatelessWidget {
 
   Widget _item(BuildContext context, _FaqItem item) {
     final c = context.brand;
+    final question = Text(
+      item.question,
+      style: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: c.ink,
+        height: 1.4,
+      ),
+    );
+    final answer = Text(
+      item.answer,
+      style: TextStyle(
+        fontSize: 13,
+        color: c.textMuted,
+        height: 1.6,
+      ),
+    );
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
@@ -100,34 +115,30 @@ class FaqScreen extends StatelessWidget {
         border: Border.all(color: c.border, width: 1.2),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: ExpansionTile(
-        shape: const Border(),
-        collapsedShape: const Border(),
-        tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
-        iconColor: c.textMuted,
-        collapsedIconColor: c.textMuted,
-        title: Text(
-          item.question,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: c.ink,
-            height: 1.4,
-          ),
-        ),
-        children: [
-          Text(
-            item.answer,
-            style: TextStyle(
-              fontSize: 13,
-              color: c.textMuted,
-              height: 1.6,
+      // iPhone: iOS's disclosure row, its chevron turning as it opens.
+      child: context.isCupertino
+          ? CupertinoExpansionTile(
+              title: question,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: answer,
+                ),
+              ),
+            )
+          : ExpansionTile(
+              shape: const Border(),
+              collapsedShape: const Border(),
+              tilePadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              iconColor: c.textMuted,
+              collapsedIconColor: c.textMuted,
+              title: question,
+              children: [answer],
             ),
-          ),
-        ],
-      ),
     );
   }
 

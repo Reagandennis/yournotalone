@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../home/mood_face.dart';
 import '../l10n/l10n.dart';
@@ -64,9 +65,7 @@ class _HeavyDaySheet extends StatelessWidget {
       if (!launched) throw Exception('not launched');
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.heavyDayCouldNotCall(number))),
-      );
+      showAppMessage(context, context.l10n.heavyDayCouldNotCall(number));
     }
   }
 

@@ -3,6 +3,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/haptics.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
+import '../adaptive/pickers.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../toolkit/toolkit_ui.dart';
@@ -179,8 +184,8 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
   }
 
   Future<void> _pick(bool bed) async {
-    final picked = await showTimePicker(
-      context: context,
+    final picked = await pickTime(
+      context,
       initialTime: bed ? _bed : _wake,
       helpText: bed
           ? context.l10n.sleepDiaryLightsOut
@@ -213,18 +218,11 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
       _nights = nights;
       _logging = false;
     });
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            context.l10n.sleepDiaryLogged(
+    Haptics.success();
+    showAppMessage(context, context.l10n.sleepDiaryLogged(
               _hours(context.l10n, night.totalSleep),
               (night.efficiency * 100).round(),
-            ),
-          ),
-        ),
-      );
+            ), replace: true);
   }
 
   Widget _timeRow(String label, TimeOfDay t, bool bed, VoidCallback onTap) {
@@ -234,7 +232,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
       icon: bed ? Icons.bedtime_rounded : Icons.wb_sunny_rounded,
       selected: false,
       onTap: onTap,
-      trailing: Icons.edit_rounded,
+      trailing: SysIcons.editFilled,
     );
   }
 
@@ -256,7 +254,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
             color: c.ink,
           ),
         ),
-        Slider(
+        Slider.adaptive(
           value: value,
           min: 0,
           max: max,
@@ -455,7 +453,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
       return ToolkitScaffold(
         accent: sleepAccent,
         title: l10n.sleepDiaryTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     final loggedToday = nights.any((n) => n.date == _today);
@@ -481,7 +479,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
             )
           : ElevatedButton.icon(
               onPressed: () => setState(() => _logging = true),
-              icon: const Icon(Icons.add_rounded),
+              icon: Icon(SysIcons.add),
               label: Text(
                 loggedToday
                     ? l10n.sleepDiaryEditToday

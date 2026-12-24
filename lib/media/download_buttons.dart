@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/menus.dart';
 import '../brand.dart';
 import '../content/content_catalog.dart';
 import '../courses/course_catalog.dart';
@@ -40,7 +42,7 @@ class DownloadButton extends StatelessWidget {
           VoidCallback onTap,
         ) = switch (state.status) {
           DownloadStatus.none => (
-            Icon(Icons.download_rounded, color: c.textMuted),
+            Icon(SysIcons.download, color: c.textMuted),
             DownloadStrings.download,
             () => store.download(id),
           ),
@@ -71,7 +73,7 @@ class DownloadButton extends StatelessWidget {
             () => _confirmRemove(context, id),
           ),
           DownloadStatus.failed => (
-            Icon(Icons.error_outline_rounded, color: c.textMuted),
+            Icon(SysIcons.error, color: c.textMuted),
             DownloadStrings.failed,
             () => store.download(id),
           ),
@@ -89,11 +91,19 @@ class DownloadButton extends StatelessWidget {
   }
 
   Future<void> _confirmRemove(BuildContext context, String id) async {
+    if (context.isCupertino) {
+      final remove = await showActionMenu<bool>(
+        context,
+        actions: [MenuAction(DownloadStrings.remove, true, destructive: true)],
+      );
+      if (remove == true) await DownloadStore.instance.remove(id);
+      return;
+    }
     final remove = await showModalBottomSheet<bool>(
       context: context,
       builder: (sheetContext) => SafeArea(
         child: ListTile(
-          leading: const Icon(Icons.delete_outline_rounded),
+          leading: Icon(SysIcons.delete),
           title: Text(DownloadStrings.remove),
           onTap: () => Navigator.of(sheetContext).pop(true),
         ),
@@ -145,7 +155,7 @@ class CourseDownloadButton extends StatelessWidget {
             icon: Icon(
               done == ids.length
                   ? Icons.download_done_rounded
-                  : Icons.download_rounded,
+                  : SysIcons.download,
               size: 18,
             ),
             label: Text(label),

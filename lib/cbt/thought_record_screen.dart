@@ -142,7 +142,7 @@ class _ThoughtRecordScreenState extends State<ThoughtRecordScreen> {
     final c = context.brand;
     return Column(
       children: [
-        Slider(
+        Slider.adaptive(
           value: value,
           min: 0,
           max: 100,

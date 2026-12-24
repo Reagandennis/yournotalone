@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../home/home_ui.dart';
@@ -112,13 +114,9 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
       builder: (_) => _FinishSessionSheet(session: session, repository: _repo),
     );
     if (saved != true || !mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(session.isCompleted
+    showAppMessage(context, session.isCompleted
             ? context.l10n.careSessionsSaved
-            : context.l10n.careSessionsFinished),
-      ),
-    );
+            : context.l10n.careSessionsFinished);
     await _load();
   }
 
@@ -136,8 +134,8 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
                     _load();
                   },
                 )
-              : const Center(child: CircularProgressIndicator())
-          : RefreshIndicator(
+              : const Center(child: AppSpinner())
+          : RefreshIndicator.adaptive(
               onRefresh: _load,
               child: ReadableWidth(child: _list(sessions)),
             ),
@@ -530,7 +528,7 @@ class _FinishSessionSheetState extends State<_FinishSessionSheet> {
                   ? const SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(
+                      child: AppSpinner(
                         strokeWidth: 2.4,
                         color: Colors.white,
                       ),

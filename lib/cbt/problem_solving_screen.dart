@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../journal/journal_repository.dart';
@@ -139,7 +140,7 @@ class _ProblemSolvingScreenState extends State<ProblemSolvingScreen> {
               labelText: l10n.problemSolvingOptionField,
               counterText: '',
               suffixIcon: IconButton(
-                icon: const Icon(Icons.add_rounded),
+                icon: Icon(SysIcons.add),
                 onPressed: _addOption,
               ),
             ),
@@ -166,7 +167,7 @@ class _ProblemSolvingScreenState extends State<ProblemSolvingScreen> {
                 style: TextStyle(fontSize: 14, color: c.ink),
               ),
               trailing: IconButton(
-                icon: const Icon(Icons.close_rounded, size: 18),
+                icon: Icon(SysIcons.close, size: 18),
                 color: c.textMuted,
                 onPressed: () => setState(() {
                   _options.removeAt(i);

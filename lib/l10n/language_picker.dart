@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/menus.dart';
 import '../brand.dart';
 import 'l10n.dart';
 
@@ -11,7 +12,30 @@ String languageSummary(BuildContext context, String? tag) =>
 /// System default, then every language this build offers, each named in
 /// itself. The app switches as soon as one is picked, so the sheet stays
 /// open long enough to see it.
-Future<void> showLanguagePicker(BuildContext context) {
+///
+/// iPhone: an iOS list sheet; the language changes as it closes.
+Future<void> showLanguagePicker(BuildContext context) async {
+  if (context.isCupertino) {
+    final l10n = context.l10n;
+    // '' is the system default: null is the sheet closed without a pick.
+    final picked = await chooseFromList<String>(
+      context,
+      title: l10n.languageTitle,
+      selected: LocaleSetting.instance.language?.tag ?? '',
+      choices: [
+        ListChoice(
+          '',
+          l10n.languageSystemDefault,
+          subtitle: l10n.languageSystemDefaultHint,
+        ),
+        for (final language in enabledLanguages)
+          ListChoice(language.tag, language.name, locale: language.locale),
+      ],
+    );
+    if (picked == null) return;
+    await LocaleSetting.instance.choose(picked.isEmpty ? null : picked);
+    return;
+  }
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,

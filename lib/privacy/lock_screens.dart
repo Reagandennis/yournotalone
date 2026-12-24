@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../adaptive/dialogs.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -205,18 +206,11 @@ class _AppLockScreenState extends State<AppLockScreen> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (check == LockCheck.unavailable) {
-      await showDialog<void>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(l10n.lockUnavailableTitle),
-          content: Text(l10n.lockUnavailableBody),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(l10n.commonClose),
-            ),
-          ],
-        ),
+      await showAppAlert<void>(
+        context,
+        title: l10n.lockUnavailableTitle,
+        body: l10n.lockUnavailableBody,
+        actions: [AlertAction(l10n.commonClose, null, cancel: true)],
       );
     }
   }

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../toolkit/toolkit_ui.dart';
@@ -91,11 +93,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
       _input.clear();
     });
     saveWorries(_worries!);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(context.l10n.worryTimeParked)),
-      );
+    showAppMessage(context, context.l10n.worryTimeParked, replace: true);
   }
 
   void _startWindow() => startCountdown(
@@ -106,11 +104,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
   void _endWindow({bool timeUp = false}) {
     setState(stopCountdown);
     if (timeUp) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(context.l10n.worryTimeTimesUp)),
-        );
+      showAppMessage(context, context.l10n.worryTimeTimesUp, replace: true);
     }
   }
 
@@ -208,7 +202,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
       return ToolkitScaffold(
         accent: cbtAccent,
         title: l10n.worryTimeTitle,
-        children: const [Center(child: CircularProgressIndicator())],
+        children: const [Center(child: AppSpinner())],
       );
     }
     final c = context.brand;

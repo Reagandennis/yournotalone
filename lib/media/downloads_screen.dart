@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/dialogs.dart';
+import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -28,22 +30,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Future<void> _deleteAll() async {
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(DownloadStrings.deleteAllTitle),
-        content: Text(DownloadStrings.deleteAllBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(DownloadStrings.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(DownloadStrings.delete),
-          ),
-        ],
-      ),
+    final sure = await confirmAction(
+      context,
+      title: DownloadStrings.deleteAllTitle,
+      body: DownloadStrings.deleteAllBody,
+      cancelLabel: DownloadStrings.cancel,
+      confirmLabel: DownloadStrings.delete,
     );
     if (sure == true) await _store.removeAll();
   }
@@ -87,7 +79,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 ],
               ),
             ),
-            Switch(value: on, onChanged: _store.setWifiOnly),
+            Switch.adaptive(value: on, onChanged: _store.setWifiOnly),
           ],
         ),
       ),
@@ -151,12 +143,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             IconButton(
               tooltip: DownloadStrings.failed,
               onPressed: () => _store.download(id),
-              icon: Icon(Icons.refresh_rounded, color: c.textMuted),
+              icon: Icon(SysIcons.refresh, color: c.textMuted),
             ),
           IconButton(
             tooltip: DownloadStrings.deleteOne(state.title),
             onPressed: () => _store.remove(id),
-            icon: Icon(Icons.delete_outline_rounded, color: c.textMuted),
+            icon: Icon(SysIcons.delete, color: c.textMuted),
           ),
         ],
       ),

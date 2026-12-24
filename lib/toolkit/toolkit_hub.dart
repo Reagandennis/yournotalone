@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/icons.dart';
 import '../billing/pricing_copy.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -272,7 +273,7 @@ class ToolkitBanner extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: c.textMuted),
+              Icon(SysIcons.chevronRight, color: c.textMuted),
             ],
           ),
         ),

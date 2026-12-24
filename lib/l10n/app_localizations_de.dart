@@ -6287,6 +6287,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get journalEntrySaveAsNew => 'Als neuen Eintrag speichern';
 
   @override
+  String get journalNewEntry => 'Neuer Eintrag';
+
+  @override
   String get journalEntryConflictTitle =>
       'Dieser Eintrag wurde auf einem anderen Gerät geändert';
 

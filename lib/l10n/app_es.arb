@@ -1610,6 +1610,7 @@
   "journalEntryGoneTitle": "Esta entrada se eliminó",
   "journalEntryGoneBody": "Puede que se haya eliminado en otro dispositivo. Lo que escribiste sigue aquí. ¿Guardarlo como una entrada nueva?",
   "journalEntrySaveAsNew": "Guardar como entrada nueva",
+  "journalNewEntry": "Entrada nueva",
   "journalEntryConflictTitle": "Esta entrada cambió en otro dispositivo",
   "journalEntryConflictBody": "Reemplaza esa versión por la tuya, o conserva las dos guardando la tuya como entrada nueva.",
   "journalEntryReplace": "Reemplazar",

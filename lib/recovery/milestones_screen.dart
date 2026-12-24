@@ -2,6 +2,8 @@ import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../adaptive/icons.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
@@ -83,7 +85,7 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
                 // The tick is cut out of the disc: white on blue, and navy
                 // on the lighter blue of dark mode.
                 child: reached
-                    ? Icon(Icons.check_rounded, size: 15, color: c.card)
+                    ? Icon(SysIcons.check, size: 15, color: c.card)
                     : null,
               ),
               if (!last)
@@ -227,7 +229,7 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
     if (habits == null) {
       return const Padding(
         padding: EdgeInsets.only(top: 40),
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2.4)),
+        child: Center(child: AppSpinner(strokeWidth: 2.4)),
       );
     }
     if (habits.isEmpty) {

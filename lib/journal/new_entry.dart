@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../adaptive/sheets.dart';
 import '../home/home_ui.dart';
 import 'journal_editor_screen.dart';
 import 'journal_repository.dart';
@@ -27,12 +28,8 @@ Future<void> openNewJournalEntry(
   }
   if (!context.mounted) return;
   if (!journalCapAllows(context, count)) return;
-  await Navigator.of(context).push(
-    MaterialPageRoute(
-      builder: (_) => JournalEditorScreen(
-        initialTitle: title,
-        initialContent: content,
-      ),
-    ),
+  await pushEditor<bool>(
+    context,
+    (_) => JournalEditorScreen(initialTitle: title, initialContent: content),
   );
 }

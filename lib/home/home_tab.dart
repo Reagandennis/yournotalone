@@ -4,6 +4,9 @@ import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../adaptive/haptics.dart';
+import '../adaptive/icons.dart';
+import '../adaptive/message.dart';
 import '../app_navigation.dart';
 import '../billing/nudges.dart';
 import '../billing/pricing_copy.dart';
@@ -476,6 +479,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
   }
 
   Future<void> _selectMood(int index) async {
+    Haptics.selection();
     final firstTime = _todaysMood == null;
     final gen = ++_moodGen;
     if (_moodSaving == 0) _moodConfirmed = (_mood, _moodDay, _week, _rhythm);
@@ -522,9 +526,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
       }
       if (!mounted) return;
       if (index != 0 && firstTime) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.homeThanksForCheckingIn)),
-        );
+        showAppMessage(context, context.l10n.homeThanksForCheckingIn);
         unawaited(_nudgeAfterCheckins());
       }
     } catch (e) {
@@ -540,16 +542,10 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
           _rhythm = saved.$4;
         });
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            errorMessage(
+      showAppMessage(context, errorMessage(
               e,
               context.l10n.homeMoodSaveFailed,
-            ),
-          ),
-        ),
-      );
+            ));
     }
   }
 
@@ -647,7 +643,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                       ),
                     ),
                     Icon(
-                      Icons.arrow_forward_ios_rounded,
+                      SysIcons.forward,
                       size: 14,
                       color: c.blue,
                     ),
@@ -694,7 +690,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                           resume,
                           source: 'home:continue',
                         ),
-                        icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                        icon: Icon(SysIcons.play, size: 18),
                         label: Text(context.l10n.commonContinue),
                       ),
                   ],
@@ -802,7 +798,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                     ),
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: 18, color: c.blue),
+                Icon(SysIcons.chevronRight, size: 18, color: c.blue),
               ],
             ),
           ],
@@ -848,7 +844,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                     color: c.blue,
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: 18, color: c.blue),
+                Icon(SysIcons.chevronRight, size: 18, color: c.blue),
               ],
             ),
             const SizedBox(height: 10),
@@ -1272,7 +1268,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                   ),
                 ),
                 Icon(
-                  Icons.arrow_forward_ios_rounded,
+                  SysIcons.forward,
                   size: 14,
                   color: c.textMuted,
                 ),
@@ -1507,7 +1503,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                 ),
               ),
               Icon(
-                Icons.arrow_forward_ios_rounded,
+                SysIcons.forward,
                 size: 15,
                 color: c.textMuted,
               ),
@@ -1742,7 +1738,14 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
           if (!answers.hardTime) _therapyBanner(),
         ];
         return ListView(
-          padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
+          // The bottom padding is the iPhone tab bar's height (zero on
+          // Android, where the bar isn't drawn over the page).
+          padding: EdgeInsets.fromLTRB(
+            28,
+            24,
+            28,
+            28 + MediaQuery.paddingOf(context).bottom,
+          ),
           children: [
             ...header,
             if (wide)

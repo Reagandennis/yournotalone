@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../billing/pricing_copy.dart';
 import '../brand.dart';
@@ -95,12 +97,9 @@ class _HealthScreenState extends State<HealthScreen> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (!ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            context.l10n.healthConnectFailed(HealthService.platformName),
-          ),
-        ),
+      showAppMessage(
+        context,
+        context.l10n.healthConnectFailed(HealthService.platformName),
       );
     }
   }
@@ -109,12 +108,9 @@ class _HealthScreenState extends State<HealthScreen> {
     await _service.disconnect();
     if (!mounted) return;
     setState(() => _links = null);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          context.l10n.healthDisconnected(HealthService.platformName),
-        ),
-      ),
+    showAppMessage(
+      context,
+      context.l10n.healthDisconnected(HealthService.platformName),
     );
   }
 
@@ -189,7 +185,7 @@ class _HealthScreenState extends State<HealthScreen> {
       const SizedBox(height: 24),
       switch (_service.status) {
         HealthStatus.unknown => Center(
-          child: CircularProgressIndicator(color: c.ink, strokeWidth: 2.6),
+          child: AppSpinner(color: c.ink, strokeWidth: 2.6),
         ),
         HealthStatus.unavailable => Text(
           l10n.healthUnavailable(platform),
@@ -295,7 +291,7 @@ class _HealthScreenState extends State<HealthScreen> {
             : l10n.healthMindfulUnavailable,
       ),
       const SizedBox(height: 8),
-      SwitchListTile(
+      SwitchListTile.adaptive(
         contentPadding: EdgeInsets.zero,
         value: _service.showSleepOnWidget,
         onChanged: _service.setShowSleepOnWidget,
