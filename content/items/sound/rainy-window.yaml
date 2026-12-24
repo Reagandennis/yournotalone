@@ -1,0 +1,35 @@
+id: sound-rainy-window
+kind: sound
+status: draft
+order: 370
+premium: true
+addedOn: 2026-12-24
+icon: grain_rounded
+accent: black
+tags:
+  needs:
+    - low
+    - motivation
+    - stressed
+    - focus
+    - reflect
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+  intensity: gentle
+  calmingSafe: true
+text:
+  en:
+    title: Rainy window
+    blurb: Rainy window
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-rainy-window-my1nf0pf.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
