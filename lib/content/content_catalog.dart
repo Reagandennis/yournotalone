@@ -428,6 +428,11 @@ class ContentCatalog {
 
   /// Null means "use the Dart catalogues".
   List<ContentItem>? get items => _items;
+
+  /// The ids of the items tagged deep, or null with no snapshot. See
+  /// [deepContent].
+  Set<String>? get deepIds => _deepIds;
+  Set<String>? _deepIds;
   List<Course>? get courses => _courses;
   List<Sound>? get sounds => _sounds;
   List<BreathPattern>? get breathPatterns => _breathPatterns;
@@ -567,6 +572,10 @@ class ContentCatalog {
     final media = mediaEntriesFrom(snapshot);
     _snapshot = snapshot;
     _items = items;
+    _deepIds = {
+      for (final item in snapshot.items)
+        if (item.deep) item.id,
+    };
     _courses = coursesFrom(snapshot, items);
     // What the hubs list, by kind, in the snapshot's order. Recovery's
     // urge surfing is a meditation too, but it lives on the recovery hub.
@@ -621,6 +630,7 @@ class ContentCatalog {
   void reset() {
     _snapshot = null;
     _items = null;
+    _deepIds = null;
     _courses = null;
     _sounds = null;
     _breathPatterns = null;

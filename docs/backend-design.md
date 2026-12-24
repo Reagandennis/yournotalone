@@ -326,7 +326,8 @@ locked items on top. v2 makes each pick earn its place:
 
 The app's own fallback (offline, and the one suggestion after a check-in)
 leaves `deep` items out after an awful or low check-in; `deepContent` in
-`lib/discover/content_tags.dart` lists them, checked against `content/`.
+`lib/discover/content_tags.dart` reads them from the catalogue (with a
+built-in list, checked against `content/`, when there's none).
 
 Unit tests cover every safety rule (§9). The function lives in its own
 module. If we decide later to run it on the device too, it's small enough

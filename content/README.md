@@ -62,10 +62,13 @@ Where a new item shows:
 - Every item needs at least one need. Tags must come from `vocab.yaml`.
   Icons must come from `lib/content/content_icons.dart`.
 - Three optional tags feed the recommendation safety rules (design §5) and
-  exist only here, not in Dart (except `deepContent` in
-  `lib/discover/content_tags.dart`, which a test keeps in step):
+  exist only here, not in Dart:
   - `intensity`: `gentle`, `moderate` or `deep`. Deep items dig into
-    what's hard (worst-case writing, thought records).
+    what's hard (worst-case writing, thought records). The app reads it
+    from the catalogue (`deepContent` in `lib/discover/content_tags.dart`),
+    so a change reaches the app without an update; the built-in fallback
+    list there only matters with no catalogue, and a test keeps it in
+    step.
   - `calmingSafe: true`: allowed straight after an awful or low check-in.
     Never on a `deep` item or one for `good`. Tag conservatively: breathing
     without long holds, grounding, soft sounds.
