@@ -1,0 +1,38 @@
+id: sound-cafe-window
+kind: sound
+status: published
+order: 440
+premium: true
+addedOn: 2026-12-24
+icon: local_cafe_rounded
+accent: blue
+tags:
+  needs:
+    - sleep
+    - anxious
+    - panic
+    - low
+    - urges
+    - focus
+    - reflect
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: gentle
+  calmingSafe: true
+text:
+  en:
+    title: Cafe Window
+    blurb: Cafe Window
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-cafe-window-my1oczpp.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
