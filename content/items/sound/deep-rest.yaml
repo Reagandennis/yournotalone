@@ -1,0 +1,41 @@
+id: sound-deep-rest
+kind: sound
+status: published
+order: 420
+premium: true
+addedOn: 2026-12-24
+icon: auto_awesome_rounded
+accent: blue
+tags:
+  needs:
+    - sleep
+    - anxious
+    - panic
+    - low
+    - motivation
+    - stressed
+    - angry
+    - urges
+    - focus
+    - reflect
+    - good
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: deep
+text:
+  en:
+    title: Deep rest
+    blurb: Deep rest
+    area: Sound · Sleep
+body:
+  type: sound
+  category: sleep
+  audio: Sounds/sound-deep-rest-my1nxh0t.mp3
+  loop: true
+  waveFreq: 7
+  waveSpeed: 3
+  waveHeight: 0.35
+  pulse: false
