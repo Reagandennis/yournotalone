@@ -1,0 +1,32 @@
+id: sound-clean-code
+kind: sound
+status: published
+order: 490
+premium: false
+addedOn: 2026-12-24
+icon: checklist_rounded
+accent: red
+tags:
+  needs:
+    - motivation
+    - focus
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: gentle
+text:
+  en:
+    title: Clean code
+    blurb: Clean code
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-clean-code-my1uwr1g.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
