@@ -1,0 +1,31 @@
+id: sound-founder
+kind: sound
+status: draft
+order: 500
+premium: true
+addedOn: 2026-12-24
+icon: check_circle_rounded
+accent: red
+tags:
+  needs:
+    - motivation
+    - focus
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+  intensity: gentle
+text:
+  en:
+    title: Founder
+    blurb: Founder
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-founder-my1uzoj8.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
