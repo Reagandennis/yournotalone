@@ -1,0 +1,32 @@
+id: sound-coding-compile
+kind: sound
+status: published
+order: 460
+premium: true
+addedOn: 2026-12-24
+icon: battery_charging_full_rounded
+accent: yellow
+tags:
+  needs:
+    - motivation
+    - focus
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  intensity: gentle
+text:
+  en:
+    title: Coding - compile
+    blurb: Coding - compile
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-coding-compile-my1t2fnq.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
