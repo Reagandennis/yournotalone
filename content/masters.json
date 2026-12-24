@@ -78,6 +78,12 @@
     "sha256": "ecc9465cdcb7e7f7f5ffb36c01d4acc77536a8bf6c44bda2249123433f744928"
   },
   {
+    "name": "sound-evening-drift-my1nc5kc.mp3",
+    "key": "private/masters/sound-evening-drift-my1nc5kc.mp3",
+    "bytes": 9668340,
+    "sha256": "9b3de092cfdc40ec4bdf6baceccdbd3d04930d7229e0d5bba12d23e38bdf1ebe"
+  },
+  {
     "name": "sound-relaxing-morning-my1i3xkv.mp3",
     "key": "private/masters/sound-relaxing-morning-my1i3xkv.mp3",
     "bytes": 9361140,

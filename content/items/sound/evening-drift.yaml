@@ -1,0 +1,38 @@
+id: sound-evening-drift
+kind: sound
+status: published
+order: 360
+premium: false
+addedOn: 2026-12-24
+icon: all_inclusive_rounded
+accent: blue
+tags:
+  needs:
+    - sleep
+    - anxious
+    - panic
+    - low
+    - motivation
+    - stressed
+    - angry
+    - urges
+    - focus
+    - reflect
+    - good
+  dayParts:
+    - evening
+  calmingSafe: true
+text:
+  en:
+    title: Evening Drift
+    blurb: Evening Drift
+    area: Sound · Focus
+body:
+  type: sound
+  category: focus
+  audio: Sounds/sound-evening-drift-my1nc5kc.mp3
+  loop: true
+  waveFreq: 6
+  waveSpeed: 3
+  waveHeight: 0.45
+  pulse: false
