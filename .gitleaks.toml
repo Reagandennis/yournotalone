@@ -12,6 +12,8 @@ regexes = [
   '''sb_publishable_[A-Za-z0-9_-]+''',
   # RevenueCat public SDK keys (Play / Test Store). Secret keys start with sk_ and are NOT allowed.
   '''(goog|appl|test|amzn)_[A-Za-z0-9]{20,}''',
+  # LocalData storage namespace; this fixed app identifier is not an external credential.
+  '''^safety_plan\.v1$''',
 ]
 paths = [
   '''pubspec\.lock''',
