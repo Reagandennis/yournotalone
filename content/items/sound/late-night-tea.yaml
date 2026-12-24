@@ -1,0 +1,40 @@
+id: sound-late-night-tea
+kind: sound
+status: published
+order: 380
+premium: false
+addedOn: 2026-12-24
+icon: nights_stay_rounded
+accent: black
+tags:
+  needs:
+    - sleep
+    - anxious
+    - low
+    - motivation
+    - stressed
+    - angry
+    - urges
+    - focus
+    - reflect
+    - good
+  dayParts:
+    - morning
+    - afternoon
+    - evening
+    - night
+  calmingSafe: true
+text:
+  en:
+    title: Late Night Tea
+    blurb: Late Night Tea to focus, study or relieve some stress
+    area: Sound · Calm
+body:
+  type: sound
+  category: calm
+  audio: Sounds/sound-late-night-tea-my1nl8zw.mp3
+  loop: true
+  waveFreq: 4
+  waveSpeed: 2
+  waveHeight: 0.5
+  pulse: false

@@ -84,6 +84,12 @@
     "sha256": "9b3de092cfdc40ec4bdf6baceccdbd3d04930d7229e0d5bba12d23e38bdf1ebe"
   },
   {
+    "name": "sound-late-night-tea-my1nl8zw.mp3",
+    "key": "private/masters/sound-late-night-tea-my1nl8zw.mp3",
+    "bytes": 7549284,
+    "sha256": "c5666abeb54ebdfe56270107c10f289a38935e6f2d0a99ebb27b228436136586"
+  },
+  {
     "name": "sound-rainy-window-my1nf0pf.mp3",
     "key": "private/masters/sound-rainy-window-my1nf0pf.mp3",
     "bytes": 8153239,
