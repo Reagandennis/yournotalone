@@ -50,21 +50,28 @@ void main() {
     expect(pickLocale(flags, 'en'), 'en');
   });
 
-  test('the bundled snapshot carries every draft, flagged unreviewed', () {
+  // A new item can be English-only: the content workflow drafts
+  // translations only when it has a key for it, and an English publish
+  // isn't held back for them. Whatever drafts there are must be flagged.
+  test('the bundled snapshot flags every draft unreviewed', () {
     for (final item in snapshot.items) {
-      expect(item.text['en']!.reviewed, isTrue);
+      final english = item.text['en']!;
+      expect(english.reviewed, isTrue);
       for (final locale in _translations) {
-        expect(item.text[locale]?.reviewed, isFalse, reason: item.id);
-        expect(item.textFor(locale).title, item.text['en']!.title);
+        final draft = item.text[locale];
+        if (draft != null) expect(draft.reviewed, isFalse, reason: item.id);
+        expect(item.textFor(locale).title, english.title);
         expect(
           item.textFor(locale, drafts: true).title,
-          item.text[locale]!.title,
+          draft?.title ?? english.title,
+          reason: item.id,
         );
       }
     }
     for (final course in snapshot.courses) {
       for (final locale in _translations) {
-        expect(course.text[locale]?.reviewed, isFalse, reason: course.id);
+        final draft = course.text[locale];
+        if (draft != null) expect(draft.reviewed, isFalse, reason: course.id);
         expect(course.textFor(locale).title, course.text['en']!.title);
       }
     }

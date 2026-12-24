@@ -180,6 +180,13 @@ class ContentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.brand;
     final locked = item.premium && !isPremiumUser();
+    // New and Premium together need about 160pt beside the title. On a
+    // narrow screen (a 320pt phone, iPad Slide Over) Premium, which
+    // changes what a tap does, wins over New. (The screen's width, not
+    // the card's: cards in a grid are measured for their height, which a
+    // LayoutBuilder can't take part in.)
+    final isNew = item.isNewAt(DateTime.now()) &&
+        (!locked || MediaQuery.sizeOf(context).width >= 360);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
@@ -230,7 +237,7 @@ class ContentRow extends StatelessWidget {
                               ),
                             ),
                           ),
-                          if (item.isNewAt(DateTime.now())) ...[
+                          if (isNew) ...[
                             const SizedBox(width: 6),
                             const NewChip(),
                           ],
