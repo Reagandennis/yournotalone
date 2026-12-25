@@ -1913,5 +1913,22 @@
   "pillarMyRecoveryTitle": "Mi recuperación",
   "pillarMyRecoverySub": "Tu compromiso, impulsos y logros",
   "pillarToolkitsTitle": "Kits de herramientas",
-  "pillarJournalLinks": "Tu diario y tu estado de ánimo"
+  "pillarJournalLinks": "Tu diario y tu estado de ánimo",
+  "therapyStatusRequested": "Solicitada",
+  "therapyStatusMatched": "Asignada",
+  "therapyStatusScheduled": "Programada",
+  "therapyStatusStep": "Paso {step} de {total}: {name}",
+  "therapyHowTitle": "Cómo funciona",
+  "therapyQuestionsTitle": "Preguntas frecuentes",
+  "therapyQuestionsAll": "Todas",
+  "therapyCardSoonTitle": "El pago con tarjeta está en camino",
+  "therapyCardSoonBody": "Por ahora una sesión solo se puede pagar con {methods}. Aún no se puede pagar con tarjeta; estamos trabajando en ello.",
+  "therapyCardNotifyCta": "Avísame cuando pueda pagar con tarjeta",
+  "therapyCardNotifyDone": "Te escribiremos por correo en cuanto puedas pagar con tarjeta.",
+  "therapyCardNotifyFailed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
+  "therapyCardHaveMobileMoney": "Puedo pagar con {methods}",
+  "settingsPreferences": "Preferencias",
+  "myPlanIntro": "En qué se basan tus sugerencias. Cambia una respuesta y se adaptan.",
+  "myPlanAnswers": "Tus respuestas",
+  "myPlanNotSet": "Sin responder"
 }

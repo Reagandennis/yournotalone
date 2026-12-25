@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:yournotalone/support/faq_screen.dart';
 import 'package:yournotalone/billing/session_payments.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/care/care_dashboard_screen.dart';
@@ -353,6 +354,92 @@ void main() {
           findsOneWidget);
       // The call has opened, so cancelling is the care team's call now.
       expect(find.text('Cancel session'), findsNothing);
+    });
+
+    testWidgets('a first visit says what this is, how it works and what '
+        'people ask', (tester) async {
+      await _show(
+        tester,
+        TherapyScreen(repository: _FakeTherapy([]), clock: () => _now),
+      );
+      expect(find.text("You don't have to do this alone"), findsOneWidget);
+      expect(find.text('Request a session'), findsOneWidget);
+      expect(find.text('How it works'), findsOneWidget);
+      expect(find.text('Common questions'), findsOneWidget);
+      // Nothing is on its way, so there's no status to show.
+      expect(find.text('Requested'), findsNothing);
+
+      await tester.tap(find.text('All questions'));
+      await _settle(tester);
+      expect(find.byType(FaqScreen), findsOneWidget);
+    });
+
+    testWidgets('someone who has had a session gets the offer without the '
+        'introduction', (tester) async {
+      await _show(
+        tester,
+        TherapyScreen(
+          repository: _FakeTherapy([
+            _request(status: 'completed', payment: 'paid', summary: 'Notes.'),
+          ]),
+          clock: () => _now.add(const Duration(days: 3)),
+        ),
+      );
+      expect(find.text("You don't have to do this alone"), findsNothing);
+      expect(find.text('Request a session'), findsOneWidget);
+      expect(find.text('Past sessions'), findsOneWidget);
+    });
+
+    testWidgets('the status line follows a request to its session', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      for (final (request, step) in [
+        // Saved, not sent yet: the first step is the one waited for.
+        (_request(status: 'awaiting_payment'), 'Step 1 of 3: Requested'),
+        (_request(status: 'pending', payment: 'paid'), 'Step 1 of 3: Requested'),
+        (_request(), 'Step 2 of 3: Matched'),
+        (_request(payment: 'paid'), 'Step 3 of 3: Scheduled'),
+      ]) {
+        await _show(
+          tester,
+          TherapyScreen(
+            key: UniqueKey(),
+            repository: _FakeTherapy([request]),
+            clock: () => _now,
+          ),
+        );
+        expect(find.bySemanticsLabel(step), findsOneWidget, reason: step);
+        // With something on its way, the page is about that.
+        expect(find.text('How it works'), findsNothing);
+      }
+      semantics.dispose();
+    });
+
+    testWidgets('a booked session offers somewhere to gather thoughts first', (
+      tester,
+    ) async {
+      await _show(
+        tester,
+        TherapyScreen(
+          repository: _FakeTherapy([_request(payment: 'paid')]),
+          clock: () => _now,
+        ),
+      );
+      expect(find.text("Before your session"), findsOneWidget);
+
+      // Not before there's a session to prepare for.
+      await _show(
+        tester,
+        TherapyScreen(
+          key: UniqueKey(),
+          repository: _FakeTherapy([
+            _request(status: 'pending', payment: 'paid'),
+          ]),
+          clock: () => _now,
+        ),
+      );
+      expect(find.text("Before your session"), findsNothing);
     });
 
     testWidgets('a paid session opens the call ten minutes before the start',

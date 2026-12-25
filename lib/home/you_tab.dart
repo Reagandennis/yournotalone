@@ -17,8 +17,6 @@ import '../journal/journal_hub_screen.dart';
 import '../l10n/l10n.dart';
 import '../media/download_strings.dart';
 import '../media/downloads_screen.dart';
-import '../onboarding/plan_answers.dart';
-import '../onboarding/plan_screen.dart';
 import '../practice/practice_repository.dart';
 import '../practice/practice_screen.dart';
 import '../privacy/app_lock.dart';
@@ -28,7 +26,10 @@ import '../rhythm/rhythm_screen.dart';
 import '../safety_plan/safety_plan_screen.dart';
 import '../support/crisis_screen.dart';
 import '../support/faq_screen.dart';
+import '../health/health_card.dart';
+import '../support/support_actions.dart';
 import 'home_ui.dart';
+import 'my_plan_screen.dart';
 import 'mood_face.dart';
 import 'mood_history_screen.dart';
 import 'mood_insights_screen.dart';
@@ -369,6 +370,9 @@ class _YouTabState extends State<YouTab> {
           lockedLabel: l10n.homeUiPremiumChip,
           onTap: () => openMoodInsights(context, source: 'you:insights'),
         ),
+      // Sleep and steps once linked; before that, one offer to link, after
+      // the first week. Nothing when there is neither.
+      const HealthCard(),
     ]);
   }
 
@@ -421,9 +425,9 @@ class _YouTabState extends State<YouTab> {
     return _section(l10n.youMyPlan, [
       PlainTile(
         icon: Icons.event_note_rounded,
-        title: l10n.settingsSeePlan,
+        title: l10n.youMyPlan,
         subtitle: l10n.youMyPlanSub,
-        onTap: () => _page(PlanScreen(answers: PlanAnswers.current())),
+        onTap: () => _open(MyPlanScreen.route()),
       ),
     ]);
   }
@@ -447,6 +451,16 @@ class _YouTabState extends State<YouTab> {
         icon: SysIcons.help,
         title: l10n.settingsFaq,
         onTap: () => _page(const FaqScreen()),
+      ),
+      PlainTile(
+        icon: Icons.mail_outline_rounded,
+        title: l10n.settingsContactUs,
+        onTap: () => contactSupport(context),
+      ),
+      PlainTile(
+        icon: Icons.star_outline_rounded,
+        title: l10n.settingsRateApp,
+        onTap: () => rateApp(context),
       ),
     ]);
   }

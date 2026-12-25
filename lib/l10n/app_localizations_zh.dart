@@ -6916,6 +6916,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pillarJournalLinks => '你的日记和心情';
+
+  @override
+  String get therapyStatusRequested => '已申请';
+
+  @override
+  String get therapyStatusMatched => '已匹配';
+
+  @override
+  String get therapyStatusScheduled => '已安排';
+
+  @override
+  String therapyStatusStep(int step, int total, String name) {
+    return '第 $step 步，共 $total 步：$name';
+  }
+
+  @override
+  String get therapyHowTitle => '如何进行';
+
+  @override
+  String get therapyQuestionsTitle => '常见问题';
+
+  @override
+  String get therapyQuestionsAll => '全部问题';
+
+  @override
+  String get therapyCardSoonTitle => '即将支持银行卡支付';
+
+  @override
+  String therapyCardSoonBody(String methods) {
+    return '目前只能用 $methods 支付咨询费用。暂时还不能用银行卡支付，我们正在开通。';
+  }
+
+  @override
+  String get therapyCardNotifyCta => '可以用银行卡支付时通知我';
+
+  @override
+  String get therapyCardNotifyDone => '可以用银行卡支付时，我们会发邮件通知你。';
+
+  @override
+  String get therapyCardNotifyFailed => '未能保存。请检查网络后重试。';
+
+  @override
+  String therapyCardHaveMobileMoney(String methods) {
+    return '我可以用 $methods 支付';
+  }
+
+  @override
+  String get settingsPreferences => '偏好设置';
+
+  @override
+  String get myPlanIntro => '你的推荐以这些回答为依据。修改回答，推荐也会随之调整。';
+
+  @override
+  String get myPlanAnswers => '你的回答';
+
+  @override
+  String get myPlanNotSet => '尚未回答';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

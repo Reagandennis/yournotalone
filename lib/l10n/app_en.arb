@@ -9803,5 +9803,99 @@
   "pillarJournalLinks": "Your journal and moods",
   "@pillarJournalLinks": {
     "description": "Journal & mood page: heading above the rows for the journal, a blank page and mood history."
+  },
+  "therapyStatusRequested": "Requested",
+  "@therapyStatusRequested": {
+    "description": "Therapy tab, first of three steps on the status line of a session request."
+  },
+  "therapyStatusMatched": "Matched",
+  "@therapyStatusMatched": {
+    "description": "Therapy tab, second of three steps on the status line: a therapist has been found."
+  },
+  "therapyStatusScheduled": "Scheduled",
+  "@therapyStatusScheduled": {
+    "description": "Therapy tab, third of three steps on the status line: the session has a time and is paid for."
+  },
+  "therapyStatusStep": "Step {step} of {total}: {name}",
+  "@therapyStatusStep": {
+    "description": "Read by a screen reader for the status line: which step the request is at.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      },
+      "name": {
+        "type": "String",
+        "example": "Matched"
+      }
+    }
+  },
+  "therapyHowTitle": "How it works",
+  "@therapyHowTitle": {
+    "description": "Therapy tab: heading above the three steps of asking for a session."
+  },
+  "therapyQuestionsTitle": "Common questions",
+  "@therapyQuestionsTitle": {
+    "description": "Therapy tab: heading above the short answers to what people ask before a first session."
+  },
+  "therapyQuestionsAll": "All questions",
+  "@therapyQuestionsAll": {
+    "description": "Therapy tab: the link beside \"Common questions\" that opens the full FAQ."
+  },
+  "therapyCardSoonTitle": "Card payment is coming",
+  "@therapyCardSoonTitle": {
+    "description": "Therapy tab, where sessions cannot be paid for yet: heading of the notice."
+  },
+  "therapyCardSoonBody": "Right now a session can only be paid for with {methods}. You can't pay by card yet; we're working on it.",
+  "@therapyCardSoonBody": {
+    "description": "Therapy tab, where sessions cannot be paid for yet: what can be used today and that cards are not ready.",
+    "placeholders": {
+      "methods": {
+        "type": "String",
+        "example": "M-Pesa or Airtel Money"
+      }
+    }
+  },
+  "therapyCardNotifyCta": "Tell me when I can pay by card",
+  "@therapyCardNotifyCta": {
+    "description": "Therapy tab, where sessions cannot be paid for yet: the button that asks to be told when card payment is ready."
+  },
+  "therapyCardNotifyDone": "We'll email you as soon as you can pay by card.",
+  "@therapyCardNotifyDone": {
+    "description": "Therapy tab: shown in place of the button once they have asked to be told about card payment."
+  },
+  "therapyCardNotifyFailed": "That couldn't be saved. Check your connection and try again.",
+  "@therapyCardNotifyFailed": {
+    "description": "Therapy tab: the request to be told about card payment could not be saved."
+  },
+  "therapyCardHaveMobileMoney": "I can pay with {methods}",
+  "@therapyCardHaveMobileMoney": {
+    "description": "Therapy tab, where card payment is not ready: the link for someone who can pay with mobile money after all; opens the request.",
+    "placeholders": {
+      "methods": {
+        "type": "String",
+        "example": "M-Pesa or Airtel Money"
+      }
+    }
+  },
+  "settingsPreferences": "Preferences",
+  "@settingsPreferences": {
+    "description": "Settings: heading above reminders, app lock, health, appearance, language and calm visuals."
+  },
+  "myPlanIntro": "What your suggestions are built from. Change an answer and they follow.",
+  "@myPlanIntro": {
+    "description": "My plan screen: the line under the title."
+  },
+  "myPlanAnswers": "Your answers",
+  "@myPlanAnswers": {
+    "description": "My plan screen: heading above the answers given at sign-up, each of which can be changed."
+  },
+  "myPlanNotSet": "Not answered yet",
+  "@myPlanNotSet": {
+    "description": "My plan screen: shown under a question that has no answer yet."
   }
 }

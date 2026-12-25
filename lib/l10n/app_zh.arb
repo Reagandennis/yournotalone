@@ -1913,5 +1913,22 @@
   "pillarMyRecoveryTitle": "我的康复",
   "pillarMyRecoverySub": "你的承诺、冲动和里程碑",
   "pillarToolkitsTitle": "工具包",
-  "pillarJournalLinks": "你的日记和心情"
+  "pillarJournalLinks": "你的日记和心情",
+  "therapyStatusRequested": "已申请",
+  "therapyStatusMatched": "已匹配",
+  "therapyStatusScheduled": "已安排",
+  "therapyStatusStep": "第 {step} 步，共 {total} 步：{name}",
+  "therapyHowTitle": "如何进行",
+  "therapyQuestionsTitle": "常见问题",
+  "therapyQuestionsAll": "全部问题",
+  "therapyCardSoonTitle": "即将支持银行卡支付",
+  "therapyCardSoonBody": "目前只能用 {methods} 支付咨询费用。暂时还不能用银行卡支付，我们正在开通。",
+  "therapyCardNotifyCta": "可以用银行卡支付时通知我",
+  "therapyCardNotifyDone": "可以用银行卡支付时，我们会发邮件通知你。",
+  "therapyCardNotifyFailed": "未能保存。请检查网络后重试。",
+  "therapyCardHaveMobileMoney": "我可以用 {methods} 支付",
+  "settingsPreferences": "偏好设置",
+  "myPlanIntro": "你的推荐以这些回答为依据。修改回答，推荐也会随之调整。",
+  "myPlanAnswers": "你的回答",
+  "myPlanNotSet": "尚未回答"
 }

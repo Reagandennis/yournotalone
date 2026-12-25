@@ -74,6 +74,20 @@ class _PricedTherapy extends TherapyRepository {
   final countriesSet = <String>[];
   final requests = <TherapyRequest>[];
 
+  /// The countries card notices were asked for, and whether saving fails.
+  final cardNotices = <String?>[];
+  bool cardNoticeFails = false;
+  bool askedBefore = false;
+
+  @override
+  bool get wantsCardNotice => askedBefore;
+
+  @override
+  Future<void> askForCardNotice(String? country) async {
+    if (cardNoticeFails) throw StateError('offline');
+    cardNotices.add(country);
+  }
+
   TherapyPriceQuote get _quote => TherapyPriceQuote.fromJson({
     ...(_prices[country] ?? _prices['US']!),
     'country': country,
@@ -202,10 +216,23 @@ TherapyScreen _screen(
       CountrySignals(store: store, region: device, platform: 'android'),
 );
 
+/// What opens the request where card payment isn't ready: the way through
+/// for someone who can pay with mobile money after all.
+const _mobileMoneyLink = 'I can pay with M-Pesa or Airtel Money';
+
+/// Opens the request flow: the button where sessions can be paid for,
+/// the mobile-money link where they can't yet.
+Future<void> _openRequest(WidgetTester tester) async {
+  final button = find.text('Request a session');
+  await tester.tap(
+    button.evaluate().isEmpty ? find.text(_mobileMoneyLink) : button,
+  );
+  await _settle(tester);
+}
+
 /// From the therapy screen through the first two steps to the review.
 Future<void> _toReview(WidgetTester tester, {String topic = 'Low mood'}) async {
-  await tester.tap(find.text('Request a session'));
-  await _settle(tester);
+  await _openRequest(tester);
   await tester.tap(find.text(topic));
   await tester.pump();
   await tester.tap(find.text('Continue'));
@@ -489,7 +516,86 @@ void main() {
       expect(find.text('Not right?'), findsOneWidget);
       // Detected, so there's no list to pick from.
       expect(find.text('Change'), findsNothing);
+    });
+
+    testWidgets('where a session can be paid for, it offers one', (
+      tester,
+    ) async {
+      final repo = _PricedTherapy(detects: true);
+      await _show(tester, _screen(repo, store: 'KEN'));
+      expect(find.text('Ksh 2,600 a session'), findsOneWidget);
       expect(find.text('Request a session'), findsOneWidget);
+      expect(
+        find.text('Pay by M-Pesa or Airtel Money through Paystack. '
+            'No subscription.'),
+        findsOneWidget,
+      );
+      expect(find.text('Card payment is coming'), findsNothing);
+    });
+
+    testWidgets('where it can\'t yet, it says card payment is coming and '
+        'takes a request to be told', (tester) async {
+      final repo = _PricedTherapy(detects: true);
+      await _show(tester, _screen(repo, store: 'GB'));
+      // The price for their country still shows; the way to pay doesn't
+      // pretend.
+      expect(find.text('£45 a session'), findsOneWidget);
+      expect(find.text('Card payment is coming'), findsOneWidget);
+      expect(find.text('Request a session'), findsNothing);
+      expect(find.textContaining('through Paystack'), findsNothing);
+
+      await tester.tap(find.text('Tell me when I can pay by card'));
+      await _settle(tester);
+      expect(repo.cardNotices, ['GB']);
+      expect(
+        find.text("We'll email you as soon as you can pay by card."),
+        findsOneWidget,
+      );
+      expect(find.text('Tell me when I can pay by card'), findsNothing);
+    });
+
+    testWidgets('someone who asked before isn\'t asked again', (tester) async {
+      final repo = _PricedTherapy(detects: true)..askedBefore = true;
+      await _show(tester, _screen(repo, store: 'US'));
+      expect(find.text('Card payment is coming'), findsOneWidget);
+      expect(find.text('Tell me when I can pay by card'), findsNothing);
+      expect(
+        find.text("We'll email you as soon as you can pay by card."),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a request to be told that can\'t be saved says so', (
+      tester,
+    ) async {
+      final repo = _PricedTherapy(detects: true)..cardNoticeFails = true;
+      await _show(tester, _screen(repo, store: 'GB'));
+      await tester.tap(find.text('Tell me when I can pay by card'));
+      await _settle(tester);
+      expect(
+        find.text("That couldn't be saved. Check your connection and try "
+            'again.'),
+        findsOneWidget,
+      );
+      // Still there to try again.
+      expect(find.text('Tell me when I can pay by card'), findsOneWidget);
+    });
+
+    testWidgets('someone abroad with mobile money can still ask for a session',
+        (tester) async {
+      await _show(tester, _screen(_PricedTherapy(detects: true), store: 'GB'));
+      await tester.tap(find.text(_mobileMoneyLink));
+      await _settle(tester);
+      expect(find.text('Step 1 of 3'), findsOneWidget);
+    });
+
+    test('only where M-Pesa or Airtel Money are used is payment offered', () {
+      expect(canPayForTherapyIn('KE'), isTrue);
+      expect(canPayForTherapyIn('UG'), isTrue);
+      expect(canPayForTherapyIn('GB'), isFalse);
+      expect(canPayForTherapyIn('US'), isFalse);
+      // Not known yet: nothing says they can't.
+      expect(canPayForTherapyIn(null), isTrue);
     });
 
     testWidgets('"Not right?" says why, and how to have it changed', (
@@ -602,8 +708,7 @@ void main() {
     ) async {
       final repo = _PricedTherapy(detects: true);
       await _show(tester, _screen(repo, store: 'GB'));
-      await tester.tap(find.text('Request a session'));
-      await _settle(tester);
+      await _openRequest(tester);
 
       expect(find.text('Step 1 of 3'), findsOneWidget);
       expect(find.text('What would you like to focus on?'), findsOneWidget);
@@ -665,7 +770,7 @@ void main() {
       expect(find.text('Step 1 of 3'), findsOneWidget);
       await tester.tap(find.byTooltip('Close'));
       await _settle(tester);
-      expect(find.text('Request a session'), findsOneWidget);
+      expect(find.text(_mobileMoneyLink), findsOneWidget);
       expect(find.text('Step 1 of 3'), findsNothing);
     });
 

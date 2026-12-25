@@ -7324,4 +7324,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pillarJournalLinks => 'Your journal and moods';
+
+  @override
+  String get therapyStatusRequested => 'Requested';
+
+  @override
+  String get therapyStatusMatched => 'Matched';
+
+  @override
+  String get therapyStatusScheduled => 'Scheduled';
+
+  @override
+  String therapyStatusStep(int step, int total, String name) {
+    return 'Step $step of $total: $name';
+  }
+
+  @override
+  String get therapyHowTitle => 'How it works';
+
+  @override
+  String get therapyQuestionsTitle => 'Common questions';
+
+  @override
+  String get therapyQuestionsAll => 'All questions';
+
+  @override
+  String get therapyCardSoonTitle => 'Card payment is coming';
+
+  @override
+  String therapyCardSoonBody(String methods) {
+    return 'Right now a session can only be paid for with $methods. You can\'t pay by card yet; we\'re working on it.';
+  }
+
+  @override
+  String get therapyCardNotifyCta => 'Tell me when I can pay by card';
+
+  @override
+  String get therapyCardNotifyDone =>
+      'We\'ll email you as soon as you can pay by card.';
+
+  @override
+  String get therapyCardNotifyFailed =>
+      'That couldn\'t be saved. Check your connection and try again.';
+
+  @override
+  String therapyCardHaveMobileMoney(String methods) {
+    return 'I can pay with $methods';
+  }
+
+  @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get myPlanIntro =>
+      'What your suggestions are built from. Change an answer and they follow.';
+
+  @override
+  String get myPlanAnswers => 'Your answers';
+
+  @override
+  String get myPlanNotSet => 'Not answered yet';
 }

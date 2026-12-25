@@ -7408,4 +7408,65 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pillarJournalLinks => 'Dein Tagebuch und deine Stimmungen';
+
+  @override
+  String get therapyStatusRequested => 'Angefragt';
+
+  @override
+  String get therapyStatusMatched => 'Zugeteilt';
+
+  @override
+  String get therapyStatusScheduled => 'Geplant';
+
+  @override
+  String therapyStatusStep(int step, int total, String name) {
+    return 'Schritt $step von $total: $name';
+  }
+
+  @override
+  String get therapyHowTitle => 'So funktioniert es';
+
+  @override
+  String get therapyQuestionsTitle => 'Häufige Fragen';
+
+  @override
+  String get therapyQuestionsAll => 'Alle Fragen';
+
+  @override
+  String get therapyCardSoonTitle => 'Kartenzahlung kommt bald';
+
+  @override
+  String therapyCardSoonBody(String methods) {
+    return 'Im Moment kann eine Sitzung nur mit $methods bezahlt werden. Kartenzahlung geht noch nicht; wir arbeiten daran.';
+  }
+
+  @override
+  String get therapyCardNotifyCta =>
+      'Sagt mir Bescheid, wenn Kartenzahlung geht';
+
+  @override
+  String get therapyCardNotifyDone =>
+      'Wir schreiben dir eine E-Mail, sobald du mit Karte zahlen kannst.';
+
+  @override
+  String get therapyCardNotifyFailed =>
+      'Das konnte nicht gespeichert werden. Prüfe deine Verbindung und versuch es noch einmal.';
+
+  @override
+  String therapyCardHaveMobileMoney(String methods) {
+    return 'Ich kann mit $methods zahlen';
+  }
+
+  @override
+  String get settingsPreferences => 'Präferenzen';
+
+  @override
+  String get myPlanIntro =>
+      'Worauf deine Vorschläge beruhen. Ändere eine Antwort, und sie passen sich an.';
+
+  @override
+  String get myPlanAnswers => 'Deine Antworten';
+
+  @override
+  String get myPlanNotSet => 'Noch nicht beantwortet';
 }

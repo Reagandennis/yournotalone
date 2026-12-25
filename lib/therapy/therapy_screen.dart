@@ -12,11 +12,14 @@ import '../brand.dart';
 import '../design/components.dart';
 import '../design/tokens.dart';
 import '../brand_layout.dart';
+import '../design/illustration.dart';
 import '../home/home_ui.dart';
+import '../journal/new_entry.dart';
 import '../l10n/l10n.dart';
 import '../notifications/notification_permission.dart';
 import '../notifications/session_notifications.dart';
 import '../support/crisis_screen.dart';
+import '../support/faq_screen.dart';
 import 'call_screen.dart';
 import 'country_picker.dart';
 import 'country_signals.dart';
@@ -24,7 +27,6 @@ import 'request_flow.dart';
 import 'session_format.dart';
 import 'server_messages.dart';
 import 'session_widgets.dart';
-import 'therapy_art.dart';
 import 'therapy_repository.dart';
 import '../engagement/review_prompt.dart';
 
@@ -71,9 +73,9 @@ class TherapyScreen extends StatefulWidget {
   /// The route every caller pushes, named so a notification tap can find
   /// the screen if it's already open instead of stacking another.
   static Route<void> route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (_) => const TherapyScreen(),
-      );
+    settings: const RouteSettings(name: routeName),
+    builder: (_) => const TherapyScreen(),
+  );
 
   @override
   State<TherapyScreen> createState() => _TherapyScreenState();
@@ -81,8 +83,7 @@ class TherapyScreen extends StatefulWidget {
 
 class _TherapyScreenState extends State<TherapyScreen> {
   late final _repo = widget.repository ?? TherapyRepository();
-  late final _payments =
-      widget.payments ?? SessionPayments(repository: _repo);
+  late final _payments = widget.payments ?? SessionPayments(repository: _repo);
   late final _notifications =
       widget.notifications ?? NotificationPermission.instance;
 
@@ -107,6 +108,23 @@ class _TherapyScreenState extends State<TherapyScreen> {
   /// Set when a request was just paid for, so notifications are asked for
   /// once the flow has closed.
   bool _justPaid = false;
+
+  /// Whether they've asked to be told when sessions can be paid for by
+  /// card, and whether that's being saved now.
+  late bool _cardNoticeAsked = _repo.wantsCardNotice;
+  bool _askingCardNotice = false;
+
+  Future<void> _askCardNotice() async {
+    setState(() => _askingCardNotice = true);
+    try {
+      await _repo.askForCardNotice(_price.country);
+      if (mounted) setState(() => _cardNoticeAsked = true);
+    } catch (_) {
+      if (mounted) _say(context.l10n.therapyCardNotifyFailed);
+    } finally {
+      if (mounted) setState(() => _askingCardNotice = false);
+    }
+  }
 
   TherapyPriceQuote get _price => _quote ?? TherapyPriceQuote.fallback;
 
@@ -139,10 +157,12 @@ class _TherapyScreenState extends State<TherapyScreen> {
     await _payments.pending.mark(requestId, at: at);
     _awaitingChanges++;
     if (!mounted) return;
-    setState(() => _awaitingVerification = {
-      ..._awaitingVerification,
-      requestId: at ?? _payments.pending.now(),
-    });
+    setState(
+      () => _awaitingVerification = {
+        ..._awaitingVerification,
+        requestId: at ?? _payments.pending.now(),
+      },
+    );
   }
 
   Future<void> _clearAwaiting(String requestId) async {
@@ -150,10 +170,12 @@ class _TherapyScreenState extends State<TherapyScreen> {
     await _payments.pending.clear(requestId);
     _awaitingChanges++;
     if (!mounted) return;
-    setState(() => _awaitingVerification = {
-      for (final e in _awaitingVerification.entries)
-        if (e.key != requestId) e.key: e.value,
-    });
+    setState(
+      () => _awaitingVerification = {
+        for (final e in _awaitingVerification.entries)
+          if (e.key != requestId) e.key: e.value,
+      },
+    );
   }
 
   /// Moves the Join button along as the start time comes and goes.
@@ -356,7 +378,9 @@ class _TherapyScreenState extends State<TherapyScreen> {
       if (mounted) setState(() => _setQuote(quote));
     } catch (e) {
       if (!mounted) return;
-      if (e is PostgrestException && e.code == 'P0001' && e.message.isNotEmpty) {
+      if (e is PostgrestException &&
+          e.code == 'P0001' &&
+          e.message.isNotEmpty) {
         // Their country is fixed since they paid for a session, said in
         // plain words. Refreshing takes the Change button away.
         _say(serverMessage(context.l10n, e));
@@ -401,24 +425,26 @@ class _TherapyScreenState extends State<TherapyScreen> {
     final (title, body, action) = request.isAwaitingPayment
         ? (
             l10n.therapyDiscardTitle,
-            checkoutOpen ? l10n.therapyDiscardPendingBody : l10n.therapyDiscardBody,
+            checkoutOpen
+                ? l10n.therapyDiscardPendingBody
+                : l10n.therapyDiscardBody,
             l10n.therapyDiscardAction,
           )
         : request.isConfirmed
-            ? (
-                l10n.therapyCancelSessionTitle,
-                charged
-                    ? l10n.therapyCancelSessionBody(request.priceLabel)
-                    : l10n.therapyCancelSessionBodyNoCharge,
-                l10n.therapyCancelSessionAction,
-              )
-            : (
-                l10n.therapyCancelRequestTitle,
-                charged
-                    ? l10n.therapyCancelRequestBody(request.priceLabel)
-                    : l10n.therapyCancelRequestBodyNoCharge,
-                l10n.therapyCancelRequestAction,
-              );
+        ? (
+            l10n.therapyCancelSessionTitle,
+            charged
+                ? l10n.therapyCancelSessionBody(request.priceLabel)
+                : l10n.therapyCancelSessionBodyNoCharge,
+            l10n.therapyCancelSessionAction,
+          )
+        : (
+            l10n.therapyCancelRequestTitle,
+            charged
+                ? l10n.therapyCancelRequestBody(request.priceLabel)
+                : l10n.therapyCancelRequestBodyNoCharge,
+            l10n.therapyCancelRequestAction,
+          );
     final confirmed = await confirmAction(
       context,
       title: title,
@@ -471,7 +497,9 @@ class _TherapyScreenState extends State<TherapyScreen> {
       await _load();
     } catch (e) {
       if (!mounted) return;
-      if (e is PostgrestException && e.code == 'P0001' && e.message.isNotEmpty) {
+      if (e is PostgrestException &&
+          e.code == 'P0001' &&
+          e.message.isNotEmpty) {
         // The session started while this screen was open, so the database
         // said no in plain words.
         _say(serverMessage(context.l10n, e));
@@ -491,14 +519,18 @@ class _TherapyScreenState extends State<TherapyScreen> {
   }) async {
     setState(() => _paying = true);
     try {
-      final outcome =
-          await _payments.pay(request, waitForCheckout: _waitForCheckout);
+      final outcome = await _payments.pay(
+        request,
+        waitForCheckout: _waitForCheckout,
+      );
       if (!mounted) return outcome;
       switch (outcome) {
         case SessionPaymentOutcome.paid:
-          _say(request.isAwaitingPayment
-              ? context.l10n.therapyPaymentReceivedRequest
-              : context.l10n.therapyPaymentReceived);
+          _say(
+            request.isAwaitingPayment
+                ? context.l10n.therapyPaymentReceivedRequest
+                : context.l10n.therapyPaymentReceived,
+          );
           // A booked session's reminder goes on the phone straight away.
           unawaited(SessionNotifications.instance.start());
           if (!fromForm) await _load(quiet: true);
@@ -562,9 +594,11 @@ class _TherapyScreenState extends State<TherapyScreen> {
       await _clearAwaiting(request.id);
       unawaited(SessionNotifications.instance.start());
       if (!mounted) return;
-      _say(request.isAwaitingPayment
-          ? context.l10n.therapyPaymentFoundRequest
-          : context.l10n.therapyPaymentFound);
+      _say(
+        request.isAwaitingPayment
+            ? context.l10n.therapyPaymentFoundRequest
+            : context.l10n.therapyPaymentFound,
+      );
       await _load(quiet: true);
     } on SessionAccessException catch (e) {
       // The server has looked and there's nothing to attach, so paying is
@@ -615,8 +649,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
         given = rating;
         return _repo.rateSession(request.id, rating: rating, comment: comment);
       },
-      describeError: (e) =>
-          errorMessage(e, l10n.therapyRateFailed),
+      describeError: (e) => errorMessage(e, l10n.therapyRateFailed),
     );
     if (saved == true && mounted) {
       _say(l10n.therapyRateThanks);
@@ -668,10 +701,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                         ),
                         Text(
                           formatDateTime(when),
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: c.textMuted,
-                          ),
+                          style: TextStyle(fontSize: 12.5, color: c.textMuted),
                         ),
                       ],
                     ),
@@ -695,9 +725,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.6,
-                  color: request.clientSummary == null
-                      ? c.textMuted
-                      : c.ink,
+                  color: request.clientSummary == null ? c.textMuted : c.ink,
                 ),
               ),
               const SizedBox(height: 24),
@@ -732,7 +760,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
 
   /// Three steps, so nobody has to guess what happens after they tap.
   Widget _howItWorks() {
-    final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
     final steps = [
       (
@@ -751,113 +779,86 @@ class _TherapyScreenState extends State<TherapyScreen> {
         l10n.therapyStepTalkDetail,
       ),
     ];
-    return Column(
-      children: [
-        for (final (index, (icon, title, detail)) in steps.indexed)
-          Padding(
-            padding: EdgeInsets.only(bottom: index == steps.length - 1 ? 0 : 14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 34,
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: c.tint(Pillars.blue, 0.10),
-                          shape: BoxShape.circle,
+    return PlainCard(
+      child: Column(
+        children: [
+          for (final (index, (icon, title, detail)) in steps.indexed)
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: index == steps.length - 1 ? 0 : Space.l,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconHolder(icon: icon, size: 36),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.therapyStepNumbered(index + 1, title),
+                          style: t.heading.copyWith(fontSize: 15),
                         ),
-                        child: Icon(icon, size: 15, color: c.blue),
-                      ),
-                    ],
+                        const SizedBox(height: 2),
+                        Text(detail, style: t.caption.copyWith(fontSize: 13)),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.therapyStepNumbered(index + 1, title),
-                        style: TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w600,
-                          color: c.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        detail,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          color: c.textMuted,
-                          height: 1.45,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 
   /// The questions people actually have before they ask for help.
   Widget _reassurance() {
     final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
     final points = [
-      (Icons.verified_user_rounded, l10n.therapyPointLicensedTitle,
-          l10n.therapyPointLicensedDetail),
-      (Icons.lock_rounded, l10n.therapyPointPrivateTitle,
-          l10n.therapyPointPrivateDetail),
-      (Icons.event_available_rounded, l10n.therapyPointOneAtATimeTitle,
-          l10n.therapyPointOneAtATimeDetail),
-    ];
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: c.tint(Pillars.black, 0.04),
-        borderRadius: BorderRadius.circular(18),
+      (
+        Icons.verified_user_rounded,
+        l10n.therapyPointLicensedTitle,
+        l10n.therapyPointLicensedDetail,
       ),
+      (
+        Icons.lock_rounded,
+        l10n.therapyPointPrivateTitle,
+        l10n.therapyPointPrivateDetail,
+      ),
+      (
+        Icons.event_available_rounded,
+        l10n.therapyPointOneAtATimeTitle,
+        l10n.therapyPointOneAtATimeDetail,
+      ),
+    ];
+    return PlainCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final (index, (icon, title, detail)) in points.indexed)
             Padding(
-              padding:
-                  EdgeInsets.only(bottom: index == points.length - 1 ? 0 : 14),
+              padding: EdgeInsets.only(
+                bottom: index == points.length - 1 ? 0 : Space.l,
+              ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(icon, size: 18, color: c.ink),
-                  const SizedBox(width: 12),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Icon(icon, size: 18, color: c.ink),
+                  ),
+                  const SizedBox(width: Space.m),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: c.ink,
-                          ),
-                        ),
+                        Text(title, style: t.heading.copyWith(fontSize: 15)),
                         const SizedBox(height: 2),
-                        Text(
-                          detail,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: c.textMuted,
-                            height: 1.45,
-                          ),
-                        ),
+                        Text(detail, style: t.caption.copyWith(fontSize: 13)),
                       ],
                     ),
                   ),
@@ -870,34 +871,28 @@ class _TherapyScreenState extends State<TherapyScreen> {
   }
 
   /// The offer, plainly: what a session is, what it costs where they
-  /// live, and one button to ask for one.
+  /// live, and one button to ask for one. Where a session can't be paid
+  /// for yet, it says so instead ([_cardSoon]).
   Widget _requestCard() {
     final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
     final quote = _price;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
-      decoration: BoxDecoration(
-        color: c.card,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: c.border),
+    return PlainCard(
+      padding: const EdgeInsets.fromLTRB(
+        Space.page,
+        Space.page,
+        Space.page,
+        18,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.therapyPricePerSession(quote.priceLabel),
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: c.ink,
-              height: 1.2,
-            ),
-          ),
+          Text(l10n.therapyPricePerSession(quote.priceLabel), style: t.title),
           const SizedBox(height: 4),
           Text(
             l10n.therapySessionWhat,
-            style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.45),
+            style: t.body.copyWith(fontSize: 14, color: c.textMuted),
           ),
           const SizedBox(height: 6),
           PriceCountryLine(
@@ -906,19 +901,103 @@ class _TherapyScreenState extends State<TherapyScreen> {
             changing: _changingCountry,
           ),
           const SizedBox(height: 14),
-          ElevatedButton(
-            onPressed: _changingCountry ? null : _openRequest,
-            child: Text(l10n.therapyRequestCta),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            l10n.therapyPaysVia(l10n.therapyPaymentMethods),
-            style: TextStyle(fontSize: 12, color: c.textMuted, height: 1.45),
-          ),
+          if (canPayForTherapyIn(quote.country)) ...[
+            ElevatedButton(
+              onPressed: _changingCountry ? null : _openRequest,
+              child: Text(l10n.therapyRequestCta),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              l10n.therapyPaysVia(l10n.therapyPaymentMethods),
+              style: t.caption,
+            ),
+          ] else
+            _cardSoon(),
         ],
       ),
     );
   }
+
+  /// Where the only ways to pay aren't in use: that card payment is
+  /// coming, a way to be told when, and a way through for someone who can
+  /// pay with mobile money after all.
+  Widget _cardSoon() {
+    final c = context.brand;
+    final t = context.type;
+    final l10n = context.l10n;
+    final methods = l10n.therapyPaymentMethods;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: c.ink.withValues(alpha: c.isDark ? 0.10 : 0.05),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.credit_card_rounded, size: 20, color: c.ink),
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.therapyCardSoonTitle,
+                      style: t.heading.copyWith(fontSize: 15),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.therapyCardSoonBody(methods),
+                      style: t.caption.copyWith(fontSize: 13),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        if (_cardNoticeAsked)
+          Row(
+            children: [
+              Icon(Icons.check_circle_rounded, size: 20, color: c.green),
+              const SizedBox(width: Space.s),
+              Expanded(
+                child: Text(
+                  l10n.therapyCardNotifyDone,
+                  style: t.label.copyWith(color: c.ink),
+                ),
+              ),
+            ],
+          )
+        else
+          ElevatedButton(
+            onPressed: _askingCardNotice ? null : _askCardNotice,
+            child: Text(l10n.therapyCardNotifyCta),
+          ),
+        const SizedBox(height: 4),
+        TextButton(
+          onPressed: _changingCountry ? null : _openRequest,
+          child: Text(l10n.therapyCardHaveMobileMoney(methods)),
+        ),
+      ],
+    );
+  }
+
+  /// Before a booked session: somewhere to gather what they want to say.
+  Widget _prepTile() => PlainTile(
+    icon: Icons.edit_note_rounded,
+    title: context.l10n.homeBeforeSessionTitle,
+    subtitle: context.l10n.homeBeforeSessionSub,
+    onTap: () => openNewJournalEntry(
+      context,
+      title: context.l10n.homeBeforeSessionJournalTitle,
+      content: context.l10n.homeBeforeSessionJournalSeed,
+    ),
+  );
 
   Widget _detailRow(IconData icon, String text) {
     final c = context.brand;
@@ -932,11 +1011,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(
-                fontSize: 13,
-                color: c.ink,
-                height: 1.45,
-              ),
+              style: TextStyle(fontSize: 13, color: c.ink, height: 1.45),
             ),
           ),
         ],
@@ -950,8 +1025,9 @@ class _TherapyScreenState extends State<TherapyScreen> {
     return switch (request.paymentStatus) {
       'paid' => l10n.therapyPricePaid(request.priceLabel),
       'waived' => l10n.therapyPriceWaived,
-      _ when request.isAwaitingPayment =>
-        l10n.therapyPriceToSend(request.priceLabel),
+      _ when request.isAwaitingPayment => l10n.therapyPriceToSend(
+        request.priceLabel,
+      ),
       _ => l10n.therapyPriceNeeded(request.priceLabel),
     };
   }
@@ -964,37 +1040,26 @@ class _TherapyScreenState extends State<TherapyScreen> {
     final (title, detail) = request.isAwaitingPayment
         ? (l10n.therapyAlmostThereTitle, l10n.therapyAlmostThereDetail)
         : !confirmed
-            ? (l10n.therapyReceivedTitle, l10n.therapyReceivedDetail)
-            : request.needsPayment
-                ? (l10n.therapyMatchedTitle, l10n.therapyMatchedDetail)
-                : (l10n.therapyConfirmedTitle, l10n.therapyConfirmedDetail);
+        ? (l10n.therapyReceivedTitle, l10n.therapyReceivedDetail)
+        : request.needsPayment
+        ? (l10n.therapyMatchedTitle, l10n.therapyMatchedDetail)
+        : (l10n.therapyConfirmedTitle, l10n.therapyConfirmedDetail);
+    final t = context.type;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: c.tint(Pillars.blue, 0.06),
-        borderRadius: BorderRadius.circular(18),
+        color: c.card,
+        borderRadius: BorderRadius.circular(Radii.card),
+        border: Border.all(color: c.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Center(child: TherapyBookedArt(size: 84)),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-            ),
-          ),
-          const SizedBox(height: 3),
+          Text(title, style: t.title),
+          const SizedBox(height: 4),
           Text(
             detail,
-            style: TextStyle(
-              fontSize: 13,
-              color: c.textMuted,
-              height: 1.4,
-            ),
+            style: t.body.copyWith(fontSize: 14, color: c.textMuted),
           ),
           if (request.isActive && !_notificationsOn) ...[
             const SizedBox(height: 14),
@@ -1018,18 +1083,22 @@ class _TherapyScreenState extends State<TherapyScreen> {
             _detailRow(
               Icons.schedule_rounded,
               l10n.therapyWhenAndLength(
-                  formatDateTime(request.scheduledAt!),
-                  request.durationMinutes),
+                formatDateTime(request.scheduledAt!),
+                request.durationMinutes,
+              ),
             ),
-          _detailRow(Icons.chat_bubble_outline_rounded,
-              therapyTopicLabel(l10n, request.topic)),
+          _detailRow(
+            Icons.chat_bubble_outline_rounded,
+            therapyTopicLabel(l10n, request.topic),
+          ),
           if (!confirmed && request.availability.isNotEmpty)
             _detailRow(
-                Icons.calendar_month_rounded,
-                [
-                  for (final slot in request.availability)
-                    therapySlotLabel(l10n, slot),
-                ].join(' · ')),
+              Icons.calendar_month_rounded,
+              [
+                for (final slot in request.availability)
+                  therapySlotLabel(l10n, slot),
+              ].join(' · '),
+            ),
           _detailRow(
             request.isFreeSession
                 ? Icons.favorite_rounded
@@ -1042,10 +1111,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
             const SizedBox(height: 16),
             _paymentBox(request),
           ],
-          if (confirmed) ...[
-            const SizedBox(height: 16),
-            _joinSection(request),
-          ],
+          if (confirmed) ...[const SizedBox(height: 16), _joinSection(request)],
           if (request.canCancelAt(_now())) ...[
             const SizedBox(height: 8),
             Align(
@@ -1053,11 +1119,13 @@ class _TherapyScreenState extends State<TherapyScreen> {
               child: TextButton(
                 onPressed: () => _cancel(request),
                 style: TextButton.styleFrom(foregroundColor: c.red),
-                child: Text(request.isAwaitingPayment
-                    ? l10n.therapyDiscardAction
-                    : confirmed
-                        ? l10n.therapyCancelSessionAction
-                        : l10n.therapyCancelRequestAction),
+                child: Text(
+                  request.isAwaitingPayment
+                      ? l10n.therapyDiscardAction
+                      : confirmed
+                      ? l10n.therapyCancelSessionAction
+                      : l10n.therapyCancelRequestAction,
+                ),
               ),
             ),
           ] else if (request.isActive) ...[
@@ -1096,8 +1164,8 @@ class _TherapyScreenState extends State<TherapyScreen> {
             awaiting
                 ? l10n.therapyPaymentCheckingTitle
                 : request.isAwaitingPayment
-                    ? l10n.therapyPayToSend(request.priceLabel)
-                    : l10n.therapyPayToConfirm(request.priceLabel),
+                ? l10n.therapyPayToSend(request.priceLabel)
+                : l10n.therapyPayToConfirm(request.priceLabel),
             style: TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w600,
@@ -1109,15 +1177,13 @@ class _TherapyScreenState extends State<TherapyScreen> {
             awaiting
                 ? l10n.therapyPaymentCheckingDetail(methods)
                 : request.isAwaitingPayment
-                    ? l10n.therapyPayDetailRequest(methods,
-                        request.chargeLabel, l10n.therapyCancellationPolicy)
-                    : l10n.therapyPayDetailSession(
-                        methods, request.chargeLabel),
-            style: TextStyle(
-              fontSize: 12.5,
-              color: c.textMuted,
-              height: 1.45,
-            ),
+                ? l10n.therapyPayDetailRequest(
+                    methods,
+                    request.chargeLabel,
+                    l10n.therapyCancellationPolicy,
+                  )
+                : l10n.therapyPayDetailSession(methods, request.chargeLabel),
+            style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.45),
           ),
           const SizedBox(height: 14),
           if (awaiting)
@@ -1186,8 +1252,8 @@ class _TherapyScreenState extends State<TherapyScreen> {
       child: Material(
         color: c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: c.border, width: 1.2),
+          borderRadius: BorderRadius.circular(Radii.card),
+          side: BorderSide(color: c.border),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
@@ -1213,11 +1279,10 @@ class _TherapyScreenState extends State<TherapyScreen> {
                         therapist == null
                             ? formatDate(when)
                             : l10n.therapyPastWithTherapist(
-                                therapist.fullName, formatDate(when)),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: c.textMuted,
-                        ),
+                                therapist.fullName,
+                                formatDate(when),
+                              ),
+                        style: TextStyle(fontSize: 12, color: c.textMuted),
                       ),
                     ],
                   ),
@@ -1236,8 +1301,10 @@ class _TherapyScreenState extends State<TherapyScreen> {
                   StarRow(rating: rating.toDouble())
                 else
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
                     decoration: BoxDecoration(
                       color: c.tint(Pillars.blue, 0.08),
                       borderRadius: BorderRadius.circular(999),
@@ -1274,10 +1341,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                   style: TextStyle(fontSize: 14, color: c.textMuted),
                 ),
                 const SizedBox(height: 10),
-                TextButton(
-                  onPressed: _load,
-                  child: Text(l10n.commonTryAgain),
-                ),
+                TextButton(onPressed: _load, child: Text(l10n.commonTryAgain)),
               ],
             ),
           )
@@ -1305,48 +1369,60 @@ class _TherapyScreenState extends State<TherapyScreen> {
     final past = [
       ...requests.where((r) => !r.isCurrent && r.submittedAt != null),
     ];
+    final t = context.type;
     final children = <Widget>[
       if (widget.embedded) ...[
         PageHeader(title: l10n.shellTabTherapy),
         const SizedBox(height: Space.l),
       ],
-      const TherapyArt(height: 156),
-      const SizedBox(height: 18),
-      Text(
-        l10n.therapyHeadline,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-          color: c.ink,
-          height: 1.25,
-        ),
-      ),
-      const SizedBox(height: 12),
-      const Center(child: PillarStripe()),
-      const SizedBox(height: 16),
-      Text(
-        l10n.therapyIntro,
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
-      ),
-      const SizedBox(height: 24),
-      if (active != null)
-        _activeCard(active)
-      else ...[
+      if (active != null) ...[
+        // Where the request is, then the session itself.
+        _StatusLine(request: active),
+        const SizedBox(height: Space.l),
+        _activeCard(active),
+        if (active.isConfirmed) ...[
+          const SizedBox(height: Space.m),
+          _prepTile(),
+        ],
+      ] else ...[
+        // A first visit gets the picture and what this is; someone who has
+        // had a session knows, and gets the offer straight away.
+        if (past.isEmpty) ...[
+          const Center(child: SceneArt(Scene.therapy, size: 148)),
+          const SizedBox(height: Space.m),
+          Semantics(
+            header: true,
+            child: Text(l10n.therapyHeadline, style: t.title),
+          ),
+          const SizedBox(height: Space.s),
+          Text(l10n.therapyIntro, style: t.body.copyWith(color: c.textMuted)),
+          const SizedBox(height: Space.xl),
+        ],
         _requestCard(),
-        const SizedBox(height: 28),
+        const SizedBox(height: Space.xl),
+        SectionTitle(l10n.therapyHowTitle),
+        const SizedBox(height: Space.m),
         _howItWorks(),
-        const SizedBox(height: 24),
-        _reassurance(),
       ],
       if (past.isNotEmpty) ...[
-        const SizedBox(height: 28),
-        SectionHeader(title: l10n.therapyPastSessions),
-        const SizedBox(height: 12),
+        const SizedBox(height: Space.xl),
+        SectionTitle(l10n.therapyPastSessions),
+        const SizedBox(height: Space.m),
         for (final request in past) _pastRow(request),
       ],
-      const SizedBox(height: 24),
+      if (active == null) ...[
+        const SizedBox(height: Space.xl),
+        SectionTitle(
+          l10n.therapyQuestionsTitle,
+          action: l10n.therapyQuestionsAll,
+          onAction: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const FaqScreen())),
+        ),
+        const SizedBox(height: Space.m),
+        _reassurance(),
+      ],
+      const SizedBox(height: Space.xl),
       CrisisFooter(trailing: l10n.therapyCrisisTrailing),
     ];
     // As a tab the list runs on under the tab bar, whose height is the
@@ -1358,7 +1434,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
             Space.page,
             Space.xl + MediaQuery.paddingOf(context).bottom,
           )
-        : const EdgeInsets.fromLTRB(28, 12, 28, 28);
+        : const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, 28);
     // iPhone: iOS's pull-to-refresh, its spinner drawn above the list as it
     // comes down. Android keeps Material's ring.
     if (context.isCupertino) {
@@ -1367,9 +1443,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
           parent: BouncingScrollPhysics(),
         ),
         slivers: [
-          CupertinoSliverRefreshControl(
-            onRefresh: () => _load(quiet: true),
-          ),
+          CupertinoSliverRefreshControl(onRefresh: () => _load(quiet: true)),
           SliverPadding(
             padding: padding,
             sliver: SliverList.list(children: children),
@@ -1379,10 +1453,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
     }
     return RefreshIndicator(
       onRefresh: () => _load(quiet: true),
-      child: ListView(
-        padding: padding,
-        children: children,
-      ),
+      child: ListView(padding: padding, children: children),
     );
   }
 }
@@ -1449,8 +1520,8 @@ class _CheckoutWaitDialogState extends State<_CheckoutWaitDialog> {
     final hint = _offline
         ? l10n.therapyCheckoutOffline
         : _notFoundYet
-            ? l10n.therapyCheckoutNotFound
-            : l10n.therapyCheckoutHint(l10n.therapyPaymentMethods);
+        ? l10n.therapyCheckoutNotFound
+        : l10n.therapyCheckoutHint(l10n.therapyPaymentMethods);
     if (context.isCupertino) {
       return CupertinoAlertDialog(
         title: Text(l10n.therapyCheckoutTitle),
@@ -1500,6 +1571,111 @@ class _CheckoutWaitDialogState extends State<_CheckoutWaitDialog> {
           child: Text(l10n.therapyIvePaid),
         ),
       ],
+    );
+  }
+}
+
+/// Where a request is on its way to a session: Requested, Matched,
+/// Scheduled. A step is done once it has happened; the next one is marked
+/// as the one being waited for.
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({required this.request});
+
+  final TherapyRequest request;
+
+  /// How many of the three steps have happened.
+  int get _done => request.isAwaitingPayment
+      ? 0
+      : !request.isConfirmed
+      ? 1
+      : request.needsPayment
+      ? 2
+      : 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.brand;
+    final t = context.type;
+    final l10n = context.l10n;
+    final names = [
+      l10n.therapyStatusRequested,
+      l10n.therapyStatusMatched,
+      l10n.therapyStatusScheduled,
+    ];
+    final done = _done;
+    // What a screen reader says: the step reached, or the one waited for.
+    final at = done.clamp(1, names.length);
+    return Semantics(
+      container: true,
+      label: l10n.therapyStatusStep(at, names.length, names[at - 1]),
+      child: ExcludeSemantics(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (index, name) in names.indexed)
+              Expanded(
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 2,
+                            color: index == 0
+                                ? Colors.transparent
+                                : index <= done
+                                ? c.ink
+                                : c.border,
+                          ),
+                        ),
+                        Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: index < done ? c.ink : c.card,
+                            border: Border.all(
+                              color: index <= done ? c.ink : c.border,
+                              width: 2,
+                            ),
+                          ),
+                          child: index < done
+                              ? Icon(
+                                  Icons.check_rounded,
+                                  size: 15,
+                                  color: c.onInk,
+                                )
+                              : null,
+                        ),
+                        Expanded(
+                          child: Container(
+                            height: 2,
+                            color: index == names.length - 1
+                                ? Colors.transparent
+                                : index < done
+                                ? c.ink
+                                : c.border,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      name,
+                      textAlign: TextAlign.center,
+                      style: t.caption.copyWith(
+                        fontWeight: index <= done
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                        color: index <= done ? c.ink : c.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

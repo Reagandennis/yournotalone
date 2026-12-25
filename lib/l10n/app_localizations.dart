@@ -11621,6 +11621,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your journal and moods'**
   String get pillarJournalLinks;
+
+  /// Therapy tab, first of three steps on the status line of a session request.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get therapyStatusRequested;
+
+  /// Therapy tab, second of three steps on the status line: a therapist has been found.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get therapyStatusMatched;
+
+  /// Therapy tab, third of three steps on the status line: the session has a time and is paid for.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get therapyStatusScheduled;
+
+  /// Read by a screen reader for the status line: which step the request is at.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}: {name}'**
+  String therapyStatusStep(int step, int total, String name);
+
+  /// Therapy tab: heading above the three steps of asking for a session.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get therapyHowTitle;
+
+  /// Therapy tab: heading above the short answers to what people ask before a first session.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get therapyQuestionsTitle;
+
+  /// Therapy tab: the link beside "Common questions" that opens the full FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'All questions'**
+  String get therapyQuestionsAll;
+
+  /// Therapy tab, where sessions cannot be paid for yet: heading of the notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment is coming'**
+  String get therapyCardSoonTitle;
+
+  /// Therapy tab, where sessions cannot be paid for yet: what can be used today and that cards are not ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Right now a session can only be paid for with {methods}. You can\'t pay by card yet; we\'re working on it.'**
+  String therapyCardSoonBody(String methods);
+
+  /// Therapy tab, where sessions cannot be paid for yet: the button that asks to be told when card payment is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when I can pay by card'**
+  String get therapyCardNotifyCta;
+
+  /// Therapy tab: shown in place of the button once they have asked to be told about card payment.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you as soon as you can pay by card.'**
+  String get therapyCardNotifyDone;
+
+  /// Therapy tab: the request to be told about card payment could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'That couldn\'t be saved. Check your connection and try again.'**
+  String get therapyCardNotifyFailed;
+
+  /// Therapy tab, where card payment is not ready: the link for someone who can pay with mobile money after all; opens the request.
+  ///
+  /// In en, this message translates to:
+  /// **'I can pay with {methods}'**
+  String therapyCardHaveMobileMoney(String methods);
+
+  /// Settings: heading above reminders, app lock, health, appearance, language and calm visuals.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferences;
+
+  /// My plan screen: the line under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'What your suggestions are built from. Change an answer and they follow.'**
+  String get myPlanIntro;
+
+  /// My plan screen: heading above the answers given at sign-up, each of which can be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers'**
+  String get myPlanAnswers;
+
+  /// My plan screen: shown under a question that has no answer yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered yet'**
+  String get myPlanNotSet;
 }
 
 class _AppLocalizationsDelegate

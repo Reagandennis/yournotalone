@@ -178,6 +178,23 @@ Approved in advance with phases 3 to 5 ("I approve everything"), so this was bui
 
 Left for phase 5: the screens behind the doors (sounds, meditations, journal hub, recovery, the toolkit hubs) keep their old headers and cards; the strings and pictures the old Explore used are still in the project, unused.
 
+### Phase 3: built 26 December 2026
+
+Approved in advance. What changed for someone using the app: the Therapy tab says where they are (nothing asked yet, requested, matched, scheduled) instead of showing one long page for everyone, and Settings is a short list because the plan, the help and the downloads have moved to You.
+
+- **Therapy, before a first request.** `lib/therapy/therapy_screen.dart`: the drawing, one line on what it is, the price for their country with the button, "How it works" in three steps, and "Common questions" with a link to all of them. Someone who has had a session before gets the offer without the introduction, then their past sessions.
+- **Therapy, after.** A status line of three steps (Requested, Matched, Scheduled) above the session card; the card keeps the therapist, the time, the payment and Join. Once a session is confirmed, a "Before your session" row opens a journal entry to note what to talk about. Past sessions and their ratings follow.
+- **Paying, said honestly.** Sessions are charged through Paystack in Kenyan shillings, by M-Pesa or Airtel Money only. Where those are not used (the UK and US among them), the price card now says "Card payment is coming", and offers "Tell me when I can pay by card" in place of a request that would end at a payment they cannot make. Someone abroad who does have M-Pesa or Airtel Money can still go on ("I can pay with M-Pesa or Airtel Money"). Kenya and the other mobile-money countries see what they saw before.
+  - The countries are one list, `mobileMoneyCountries` in `lib/therapy/therapy_repository.dart`: nineteen where M-Pesa or Airtel Money operate. It is deliberately generous; if Paystack only takes Kenyan wallets on this account, trim it to Kenya.
+  - "Tell me when" writes `therapy_card_notify` (the country) and `therapy_card_notify_at` to the person's own account. Section 6 of `supabase/account_ops.sql` lists who asked, counts them by country, and clears the note once they have been written to. Nothing was changed in the database.
+- **You.** Progress now ends with health: sleep and steps once Apple Health or Health Connect is linked, and before that one offer to link it, made after the first week and never again once turned down (`lib/health/health_card.dart`). "My plan" opens its own screen. Support gained Contact us and Rate MindPillars, next to crisis resources, the safety plan and the FAQ.
+- **My plan.** `lib/home/my_plan_screen.dart`: "See my plan", then the six answers it is built from (how you're doing, what would help most, time per day, when you practise, experience, how you practise), each showing the current answer and changeable in place. These were seven rows in Settings.
+- **Settings, behind the gear.** `lib/home/settings_tab.dart`: the profile and plan cards, then Account (edit profile, change password, restore purchases), Preferences (reminders, journal and mood lock, health, appearance, language, calm visuals), Legal, and log out and delete account. The plan rows, the Support group and the Downloads row are gone from here; each is on You.
+- **Shared.** `lib/support/support_actions.dart` holds "contact us" and "rate the app", which Settings used to own.
+- **For looking at it.** `flutter test test/preview_phase3.dart` renders Therapy in seven states, You, My plan and Settings, light and dark, to `build/phase3/`; pictures are in `docs/design/phase3/`.
+
+Left for phase 5: the request sheet, the therapist profile and the call screen keep their old look; `TherapyArt` and `TherapyBookedArt` are no longer used by the app.
+
 ## Kept as it is
 
 - Every feature, the backend and the recommendation logic.
@@ -186,5 +203,5 @@ Left for phase 5: the screens behind the doors (sounds, meditations, journal hub
 
 ## Noticed, outside this plan
 
-- Therapy payment wording tells UK and US users to pay by M-Pesa or Airtel Money; cards are not enabled.
+- Cards are not enabled in Paystack, so sessions can only be paid for by M-Pesa or Airtel Money. Since phase 3 the app says so to people elsewhere and takes their request to be told; switching cards on is still to do.
 - Meditations have no voice narration.
