@@ -6,18 +6,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
+import '../design/components.dart';
+import '../design/tokens.dart';
 import '../home/home_shell.dart';
 import '../l10n/l10n.dart';
 import '../notifications/notification_permission.dart';
-import 'notifications_screen.dart';
 import 'plan_answers.dart';
 
-/// Shared layout for the onboarding screens: optional step dots up top,
-/// scrollable content, and a pinned button area at the bottom.
+/// Shared layout for the first-run screens: the way back and the step dots
+/// up top, scrollable content, and a pinned button area at the bottom.
 class OnboardingScaffold extends StatelessWidget {
   const OnboardingScaffold({
     super.key,
     this.dismissible = false,
+    this.back = false,
     this.step,
     required this.children,
     this.bottom,
@@ -28,14 +30,18 @@ class OnboardingScaffold extends StatelessWidget {
   final List<Widget> children;
   final Widget? bottom;
 
-  /// Shows a close button. Onboarding proper has no way out by design, but
+  /// Shows a close button. The first run has no way out by design, but
   /// the paywall is also reached from Settings and from upgrade sheets —
   /// and a screen you can only leave by picking "Free" is a trap.
   final bool dismissible;
 
+  /// Shows a way back to the question before, to change an answer.
+  final bool back;
+
   @override
   Widget build(BuildContext context) {
     final c = context.brand;
+    final showBack = back && Navigator.of(context).canPop();
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -56,10 +62,34 @@ class OnboardingScaffold extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (step != null)
+                if (step != null || showBack)
                   Padding(
-                    padding: EdgeInsets.only(top: dismissible ? 0 : 18),
-                    child: OnboardingDots(step: step!),
+                    padding: EdgeInsets.fromLTRB(
+                      Space.page,
+                      dismissible ? 0 : Space.m,
+                      Space.page,
+                      0,
+                    ),
+                    child: SizedBox(
+                      height: 44,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          if (showBack)
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: RoundIconButton(
+                                icon: SysIcons.back,
+                                tooltip: MaterialLocalizations.of(
+                                  context,
+                                ).backButtonTooltip,
+                                onPressed: () => Navigator.of(context).maybePop(),
+                              ),
+                            ),
+                          if (step != null) OnboardingDots(step: step!),
+                        ],
+                      ),
+                    ),
                   ),
                 // Text scrolled up fades out before it reaches the dots,
                 // and down before the pinned button, rather than being
@@ -69,14 +99,24 @@ class OnboardingScaffold extends StatelessWidget {
                     top: 20,
                     bottom: 16,
                     child: ListView(
-                      padding: const EdgeInsets.fromLTRB(28, 20, 28, 16),
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.xl,
+                        Space.l,
+                        Space.xl,
+                        Space.l,
+                      ),
                       children: children,
                     ),
                   ),
                 ),
                 if (bottom != null)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
+                    padding: const EdgeInsets.fromLTRB(
+                      Space.xl,
+                      Space.xs,
+                      Space.xl,
+                      Space.xl,
+                    ),
                     child: bottom,
                   ),
               ],
@@ -88,41 +128,152 @@ class OnboardingScaffold extends StatelessWidget {
   }
 }
 
-/// How many steps the dots show: welcome, what's inside, check-in, your
-/// routine, your plan.
-const onboardingSteps = 5;
+/// The title and the line under it at the top of a first-run screen.
+class OnboardingHeading extends StatelessWidget {
+  const OnboardingHeading({
+    super.key,
+    required this.title,
+    this.eyebrow,
+    this.intro,
+  });
 
-/// Step progress indicator; the active dot stretches into a pill tinted
-/// with a pillar colour.
+  final String title;
+
+  /// A small line above the title: the greeting on the first question.
+  final String? eyebrow;
+  final String? intro;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.brand;
+    final t = context.type;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (eyebrow != null) ...[
+          Text(eyebrow!, style: t.label.copyWith(color: c.textMuted)),
+          const SizedBox(height: Space.xs),
+        ],
+        Semantics(
+          header: true,
+          child: Text(title, style: t.display),
+        ),
+        if (intro != null) ...[
+          const SizedBox(height: Space.s),
+          Text(intro!, style: t.body.copyWith(color: c.textMuted)),
+        ],
+      ],
+    );
+  }
+}
+
+/// A tappable answer with a line of detail: one of a few, one picked.
+class OnboardingChoiceCard extends StatelessWidget {
+  const OnboardingChoiceCard({
+    super.key,
+    required this.title,
+    required this.detail,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String title;
+  final String detail;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.brand;
+    final t = context.type;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected ? c.chip : c.card,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Radii.card),
+            side: BorderSide(
+              color: selected ? c.ink : c.border,
+              width: selected ? 1.6 : 1,
+            ),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(Radii.card),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.l,
+                vertical: 14,
+              ),
+              child: Row(
+                children: [
+                  Icon(icon, size: 24, color: selected ? c.ink : c.textMuted),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: t.heading.copyWith(fontSize: 15)),
+                        const SizedBox(height: 2),
+                        Text(
+                          detail,
+                          style: t.caption.copyWith(fontSize: 13),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (selected) ...[
+                    const SizedBox(width: Space.s),
+                    Icon(SysIcons.check, size: 20, color: c.ink),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// How many steps the dots show: how you are, your routine, your plan.
+const onboardingSteps = 3;
+
+/// Step progress: the step reached stretches into a pill, and the ones
+/// behind it stay filled.
 class OnboardingDots extends StatelessWidget {
   const OnboardingDots({super.key, required this.step});
 
   final int step;
 
-  static const _accents = [Pillars.red, Pillars.blue, Pillars.yellow];
-
   @override
   Widget build(BuildContext context) {
     final c = context.brand;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (var i = 0; i < onboardingSteps; i++)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              width: i == step ? 26 : 7,
-              height: 7,
-              decoration: BoxDecoration(
-                color: i == step
-                    ? c.art(_accents[i % _accents.length])
-                    : c.border,
-                borderRadius: BorderRadius.circular(4),
+    return Semantics(
+      label: '${step + 1} / $onboardingSteps',
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < onboardingSteps; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                width: i == step ? 26 : 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  color: i <= step ? c.ink : c.border,
+                  borderRadius: BorderRadius.circular(4),
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -194,21 +345,16 @@ Future<void> completeOnboarding(
   } catch (_) {
     // Covered by the local flag above.
   }
-  // Last stop before Home: the notification ask, while the person still
-  // has the context to say yes. Skipped when the phone already allows them.
-  final notificationsOn = await NotificationPermission.instance.isEnabled();
-  // Already allowed: the reminder for the time they practise goes on now
-  // (otherwise the notifications step does it once they say yes).
-  if (notificationsOn) {
+  // Straight into Today. The plan asked about the reminder, and with it
+  // the phone asked about notifications; where the phone already allows
+  // them, the reminder for the time they practise goes on now. Someone who
+  // turned the reminder down is asked once by Home, for their sessions.
+  if (await NotificationPermission.instance.isEnabled()) {
     await applyPracticeReminder(PlanAnswers.current());
   }
   if (!context.mounted) return;
   Navigator.of(context).pushAndRemoveUntil(
-    MaterialPageRoute(
-      builder: (_) => notificationsOn
-          ? const HomeShell()
-          : const NotificationsSetupScreen(),
-    ),
+    MaterialPageRoute(builder: (_) => const HomeShell()),
     (route) => false,
   );
 }

@@ -6915,7 +6915,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planChangeLater =>
-      'Tu peux modifier tes réponses dans Réglages → Ton plan.';
+      'Tu peux modifier tes réponses dans « Mon plan », dans l\'onglet Toi.';
 
   @override
   String get planStart => 'Commencer mon plan';
@@ -7490,4 +7490,63 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myPlanNotSet => 'Pas encore répondu';
+
+  @override
+  String get introPromiseDailyTitle => 'Une petite chose par jour';
+
+  @override
+  String get introPromiseDailyBody =>
+      'Un point sur ton humeur, puis une courte pratique adaptée à ce que tu ressens.';
+
+  @override
+  String get introPromiseToolsTitle => 'De l\'aide pour les moments difficiles';
+
+  @override
+  String get introPromiseToolsBody =>
+      'Méditations, sons, journal et outils de rétablissement, au même endroit.';
+
+  @override
+  String get introPromisePeopleTitle => 'Une personne quand tu en as besoin';
+
+  @override
+  String get introPromisePeopleBody =>
+      'Des séances privées avec des thérapeutes agréés.';
+
+  @override
+  String get introFree => 'Créer un compte est gratuit.';
+
+  @override
+  String planReminderTitle(String time) {
+    return 'Me le rappeler à $time';
+  }
+
+  @override
+  String get planReminderBody =>
+      'Un rappel par jour, à l\'heure choisie. Ton téléphone demandera une fois ; tu peux changer cela à tout moment dans les Réglages.';
+
+  @override
+  String get planPeopleBody =>
+      'Des thérapeutes agréés proposent ici des séances vidéo privées, une à la fois, sans abonnement. Rien n\'est réservé maintenant ; l\'onglet Thérapie est là quand tu voudras.';
+
+  @override
+  String get paywallPlanCardEyebrow => 'Ton plan';
+
+  @override
+  String paywallDayOneFree(String title) {
+    return 'Le jour 1 est gratuit : $title';
+  }
+
+  @override
+  String paywallPlanLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances de ton plan nécessitent Premium',
+      one: '1 séance de ton plan nécessite Premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallStartFree => 'Commencer par le jour 1, gratuitement';
 }

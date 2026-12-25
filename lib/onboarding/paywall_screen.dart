@@ -12,6 +12,9 @@ import '../billing/paywall_copy.dart';
 import '../billing/pricing_copy.dart';
 import '../billing/purchases_service.dart';
 import '../brand.dart';
+import '../design/components.dart';
+import '../design/content_look.dart';
+import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../home/home_ui.dart';
 import '../home/mood_face.dart';
@@ -388,6 +391,95 @@ class _PaywallScreenState extends State<PaywallScreen> {
     return ((1 - yearlyPrice / monthlyTotal) * 100).round();
   }
 
+  /// The plan's first session, when it needs no payment: what "free"
+  /// means on this screen, said by name.
+  ContentItem? get _freeFirst {
+    final first = widget.plan?.first;
+    return first == null || first.premium ? null : first;
+  }
+
+  bool get _dayOneFree => _freeFirst != null;
+
+  /// What was just built for them: the plan by name, the first session
+  /// that is theirs either way, and how much of the rest Premium opens.
+  Widget _planCard(FirstWeekPlan plan) {
+    final c = context.brand;
+    final t = context.type;
+    final l10n = context.l10n;
+    final first = _freeFirst;
+    final lead = plan.course != null && plan.courseItems.isNotEmpty
+        ? plan.courseItems.first
+        : plan.first;
+    Widget line(IconData icon, String text) => Padding(
+      padding: const EdgeInsets.only(top: Space.s),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(icon, size: 18, color: c.ink),
+          ),
+          const SizedBox(width: Space.s),
+          Expanded(
+            child: Text(
+              text,
+              style: t.caption.copyWith(fontSize: 13, color: c.ink),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Container(
+      padding: const EdgeInsets.all(Space.l),
+      decoration: BoxDecoration(
+        color: c.card,
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(Radii.hero),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              if (lead != null) ...[
+                IconHolder(icon: lead.icon, pillar: pillarOf(lead)),
+                const SizedBox(width: 14),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.paywallPlanCardEyebrow.toUpperCase(),
+                      style: t.caption.copyWith(
+                        color: c.textMuted,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.4,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      plan.course?.title ?? l10n.planTitle,
+                      style: t.heading,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.xs),
+          if (first != null)
+            line(SysIcons.check, l10n.paywallDayOneFree(first.title)),
+          if (plan.lockedCount > 0)
+            line(
+              Icons.lock_outline_rounded,
+              l10n.paywallPlanLocked(plan.lockedCount),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _faces() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -745,7 +837,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
             minimumSize: const Size(0, 36),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             foregroundColor: c.textMuted,
-            textStyle: const TextStyle(
+            // The app's own type, so the links aren't set in the phone's
+            // default face next to everything else.
+            textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontSize: 12,
               decoration: TextDecoration.underline,
             ),
@@ -819,12 +913,20 @@ class _PaywallScreenState extends State<PaywallScreen> {
                             child: AppSpinner(strokeWidth: 2),
                           ),
                           const SizedBox(width: 8),
-                          Text(l10n.paywallContinueFree),
+                          Text(
+                            _dayOneFree
+                                ? l10n.paywallStartFree
+                                : l10n.paywallContinueFree,
+                          ),
                         ],
                       )
-                    : Text(widget.fromOnboarding
-                        ? l10n.paywallContinueFree
-                        : l10n.paywallMaybeLater),
+                    : Text(
+                        !widget.fromOnboarding
+                            ? l10n.paywallMaybeLater
+                            : _dayOneFree
+                            ? l10n.paywallStartFree
+                            : l10n.paywallContinueFree,
+                      ),
               ),
               Text(
                 '·',
@@ -840,55 +942,32 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ],
       ),
       children: [
-        _faces(),
-        const SizedBox(height: 18),
-        Text(
-          switch (widget.plan) {
-            final p? when p.course != null =>
-              l10n.paywallPlanHeadlineCourse(p.course!.title),
-            _? => l10n.paywallPlanHeadline,
-            null => copy.headline,
-          },
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w600,
-            color: c.ink,
-            height: 1.2,
+        if (widget.plan == null) ...[
+          _faces(),
+          const SizedBox(height: Space.l),
+        ],
+        Semantics(
+          header: true,
+          child: Text(
+            switch (widget.plan) {
+              final p? when p.course != null =>
+                l10n.paywallPlanHeadlineCourse(p.course!.title),
+              _? => l10n.paywallPlanHeadline,
+              null => copy.headline,
+            },
+            style: context.type.display,
           ),
         ),
-        const SizedBox(height: 12),
-        const PillarStripe(),
-        const SizedBox(height: 14),
+        const SizedBox(height: Space.s),
         Text(
           copy.detail,
-          style: TextStyle(
-            fontSize: 14,
-            color: c.textMuted,
-            height: 1.55,
-          ),
+          style: context.type.body.copyWith(color: c.textMuted),
         ),
-        if (widget.plan case final p? when p.lockedCount > 0) ...[
-          const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.lock_open_rounded, size: 18, color: c.accent(Pillars.yellow)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l10n.paywallPlanUnlocks(p.lockedCount),
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.45,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        if (widget.plan case final p?) ...[
+          const SizedBox(height: Space.l),
+          _planCard(p),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.l),
         _trust(),
         if (_packages.isNotEmpty) ...[
           const SizedBox(height: 22),

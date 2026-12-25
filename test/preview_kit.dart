@@ -78,6 +78,7 @@ class Shot {
     this.prepare,
     this.textScale = 1,
     this.locale,
+    this.act,
   });
 
   final Widget Function() screen;
@@ -89,6 +90,9 @@ class Shot {
   final Future<void> Function()? prepare;
   final double textScale;
   final Locale? locale;
+
+  /// Taps to make once the screen is up, before the picture is taken.
+  final Future<void> Function(WidgetTester tester)? act;
 }
 
 /// Draws every one of [shots], light and dark, into build/[folder]/.
@@ -143,6 +147,10 @@ void renderShots(String folder, Map<String, Shot> shots) {
           );
           await tester.pump(const Duration(seconds: 2));
           await tester.pump(const Duration(seconds: 1));
+          if (shot.act case final act?) {
+            await act(tester);
+            await tester.pump(const Duration(seconds: 1));
+          }
         });
         final error = tester.takeException();
         if (error != null) debugPrint('$name: $error');

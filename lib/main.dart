@@ -35,6 +35,7 @@ import 'home/home_shell.dart';
 import 'l10n/l10n.dart';
 import 'notifications/local_notifications.dart';
 import 'notifications/session_notifications.dart';
+import 'onboarding/first_run_preview.dart';
 import 'onboarding/onboarding_ui.dart';
 import 'practice/practice_repository.dart';
 import 'privacy/app_lock.dart';
@@ -351,7 +352,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         home: SplashScreen(
           next: _galleryAsked
               ? const GalleryScreen(exitTo: AuthGate())
-              : const AuthGate(),
+              : firstRunPreview() ?? const AuthGate(),
         ),
       ),
     );

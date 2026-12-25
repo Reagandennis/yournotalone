@@ -10557,7 +10557,7 @@ abstract class AppLocalizations {
   /// Intro under the routine step title. The step asks four questions: time per day, when, experience, and how they like to practise.
   ///
   /// In en, this message translates to:
-  /// **'Four quick questions, so your plan fits your day.'**
+  /// **'Four quick taps, so your plan fits your day.'**
   String get routineIntro;
 
   /// Routine step question; also the title of the Settings sheet for it.
@@ -10761,7 +10761,7 @@ abstract class AppLocalizations {
   /// Small print at the end of the plan.
   ///
   /// In en, this message translates to:
-  /// **'You can change any of your answers in Settings → Your plan.'**
+  /// **'You can change any of your answers under My plan, on the You tab.'**
   String get planChangeLater;
 
   /// Button on the plan at the end of onboarding.
@@ -11723,6 +11723,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not answered yet'**
   String get myPlanNotSet;
+
+  /// Welcome screen, first of three promises: title.
+  ///
+  /// In en, this message translates to:
+  /// **'One small thing a day'**
+  String get introPromiseDailyTitle;
+
+  /// Welcome screen, first promise: one line.
+  ///
+  /// In en, this message translates to:
+  /// **'A check-in, then a short practice that fits how you feel.'**
+  String get introPromiseDailyBody;
+
+  /// Welcome screen, second promise: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Help for the hard moments'**
+  String get introPromiseToolsTitle;
+
+  /// Welcome screen, second promise: one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditations, sounds, journaling and recovery tools, in one place.'**
+  String get introPromiseToolsBody;
+
+  /// Welcome screen, third promise: title.
+  ///
+  /// In en, this message translates to:
+  /// **'A person when you want one'**
+  String get introPromisePeopleTitle;
+
+  /// Welcome screen, third promise: one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Private sessions with licensed therapists.'**
+  String get introPromisePeopleBody;
+
+  /// Welcome screen: small line above the buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Making an account is free.'**
+  String get introFree;
+
+  /// First-run plan: the switch that turns on one daily reminder at the time they picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at {time}'**
+  String planReminderTitle(String time);
+
+  /// First-run plan: under the reminder switch. The phone shows its own permission question when the plan is started.
+  ///
+  /// In en, this message translates to:
+  /// **'One nudge a day, at the time you picked. Your phone will ask once; you can change it any time in Settings.'**
+  String get planReminderBody;
+
+  /// First-run plan, for someone who said they are struggling: what therapy here is, with nothing booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Licensed therapists hold private video sessions here, one at a time, with no subscription. Nothing is booked now; the Therapy tab is there when you\'re ready.'**
+  String get planPeopleBody;
+
+  /// Premium offer at the end of the first run: small heading on the card showing their plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get paywallPlanCardEyebrow;
+
+  /// Premium offer: the plan's first session, which needs no payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 is free: {title}'**
+  String paywallDayOneFree(String title);
+
+  /// Premium offer: how many sessions in their plan need Premium.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session in your plan needs Premium} other{{count} sessions in your plan need Premium}}'**
+  String paywallPlanLocked(int count);
+
+  /// Premium offer at the end of the first run: the way on without paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with Day 1, free'**
+  String get paywallStartFree;
 }
 
 class _AppLocalizationsDelegate

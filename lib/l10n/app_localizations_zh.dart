@@ -6448,7 +6448,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planGentleNote => '如果一切让你觉得难以承受，你不必独自面对。随时轻点一下就能获得帮助。';
 
   @override
-  String get planChangeLater => '你可以在“设置 → 你的计划”中修改任何回答。';
+  String get planChangeLater => '你可以在“我的”标签页的“我的计划”中修改任何回答。';
 
   @override
   String get planStart => '开始我的计划';
@@ -6973,6 +6973,60 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myPlanNotSet => '尚未回答';
+
+  @override
+  String get introPromiseDailyTitle => '每天一件小事';
+
+  @override
+  String get introPromiseDailyBody => '先记录心情，再做一个适合你当下状态的简短练习。';
+
+  @override
+  String get introPromiseToolsTitle => '难熬时刻的帮助';
+
+  @override
+  String get introPromiseToolsBody => '冥想、声音、日记和康复工具，尽在一处。';
+
+  @override
+  String get introPromisePeopleTitle => '需要时，有人在';
+
+  @override
+  String get introPromisePeopleBody => '与持证治疗师进行私密咨询。';
+
+  @override
+  String get introFree => '注册账号免费。';
+
+  @override
+  String planReminderTitle(String time) {
+    return '在 $time 提醒我';
+  }
+
+  @override
+  String get planReminderBody => '每天一次提醒，在你选择的时间。手机会询问一次；你可以随时在设置中更改。';
+
+  @override
+  String get planPeopleBody =>
+      '持证治疗师在这里提供私密视频咨询，按次进行，无需订阅。现在不会预约任何内容；准备好时，可随时前往“咨询”标签页。';
+
+  @override
+  String get paywallPlanCardEyebrow => '你的计划';
+
+  @override
+  String paywallDayOneFree(String title) {
+    return '第 1 天免费：$title';
+  }
+
+  @override
+  String paywallPlanLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '计划中有 $count 项需要 Premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallStartFree => '从第 1 天开始，免费';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

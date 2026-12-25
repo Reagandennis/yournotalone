@@ -195,6 +195,30 @@ Approved in advance. What changed for someone using the app: the Therapy tab say
 
 Left for phase 5: the request sheet, the therapist profile and the call screen keep their old look; `TherapyArt` and `TherapyBookedArt` are no longer used by the app.
 
+### Phase 4: built 26 December 2026
+
+Approved in advance. What changed for someone new: six screens between opening the app and Today, where there were ten.
+
+1. **Welcome.** `lib/auth/intro_screen.dart`: the mark, "Welcome to MindPillars", "You're not alone", three promises each with its drawing (one small thing a day; help for the hard moments; a person when you want one), then Create an account, Apple, Google and Log in. It stands where the old intro, the welcome and the six-card feature list stood.
+2. **Create account.** Unchanged, with its confirm-and-resend step.
+3. **How are you feeling these days, and what would help.** `lib/onboarding/checkin_screen.dart`: greets by name, four answers as cards, the reasons as pills; the first one picked leads the plan, and says so.
+4. **Your routine.** `lib/onboarding/routine_screen.dart`: the four routine questions are still asked (time a day, when, experience, listening or doing; the plan and the recommendations use all four), but as pills on one screen: four taps, each answer explaining itself in a line once picked.
+5. **Your first week.** `lib/onboarding/plan_screen.dart`: the plan, and inside it the two things that were screens of their own.
+   - **The reminder.** "Remind me at 7:00 PM", at the time they picked, with its switch, on unless they turn it off. Starting the plan with it on is when the phone asks about notifications; a yes switches that one reminder on. With it off the phone is not asked here, and Today asks once on first opening, as it does for anyone never asked, so booked sessions can still notify.
+   - **A person, for a hard week.** Someone who answered "Struggling" or "In a dark place" used to get a whole screen offering therapy before their plan. Now the plan itself says "You don't have to do this alone": that licensed therapists hold sessions here, that nothing is booked now, and "I'd like that" to be remembered. The crisis line stays under the button. No price is shown here; the Therapy tab shows it for their country.
+6. **Premium offer.** `lib/onboarding/paywall_screen.dart`: opens on their plan by name, "Day 1 is free: Wind-down plan" and how many of the plan's sessions need Premium, then the prices and the trial day by day. The way on without paying reads "Start with Day 1, free" (only when the plan's first session really is free; otherwise "Continue with Free"). After it comes Today, with nothing in between: the notifications screen that used to follow is gone, its question asked in step 5.
+
+Also:
+
+- Three dots (how you are, your routine, your plan) instead of five, and a back button on the routine and the plan to change an answer.
+- `OnboardingScaffold`, `OnboardingHeading` and `OnboardingChoiceCard` (`lib/onboarding/onboarding_ui.dart`) use the design system's type, spacing and radii; the four-colour stripe is on the welcome only.
+- The plan's last line said answers could be changed in "Settings → Your plan"; since phase 3 that is "My plan, on the You tab", and it says so.
+- A long pill (`TagPill`) wraps inside itself on a narrow phone or in large text instead of running off the edge.
+- Removed: `welcome_screen.dart`, `features_screen.dart`, `therapy_offer_screen.dart`, `notifications_screen.dart`. Their strings are still in the language files, unused, for phase 5 to clear.
+- **For looking at it.** `flutter test test/preview_phase4.dart` renders the six screens, light and dark, to `build/phase4/`; pictures are in `docs/design/phase4/`. On a device that is signed in, a debug build made with `--dart-define=FIRST_RUN=welcome` (or `checkin`, `routine`, `plan`, `premium`) opens that screen after the splash.
+
+Not changed: Today shows day 1 of the course the plan started. A plan with no course (five sessions) starts Today from the same answers, but Today is not told which session the plan called "Start here", so the two can differ.
+
 ## Kept as it is
 
 - Every feature, the backend and the recommendation logic.

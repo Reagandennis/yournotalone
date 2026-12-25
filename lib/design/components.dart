@@ -693,7 +693,17 @@ class TagPill extends StatelessWidget {
                     Icon(icon, size: 17, color: text),
                     const SizedBox(width: 6),
                   ],
-                  Text(label, style: context.type.label.copyWith(color: text)),
+                  // A long answer on a narrow phone, or in large text,
+                  // wraps inside its pill instead of running off the edge.
+                  Flexible(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        label,
+                        style: context.type.label.copyWith(color: text),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

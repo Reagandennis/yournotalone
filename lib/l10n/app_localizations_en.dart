@@ -6689,8 +6689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineTitle => 'Your routine';
 
   @override
-  String get routineIntro =>
-      'Four quick questions, so your plan fits your day.';
+  String get routineIntro => 'Four quick taps, so your plan fits your day.';
 
   @override
   String get routineTimeQuestion =>
@@ -6820,7 +6819,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planChangeLater =>
-      'You can change any of your answers in Settings → Your plan.';
+      'You can change any of your answers under My plan, on the You tab.';
 
   @override
   String get planStart => 'Start my plan';
@@ -7384,4 +7383,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myPlanNotSet => 'Not answered yet';
+
+  @override
+  String get introPromiseDailyTitle => 'One small thing a day';
+
+  @override
+  String get introPromiseDailyBody =>
+      'A check-in, then a short practice that fits how you feel.';
+
+  @override
+  String get introPromiseToolsTitle => 'Help for the hard moments';
+
+  @override
+  String get introPromiseToolsBody =>
+      'Meditations, sounds, journaling and recovery tools, in one place.';
+
+  @override
+  String get introPromisePeopleTitle => 'A person when you want one';
+
+  @override
+  String get introPromisePeopleBody =>
+      'Private sessions with licensed therapists.';
+
+  @override
+  String get introFree => 'Making an account is free.';
+
+  @override
+  String planReminderTitle(String time) {
+    return 'Remind me at $time';
+  }
+
+  @override
+  String get planReminderBody =>
+      'One nudge a day, at the time you picked. Your phone will ask once; you can change it any time in Settings.';
+
+  @override
+  String get planPeopleBody =>
+      'Licensed therapists hold private video sessions here, one at a time, with no subscription. Nothing is booked now; the Therapy tab is there when you\'re ready.';
+
+  @override
+  String get paywallPlanCardEyebrow => 'Your plan';
+
+  @override
+  String paywallDayOneFree(String title) {
+    return 'Day 1 is free: $title';
+  }
+
+  @override
+  String paywallPlanLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions in your plan need Premium',
+      one: '1 session in your plan needs Premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallStartFree => 'Start with Day 1, free';
 }

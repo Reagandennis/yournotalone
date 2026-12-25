@@ -5,7 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/notifications/notification_permission.dart';
-import 'package:yournotalone/onboarding/notifications_screen.dart';
+import 'package:yournotalone/onboarding/paywall_screen.dart';
+import 'package:yournotalone/onboarding/plan_answers.dart';
+import 'package:yournotalone/onboarding/plan_screen.dart';
 import 'package:yournotalone/therapy/therapy_repository.dart';
 import 'package:yournotalone/therapy/therapy_screen.dart';
 
@@ -168,48 +170,80 @@ void main() {
     });
   });
 
-  group('onboarding step', () {
-    testWidgets('turning notifications on asks the phone, then moves on', (
+  group('the plan at the end of the first run', () {
+    const answers = PlanAnswers(
+      checkin: 'steady',
+      time: TimeBudget.five,
+      practiceTime: PracticeTime.evening,
+      experience: Experience.newcomer,
+      format: PracticeFormat.mix,
+    );
+
+    Future<void> showPlan(WidgetTester tester, _Phone phone) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(500, 2400);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _wrap(
+          PlanScreen(
+            answers: answers,
+            fromOnboarding: true,
+            permission: phone.permission,
+          ),
+        ),
+      );
+      await _settle(tester);
+    }
+
+    testWidgets('shows the reminder at the time picked, switched on', (
+      tester,
+    ) async {
+      await showPlan(tester, _Phone(enabled: false));
+      expect(find.text('Remind me at 7:00 PM'), findsOneWidget);
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+    });
+
+    testWidgets('starting it with the reminder on asks the phone, once', (
       tester,
     ) async {
       final phone = _Phone(enabled: false);
-      var done = 0;
-      await tester.pumpWidget(
-        _wrap(
-          NotificationsSetupScreen(
-            permission: phone.permission,
-            onDone: () => done++,
-          ),
-        ),
-      );
-      await _settle(tester);
-      expect(find.text('Don\'t miss what matters'), findsOneWidget);
-      expect(find.text('Your therapy sessions'), findsOneWidget);
-
-      await tester.tap(find.text('Turn on notifications'));
+      await showPlan(tester, phone);
+      await tester.tap(find.text('Start my plan'));
       await _settle(tester);
       expect(phone.prompts, 1);
-      expect(done, 1);
+      // And on to the Premium offer, with no screen in between.
+      expect(find.byType(PaywallScreen), findsOneWidget);
     });
 
-    testWidgets('maybe later moves on without asking', (tester) async {
+    testWidgets('with the reminder switched off the phone is not asked', (
+      tester,
+    ) async {
       final phone = _Phone(enabled: false);
-      var done = 0;
-      await tester.pumpWidget(
-        _wrap(
-          NotificationsSetupScreen(
-            permission: phone.permission,
-            onDone: () => done++,
-          ),
-        ),
-      );
-      await _settle(tester);
-      await tester.tap(find.text('Maybe later'));
+      await showPlan(tester, phone);
+      await tester.tap(find.byType(Switch));
+      await tester.pump();
+      await tester.tap(find.text('Start my plan'));
       await _settle(tester);
       expect(phone.prompts, 0);
-      expect(done, 1);
-      // The next launch still gets its one system prompt.
+      expect(find.byType(PaywallScreen), findsOneWidget);
+      // The next launch still gets its one system prompt, for sessions.
       expect(await phone.permission.status(), NotificationAccess.notAsked);
+    });
+
+    testWidgets('a phone that already allows notifications is not asked', (
+      tester,
+    ) async {
+      final phone = _Phone(enabled: true);
+      await showPlan(tester, phone);
+      await tester.tap(find.text('Start my plan'));
+      await _settle(tester);
+      expect(phone.prompts, 0);
+    });
+
+    testWidgets('opened from My plan it offers no reminder', (tester) async {
+      await tester.pumpWidget(_wrap(const PlanScreen(answers: answers)));
+      await _settle(tester);
+      expect(find.byType(Switch), findsNothing);
     });
   });
 

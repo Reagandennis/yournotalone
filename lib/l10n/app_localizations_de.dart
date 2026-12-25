@@ -6893,7 +6893,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planChangeLater =>
-      'Du kannst deine Antworten jederzeit unter Einstellungen → Dein Plan ändern.';
+      'Du kannst deine Antworten jederzeit unter „Mein Plan“ im Tab „Du“ ändern.';
 
   @override
   String get planStart => 'Meinen Plan starten';
@@ -7469,4 +7469,63 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get myPlanNotSet => 'Noch nicht beantwortet';
+
+  @override
+  String get introPromiseDailyTitle => 'Jeden Tag ein kleiner Schritt';
+
+  @override
+  String get introPromiseDailyBody =>
+      'Ein Check-in, dann eine kurze Übung, die zu deiner Stimmung passt.';
+
+  @override
+  String get introPromiseToolsTitle => 'Hilfe für schwere Momente';
+
+  @override
+  String get introPromiseToolsBody =>
+      'Meditationen, Klänge, Tagebuch und Werkzeuge zur Genesung, an einem Ort.';
+
+  @override
+  String get introPromisePeopleTitle => 'Ein Mensch, wenn du einen brauchst';
+
+  @override
+  String get introPromisePeopleBody =>
+      'Private Sitzungen mit zugelassenen Therapeutinnen und Therapeuten.';
+
+  @override
+  String get introFree => 'Ein Konto zu erstellen ist kostenlos.';
+
+  @override
+  String planReminderTitle(String time) {
+    return 'Erinnere mich um $time';
+  }
+
+  @override
+  String get planReminderBody =>
+      'Eine Erinnerung am Tag, zur gewählten Zeit. Dein Telefon fragt einmal nach; in den Einstellungen kannst du es jederzeit ändern.';
+
+  @override
+  String get planPeopleBody =>
+      'Zugelassene Therapeutinnen und Therapeuten bieten hier private Videositzungen an, einzeln und ohne Abo. Jetzt wird nichts gebucht; der Tab „Therapie“ ist da, wenn du so weit bist.';
+
+  @override
+  String get paywallPlanCardEyebrow => 'Dein Plan';
+
+  @override
+  String paywallDayOneFree(String title) {
+    return 'Tag 1 ist kostenlos: $title';
+  }
+
+  @override
+  String paywallPlanLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einheiten in deinem Plan brauchen Premium',
+      one: '1 Einheit in deinem Plan braucht Premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallStartFree => 'Mit Tag 1 kostenlos starten';
 }

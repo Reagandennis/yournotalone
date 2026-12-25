@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../home/home_shell.dart';
+import '../onboarding/checkin_screen.dart';
 import '../onboarding/onboarding_ui.dart';
-import '../onboarding/welcome_screen.dart';
 import 'auth_memory.dart';
 import 'intro_screen.dart';
 import 'login_screen.dart';
 
-/// Where a signed-in user should land: onboarding on their first time,
-/// home ever after.
+/// Where a signed-in user should land: the first question on their first
+/// time, home ever after.
 Widget postAuthDestination() {
   final user = Supabase.instance.client.auth.currentUser;
   if (user == null) return const LoginScreen();
@@ -19,7 +19,7 @@ Widget postAuthDestination() {
   final done = user.userMetadata?['onboarding_complete'] == true ||
       onboardingDoneLocally(user.id);
   if (done) return const HomeShell();
-  return const WelcomeScreen();
+  return const CheckinScreen();
 }
 
 /// Decides where the app goes after the splash: into the signed-in flow

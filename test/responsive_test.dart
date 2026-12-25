@@ -12,6 +12,7 @@ import 'package:yournotalone/design/pillars_mark.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/discover/content_widgets.dart';
 import 'package:yournotalone/home/mood_insights_screen.dart';
+import 'package:yournotalone/auth/intro_screen.dart';
 import 'package:yournotalone/auth/login_screen.dart';
 import 'package:yournotalone/auth/signup_screen.dart';
 import 'package:yournotalone/brand.dart';
@@ -42,14 +43,12 @@ import 'package:yournotalone/meditation/meditation_catalog.dart';
 import 'package:yournotalone/meditation/meditation_screen.dart';
 import 'package:yournotalone/meditation/meditations_screen.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
-import 'package:yournotalone/onboarding/features_screen.dart';
 import 'package:yournotalone/onboarding/first_week_plan.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
 import 'package:yournotalone/onboarding/plan_answers.dart';
 import 'package:yournotalone/onboarding/plan_screen.dart';
 import 'package:yournotalone/onboarding/recheck_card.dart';
 import 'package:yournotalone/onboarding/routine_screen.dart';
-import 'package:yournotalone/onboarding/welcome_screen.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
 import 'package:yournotalone/practice/practice_screen.dart';
 import 'package:yournotalone/recovery/halt_screen.dart';
@@ -290,8 +289,7 @@ void main() {
     'FaqScreen': () => const FaqScreen(),
     'LegalScreen': () => LegalScreen(doc: privacyPolicy),
     'RemindersScreen': () => const RemindersScreen(),
-    'WelcomeScreen': () => const WelcomeScreen(),
-    'FeaturesScreen': () => const FeaturesScreen(),
+    'IntroScreen': () => const IntroScreen(),
     'CheckinScreen': () => const CheckinScreen(),
     'PaywallScreen': () =>
         const PaywallScreen(checkin: 'steady', fromOnboarding: true),

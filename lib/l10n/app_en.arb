@@ -9006,7 +9006,7 @@
   "@routineTitle": {
     "description": "Title of the onboarding step asking about time, practice time and experience."
   },
-  "routineIntro": "Four quick questions, so your plan fits your day.",
+  "routineIntro": "Four quick taps, so your plan fits your day.",
   "@routineIntro": {
     "description": "Intro under the routine step title. The step asks four questions: time per day, when, experience, and how they like to practise."
   },
@@ -9172,7 +9172,7 @@
   "@planGentleNote": {
     "description": "Note on the plan after a hard check-in, above the crisis line."
   },
-  "planChangeLater": "You can change any of your answers in Settings → Your plan.",
+  "planChangeLater": "You can change any of your answers under My plan, on the You tab.",
   "@planChangeLater": {
     "description": "Small print at the end of the plan."
   },
@@ -9897,5 +9897,78 @@
   "myPlanNotSet": "Not answered yet",
   "@myPlanNotSet": {
     "description": "My plan screen: shown under a question that has no answer yet."
+  },
+  "introPromiseDailyTitle": "One small thing a day",
+  "@introPromiseDailyTitle": {
+    "description": "Welcome screen, first of three promises: title."
+  },
+  "introPromiseDailyBody": "A check-in, then a short practice that fits how you feel.",
+  "@introPromiseDailyBody": {
+    "description": "Welcome screen, first promise: one line."
+  },
+  "introPromiseToolsTitle": "Help for the hard moments",
+  "@introPromiseToolsTitle": {
+    "description": "Welcome screen, second promise: title."
+  },
+  "introPromiseToolsBody": "Meditations, sounds, journaling and recovery tools, in one place.",
+  "@introPromiseToolsBody": {
+    "description": "Welcome screen, second promise: one line."
+  },
+  "introPromisePeopleTitle": "A person when you want one",
+  "@introPromisePeopleTitle": {
+    "description": "Welcome screen, third promise: title."
+  },
+  "introPromisePeopleBody": "Private sessions with licensed therapists.",
+  "@introPromisePeopleBody": {
+    "description": "Welcome screen, third promise: one line."
+  },
+  "introFree": "Making an account is free.",
+  "@introFree": {
+    "description": "Welcome screen: small line above the buttons."
+  },
+  "planReminderTitle": "Remind me at {time}",
+  "@planReminderTitle": {
+    "description": "First-run plan: the switch that turns on one daily reminder at the time they picked.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "7:00 PM"
+      }
+    }
+  },
+  "planReminderBody": "One nudge a day, at the time you picked. Your phone will ask once; you can change it any time in Settings.",
+  "@planReminderBody": {
+    "description": "First-run plan: under the reminder switch. The phone shows its own permission question when the plan is started."
+  },
+  "planPeopleBody": "Licensed therapists hold private video sessions here, one at a time, with no subscription. Nothing is booked now; the Therapy tab is there when you're ready.",
+  "@planPeopleBody": {
+    "description": "First-run plan, for someone who said they are struggling: what therapy here is, with nothing booked."
+  },
+  "paywallPlanCardEyebrow": "Your plan",
+  "@paywallPlanCardEyebrow": {
+    "description": "Premium offer at the end of the first run: small heading on the card showing their plan."
+  },
+  "paywallDayOneFree": "Day 1 is free: {title}",
+  "@paywallDayOneFree": {
+    "description": "Premium offer: the plan's first session, which needs no payment.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Body scan"
+      }
+    }
+  },
+  "paywallPlanLocked": "{count, plural, =1{1 session in your plan needs Premium} other{{count} sessions in your plan need Premium}}",
+  "@paywallPlanLocked": {
+    "description": "Premium offer: how many sessions in their plan need Premium.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallStartFree": "Start with Day 1, free",
+  "@paywallStartFree": {
+    "description": "Premium offer at the end of the first run: the way on without paying."
   }
 }

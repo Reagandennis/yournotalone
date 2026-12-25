@@ -6885,7 +6885,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planChangeLater =>
-      'Puedes cambiar tus respuestas en Ajustes → Tu plan.';
+      'Puedes cambiar tus respuestas en «Mi plan», en la pestaña Tú.';
 
   @override
   String get planStart => 'Empezar mi plan';
@@ -7459,4 +7459,63 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myPlanNotSet => 'Sin responder';
+
+  @override
+  String get introPromiseDailyTitle => 'Una cosa pequeña al día';
+
+  @override
+  String get introPromiseDailyBody =>
+      'Un registro de cómo estás y una práctica breve que se adapta a cómo te sientes.';
+
+  @override
+  String get introPromiseToolsTitle => 'Ayuda para los momentos difíciles';
+
+  @override
+  String get introPromiseToolsBody =>
+      'Meditaciones, sonidos, diario y herramientas de recuperación, en un solo lugar.';
+
+  @override
+  String get introPromisePeopleTitle => 'Una persona cuando la necesites';
+
+  @override
+  String get introPromisePeopleBody =>
+      'Sesiones privadas con terapeutas titulados.';
+
+  @override
+  String get introFree => 'Crear una cuenta es gratis.';
+
+  @override
+  String planReminderTitle(String time) {
+    return 'Recuérdamelo a las $time';
+  }
+
+  @override
+  String get planReminderBody =>
+      'Un aviso al día, a la hora que elegiste. Tu teléfono preguntará una vez; puedes cambiarlo cuando quieras en Ajustes.';
+
+  @override
+  String get planPeopleBody =>
+      'Terapeutas titulados ofrecen aquí sesiones privadas por vídeo, de una en una y sin suscripción. Ahora no se reserva nada; la pestaña Terapia está ahí cuando quieras.';
+
+  @override
+  String get paywallPlanCardEyebrow => 'Tu plan';
+
+  @override
+  String paywallDayOneFree(String title) {
+    return 'El día 1 es gratis: $title';
+  }
+
+  @override
+  String paywallPlanLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sesiones de tu plan necesitan Premium',
+      one: '1 sesión de tu plan necesita Premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallStartFree => 'Empezar con el día 1, gratis';
 }

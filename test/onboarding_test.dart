@@ -3,10 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:yournotalone/auth/intro_screen.dart';
+import 'package:yournotalone/auth/signup_screen.dart';
 import 'package:yournotalone/billing/pricing_copy.dart';
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/design/components.dart';
+import 'package:yournotalone/design/illustration.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
-import 'package:yournotalone/onboarding/welcome_screen.dart';
+import 'package:yournotalone/onboarding/onboarding_ui.dart';
 
 void main() {
   setUpAll(() async {
@@ -47,17 +51,42 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('welcome screen greets and explains the name', (tester) async {
-    await tester.pumpWidget(wrap(const WelcomeScreen()));
-    await tester.pump(const Duration(seconds: 3)); // reveal animation
+  testWidgets('the welcome is one screen: three promises and every way in', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(430, 1400);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(wrap(const IntroScreen()));
+    await tester.pump();
 
-    // No signed-in user in tests, so the fallback greeting shows.
-    expect(find.text('Welcome, friend'), findsOneWidget);
-    expect(find.text('MindPillars'), findsOneWidget);
+    expect(find.text('Welcome to MindPillars'), findsOneWidget);
+    expect(find.text("You're not alone"), findsOneWidget);
+    for (final promise in [
+      'One small thing a day',
+      'Help for the hard moments',
+      'A person when you want one',
+    ]) {
+      expect(find.text(promise), findsOneWidget, reason: promise);
+    }
+    expect(find.byType(SceneArt), findsNWidgets(3));
+    expect(find.text('Create an account'), findsOneWidget);
+    expect(find.text('Log in'), findsOneWidget);
 
-    await tester.tap(find.text('Continue'));
+    // Making an account is the next screen, not three screens away.
+    await tester.tap(find.text('Create an account'));
     await tester.pumpAndSettle();
-    expect(find.text('Here to hold you up'), findsOneWidget);
+    expect(find.byType(SignupScreen), findsOneWidget);
+  });
+
+  testWidgets('three dots: how you are, your routine, your plan', (
+    tester,
+  ) async {
+    await tester.pumpWidget(wrap(const CheckinScreen()));
+    await tester.pumpAndSettle();
+    expect(onboardingSteps, 3);
+    expect(find.byType(OnboardingDots), findsOneWidget);
+    expect(tester.widget<OnboardingDots>(find.byType(OnboardingDots)).step, 0);
   });
 
   /// Answers the routine step: 5 minutes, evenings, new to this, a mix.
@@ -71,7 +100,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('check-in routes struggling users to the therapy offer',
+  testWidgets('someone struggling gets a gentle plan with a person in reach',
       (tester) async {
     await tester.pumpWidget(wrap(const CheckinScreen()));
     await tester.pumpAndSettle();
@@ -81,18 +110,21 @@ void main() {
     await tester.pumpAndSettle();
     await answerRoutine(tester);
 
-    expect(find.text('You don\'t have to do this alone'), findsOneWidget);
-    expect(
-      await scrollTo(tester, 'A real therapist, \$20 a session'),
-      findsOneWidget,
-    );
-
-    // The plan comes after the therapy offer, never before it, and is
-    // kept gentle with help in reach.
-    await tester.tap(find.text('Not right now'));
-    await tester.pumpAndSettle();
+    // Straight to the plan: kept gentle, and it says there are people
+    // here too, without booking anything.
     expect(find.text('Your first week'), findsOneWidget);
     expect(find.textContaining('kept gentle'), findsOneWidget);
+    expect(
+      await scrollTo(tester, 'You don\'t have to do this alone'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Nothing is booked now'), findsOneWidget);
+    final yes = await scrollTo(tester, "I'd like that");
+    expect(tester.widget<TagPill>(find.byType(TagPill)).selected, isFalse);
+    await tester.tap(yes);
+    await tester.pump();
+    expect(tester.widget<TagPill>(find.byType(TagPill)).selected, isTrue);
+    expect(find.textContaining('In crisis'), findsOneWidget);
   });
 
   testWidgets('the routine step needs all four answers', (tester) async {
@@ -108,14 +140,22 @@ void main() {
         );
     expect(button().onPressed, isNull);
     await scrollToAndTap(tester, '2 minutes');
+    // The answer picked explains itself.
+    expect(
+      find.text('Something quick between everything else.'),
+      findsOneWidget,
+    );
     await scrollToAndTap(tester, 'Morning');
     expect(button().onPressed, isNull);
-    // The reminder switch shows once a time is picked.
-    expect(await scrollTo(tester, 'Remind me at this time'), findsOneWidget);
     await scrollToAndTap(tester, "I've done some before");
     expect(button().onPressed, isNull);
     await scrollToAndTap(tester, 'Doing');
     expect(button().onPressed, isNotNull);
+
+    // The reminder is asked about on the plan, at the time picked.
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(await scrollTo(tester, 'Remind me at 8:00 AM'), findsOneWidget);
   });
 
   testWidgets('the first pick leads the plan', (tester) async {
@@ -151,6 +191,10 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Keep the good days coming'), findsNothing);
+    // The offer shows the plan, and that its first day costs nothing.
+    expect(find.text('YOUR PLAN'), findsOneWidget);
+    expect(find.textContaining('Day 1 is free: '), findsOneWidget);
+    expect(find.text('Start with Day 1, free'), findsOneWidget);
     expect(await scrollTo(tester, introOfferSentence), findsOneWidget);
   });
 }

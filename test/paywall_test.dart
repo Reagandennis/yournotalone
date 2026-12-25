@@ -16,7 +16,6 @@ import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
 import 'package:yournotalone/onboarding/plan_screen.dart';
-import 'package:yournotalone/onboarding/therapy_offer_screen.dart';
 
 import 'fake_packages.dart';
 
@@ -169,8 +168,8 @@ void main() {
   });
 
   testWidgets('every check-in answer ends up at the paywall', (tester) async {
-    // The "struggling" branch used to finish onboarding at the therapy
-    // offer, so half of all new users never saw pricing at all.
+    // The "struggling" branch once finished onboarding at a therapy offer,
+    // so half of all new users never saw pricing at all.
     tallScreen(tester);
     await tester.pumpWidget(wrap(const CheckinScreen()));
     await tester.pumpAndSettle();
@@ -180,7 +179,7 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    // Their routine, then the therapy offer, then their plan.
+    // Their routine, then their plan, which holds the offer of a person.
     for (final answer in [
       '5 minutes',
       'Evening',
@@ -194,11 +193,8 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(TherapyOfferScreen), findsOneWidget);
-    await tester.tap(find.text('Not right now'));
-    await tester.pumpAndSettle();
-
     expect(find.byType(PlanScreen), findsOneWidget);
+    expect(find.text("You don't have to do this alone"), findsOneWidget);
     await tester.tap(find.text('Start my plan'));
     await tester.pumpAndSettle();
 
