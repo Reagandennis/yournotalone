@@ -68,14 +68,14 @@ class _CourseScreenState extends State<CourseScreen> {
       child: Material(
         color: isNext && open ? c.tint(course.accent, 0.08) : c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           side: BorderSide(
             color: isNext && open ? c.accent(course.accent) : c.border,
             width: 1.2,
           ),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: open ? () => _start(i) : null,
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -134,7 +134,7 @@ class _CourseScreenState extends State<CourseScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.35,
                         ),
@@ -144,7 +144,7 @@ class _CourseScreenState extends State<CourseScreen> {
                         Text(
                           status,
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: done ? c.accent(course.accent) : c.textMuted,
                           ),
@@ -186,29 +186,18 @@ class _CourseScreenState extends State<CourseScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(alignment: Alignment.centerLeft, child: BackChip()),
                 const SizedBox(height: 20),
                 Text(
                   course.title,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 14),
+                const SizedBox(height: 6),
                 Text(
                   course.blurb,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.5,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 14),
                 ClipRRect(
@@ -229,7 +218,7 @@ class _CourseScreenState extends State<CourseScreen> {
                           course.days.length,
                         ),
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: c.textMuted,
                   ),

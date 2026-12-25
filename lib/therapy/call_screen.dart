@@ -348,7 +348,7 @@ class _CallScreenState extends State<CallScreen>
                   title,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),
@@ -359,7 +359,7 @@ class _CallScreenState extends State<CallScreen>
                     detail,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 15,
                       color: Colors.white70,
                       height: 1.5,
                     ),
@@ -438,7 +438,7 @@ class _CallScreenState extends State<CallScreen>
                 Text(
                   status,
                   style: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: Colors.white70,
                     shadows: [Shadow(blurRadius: 8, color: Colors.black54)],
                   ),
@@ -541,7 +541,7 @@ class _CallScreenState extends State<CallScreen>
               joined
                   ? context.l10n.callCameraIsOff
                   : context.l10n.callNotHereYet,
-              style: const TextStyle(fontSize: 13.5, color: Colors.white70),
+              style: const TextStyle(fontSize: 13, color: Colors.white70),
             ),
           ],
         ),

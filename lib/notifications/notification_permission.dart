@@ -239,7 +239,7 @@ class NotificationsOffBanner extends StatelessWidget {
     final permission = this.permission ?? NotificationPermission.instance;
     return Material(
       color: c.tint(Pillars.yellow, 0.14),
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(16),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
         child: Row(
@@ -254,7 +254,7 @@ class NotificationsOffBanner extends StatelessWidget {
               child: Text(
                 message,
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 13,
                   color: c.ink,
                   height: 1.4,
                 ),

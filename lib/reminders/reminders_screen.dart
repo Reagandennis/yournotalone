@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/message.dart';
 import '../adaptive/pickers.dart';
 import '../adaptive/spinner.dart';
@@ -83,8 +84,8 @@ class _RemindersScreenState extends State<RemindersScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
       decoration: BoxDecoration(
         color: c.card,
-        border: Border.all(color: c.border, width: 1.2),
-        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -104,7 +105,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                 Text(
                   description,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: c.textMuted,
                     height: 1.4,
                   ),
@@ -162,8 +163,8 @@ class _RemindersScreenState extends State<RemindersScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
       decoration: BoxDecoration(
         color: c.card,
-        border: Border.all(color: c.border, width: 1.2),
-        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -195,7 +196,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: c.textMuted,
                   ),
                 ),
@@ -229,7 +230,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color:
                                   on ? c.accent(kind.accent) : c.textMuted,
@@ -261,7 +262,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -270,23 +271,12 @@ class _RemindersScreenState extends State<RemindersScreen> {
                 const SizedBox(height: 20),
                 Text(
                   context.l10n.remindersTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   context.l10n.remindersIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 if (!_loaded)

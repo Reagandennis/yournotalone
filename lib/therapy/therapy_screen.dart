@@ -675,7 +675,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
       ),
       builder: (sheetContext) => SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(28, 26, 28, 24),
+          padding: const EdgeInsets.fromLTRB(20, 26, 20, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -694,14 +694,14 @@ class _TherapyScreenState extends State<TherapyScreen> {
                         Text(
                           therapist?.fullName ?? topic,
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 17,
                             fontWeight: FontWeight.w600,
                             color: c.ink,
                           ),
                         ),
                         Text(
                           formatDateTime(when),
-                          style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                          style: TextStyle(fontSize: 13, color: c.textMuted),
                         ),
                       ],
                     ),
@@ -723,7 +723,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
               SelectableText(
                 request.clientSummary ?? l10n.therapyNoNotes,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   height: 1.6,
                   color: request.clientSummary == null ? c.textMuted : c.ink,
                 ),
@@ -740,7 +740,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                   children: [
                     Text(
                       '${l10n.therapyYouRatedIt}  ',
-                      style: TextStyle(fontSize: 13.5, color: c.textMuted),
+                      style: TextStyle(fontSize: 13, color: c.textMuted),
                     ),
                     StarRow(rating: rating.toDouble(), size: 18),
                   ],
@@ -892,7 +892,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
           const SizedBox(height: 4),
           Text(
             l10n.therapySessionWhat,
-            style: t.body.copyWith(fontSize: 14, color: c.textMuted),
+            style: t.body.copyWith(fontSize: 15, color: c.textMuted),
           ),
           const SizedBox(height: 6),
           PriceCountryLine(
@@ -1059,7 +1059,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
           const SizedBox(height: 4),
           Text(
             detail,
-            style: t.body.copyWith(fontSize: 14, color: c.textMuted),
+            style: t.body.copyWith(fontSize: 15, color: c.textMuted),
           ),
           if (request.isActive && !_notificationsOn) ...[
             const SizedBox(height: 14),
@@ -1155,7 +1155,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
       decoration: BoxDecoration(
         color: c.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: c.border, width: 1.2),
+        border: Border.all(color: c.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1167,7 +1167,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                 ? l10n.therapyPayToSend(request.priceLabel)
                 : l10n.therapyPayToConfirm(request.priceLabel),
             style: TextStyle(
-              fontSize: 14.5,
+              fontSize: 15,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),
@@ -1183,7 +1183,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                     l10n.therapyCancellationPolicy,
                   )
                 : l10n.therapyPayDetailSession(methods, request.chargeLabel),
-            style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.45),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.45),
           ),
           const SizedBox(height: 14),
           if (awaiting)
@@ -1233,7 +1233,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
         Text(
           hint,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.45),
+          style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.45),
         ),
       ],
     );
@@ -1269,7 +1269,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                       Text(
                         therapyTopicLabel(l10n, request.topic),
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                         ),
@@ -1292,7 +1292,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
                   Text(
                     sessionOutcomeLabel(request),
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: c.textMuted,
                     ),
@@ -1338,7 +1338,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
               children: [
                 Text(
                   l10n.therapyLoadFailed,
-                  style: TextStyle(fontSize: 14, color: c.textMuted),
+                  style: TextStyle(fontSize: 15, color: c.textMuted),
                 ),
                 const SizedBox(height: 10),
                 TextButton(onPressed: _load, child: Text(l10n.commonTryAgain)),
@@ -1557,7 +1557,7 @@ class _CheckoutWaitDialogState extends State<_CheckoutWaitDialog> {
           const SizedBox(height: 16),
           Text(
             hint,
-            style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.45),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.45),
           ),
         ],
       ),

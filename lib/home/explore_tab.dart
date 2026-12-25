@@ -251,13 +251,13 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
     return theme.copyWith(
       inputDecorationTheme: InputDecorationThemeData(
         border: InputBorder.none,
-        hintStyle: TextStyle(color: c.textMuted, fontSize: 16),
+        hintStyle: TextStyle(color: c.textMuted, fontSize: 17),
       ),
       textTheme: theme.textTheme.copyWith(
         titleLarge: TextStyle(
           fontFamily: context.appFont,
           fontFamilyFallback: context.appFallback,
-          fontSize: 16,
+          fontSize: 17,
           color: c.ink,
         ),
       ),
@@ -336,7 +336,7 @@ class _SearchBody extends StatelessWidget {
               child: Text(
                 text,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: context.brand.ink,
                 ),
@@ -421,7 +421,7 @@ class _SearchBody extends StatelessWidget {
           padding: const EdgeInsets.all(32),
           child: Text(
             context.l10n.exploreSearchEmpty,
-            style: TextStyle(color: c.textMuted, fontSize: 14),
+            style: TextStyle(color: c.textMuted, fontSize: 15),
           ),
         ),
       );
@@ -461,7 +461,7 @@ class _SearchBody extends StatelessWidget {
           ),
           subtitle: Text(
             item.meta(context.l10n),
-            style: TextStyle(fontSize: 12.5, color: c.textMuted),
+            style: TextStyle(fontSize: 13, color: c.textMuted),
           ),
           onTap: () {
             UsageStore.instance.recordSearch(query);

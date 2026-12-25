@@ -158,7 +158,7 @@ class _SplashScreenState extends State<SplashScreen>
                   context.l10n.brandTagline,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 17,
                     fontWeight: FontWeight.w500,
                     color: c.textMuted,
                   ),

@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
 import '../adaptive/sheets.dart';
 import '../adaptive/spinner.dart';
 import '../brand.dart';
+import '../design/components.dart';
 import '../design/pillars_mark.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
@@ -49,7 +51,7 @@ class AuthScaffold extends StatelessWidget {
               child: ReadableWidth(
                 maxWidth: 440,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(28, 0, 28, 8),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   child: footer,
                 ),
               ),
@@ -63,7 +65,7 @@ class AuthScaffold extends StatelessWidget {
             child: ScrollEdgeFade(
               bottom: footer == null ? 0 : 28,
               child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 SizedBox(
                   height: 44,
@@ -81,23 +83,14 @@ class AuthScaffold extends StatelessWidget {
                 const SizedBox(height: 36),
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
                 const SizedBox(height: 12),
                 const PillarStripe(),
                 const SizedBox(height: 16),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 30),
                 ...children,
@@ -115,14 +108,15 @@ class AuthScaffold extends StatelessWidget {
   }
 }
 
+/// The way back at the top of a pushed screen: the design system's round
+/// button, the same one [PageHeader] shows.
 class BackChip extends StatelessWidget {
   const BackChip({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final c = context.brand;
     if (context.isCupertino) {
-      // In a sheet iOS closes with Cancel; on a page, the bare chevron.
+      // In a sheet iOS closes with Cancel.
       if (isEditorSheet(context)) {
         return CupertinoButton(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -134,34 +128,11 @@ class BackChip extends StatelessWidget {
           ),
         );
       }
-      return Semantics(
-        button: true,
-        label: MaterialLocalizations.of(context).backButtonTooltip,
-        excludeSemantics: true,
-        child: CupertinoButton(
-          padding: EdgeInsets.zero,
-          minimumSize: const Size(44, 44),
-          onPressed: () => Navigator.of(context).maybePop(),
-          child: Icon(CupertinoIcons.chevron_back, size: 26, color: c.ink),
-        ),
-      );
     }
-    return Material(
-      color: c.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(13),
-        side: BorderSide(color: c.border, width: 1.2),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(13),
-        onTap: () => Navigator.of(context).maybePop(),
-        child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Icon(SysIcons.backIos,
-              size: 17, color: c.ink),
-        ),
-      ),
+    return RoundIconButton(
+      icon: SysIcons.back,
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+      onPressed: () => Navigator.of(context).maybePop(),
     );
   }
 }

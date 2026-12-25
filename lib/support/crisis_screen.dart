@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/menus.dart';
 import '../adaptive/message.dart';
@@ -133,9 +134,9 @@ class _CrisisScreenState extends State<CrisisScreen> {
     final c = context.brand;
     return Material(
       color: c.tint(Pillars.red, 0.08),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: () => _open(Uri(scheme: 'tel', path: _region.emergency)),
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -196,11 +197,11 @@ class _CrisisScreenState extends State<CrisisScreen> {
         return Material(
           color: c.card,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(color: c.border, width: 1.2),
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: c.border),
           ),
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             onTap: () => Navigator.of(context).push(SafetyPlanScreen.route()),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -216,7 +217,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
                         Text(
                           l10n.safetyPlanTitle,
                           style: TextStyle(
-                            fontSize: 15.5,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: c.ink,
                           ),
@@ -279,8 +280,8 @@ class _CrisisScreenState extends State<CrisisScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: c.card,
-          border: Border.all(color: c.border, width: 1.2),
-          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: c.border),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +289,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
             Text(
               line.name,
               style: TextStyle(
-                fontSize: 15.5,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: c.ink,
               ),
@@ -317,9 +318,9 @@ class _CrisisScreenState extends State<CrisisScreen> {
                       alignment: Alignment.centerLeft,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 14),
-                      side: BorderSide(color: c.border, width: 1.3),
+                      side: BorderSide(color: c.border),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                     ),
                   ),
@@ -347,7 +348,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -356,23 +357,12 @@ class _CrisisScreenState extends State<CrisisScreen> {
                 const SizedBox(height: 20),
                 Text(
                   l10n.crisisTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   l10n.crisisIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 22),
                 _emergencyCard(),
@@ -390,7 +380,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
                       child: Text(
                         _region.label,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                         ),
@@ -408,7 +398,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
                   Text(
                     l10n.crisisUncheckedNumbers,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: c.red,
                       height: 1.4,
                     ),
@@ -422,7 +412,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
                   Text(
                     l10n.crisisSomewhereElse,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: c.ink,
                     ),
@@ -434,7 +424,7 @@ class _CrisisScreenState extends State<CrisisScreen> {
                 Text(
                   l10n.crisisNotEmergencyCare,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: c.textMuted,
                     height: 1.5,
                   ),

@@ -271,7 +271,7 @@ class _YouTabState extends State<YouTab> {
               Expanded(
                 child: Text(
                   l10n.homeYourWeek,
-                  style: t.heading.copyWith(fontSize: 16),
+                  style: t.heading.copyWith(fontSize: 17),
                 ),
               ),
               Text(l10n.homeHistory, style: t.label.copyWith(color: c.blue)),
@@ -320,7 +320,7 @@ class _YouTabState extends State<YouTab> {
                             Text(
                               letters[day.weekday - 1],
                               style: t.caption.copyWith(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: back == 0
                                     ? FontWeight.w600
                                     : FontWeight.w400,

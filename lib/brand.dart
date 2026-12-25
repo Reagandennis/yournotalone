@@ -409,7 +409,7 @@ ThemeData buildAppTheme([
       contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       labelStyle: TextStyle(
         color: c.textMuted,
-        fontSize: 14.5,
+        fontSize: 15,
         fontWeight: FontWeight.w400,
       ),
       hintStyle: TextStyle(color: c.textMuted),
@@ -418,7 +418,7 @@ ThemeData buildAppTheme([
       suffixIconColor: c.textMuted,
       enabledBorder: OutlineInputBorder(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
-        borderSide: BorderSide(color: c.border, width: 1.2),
+        borderSide: BorderSide(color: c.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
@@ -426,7 +426,7 @@ ThemeData buildAppTheme([
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
-        borderSide: BorderSide(color: c.red, width: 1.2),
+        borderSide: BorderSide(color: c.red),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
@@ -440,13 +440,14 @@ ThemeData buildAppTheme([
         foregroundColor: c.onInk,
         disabledBackgroundColor: c.border,
         disabledForegroundColor: c.textMuted,
-        minimumSize: const Size.fromHeight(56),
+        minimumSize: const Size.fromHeight(52),
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        // The design system's primary button: an ink pill.
+        shape: const StadiumBorder(),
         textStyle: TextStyle(
           fontFamily: font,
           fontFamilyFallback: fallback,
-          fontSize: 16,
+          fontSize: 17,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -460,7 +461,7 @@ ThemeData buildAppTheme([
         textStyle: TextStyle(
           fontFamily: font,
           fontFamilyFallback: fallback,
-          fontSize: 14,
+          fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -530,7 +531,7 @@ ThemeData buildAppTheme([
       contentTextStyle: TextStyle(
         fontFamily: font,
         fontFamilyFallback: fallback,
-        fontSize: 14,
+        fontSize: 15,
         color: c.textMuted,
         height: 1.55,
       ),
@@ -552,11 +553,11 @@ ThemeData buildAppTheme([
       backgroundColor: c.ink,
       actionTextColor: c.isDark ? Pillars.blue : BrandColors.dark.blue,
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       contentTextStyle: TextStyle(
         fontFamily: font,
         fontFamilyFallback: fallback,
-        fontSize: 14,
+        fontSize: 15,
         color: c.onInk,
       ),
     ),
@@ -679,9 +680,7 @@ ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: theme.elevatedButtonTheme.style!.copyWith(
         minimumSize: const WidgetStatePropertyAll(Size.fromHeight(50)),
-        shape: const WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: corners),
-        ),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
         textStyle: WidgetStatePropertyAll(label(17, FontWeight.w600)),
         overlayColor: _whenPressed(c.onInk.withValues(alpha: 0.18)),
         splashFactory: noRipple,
@@ -690,9 +689,7 @@ ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
         minimumSize: const WidgetStatePropertyAll(Size.fromHeight(50)),
-        shape: const WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: corners),
-        ),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
         textStyle: WidgetStatePropertyAll(label(17, FontWeight.w600)),
         overlayColor: _whenPressed(Colors.white.withValues(alpha: 0.18)),
         splashFactory: noRipple,
@@ -718,10 +715,8 @@ ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
           (states) =>
               states.contains(WidgetState.disabled) ? c.textMuted : c.ink,
         ),
-        side: WidgetStatePropertyAll(BorderSide(color: c.border, width: 1.3)),
-        shape: const WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: corners),
-        ),
+        side: WidgetStatePropertyAll(BorderSide(color: c.border)),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
         textStyle: WidgetStatePropertyAll(label(15, FontWeight.w600)),
         overlayColor: _whenPressed(c.ink.withValues(alpha: 0.08)),
         splashFactory: noRipple,
@@ -741,8 +736,8 @@ ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
       border: field(),
       enabledBorder: field(),
       focusedBorder: field(),
-      errorBorder: field(BorderSide(color: c.red, width: 1.2)),
-      focusedErrorBorder: field(BorderSide(color: c.red, width: 1.2)),
+      errorBorder: field(BorderSide(color: c.red)),
+      focusedErrorBorder: field(BorderSide(color: c.red)),
     ),
     adaptations: [_CupertinoSwitchColours(c)],
     navigationRailTheme: NavigationRailThemeData(
@@ -767,7 +762,7 @@ ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
       dragHandleColor: c.textMuted.withValues(alpha: 0.35),
     ),
     dialogTheme: theme.dialogTheme.copyWith(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     cupertinoOverrideTheme: _cupertinoTheme(c),
   );

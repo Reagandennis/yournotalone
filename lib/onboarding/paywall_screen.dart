@@ -509,7 +509,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
             decoration: BoxDecoration(
               color: c.card,
-              border: Border.all(color: c.border, width: 1.2),
+              border: Border.all(color: c.border),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -567,7 +567,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         Text(
                           _packageName(p),
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: c.ink,
                           ),
@@ -578,7 +578,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14.5,
+                            fontSize: 15,
                             fontWeight: FontWeight.w700,
                             color: c.ink,
                           ),
@@ -591,7 +591,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 12,
                             color: c.textMuted,
                           ),
                         ),
@@ -610,7 +610,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                             child: Text(
                               context.l10n.paywallSave(savings),
                               style: TextStyle(
-                                fontSize: 9.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.5,
                                 color: c.ink,
@@ -646,7 +646,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       decoration: BoxDecoration(
         color: c.tint(Pillars.black, 0.04),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         children: [
@@ -689,7 +689,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           Text(
                             step.day,
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: c.ink,
                             ),
@@ -698,7 +698,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           Text(
                             step.detail,
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               color: c.textMuted,
                               height: 1.4,
                             ),
@@ -728,7 +728,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       value,
       textAlign: TextAlign.center,
       style: TextStyle(
-        fontSize: 11.5,
+        fontSize: 12,
         fontWeight: premium ? FontWeight.w600 : FontWeight.w400,
         color: color,
         height: 1.2,
@@ -787,7 +787,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 child: Text(
                   row.label,
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13,
                     color: c.ink,
                     height: 1.35,
                   ),
@@ -977,7 +977,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           Text(
             introOfferSentence,
             style: TextStyle(
-              fontSize: 13.5,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),

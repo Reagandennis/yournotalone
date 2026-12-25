@@ -134,7 +134,7 @@ class TherapistCard extends StatelessWidget {
       color: c.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: c.border, width: 1.2),
+        side: BorderSide(color: c.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -166,7 +166,7 @@ class TherapistCard extends StatelessWidget {
                       Text(
                         profile.title!,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.35,
                         ),
@@ -222,7 +222,7 @@ Future<void> showTherapistProfile(
       maxChildSize: 0.92,
       builder: (context, controller) => ListView(
         controller: controller,
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 30),
+        padding: const EdgeInsets.fromLTRB(20, 26, 20, 30),
         children: [
           Center(
             child: TherapistAvatar(
@@ -236,7 +236,7 @@ Future<void> showTherapistProfile(
             profile.fullName,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 22,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),
@@ -246,7 +246,7 @@ Future<void> showTherapistProfile(
             Text(
               profile.title!,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: c.textMuted),
+              style: TextStyle(fontSize: 15, color: c.textMuted),
             ),
           ],
           if (profile.ratingAverage != null) ...[
@@ -260,7 +260,7 @@ Future<void> showTherapistProfile(
                   context.l10n.sessionRatingFrom(
                       profile.ratingAverage!.toStringAsFixed(1),
                       profile.ratingCount),
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 13, color: c.textMuted),
                 ),
               ],
             ),
@@ -306,7 +306,7 @@ Future<void> showTherapistProfile(
             Text(
               profile.bio!,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 15,
                 color: c.ink,
                 height: 1.6,
               ),
@@ -337,7 +337,7 @@ class _ProfileLine extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.4),
+              style: TextStyle(fontSize: 13, color: c.ink, height: 1.4),
             ),
           ),
         ],
@@ -437,7 +437,7 @@ class _RatingSheetState extends State<_RatingSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 30),
+        padding: const EdgeInsets.fromLTRB(20, 26, 20, 30),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -446,7 +446,7 @@ class _RatingSheetState extends State<_RatingSheet> {
               widget.title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: c.ink,
               ),
@@ -456,7 +456,7 @@ class _RatingSheetState extends State<_RatingSheet> {
               widget.subtitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 13,
                 color: c.textMuted,
                 height: 1.5,
               ),

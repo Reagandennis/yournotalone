@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../billing/pricing_copy.dart';
 
@@ -73,13 +74,13 @@ class JournalHubScreen extends StatelessWidget {
       child: Material(
         color: tinted ? c.tint(accent, 0.06) : c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           side: tinted
               ? BorderSide.none
-              : BorderSide(color: c.border, width: 1.2),
+              : BorderSide(color: c.border),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -115,7 +116,7 @@ class JournalHubScreen extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                         ),
                       ),
@@ -160,7 +161,7 @@ class JournalHubScreen extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -169,23 +170,12 @@ class JournalHubScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text(
                   l10n.journalHubTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   l10n.journalHubIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 SectionHeader(title: l10n.journalHubWriteSection),
@@ -204,7 +194,7 @@ class JournalHubScreen extends StatelessWidget {
                 _card(
                   context,
                   icon: Icons.edit_note_rounded,
-                  accent: Pillars.blue,
+                  accent: Pillars.red,
                   title: l10n.journalHubFreeWrite,
                   detail: l10n.journalHubFreeWriteDetail,
                   tinted: true,
@@ -232,7 +222,7 @@ class JournalHubScreen extends StatelessWidget {
                             _card(
                               context,
                               icon: prompt.icon,
-                              accent: prompt.accent,
+                              accent: Pillars.red,
                               title: prompt.title,
                               detail: prompt.detail,
                               locked: prompt.premium && !isPremiumUser(),
@@ -254,7 +244,7 @@ class JournalHubScreen extends StatelessWidget {
                 _card(
                   context,
                   icon: Icons.insights_rounded,
-                  accent: Pillars.yellow,
+                  accent: Pillars.red,
                   title: l10n.journalHubMoodHistory,
                   detail: l10n.journalHubMoodHistoryDetail,
                   // Open on every plan: free shows the last 30 days.

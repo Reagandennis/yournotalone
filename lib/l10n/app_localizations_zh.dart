@@ -86,55 +86,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingWelcomeFriend => '朋友';
-
-  @override
-  String get onboardingWelcomeStory =>
-      '你并不孤单——这是我们的承诺。就像我们标志里的四根柱子，彼此并肩，支撑才最稳固。无论你正背负着什么，从今天起，你不必独自扛着。';
-
-  @override
-  String get onboardingFeatureMoodTitle => '心情追踪与日记';
-
-  @override
-  String get onboardingFeatureMoodBenefit => '每天关照一下自己，把感受写下来，这里完全私密。';
-
-  @override
-  String get onboardingFeatureMeditationTitle => '引导冥想与呼吸';
-
-  @override
-  String get onboardingFeatureMeditationBenefit => '简短的引导练习，帮你稳住呼吸，让纷乱的思绪安静下来。';
-
-  @override
-  String get onboardingFeatureSoundsTitle => '身心疗愈声音';
-
-  @override
-  String get onboardingFeatureSoundsBenefit => '专注、助眠、平复心情的声音——随时帮你重新找回状态。';
-
-  @override
-  String get onboardingFeatureInsightsTitle => '进展洞察与提醒';
-
-  @override
-  String get onboardingFeatureInsightsBenefit => '看见自己一段时间以来的规律，温和的提醒陪你坚持下去。';
-
-  @override
-  String get onboardingFeatureRecoveryTitle => '成瘾康复工具';
-
-  @override
-  String get onboardingFeatureRecoveryBenefit => '摆脱成瘾的实用资源——一天一天慢慢来。';
-
-  @override
-  String get onboardingFeatureTherapyTitle => '真人心理咨询';
-
-  @override
-  String get onboardingFeatureTherapyBenefit => '在 App 里直接与持证咨询师进行私密的一对一咨询。';
-
-  @override
-  String get onboardingFeaturesTitle => '在这里，有人托住你';
-
-  @override
-  String get onboardingFeaturesIntro => '快速了解这里有什么——以及每一部分如何帮你一天天好起来。';
-
-  @override
   String get onboardingCheckinSteady => '还不错';
 
   @override
@@ -168,62 +119,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingGoalsTitle => '什么对你最有帮助？';
 
   @override
-  String get onboardingNotificationsSessionsTitle => '你的心理咨询';
-
-  @override
-  String get onboardingNotificationsSessionsDetail =>
-      '匹配成功时、时间变动时，以及开始前十分钟——让你不会错过已付费的咨询。';
-
-  @override
-  String get onboardingNotificationsRemindersTitle => '你自己选择的提醒';
-
-  @override
-  String get onboardingNotificationsRemindersDetail =>
-      '早晨记录心情、晚间写日记、睡前放松。每一项都在设置里单独开关；你不打开，就都不会开启。';
-
-  @override
-  String get onboardingNotificationsNothingElseTitle => '仅此而已';
-
-  @override
-  String get onboardingNotificationsNothingElseDetail =>
-      '没有营销通知，不会因为节奏中断让你内疚，也没有“我们想你了”的推送。与你的关怀无关的，不会让你的手机响起。';
-
-  @override
-  String get onboardingNotificationsTurnOn => '开启通知';
-
-  @override
-  String get onboardingNotificationsMaybeLater => '以后再说';
-
-  @override
-  String get onboardingNotificationsTitle => '别错过重要的事';
-
-  @override
-  String get onboardingNotificationsIntro => '手机只会询问一次。下面是同意后具体意味着什么。';
-
-  @override
-  String get onboardingTherapyCrisisTrailing => '本 App 无法替代紧急救助。';
-
-  @override
   String get onboardingTherapyYes => '我想试试';
 
   @override
-  String get onboardingTherapyNo => '暂时不用';
-
-  @override
   String get onboardingTherapyTitle => '你不必独自面对';
-
-  @override
-  String get onboardingTherapyIntro =>
-      '有些日子太沉重，光靠一个 App 扛不住——这正是我们与真人合作的原因。MindPillars 提供与持证咨询师的私密一对一咨询，就在这里。';
-
-  @override
-  String onboardingTherapyPrice(String price) {
-    return '真人咨询师，每次 $price';
-  }
-
-  @override
-  String get onboardingTherapyHowItWorks =>
-      '按次预约，无需订阅。在首页的“找咨询师聊聊”预约时付款，我们的关怀团队会在一天内为你匹配。';
 
   @override
   String get billingIntroOffer => '还可以先免费试用';
@@ -658,10 +557,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authIntroTitle => '欢迎来到 MindPillars';
 
   @override
-  String get authIntroSubtitle =>
-      '简短的练习，帮你应对压力、睡眠和难熬的日子；需要时，还有真正的心理咨询师。创建账号免费。';
-
-  @override
   String get authFullName => '姓名';
 
   @override
@@ -721,13 +616,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authSendResetLink => '发送重置链接';
 
   @override
-  String get shellTabHome => '首页';
-
-  @override
   String get shellTabExplore => '探索';
-
-  @override
-  String get shellTabSettings => '设置';
 
   @override
   String get profileCameraUnavailable => '相机暂时无法使用。';
@@ -2528,7 +2417,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cbtTherapistBannerDetail => '持证咨询师可以带你系统地完成这些练习。预约一次私密的视频咨询吧。';
 
   @override
-  String get cbtFootnote => '自助练习无法替代危机时的专业救助。如果你正处于危险之中，请使用首页上的“立即求助”。';
+  String get cbtFootnote => '自助练习无法替代危机时的专业救助。如果你正处于危险之中，请使用“今天”页上的“立即求助”。';
 
   @override
   String get stressTitle => '管理压力';
@@ -4596,46 +4485,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreCollectionBreathingSubtitle => '几分钟有节律的呼吸，每一种都有自己的节拍。';
 
   @override
-  String exploreCollectionBreathingCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 种节拍',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get exploreCollectionMeditationsTitle => '引导冥想';
 
   @override
   String get exploreCollectionMeditationsSubtitle => '定时练习，屏幕上有温和的引导。';
 
   @override
-  String exploreCollectionMeditationsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个练习',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get exploreCollectionSoundsTitle => '身心安适声音';
-
-  @override
   String get exploreCollectionSoundsSubtitle => '帮助专注、睡眠和平静的环境声。关掉屏幕也能继续播放。';
-
-  @override
-  String exploreCollectionSoundsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 段循环',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get exploreCollectionPromptsTitle => '日记提示';
@@ -4644,30 +4500,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreCollectionPromptsSubtitle => '给你一个开头，让页面永远不会空白。';
 
   @override
-  String exploreCollectionPromptsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个提示',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get exploreCollectionReadsTitle => '短文';
 
   @override
   String get exploreCollectionReadsSubtitle => '工具背后的理念，每篇几分钟读完。';
-
-  @override
-  String exploreCollectionReadsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 篇短文',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get exploreCollectionRecoveryTitle => '康复工具';
@@ -4676,46 +4512,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreCollectionRecoverySubtitle => '应对渴求，守住你的承诺。';
 
   @override
-  String exploreCollectionRecoveryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个工具',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String exploreCollectionMeta(String amount, String access) {
-    return '$amount · $access';
-  }
-
-  @override
   String get exploreNeedsTitle => '你现在需要什么？';
 
   @override
   String get exploreSearch => '搜索';
-
-  @override
-  String get exploreFeaturedTitle => '精选专题';
-
-  @override
-  String get exploreFeaturedSubtitle => '循序渐进的工具和短文，每个专题围绕一件事。';
-
-  @override
-  String get exploreBookTitle => '预约咨询';
-
-  @override
-  String get exploreBookSubtitle => '和真人咨询师聊聊';
-
-  @override
-  String get exploreCoursesTitle => '7 天课程';
-
-  @override
-  String get exploreCoursesSubtitle => '每天一步，循序渐进。';
-
-  @override
-  String get exploreCollectionsTitle => '全部合集';
 
   @override
   String get exploreSearchRecent => '最近搜索';
@@ -4794,7 +4594,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moodHistoryLoadError => '心情打卡记录没能加载出来。';
 
   @override
-  String get moodHistoryEmpty => '还没有打卡。在首页点一个表情，这里就会一天一天充实起来。';
+  String get moodHistoryEmpty => '还没有打卡。在“今天”页点一个表情，这里就会一天一天充实起来。';
 
   @override
   String get moodHistoryLast30Days => '最近 30 天';
@@ -4839,7 +4639,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String moodHistoryNoneLately(int days) {
-    return '最近 $days 天没有打卡。在首页点一个表情，重新开始吧。';
+    return '最近 $days 天没有打卡。在“今天”页点一个表情，重新开始吧。';
   }
 
   @override
@@ -5247,30 +5047,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeQuickMeditate => '冥想';
-
-  @override
-  String get homeQuickMeditateSub => '呼吸，安定下来';
-
-  @override
-  String get homeQuickJournal => '日记';
-
-  @override
-  String get homeQuickJournalSub => '写出来';
-
-  @override
-  String get homeQuickSounds => '声音';
-
-  @override
-  String get homeQuickSoundsSub => '专注 · 睡眠 · 平静';
-
-  @override
-  String get homeQuickRecovery => '康复';
-
-  @override
-  String get homeQuickRecoverySub => '一次过好一天';
-
-  @override
   String get homeThanksForCheckingIn => '谢谢你来打卡。';
 
   @override
@@ -5312,11 +5088,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String homeLastTime(String title) {
-    return '上次：$title';
-  }
-
-  @override
   String get homeSuggestionLow => '也许能帮到你';
 
   @override
@@ -5326,11 +5097,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSuggestionGood => '让好状态延续下去';
 
   @override
-  String homeMoreForNeed(String need) {
-    return '更多“$need”相关内容';
-  }
-
-  @override
   String get homeYourWeek => '你的一周';
 
   @override
@@ -5338,12 +5104,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeHowAreYouFeeling => '你今天感觉怎么样？';
-
-  @override
-  String get homeTodaysPrompt => '今日提示';
-
-  @override
-  String get homeTodaysRead => '今日短文';
 
   @override
   String get homeNeedHelpNow => '需要立即求助？';
@@ -5412,9 +5172,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String homeTalkToTherapistSub(String price) {
     return '每次咨询 $price，预约时支付。';
   }
-
-  @override
-  String get homeQuickAccess => '快捷入口';
 
   @override
   String get downloadAction => '下载以离线使用';
@@ -6213,9 +5970,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get healthOpen => '打开';
-
-  @override
   String get healthMoodLinksHeading => '你的日常与心情';
 
   @override
@@ -6368,9 +6122,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routinePracticeBedtime => '睡前';
 
   @override
-  String get routinePracticeRemind => '在这个时间提醒我';
-
-  @override
   String get routineExperienceQuestion => '你以前尝试过冥想或认知行为疗法（CBT）吗？';
 
   @override
@@ -6391,16 +6142,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String onboardingGoalsTop(String need) {
     return '你的计划从这里开始：$need';
-  }
-
-  @override
-  String onboardingNotificationsCheckinAt(String time) {
-    return '按你的要求，在 $time 提醒你记录心情。其他提醒在你于设置中打开之前都不会开启。';
-  }
-
-  @override
-  String onboardingNotificationsWindDownAt(String time) {
-    return '按你的要求，在 $time 提醒你睡前放松。其他提醒在你于设置中打开之前都不会开启。';
   }
 
   @override
@@ -6468,16 +6209,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String paywallPlanUnlocks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Premium 可解锁你计划中 $count 个锁定的练习。',
-    );
-    return '$_temp0第 1 天无论如何都免费。';
-  }
-
-  @override
   String get recheckTitle => '现在感觉怎么样？';
 
   @override
@@ -6500,9 +6231,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recheckHelpNow => '立即求助';
-
-  @override
-  String get settingsYourPlan => '你的计划';
 
   @override
   String get settingsSeePlan => '查看我的计划';

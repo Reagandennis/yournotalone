@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
 import '../adaptive/spinner.dart';
@@ -70,7 +71,6 @@ class _SoundsScreenState extends State<SoundsScreen> {
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
             color: selected ? c.ink : c.border,
-            width: 1.2,
           ),
         ),
         child: InkWell(
@@ -100,22 +100,23 @@ class _SoundsScreenState extends State<SoundsScreen> {
   }) {
     final c = context.brand;
     final locked = sound.premium && !isPremiumUser();
-    final accent = sound.category.accent;
+    // Every sound wears its pillar's yellow, whatever it is for.
+    const accent = Pillars.yellow;
     // An ink button turns off-white in the dark, like the logo's black
-    // pillar; a coloured one keeps its white icon in both modes.
-    final inkButton = !active || accent == Pillars.black;
+    // pillar; the coloured one keeps its own icon colour in both modes.
+    final inkButton = !active;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: c.tint(accent, active ? 0.12 : 0.06),
+        color: active ? c.tint(accent, 0.12) : c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           side: active
               ? BorderSide(color: c.accent(accent), width: 1.4)
-              : BorderSide.none,
+              : BorderSide(color: c.border),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: () => _openPlayer(sound),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -125,7 +126,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: c.chip,
+                    color: active ? c.chip : c.tint(accent, 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(sound.icon, size: 21, color: c.accent(accent)),
@@ -165,7 +166,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: active ? c.accent(accent) : c.textMuted,
                           fontWeight:
                               active ? FontWeight.w500 : FontWeight.w400,
@@ -245,7 +246,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
                 player.preparing,
               ]),
               builder: (context, _) => ListView(
-                padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                 children: [
                   const Align(
                     alignment: Alignment.centerLeft,
@@ -254,23 +255,12 @@ class _SoundsScreenState extends State<SoundsScreen> {
                   const SizedBox(height: 20),
                   Text(
                     context.l10n.soundsTitle,
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w600,
-                      color: c.ink,
-                      height: 1.2,
-                    ),
+                    style: context.type.display,
                   ),
-                  const SizedBox(height: 12),
-                  const PillarStripe(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 6),
                   Text(
                     context.l10n.soundsIntro,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: c.textMuted,
-                      height: 1.55,
-                    ),
+                    style: context.type.body.copyWith(color: c.textMuted),
                   ),
                   const SizedBox(height: 22),
                   // Scrollable: four chips overflow a 390px-wide phone, and

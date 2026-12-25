@@ -88,63 +88,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get onboardingWelcomeFriend => 'du';
-
-  @override
-  String get onboardingWelcomeStory =>
-      'Du bist nicht allein: Das ist unser Versprechen. Wie die vier Säulen in unserem Logo steht Halt am stärksten Seite an Seite. Was auch immer du trägst: Ab heute trägst du es nicht mehr allein.';
-
-  @override
-  String get onboardingFeatureMoodTitle => 'Stimmung & Tagebuch';
-
-  @override
-  String get onboardingFeatureMoodBenefit =>
-      'Nimm dir jeden Tag einen Moment für dich und bring Gefühle in Worte – in einem Raum, der ganz privat ist.';
-
-  @override
-  String get onboardingFeatureMeditationTitle =>
-      'Geführte Meditationen & Atmung';
-
-  @override
-  String get onboardingFeatureMeditationBenefit =>
-      'Kurze geführte Übungen, die deinen Atem beruhigen und rasende Gedanken zur Ruhe bringen.';
-
-  @override
-  String get onboardingFeatureSoundsTitle => 'Wohlfühlklänge';
-
-  @override
-  String get onboardingFeatureSoundsBenefit =>
-      'Klangwelten für Fokus, Schlaf und Entspannung – wann immer du neu ansetzen musst.';
-
-  @override
-  String get onboardingFeatureInsightsTitle => 'Fortschritt & Erinnerungen';
-
-  @override
-  String get onboardingFeatureInsightsBenefit =>
-      'Erkenne deine Muster mit der Zeit und bekomm sanfte Anstöße, die dich dranbleiben lassen.';
-
-  @override
-  String get onboardingFeatureRecoveryTitle => 'Hilfe bei Sucht';
-
-  @override
-  String get onboardingFeatureRecoveryBenefit =>
-      'Praktische Hilfen gegen die Sucht – einen Tag nach dem anderen.';
-
-  @override
-  String get onboardingFeatureTherapyTitle => 'Echte Therapie mit Menschen';
-
-  @override
-  String get onboardingFeatureTherapyBenefit =>
-      'Sprich in privaten Einzelsitzungen mit einer zugelassenen Therapeutin oder einem zugelassenen Therapeuten – direkt in der App.';
-
-  @override
-  String get onboardingFeaturesTitle => 'Wir halten dich';
-
-  @override
-  String get onboardingFeaturesIntro =>
-      'Ein kurzer Blick auf das, was dich erwartet – und wie dir jeder Teil hilft, dich Tag für Tag besser zu fühlen.';
-
-  @override
   String get onboardingCheckinSteady => 'Mir geht’s ganz gut';
 
   @override
@@ -184,65 +127,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingGoalsTitle => 'Was würde dir am meisten helfen?';
 
   @override
-  String get onboardingNotificationsSessionsTitle => 'Deine Therapiesitzungen';
-
-  @override
-  String get onboardingNotificationsSessionsDetail =>
-      'Wenn du zugeordnet wurdest, wenn sich der Termin verschiebt und zehn Minuten vor dem Gespräch – damit du keine bezahlte Sitzung verpasst.';
-
-  @override
-  String get onboardingNotificationsRemindersTitle =>
-      'Erinnerungen nach deiner Wahl';
-
-  @override
-  String get onboardingNotificationsRemindersDetail =>
-      'Ein Check-in am Morgen, ein paar Zeilen am Abend, Zeit zum Runterkommen. Jede ist ein Schalter in den Einstellungen – keine ist an, bevor du es sagst.';
-
-  @override
-  String get onboardingNotificationsNothingElseTitle => 'Sonst nichts';
-
-  @override
-  String get onboardingNotificationsNothingElseDetail =>
-      'Keine Werbe-Benachrichtigungen, kein schlechtes Gewissen wegen verpasster Tage, kein „Wir vermissen dich“. Wenn es nicht um deine Begleitung geht, meldet sich dein Handy nicht.';
-
-  @override
-  String get onboardingNotificationsTurnOn => 'Benachrichtigungen aktivieren';
-
-  @override
-  String get onboardingNotificationsMaybeLater => 'Vielleicht später';
-
-  @override
-  String get onboardingNotificationsTitle => 'Verpass nichts Wichtiges';
-
-  @override
-  String get onboardingNotificationsIntro =>
-      'Dein Handy fragt nur einmal. So sieht ein Ja genau aus.';
-
-  @override
-  String get onboardingTherapyCrisisTrailing =>
-      ' Diese App ersetzt keine Notfallversorgung.';
-
-  @override
   String get onboardingTherapyYes => 'Gern';
 
   @override
-  String get onboardingTherapyNo => 'Gerade nicht';
-
-  @override
   String get onboardingTherapyTitle => 'Du musst das nicht allein schaffen';
-
-  @override
-  String get onboardingTherapyIntro =>
-      'Manche Zeiten sind zu schwer, um sie nur mit einer App zu tragen – genau deshalb arbeiten wir mit echten Menschen. MindPillars bietet private Einzelsitzungen mit zugelassenen Therapeutinnen und Therapeuten, direkt hier.';
-
-  @override
-  String onboardingTherapyPrice(String price) {
-    return 'Echte Therapie, $price pro Sitzung';
-  }
-
-  @override
-  String get onboardingTherapyHowItWorks =>
-      'Immer eine Sitzung, kein Abo. Du zahlst bei der Buchung über „Mit einem Therapeuten sprechen“ auf deinem Startbildschirm, und unser Care-Team findet innerhalb eines Tages jemanden für dich.';
 
   @override
   String get billingIntroOffer => 'du kannst es zuerst kostenlos testen';
@@ -715,10 +603,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authIntroTitle => 'Willkommen bei MindPillars';
 
   @override
-  String get authIntroSubtitle =>
-      'Kurze Übungen für Stress, Schlaf und schwere Tage – und echte Therapeutinnen und Therapeuten, wenn du sie brauchst. Ein Konto ist kostenlos.';
-
-  @override
   String get authFullName => 'Vollständiger Name';
 
   @override
@@ -781,13 +665,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authSendResetLink => 'Link senden';
 
   @override
-  String get shellTabHome => 'Start';
-
-  @override
   String get shellTabExplore => 'Entdecken';
-
-  @override
-  String get shellTabSettings => 'Einstellungen';
 
   @override
   String get profileCameraUnavailable =>
@@ -2715,7 +2593,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cbtFootnote =>
-      'Selbsthilfe ersetzt keine Hilfe in einer Krise. Wenn du in unmittelbarer Gefahr bist, nutze „Hol dir jetzt Hilfe“ auf dem Startbildschirm.';
+      'Selbsthilfe ersetzt keine Hilfe in einer Krise. Wenn du in unmittelbarer Gefahr bist, nutze „Hol dir jetzt Hilfe“ im Tab „Heute“.';
 
   @override
   String get stressTitle => 'Stress bewältigen';
@@ -4916,17 +4794,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein paar Minuten Atmen im Takt, jede Übung mit eigenem Rhythmus.';
 
   @override
-  String exploreCollectionBreathingCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Rhythmen',
-      one: '1 Rhythmus',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get exploreCollectionMeditationsTitle => 'Geführte Meditationen';
 
   @override
@@ -4934,33 +4801,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einheiten mit Timer und sanfter Anleitung auf dem Bildschirm.';
 
   @override
-  String exploreCollectionMeditationsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Einheiten',
-      one: '1 Einheit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get exploreCollectionSoundsTitle => 'Klänge zum Wohlfühlen';
-
-  @override
   String get exploreCollectionSoundsSubtitle =>
       'Hintergrundklänge für Fokus, Schlaf und Ruhe. Laufen auch bei ausgeschaltetem Bildschirm weiter.';
-
-  @override
-  String exploreCollectionSoundsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Klänge',
-      one: '1 Klang',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get exploreCollectionPromptsTitle => 'Schreibimpulse';
@@ -4970,33 +4812,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein erster Satz, der dich ins Schreiben bringt – damit die Seite nie leer bleibt.';
 
   @override
-  String exploreCollectionPromptsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Impulse',
-      one: '1 Impuls',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get exploreCollectionReadsTitle => 'Kurz gelesen';
 
   @override
   String get exploreCollectionReadsSubtitle =>
       'Die Ideen hinter den Werkzeugen, je ein paar Minuten.';
-
-  @override
-  String exploreCollectionReadsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Texte',
-      one: '1 Text',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get exploreCollectionRecoveryTitle => 'Werkzeuge für die Genesung';
@@ -5006,49 +4826,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für Momente des Verlangens und die Vorhaben, an denen du festhältst.';
 
   @override
-  String exploreCollectionRecoveryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Werkzeuge',
-      one: '1 Werkzeug',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String exploreCollectionMeta(String amount, String access) {
-    return '$amount · $access';
-  }
-
-  @override
   String get exploreNeedsTitle => 'Was brauchst du gerade?';
 
   @override
   String get exploreSearch => 'Suchen';
-
-  @override
-  String get exploreFeaturedTitle => 'Unsere Programme';
-
-  @override
-  String get exploreFeaturedSubtitle =>
-      'Schritt-für-Schritt-Werkzeuge und kurze Texte, jeweils zu einem Thema.';
-
-  @override
-  String get exploreBookTitle => 'Sitzung buchen';
-
-  @override
-  String get exploreBookSubtitle => 'Sprich mit einem echten Therapeuten';
-
-  @override
-  String get exploreCoursesTitle => '7-Tage-Kurse';
-
-  @override
-  String get exploreCoursesSubtitle =>
-      'Ein Schritt pro Tag, einer baut auf dem anderen auf.';
-
-  @override
-  String get exploreCollectionsTitle => 'Alle Sammlungen';
 
   @override
   String get exploreSearchRecent => 'Zuletzt gesucht';
@@ -5131,7 +4912,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get moodHistoryEmpty =>
-      'Noch keine Check-ins. Tippe auf der Startseite auf ein Gesicht, dann füllt sich das hier – Tag für Tag.';
+      'Noch keine Check-ins. Tippe im Tab „Heute“ auf ein Gesicht, dann füllt sich das hier – Tag für Tag.';
 
   @override
   String get moodHistoryLast30Days => 'Letzte 30 Tage';
@@ -5177,7 +4958,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String moodHistoryNoneLately(int days) {
-    return 'Keine Check-ins in den letzten $days Tagen. Tippe auf der Startseite auf ein Gesicht, um wieder anzufangen.';
+    return 'Keine Check-ins in den letzten $days Tagen. Tippe im Tab „Heute“ auf ein Gesicht, um wieder anzufangen.';
   }
 
   @override
@@ -5609,30 +5390,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeQuickMeditate => 'Meditieren';
-
-  @override
-  String get homeQuickMeditateSub => 'Atmen & ankommen';
-
-  @override
-  String get homeQuickJournal => 'Tagebuch';
-
-  @override
-  String get homeQuickJournalSub => 'Schreib es auf';
-
-  @override
-  String get homeQuickSounds => 'Klänge';
-
-  @override
-  String get homeQuickSoundsSub => 'Fokus · Schlaf · Ruhe';
-
-  @override
-  String get homeQuickRecovery => 'Genesung';
-
-  @override
-  String get homeQuickRecoverySub => 'Ein Tag nach dem anderen';
-
-  @override
   String get homeThanksForCheckingIn => 'Danke für deinen Check-in.';
 
   @override
@@ -5677,11 +5434,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String homeLastTime(String title) {
-    return 'Zuletzt: $title';
-  }
-
-  @override
   String get homeSuggestionLow => 'Etwas, das helfen könnte';
 
   @override
@@ -5691,11 +5443,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeSuggestionGood => 'Etwas, damit es so bleibt';
 
   @override
-  String homeMoreForNeed(String need) {
-    return 'Mehr zu „$need“';
-  }
-
-  @override
   String get homeYourWeek => 'Deine Woche';
 
   @override
@@ -5703,12 +5450,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeHowAreYouFeeling => 'Wie fühlst du dich heute?';
-
-  @override
-  String get homeTodaysPrompt => 'IMPULS DES TAGES';
-
-  @override
-  String get homeTodaysRead => 'TEXT DES TAGES';
 
   @override
   String get homeNeedHelpNow => 'Brauchst du jetzt Hilfe?';
@@ -5782,9 +5523,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String homeTalkToTherapistSub(String price) {
     return '$price pro Sitzung, bezahlt bei der Buchung.';
   }
-
-  @override
-  String get homeQuickAccess => 'Schnellzugriff';
 
   @override
   String get downloadAction => 'Offline verfügbar machen';
@@ -6635,9 +6373,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get healthOpen => 'Öffnen';
-
-  @override
   String get healthMoodLinksHeading => 'Deine Tage und deine Stimmung';
 
   @override
@@ -6804,9 +6539,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get routinePracticeBedtime => 'Vor dem Schlafen';
 
   @override
-  String get routinePracticeRemind => 'Erinnere mich zu dieser Zeit';
-
-  @override
   String get routineExperienceQuestion =>
       'Hast du schon mal Meditation oder KVT ausprobiert?';
 
@@ -6831,16 +6563,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String onboardingGoalsTop(String need) {
     return 'Dein Plan beginnt mit: $need';
-  }
-
-  @override
-  String onboardingNotificationsCheckinAt(String time) {
-    return 'Eine Erinnerung zum Einchecken um $time, wie gewünscht. Die anderen bleiben aus, bis du sie in den Einstellungen einschaltest.';
-  }
-
-  @override
-  String onboardingNotificationsWindDownAt(String time) {
-    return 'Eine Erinnerung zum Runterkommen um $time, wie gewünscht. Die anderen bleiben aus, bis du sie in den Einstellungen einschaltest.';
   }
 
   @override
@@ -6913,18 +6635,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String paywallPlanUnlocks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Premium schaltet die $count gesperrten Einheiten in deinem Plan frei.',
-      one: 'Premium schaltet die gesperrte Einheit in deinem Plan frei.',
-    );
-    return '$_temp0 Tag 1 ist so oder so kostenlos.';
-  }
-
-  @override
   String get recheckTitle => 'Wie geht es dir jetzt?';
 
   @override
@@ -6950,9 +6660,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recheckHelpNow => 'Jetzt Hilfe holen';
-
-  @override
-  String get settingsYourPlan => 'Dein Plan';
 
   @override
   String get settingsSeePlan => 'Meinen Plan ansehen';

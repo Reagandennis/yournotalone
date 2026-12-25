@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../toolkit/toolkit_ui.dart';
@@ -155,7 +156,7 @@ class _SighScreenState extends State<SighScreen>
                       Text(
                         '$left',
                         style: TextStyle(
-                          fontSize: 30,
+                          fontSize: 28,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                           height: 1.1,
@@ -172,11 +173,7 @@ class _SighScreenState extends State<SighScreen>
           Text(
             phase.hint(l10n),
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: c.textMuted,
-              height: 1.5,
-            ),
+            style: context.type.body.copyWith(color: c.textMuted),
           ),
       ],
     );

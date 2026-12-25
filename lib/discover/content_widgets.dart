@@ -70,7 +70,7 @@ Future<void> _offerNotForMeSheet(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
             child: Text(
               item.title,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
             ),
           ),
           ListTile(
@@ -127,7 +127,7 @@ class NewChip extends StatelessWidget {
       child: Text(
         context.l10n.contentNewBadge,
         style: TextStyle(
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: c.accent(Pillars.red),
         ),
@@ -322,9 +322,9 @@ class ContentCard extends StatelessWidget {
       width: width,
       child: Material(
         color: c.tint(item.accent, 0.07),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: () => openContent(context, item, source: source),
           onLongPress: suggested
               ? () => _offerNotForMe(context, item, source)
@@ -377,7 +377,7 @@ class ContentCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                     height: 1.25,
@@ -388,7 +388,7 @@ class ContentCard extends StatelessWidget {
                   item.meta(context.l10n),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 12, color: c.textMuted),
                 ),
                 if (reason case final reason?) ...[
                   const SizedBox(height: 4),
@@ -397,7 +397,7 @@ class ContentCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontStyle: FontStyle.italic,
                       color: c.textMuted,
                       height: 1.3,
@@ -588,23 +588,12 @@ class _ContentListScreenState extends State<ContentListScreen> {
                 const SizedBox(height: 20),
                 Text(
                   widget.need?.label(context.l10n) ?? widget.title,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 14),
+                const SizedBox(height: 6),
                 Text(
                   widget.need?.intro(context.l10n) ?? widget.subtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.5,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -636,7 +625,7 @@ class _ContentListScreenState extends State<ContentListScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Text(
                       context.l10n.contentNothingThatLength,
-                      style: TextStyle(color: c.textMuted, fontSize: 14),
+                      style: TextStyle(color: c.textMuted, fontSize: 15),
                     ),
                   )
                 else

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../billing/pricing_copy.dart';
 
@@ -37,10 +38,13 @@ class MeditationsScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: c.tint(pattern.accent, 0.06),
-        borderRadius: BorderRadius.circular(18),
+        color: c.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: c.border),
+        ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: () {
             if (!_guardPremium(context, pattern.premium, pattern.title)) {
               return;
@@ -59,13 +63,13 @@ class MeditationsScreen extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: c.chip,
+                    color: c.tint(Pillars.blue, 0.10),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.air_rounded,
                     size: 21,
-                    color: c.accent(pattern.accent),
+                    color: c.accent(Pillars.blue),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -99,7 +103,7 @@ class MeditationsScreen extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                         ),
                       ),
@@ -110,7 +114,7 @@ class MeditationsScreen extends StatelessWidget {
                 Icon(
                   SysIcons.forward,
                   size: 14,
-                  color: c.accent(pattern.accent),
+                  color: c.accent(Pillars.blue),
                 ),
               ],
             ),
@@ -128,11 +132,11 @@ class MeditationsScreen extends StatelessWidget {
       child: Material(
         color: c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: c.border, width: 1.2),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: c.border),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: () {
             if (!_guardPremium(
               context,
@@ -155,11 +159,11 @@ class MeditationsScreen extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: c.tint(meditation.accent, 0.10),
+                    color: c.tint(Pillars.blue, 0.10),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(meditation.icon,
-                      size: 21, color: c.accent(meditation.accent)),
+                      size: 21, color: c.accent(Pillars.blue)),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -195,7 +199,7 @@ class MeditationsScreen extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                         ),
                       ),
@@ -226,7 +230,7 @@ class MeditationsScreen extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -235,23 +239,12 @@ class MeditationsScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text(
                   context.l10n.meditationsTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   context.l10n.meditationsIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 SectionHeader(title: context.l10n.meditationsBreathingHeader),

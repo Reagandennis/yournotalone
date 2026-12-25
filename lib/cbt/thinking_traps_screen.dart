@@ -66,7 +66,7 @@ class _ThinkingTrapsScreenState extends State<ThinkingTrapsScreen> {
                           Text(
                             trap.name,
                             style: TextStyle(
-                              fontSize: 14.5,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: c.ink,
                             ),
@@ -75,7 +75,7 @@ class _ThinkingTrapsScreenState extends State<ThinkingTrapsScreen> {
                           Text(
                             context.l10n.cbtQuoted(trap.soundsLike),
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               color: c.textMuted,
                               height: 1.4,
                             ),
@@ -117,7 +117,7 @@ class _ThinkingTrapsScreenState extends State<ThinkingTrapsScreen> {
         Text(
           label.toUpperCase(),
           style: TextStyle(
-            fontSize: 10.5,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.8,
             color: c.accent(cbtAccent),
@@ -127,7 +127,7 @@ class _ThinkingTrapsScreenState extends State<ThinkingTrapsScreen> {
         Text(
           text,
           style: TextStyle(
-            fontSize: 13.5,
+            fontSize: 13,
             fontWeight: strong ? FontWeight.w500 : FontWeight.w400,
             color: c.ink,
             height: 1.5,

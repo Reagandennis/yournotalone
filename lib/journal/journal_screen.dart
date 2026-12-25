@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/sheets.dart';
 import '../adaptive/spinner.dart';
@@ -89,7 +90,7 @@ class _JournalScreenState extends State<JournalScreen> {
       color: c.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: c.border, width: 1.2),
+        side: BorderSide(color: c.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -119,7 +120,7 @@ class _JournalScreenState extends State<JournalScreen> {
                   Text(
                     _dateLabel(entry.createdAt),
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: c.textMuted,
                     ),
                   ),
@@ -156,7 +157,7 @@ class _JournalScreenState extends State<JournalScreen> {
           Text(
             l10n.journalLoadFailed,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, color: c.textMuted),
+            style: TextStyle(fontSize: 15, color: c.textMuted),
           ),
           const SizedBox(height: 18),
           Center(
@@ -187,7 +188,7 @@ class _JournalScreenState extends State<JournalScreen> {
             l10n.journalEmpty,
             textAlign: TextAlign.center,
             style:
-                TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
+                TextStyle(fontSize: 15, color: c.textMuted, height: 1.6),
           ),
         ],
       );
@@ -228,7 +229,7 @@ class _JournalScreenState extends State<JournalScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 100),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
               children: [
                 if (ios)
                   Row(
@@ -256,23 +257,12 @@ class _JournalScreenState extends State<JournalScreen> {
                 const SizedBox(height: 20),
                 Text(
                   l10n.journalTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   l10n.journalIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 _body(),

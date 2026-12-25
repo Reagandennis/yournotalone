@@ -79,7 +79,7 @@ class PillButton extends StatelessWidget {
         textStyle: TextStyle(
           fontFamily: context.appFont,
           fontFamilyFallback: context.appFallback,
-          fontSize: compact ? 14 : 16,
+          fontSize: compact ? 15 : 17,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -197,7 +197,7 @@ class HeroCard extends StatelessWidget {
                               ? null
                               : TextOverflow.ellipsis,
                           style: t.body.copyWith(
-                            fontSize: 14,
+                            fontSize: 15,
                             height: 1.4,
                             color: on.withValues(alpha: 0.88),
                           ),
@@ -229,7 +229,7 @@ class HeroCard extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: t.label.copyWith(
-                                      fontSize: 14,
+                                      fontSize: 15,
                                       color: tone.solid,
                                     ),
                                   ),
@@ -432,7 +432,7 @@ class PlainTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                   ],
-                  Text(title, style: t.heading.copyWith(fontSize: 16)),
+                  Text(title, style: t.heading.copyWith(fontSize: 17)),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
                     Text(subtitle!, style: t.caption.copyWith(fontSize: 13)),
@@ -885,7 +885,7 @@ class GlassTabBar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 height: 1.2,
                                 fontWeight: i == index
                                     ? FontWeight.w600

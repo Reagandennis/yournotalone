@@ -204,7 +204,7 @@ class _SignupScreenState extends State<SignupScreen> {
         children: [
           Text(
             l10n.authHaveAccount,
-            style: TextStyle(fontSize: 14, color: c.textMuted),
+            style: TextStyle(fontSize: 15, color: c.textMuted),
           ),
           TextButton(
             onPressed: _toLogin,

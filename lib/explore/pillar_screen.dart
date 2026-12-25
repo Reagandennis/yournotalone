@@ -217,7 +217,7 @@ class _PillarHeader extends StatelessWidget {
                   Text(
                     page.intro(l10n),
                     style: t.body.copyWith(
-                      fontSize: 14,
+                      fontSize: 15,
                       height: 1.4,
                       color: on.withValues(alpha: 0.88),
                     ),

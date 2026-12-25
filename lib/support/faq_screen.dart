@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../adaptive/message.dart';
+import '../auth/auth_ui.dart';
 import '../brand.dart';
+import '../design/tokens.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
 
@@ -79,7 +81,7 @@ class FaqScreen extends StatelessWidget {
       child: Text(
         label.toUpperCase(),
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.8,
           color: context.brand.textMuted,
@@ -93,7 +95,7 @@ class FaqScreen extends StatelessWidget {
     final question = Text(
       item.question,
       style: TextStyle(
-        fontSize: 14,
+        fontSize: 15,
         fontWeight: FontWeight.w500,
         color: c.ink,
         height: 1.4,
@@ -112,7 +114,7 @@ class FaqScreen extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: c.card,
-        border: Border.all(color: c.border, width: 1.2),
+        border: Border.all(color: c.border),
         borderRadius: BorderRadius.circular(16),
       ),
       // iPhone: iOS's disclosure row, its chevron turning as it opens.
@@ -149,7 +151,7 @@ class FaqScreen extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: c.tint(Pillars.blue, 0.08),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: InkWell(
         onTap: () => _copyEmail(context),
@@ -187,7 +189,7 @@ class FaqScreen extends StatelessWidget {
                     Text(
                       context.l10n.faqWriteToUs(legalContactEmail),
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: c.textMuted,
                         height: 1.5,
                       ),
@@ -207,23 +209,20 @@ class FaqScreen extends StatelessWidget {
     final c = context.brand;
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.faqTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 16, 28, 40),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
               children: [
-                const PillarStripe(),
-                const SizedBox(height: 14),
+                const Align(alignment: Alignment.centerLeft, child: BackChip()),
+                const SizedBox(height: 20),
+                Text(l10n.faqTitle, style: context.type.display),
+                const SizedBox(height: 6),
                 Text(
                   l10n.faqIntro,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 for (final section in _sections(l10n)) ...[
                   _sectionLabel(context, section.title),

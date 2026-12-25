@@ -56,13 +56,11 @@ class _AppleAuthButtonState extends State<AppleAuthButton> {
         foregroundColor: label,
         disabledBackgroundColor: fill,
         disabledForegroundColor: dimmed,
-        minimumSize: const Size.fromHeight(56),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        minimumSize: const Size.fromHeight(52),
+        shape: const StadiumBorder(),
         textStyle: TextStyle(
           fontFamily: context.appFont,
-          fontSize: 16,
+          fontSize: 17,
           fontWeight: FontWeight.w600,
         ),
       ),

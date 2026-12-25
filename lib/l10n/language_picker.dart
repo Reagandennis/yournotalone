@@ -60,13 +60,13 @@ Future<void> showLanguagePicker(BuildContext context) async {
             // Its own locale, so 简体中文 draws with Chinese glyphs
             // whatever the app is showing.
             locale: locale,
-            style: TextStyle(fontSize: 14.5, color: c.ink),
+            style: TextStyle(fontSize: 15, color: c.ink),
           ),
           subtitle: subtitle == null
               ? null
               : Text(
                   subtitle,
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 13, color: c.textMuted),
                 ),
           trailing: tag == current
               ? Icon(Icons.check_rounded, color: c.blue)

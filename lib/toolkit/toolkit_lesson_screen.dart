@@ -40,7 +40,7 @@ class ToolkitLessonScreen extends StatelessWidget {
         Text(
           lesson.title,
           style: TextStyle(
-            fontSize: 23,
+            fontSize: 22,
             fontWeight: FontWeight.w600,
             color: c.ink,
             height: 1.25,
@@ -50,7 +50,7 @@ class ToolkitLessonScreen extends StatelessWidget {
         Text(
           context.l10n.toolkitMinutesRead(lesson.minutes),
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
             color: c.accent(accent),
           ),

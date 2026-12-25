@@ -327,7 +327,7 @@ class _PlanScreenState extends State<PlanScreen> {
               Expanded(
                 child: Text(
                   l10n.onboardingTherapyTitle,
-                  style: t.heading.copyWith(fontSize: 16),
+                  style: t.heading.copyWith(fontSize: 17),
                 ),
               ),
             ],

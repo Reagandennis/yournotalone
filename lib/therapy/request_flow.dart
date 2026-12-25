@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
 import '../adaptive/sheets.dart';
@@ -177,7 +178,7 @@ class _SessionRequestFlowState extends State<SessionRequestFlow> {
             preferredSize: const Size.fromHeight(30),
             child: ReadableWidth(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(28, 0, 28, 10),
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
                 child: _Progress(step: _step, of: _steps),
               ),
             ),
@@ -193,7 +194,7 @@ class _SessionRequestFlowState extends State<SessionRequestFlow> {
                     child: KeyedSubtree(
                       key: ValueKey(_step),
                       child: ListView(
-                        padding: const EdgeInsets.fromLTRB(28, 8, 28, 24),
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                         children: switch (_step) {
                           0 => _topicStep(),
                           1 => _whenStep(),
@@ -204,7 +205,7 @@ class _SessionRequestFlowState extends State<SessionRequestFlow> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.fromLTRB(28, 12, 28, 16),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
                   decoration: BoxDecoration(
                     border: Border(top: BorderSide(color: c.border)),
                   ),
@@ -371,7 +372,7 @@ class _SessionRequestFlowState extends State<SessionRequestFlow> {
       const SizedBox(height: 14),
       Text(
         l10n.therapyCancellationPolicy,
-        style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.5),
+        style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
       ),
     ];
   }
@@ -395,7 +396,7 @@ class TherapyPriceSummary extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: c.tint(Pillars.blue, 0.06),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -403,7 +404,7 @@ class TherapyPriceSummary extends StatelessWidget {
           Text(
             quote.priceLabel,
             style: TextStyle(
-              fontSize: 26,
+              fontSize: 28,
               fontWeight: FontWeight.w700,
               color: c.ink,
               height: 1.1,
@@ -412,7 +413,7 @@ class TherapyPriceSummary extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             l10n.therapySessionWhat,
-            style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.45),
+            style: TextStyle(fontSize: 13, color: c.ink, height: 1.45),
           ),
           const SizedBox(height: 10),
           PriceCountryLine(quote: quote),
@@ -420,13 +421,13 @@ class TherapyPriceSummary extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               l10n.therapyFlowChargeNote(quote.chargeLabel),
-              style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.5),
+              style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
             ),
           ],
           const SizedBox(height: 6),
           Text(
             l10n.therapyPaysVia(l10n.therapyPaymentMethods),
-            style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.5),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
           ),
         ],
       ),
@@ -459,7 +460,7 @@ class PriceCountryLine extends StatelessWidget {
     }
     final c = context.brand;
     final l10n = context.l10n;
-    final style = TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.4);
+    final style = TextStyle(fontSize: 13, color: c.textMuted, height: 1.4);
     final name = country == null ? null : countryName(country);
     final text = switch ((name, quote.source)) {
       (null, _) => l10n.therapyPricesNoCountry,
@@ -503,7 +504,7 @@ class PriceCountryLine extends StatelessWidget {
                       ? l10n.therapyPriceCountryChange
                       : l10n.therapyPriceCountryWrong,
                   style: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -540,7 +541,7 @@ Future<void> showCountryHelp(BuildContext context, TherapyPriceQuote quote) {
               Text(
                 l10n.therapyCountryHelpTitle,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: c.ink,
                 ),
@@ -550,11 +551,7 @@ Future<void> showCountryHelp(BuildContext context, TherapyPriceQuote quote) {
                 quote.locked
                     ? l10n.therapyCountryHelpLocked
                     : l10n.therapyCountryHelpBody(_storeName()),
-                style: TextStyle(
-                  fontSize: 14,
-                  color: c.textMuted,
-                  height: 1.55,
-                ),
+                style: context.type.body.copyWith(color: c.textMuted),
               ),
               const SizedBox(height: 20),
               ElevatedButton(
@@ -669,7 +666,7 @@ class _StepHeading extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               hint!,
-              style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.5),
+              style: context.type.body.copyWith(color: c.textMuted),
             ),
           ],
         ],
@@ -778,7 +775,7 @@ class _Panel extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: c.card,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: c.border),
       ),
       child: child,
@@ -819,7 +816,7 @@ class _SummaryRow extends StatelessWidget {
                   maxLines: maxLines,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: c.ink,
                     height: 1.4,
@@ -860,7 +857,7 @@ class _NextStep extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.5),
+              style: TextStyle(fontSize: 13, color: c.ink, height: 1.5),
             ),
           ),
         ],

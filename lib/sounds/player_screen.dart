@@ -127,7 +127,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                   color: c.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(color: c.border, width: 1.2),
+                    side: BorderSide(color: c.border),
                   ),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
@@ -142,7 +142,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                       child: Text(
                         context.l10n.playerSleepTimerOption(minutes),
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: c.ink,
                         ),
@@ -188,7 +188,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 12, 28, 0),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(
                         children: [
                           const BackChip(),
@@ -210,7 +210,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                             child: Text(
                               sound.category.label,
                               style: TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: c.accent(accent),
                               ),
@@ -270,7 +270,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                       sound.title,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w600,
                         color: c.ink,
                       ),
@@ -282,7 +282,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                         sound.detail,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.5,
                         ),
@@ -310,7 +310,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                                   Text(
                                     DownloadStrings.preparing,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       color: c.textMuted,
                                     ),
                                   ),

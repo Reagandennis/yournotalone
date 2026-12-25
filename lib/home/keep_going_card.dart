@@ -79,7 +79,7 @@ class KeepGoingCard extends StatelessWidget {
                       children: [
                         Text(
                           rhythmHeadline(r, l10n),
-                          style: t.heading.copyWith(fontSize: 16),
+                          style: t.heading.copyWith(fontSize: 17),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -147,7 +147,7 @@ class KeepGoingCard extends StatelessWidget {
                           course.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: t.heading.copyWith(fontSize: 16),
+                          style: t.heading.copyWith(fontSize: 17),
                         ),
                         const SizedBox(height: 2),
                         Text(

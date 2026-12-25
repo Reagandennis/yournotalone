@@ -23,7 +23,7 @@ class LoadFailed extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: c.textMuted),
+              style: TextStyle(fontSize: 15, color: c.textMuted),
             ),
             const SizedBox(height: 10),
             TextButton(
@@ -62,7 +62,7 @@ class StatusBadge extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: color == null ? c.textMuted : c.accent(color),
         ),
@@ -109,7 +109,7 @@ class CareSection extends StatelessWidget {
           Text(
             title.toUpperCase(),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.8,
               color: c.textMuted,
@@ -151,7 +151,7 @@ class InfoLine extends StatelessWidget {
             child: Text(
               text,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 13,
                 color: color ?? c.ink,
                 height: 1.45,
               ),

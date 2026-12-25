@@ -100,9 +100,9 @@ class OnboardingScaffold extends StatelessWidget {
                     bottom: 16,
                     child: ListView(
                       padding: const EdgeInsets.fromLTRB(
-                        Space.xl,
+                        Space.page,
                         Space.l,
-                        Space.xl,
+                        Space.page,
                         Space.l,
                       ),
                       children: children,
@@ -112,9 +112,9 @@ class OnboardingScaffold extends StatelessWidget {
                 if (bottom != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
-                      Space.xl,
+                      Space.page,
                       Space.xs,
-                      Space.xl,
+                      Space.page,
                       Space.xl,
                     ),
                     child: bottom,

@@ -737,7 +737,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                 // scaled up.
                 Expanded(
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(16),
                     onTap: () => _selectMood(i),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -837,7 +837,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
               Text(
                 context.l10n.homeFromLastSession,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.8,
                   color: c.blue,
@@ -848,7 +848,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
                 last.clientSummary!.trim(),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.5),
+                style: TextStyle(fontSize: 13, color: c.ink, height: 1.5),
               ),
               Align(
                 alignment: Alignment.centerRight,
@@ -940,7 +940,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: t.heading.copyWith(fontSize: 16)),
+                  Text(title, style: t.heading.copyWith(fontSize: 17)),
                   const SizedBox(height: 2),
                   AnimatedOpacity(
                     opacity: waiting ? 0 : 1,

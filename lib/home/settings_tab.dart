@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../design/tokens.dart';
 import '../adaptive/sheets.dart';
 import '../billing/pricing_copy.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -230,7 +231,7 @@ class _SettingsTabState extends State<SettingsTab> {
       child: Text(
         initial,
         style: TextStyle(
-          fontSize: 20,
+          fontSize: 22,
           fontWeight: FontWeight.w600,
           color: c.blue,
         ),
@@ -240,8 +241,8 @@ class _SettingsTabState extends State<SettingsTab> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: c.card,
-        border: Border.all(color: c.border, width: 1.2),
-        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -282,7 +283,7 @@ class _SettingsTabState extends State<SettingsTab> {
                     user!.email!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                    style: TextStyle(fontSize: 13, color: c.textMuted),
                   ),
                 ],
               ],
@@ -305,7 +306,7 @@ class _SettingsTabState extends State<SettingsTab> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: c.tint(Pillars.yellow, 0.12),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -337,7 +338,7 @@ class _SettingsTabState extends State<SettingsTab> {
                   premium
                       ? context.l10n.settingsPremiumTagline
                       : introOfferSentence,
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 13, color: c.textMuted),
                 ),
               ],
             ),
@@ -450,7 +451,7 @@ class _SettingsTabState extends State<SettingsTab> {
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(fontSize: 14.5, color: color ?? c.ink),
+                style: TextStyle(fontSize: 15, color: color ?? c.ink),
               ),
             ),
             if (value != null) ...[
@@ -567,7 +568,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 Expanded(
                   child: Text(
                     BackgroundStrings.calmVisuals,
-                    style: TextStyle(fontSize: 14.5, color: c.ink),
+                    style: TextStyle(fontSize: 15, color: c.ink),
                   ),
                 ),
                 Switch.adaptive(
@@ -622,13 +623,13 @@ class _SettingsTabState extends State<SettingsTab> {
                       leading: Icon(icon, color: c.textMuted),
                       title: Text(
                         appearanceLabel(sheetContext.l10n, mode),
-                        style: TextStyle(fontSize: 14.5, color: c.ink),
+                        style: TextStyle(fontSize: 15, color: c.ink),
                       ),
                       subtitle: mode == ThemeMode.system
                           ? Text(
                               sheetContext.l10n.settingsAppearanceSystemHint,
                               style: TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 color: c.textMuted,
                               ),
                             )
@@ -656,7 +657,7 @@ class _SettingsTabState extends State<SettingsTab> {
       child: Text(
         label.toUpperCase(),
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.8,
           color: context.brand.textMuted,
@@ -889,19 +890,14 @@ class _SettingsTabState extends State<SettingsTab> {
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
       children: [
         if (widget.asPage)
           PageHeader(title: context.l10n.settingsTitle, back: true)
         else ...[
           Text(
             context.l10n.settingsTitle,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-              height: 1.2,
-            ),
+            style: context.type.display,
           ),
           const SizedBox(height: 12),
           const PillarStripe(),

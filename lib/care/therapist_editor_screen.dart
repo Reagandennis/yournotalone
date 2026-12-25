@@ -309,11 +309,11 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
                 onChanged: (value) => setState(() => _active = value),
                 title: Text(
                   l10n.careEditorTakingClients,
-                  style: TextStyle(fontSize: 14.5, color: c.ink),
+                  style: TextStyle(fontSize: 15, color: c.ink),
                 ),
                 subtitle: Text(
                   l10n.careEditorTakingClientsHint,
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 13, color: c.textMuted),
                 ),
               ),
               const SizedBox(height: 18),
@@ -337,7 +337,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
                 Text(
                   l10n.careEditorInviteNote,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: c.textMuted,
                     height: 1.5,
                   ),
@@ -350,7 +350,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
                 Text(
                   l10n.careEditorFeedbackNote,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: c.textMuted,
                     height: 1.5,
                   ),
@@ -373,7 +373,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.tint(Pillars.black, 0.04),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,7 +407,7 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
                 ? l10n.careEditorSignedInAs(therapist.email)
                 : l10n.careEditorNotSignedIn(therapist.email),
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: 13,
               height: 1.45,
               color: therapist.hasAccount ? c.textMuted : c.red,
             ),
@@ -425,8 +425,8 @@ class _TherapistEditorScreenState extends State<TherapistEditorScreen> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: c.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: c.border, width: 1.2),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

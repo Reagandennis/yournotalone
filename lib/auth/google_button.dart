@@ -53,17 +53,15 @@ class _GoogleAuthButtonState extends State<GoogleAuthButton> {
         foregroundColor:
             dark ? const Color(0xFFE3E3E3) : const Color(0xFF1F1F1F),
         disabledForegroundColor: c.textMuted,
-        minimumSize: const Size.fromHeight(56),
+        minimumSize: const Size.fromHeight(52),
         side: BorderSide(
           color: dark ? const Color(0xFF8E918F) : const Color(0xFF747775),
           width: 1.2,
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: const StadiumBorder(),
         textStyle: TextStyle(
           fontFamily: context.appFont,
-          fontSize: 16,
+          fontSize: 17,
           fontWeight: FontWeight.w600,
         ),
       ),

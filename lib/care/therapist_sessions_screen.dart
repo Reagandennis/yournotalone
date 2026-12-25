@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/message.dart';
 import '../adaptive/spinner.dart';
 import '../brand.dart';
@@ -163,11 +164,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
             child: Text(
               l10n.careSessionsEmpty,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: c.textMuted,
-                height: 1.55,
-              ),
+              style: context.type.body.copyWith(color: c.textMuted),
             ),
           ),
         if (upcoming.isNotEmpty) ...[
@@ -203,7 +200,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: c.tint(Pillars.blue, 0.06),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -227,7 +224,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
                     Text(
                       session.topic,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: c.textMuted,
                       ),
                     ),
@@ -259,7 +256,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
           Text(
             hint,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.5, color: c.textMuted),
+            style: TextStyle(fontSize: 13, color: c.textMuted),
           ),
           if (session.canFinishAt(now)) ...[
             const SizedBox(height: 4),
@@ -284,7 +281,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
         color: c.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: c.border, width: 1.2),
+          side: BorderSide(color: c.border),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
@@ -300,7 +297,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
                       Text(
                         session.clientLabel(l10n),
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                         ),
@@ -318,7 +315,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
                         Text(
                           l10n.careSessionsClientMissed,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: c.red,
                             height: 1.4,
                           ),
@@ -331,7 +328,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: c.ink,
                             height: 1.4,
                           ),
@@ -347,7 +344,7 @@ class _TherapistSessionsScreenState extends State<TherapistSessionsScreen> {
                         ? l10n.careSessionsDidNotHappen
                         : l10n.careStatusCancelled,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: c.textMuted,
                     ),
@@ -437,7 +434,7 @@ class _FinishSessionSheetState extends State<_FinishSessionSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 30),
+        padding: const EdgeInsets.fromLTRB(20, 26, 20, 30),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -448,7 +445,7 @@ class _FinishSessionSheetState extends State<_FinishSessionSheet> {
                   : l10n.careFinishTitle(name),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: c.ink,
               ),

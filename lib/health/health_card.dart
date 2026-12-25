@@ -128,7 +128,7 @@ class _HealthCardState extends State<HealthCard> {
                     children: [
                       Text(
                         l10n.healthInviteTitle,
-                        style: t.heading.copyWith(fontSize: 16),
+                        style: t.heading.copyWith(fontSize: 17),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -175,7 +175,7 @@ class _HealthCardState extends State<HealthCard> {
         children: [
           Text(
             l10n.healthCardTitle,
-            style: context.type.heading.copyWith(fontSize: 16),
+            style: context.type.heading.copyWith(fontSize: 17),
           ),
           const SizedBox(height: Space.m),
           Row(
@@ -223,7 +223,7 @@ class _HealthCardState extends State<HealthCard> {
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: t.label.copyWith(fontSize: 14, color: c.ink),
+                style: t.label.copyWith(fontSize: 15, color: c.ink),
               ),
             ],
           ),

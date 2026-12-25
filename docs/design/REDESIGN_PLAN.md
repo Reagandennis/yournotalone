@@ -219,6 +219,48 @@ Also:
 
 Not changed: Today shows day 1 of the course the plan started. A plan with no course (five sessions) starts Today from the same answers, but Today is not told which session the plan called "Start here", so the two can differ.
 
+### Phase 5: built 26 December 2026
+
+Approved in advance. The sweep: every screen behind the four tabs brought to the same header, type, shapes and colour rules, then checked small, large, dark, in other languages and on Android.
+
+**One look on the inner screens**
+
+- **One header.** A round back button, the title large and left, one line under it. The four-colour stripe is gone from 23 inner screens; it stays on the splash, the welcome, log in and sign up, and the You header. Two of the 23, the FAQ and the legal pages, also lost their centred app bar for the same header.
+- **Six type sizes.** 320 hand-set sizes (9.5 to 32, in half points) moved onto 28, 22, 17, 15, 13 and 12. Nothing in the app is set smaller than 12 now. Timers and counters keep their large numerals.
+- **Corners.** 16 for cards, rows and fields, 24 for hero cards; the in-between 13, 14, 18 and 22 are gone. Chips, bars and small marks keep their own.
+- **One margin.** 20 from the edge on every screen; the inner screens were at 28, the first run at 24.
+- **Buttons are pills.** The main button on every screen, the Apple and Google buttons and the outlined buttons, on both phones, 52 high.
+- **One colour per pillar.** Journal's rows are all red, Meditate's all blue, sounds all yellow. Before, breathing exercises were blue, yellow, ink and red by turn and each sound took the colour of its category. A row is a plain card with its icon in the pillar's tint; the tint fills the card only for the one that is playing.
+- **One lock.** Recovery's locked cards showed a padlock on the left and the lock mark on the right; now the mark alone.
+- The background picker opens as tall as what is in it (larger text overran the sheet).
+
+**Words**
+
+- "the Home screen" in three strings (the CBT footnote and the two empty mood-history lines) now says the Today tab, in all five languages.
+- 68 strings the redesign left with nothing showing them were removed from all five language files (the old welcome, feature list, notifications and therapy-offer screens, the old Home shortcuts and Explore shelves). Three unused strings that were already unused on main were left alone.
+- `assets/explore/` (eight pictures from the old Explore shelves, nothing shows them) is out of the app.
+
+**Checked**
+
+- `flutter analyze` clean; `flutter test`: 924 pass. The overflow test draws every screen at six phone sizes, with text at 130%, and in Slide Over; it passes.
+- `flutter test test/preview_phase5.dart` draws 26 inner screens light and dark to `build/phase5/`, among them a small phone with large text, German, French, Spanish and an iPad. Pictures are in `docs/design/phase5/`. Chinese is not drawn there: the preview's font has no Chinese, a phone's does.
+- **iPhone simulator** (iPhone 18 Pro): Today, light and dark, from a build with no preview settings.
+- **Android emulator** (the `ux_review` device): Today, Explore, the Meditate page, Therapy, You and Journal & mood by tapping through, and Today in dark.
+- Dark mode: every picture above has its dark twin in `build/phase5/`.
+
+**For the stores** (`docs/design/STORE_LISTING.md`)
+
+- Listing copy for MindPillars, App Store and Play, with character counts. Nothing was sent to either store.
+- The icon at 1024 and 512 in `docs/design/store/`.
+- The eight store pictures: `flutter test test/preview_store_listing.dart` draws them from the real screens, so they show the redesign already. Small copies in `docs/design/phase5/store/`.
+
+**Left as it was, on purpose**
+
+- **Step-by-step tools** (thought record, grounding, the other toolkit exercises, the breathing and meditation players) keep a small centred title: they are a flow, not a page. They took the type, shapes and buttons.
+- **The care team's and therapists' screens** keep their app bar and tabs; only staff see them.
+- **Sounds and exercise names stay in English** in the other languages, as before; the other languages are still offered in debug builds only.
+- **"Good evening" at 2 am** and **"Deep focus" under "Can't sleep?"** for someone on the free plan who has turned the other free picks down: the second is the catalog's own tagging of that sound (it is marked for sleep and for night), not the screen's.
+
 ## Kept as it is
 
 - Every feature, the backend and the recommendation logic.

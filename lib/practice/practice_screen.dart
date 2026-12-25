@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
@@ -129,7 +130,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11.5, color: c.textMuted),
+            style: TextStyle(fontSize: 12, color: c.textMuted),
           ),
         ],
       ),
@@ -144,7 +145,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: c.card,
-          border: Border.all(color: c.border, width: 1.2),
+          border: Border.all(color: c.border),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -169,7 +170,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w500,
                       color: c.ink,
                     ),
@@ -211,7 +212,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
         children: [
           Text(
             l10n.practiceLoadError,
-            style: TextStyle(fontSize: 14, color: c.textMuted),
+            style: TextStyle(fontSize: 15, color: c.textMuted),
           ),
           const SizedBox(height: 10),
           OutlinedButton(onPressed: _load, child: Text(l10n.commonTryAgain)),
@@ -228,7 +229,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
     if (sessions.isEmpty) {
       return Text(
         l10n.practiceEmpty,
-        style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.55),
+        style: context.type.body.copyWith(color: c.textMuted),
       );
     }
 
@@ -250,7 +251,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
             color: c.tint(Pillars.black, 0.04),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
             children: [
@@ -280,7 +281,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 Expanded(
                   child: Text(
                     feelingLine,
-                    style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.4),
+                    style: TextStyle(fontSize: 13, color: c.ink, height: 1.4),
                   ),
                 ),
               ],
@@ -304,7 +305,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -313,23 +314,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 const SizedBox(height: 20),
                 Text(
                   context.l10n.practiceTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   context.l10n.practiceSubtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 _body(),

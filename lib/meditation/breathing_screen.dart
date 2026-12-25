@@ -170,7 +170,7 @@ class _BreathingScreenState extends State<BreathingScreen>
       color: selected ? c.ink : c.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: selected ? c.ink : c.border, width: 1.2),
+        side: BorderSide(color: selected ? c.ink : c.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -262,7 +262,7 @@ class _BreathingScreenState extends State<BreathingScreen>
           child: Text(
             pattern.detail,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.5),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
           ),
         ),
         const SizedBox(height: 26),
@@ -280,7 +280,7 @@ class _BreathingScreenState extends State<BreathingScreen>
         ),
         const Spacer(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(28, 0, 28, 26),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 26),
           child: ElevatedButton(
             onPressed: _start,
             child: Text(context.l10n.breathingBegin),
@@ -313,7 +313,7 @@ class _BreathingScreenState extends State<BreathingScreen>
         Text(
           context.l10n.breathingWellDone,
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 22,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -322,22 +322,22 @@ class _BreathingScreenState extends State<BreathingScreen>
         Text(
           context.l10n.breathingDoneSummary(_minutes, cycles),
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
+          style: TextStyle(fontSize: 15, color: c.textMuted, height: 1.6),
         ),
         const SizedBox(height: 8),
         Text(
           context.l10n.breathingAddedToHistory,
-          style: TextStyle(fontSize: 12.5, color: c.accent(pattern.accent)),
+          style: TextStyle(fontSize: 13, color: c.accent(pattern.accent)),
         ),
         const Spacer(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(28, 0, 28, 12),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
           child: OutlinedButton(
             onPressed: _start,
             style: OutlinedButton.styleFrom(
               foregroundColor: c.ink,
               minimumSize: const Size.fromHeight(52),
-              side: BorderSide(color: c.border, width: 1.3),
+              side: BorderSide(color: c.border),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -346,7 +346,7 @@ class _BreathingScreenState extends State<BreathingScreen>
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(28, 0, 28, 20),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: SessionCloseOut(
             title: pattern.title,
             slug: practiceSlug(pattern.id),
@@ -399,7 +399,7 @@ class _BreathingScreenState extends State<BreathingScreen>
             Text(
               pattern.rhythmLabel,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: c.accent(pattern.accent),
                 letterSpacing: 1.5,
@@ -486,7 +486,7 @@ class _BreathingScreenState extends State<BreathingScreen>
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 12, 28, 0),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(
                         children: [
                           const BackChip(),

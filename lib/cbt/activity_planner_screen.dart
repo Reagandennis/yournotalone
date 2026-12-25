@@ -178,7 +178,7 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
                     title: Text(
                       label,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         color: c.ink,
                         decoration: plan.done.contains(label)
                             ? TextDecoration.lineThrough
@@ -222,9 +222,9 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(
               color: plan.picked.contains(idea.label) ? c.ink : c.card,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
                 onTap: () => _toggle(idea.label),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -245,7 +245,7 @@ class _ActivityPlannerScreenState extends State<ActivityPlannerScreen> {
                         child: Text(
                           idea.label,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 15,
                             fontWeight: FontWeight.w500,
                             color: plan.picked.contains(idea.label)
                                 ? c.onInk

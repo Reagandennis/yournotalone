@@ -132,7 +132,7 @@ class _ControlCircleScreenState extends State<ControlCircleScreen> {
                     child: Text(
                       s.text,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         color: c.ink,
                         height: 1.4,
                       ),
@@ -203,7 +203,7 @@ class _ControlCircleScreenState extends State<ControlCircleScreen> {
                 Text(
                   l10n.controlCircleZoneCount(z.label(l10n), items.length),
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                   ),
@@ -224,7 +224,7 @@ class _ControlCircleScreenState extends State<ControlCircleScreen> {
             Text(
               advice,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 color: c.textMuted,
                 height: 1.45,
               ),

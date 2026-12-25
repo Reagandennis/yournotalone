@@ -50,6 +50,9 @@ Future<void> showBackgroundPicker(
 }) => showModalBottomSheet<void>(
   context: context,
   showDragHandle: true,
+  // As tall as what is in it: the default stops at nine sixteenths of
+  // the screen, which larger text overruns.
+  isScrollControlled: true,
   builder: (sheetContext) => ListenableBuilder(
     listenable: Listenable.merge([
       SceneLibrary.instance,
@@ -66,7 +69,7 @@ Future<void> showBackgroundPicker(
       );
       final itemDefault = library.defaultFor(itemId, kind);
       return SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -103,13 +106,13 @@ Future<void> showBackgroundPicker(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   BackgroundStrings.calmVisuals,
-                  style: TextStyle(fontSize: 14.5, color: c.ink),
+                  style: TextStyle(fontSize: 15, color: c.ink),
                 ),
                 subtitle: Text(
                   MediaQuery.disableAnimationsOf(sheetContext)
                       ? BackgroundStrings.reduceMotionNote
                       : BackgroundStrings.calmVisualsHint,
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 13, color: c.textMuted),
                 ),
                 value: setting.enabled,
                 onChanged: setting.setEnabled,
@@ -137,7 +140,7 @@ class _Preview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.brand;
-    final radius = BorderRadius.circular(14);
+    final radius = BorderRadius.circular(16);
     return Semantics(
       button: true,
       selected: selected,

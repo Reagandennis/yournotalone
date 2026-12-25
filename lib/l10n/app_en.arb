@@ -106,70 +106,6 @@
       }
     }
   },
-  "onboardingWelcomeFriend": "friend",
-  "@onboardingWelcomeFriend": {
-    "description": "Used in place of a first name in onboardingWelcomeTitle when we don't know the person's name (\"Welcome, friend\")."
-  },
-  "onboardingWelcomeStory": "You're not alone: that's our promise. Like the four pillars in our logo, support stands strongest side by side. Whatever you're carrying, from today you don't carry it by yourself.",
-  "@onboardingWelcomeStory": {
-    "description": "First onboarding screen, under the app name \"MindPillars\": the promise behind it (\"you're not alone\", the tagline). The app name itself stays in English. Warm, reassuring."
-  },
-  "onboardingFeatureMoodTitle": "Mood tracking & journaling",
-  "@onboardingFeatureMoodTitle": {
-    "description": "Onboarding \"what's inside\" screen: title of one feature card. Short."
-  },
-  "onboardingFeatureMoodBenefit": "Check in with yourself daily and put feelings into words, in a space that's completely private.",
-  "@onboardingFeatureMoodBenefit": {
-    "description": "Onboarding \"what's inside\" screen: one-sentence benefit under the feature card \"Mood tracking & journaling\"."
-  },
-  "onboardingFeatureMeditationTitle": "Guided meditations & breathing",
-  "@onboardingFeatureMeditationTitle": {
-    "description": "Onboarding \"what's inside\" screen: title of one feature card. Short."
-  },
-  "onboardingFeatureMeditationBenefit": "Short guided sessions that steady your breath and quiet a racing mind.",
-  "@onboardingFeatureMeditationBenefit": {
-    "description": "Onboarding \"what's inside\" screen: one-sentence benefit under the feature card \"Guided meditations & breathing\"."
-  },
-  "onboardingFeatureSoundsTitle": "Wellbeing sounds",
-  "@onboardingFeatureSoundsTitle": {
-    "description": "Onboarding \"what's inside\" screen: title of one feature card. Short."
-  },
-  "onboardingFeatureSoundsBenefit": "Soundscapes for focus, sleep, and calming down — whenever you need to reset.",
-  "@onboardingFeatureSoundsBenefit": {
-    "description": "Onboarding \"what's inside\" screen: one-sentence benefit under the feature card \"Wellbeing sounds\"."
-  },
-  "onboardingFeatureInsightsTitle": "Progress insights & reminders",
-  "@onboardingFeatureInsightsTitle": {
-    "description": "Onboarding \"what's inside\" screen: title of one feature card. Short."
-  },
-  "onboardingFeatureInsightsBenefit": "See your patterns over time and get gentle nudges that keep you going.",
-  "@onboardingFeatureInsightsBenefit": {
-    "description": "Onboarding \"what's inside\" screen: one-sentence benefit under the feature card \"Progress insights & reminders\"."
-  },
-  "onboardingFeatureRecoveryTitle": "Addiction recovery tools",
-  "@onboardingFeatureRecoveryTitle": {
-    "description": "Onboarding \"what's inside\" screen: title of one feature card. Short."
-  },
-  "onboardingFeatureRecoveryBenefit": "Practical resources for fighting addiction — one day at a time.",
-  "@onboardingFeatureRecoveryBenefit": {
-    "description": "Onboarding \"what's inside\" screen: one-sentence benefit under the feature card \"Addiction recovery tools\"."
-  },
-  "onboardingFeatureTherapyTitle": "Real human therapy",
-  "@onboardingFeatureTherapyTitle": {
-    "description": "Onboarding \"what's inside\" screen: title of one feature card. Short."
-  },
-  "onboardingFeatureTherapyBenefit": "Talk with a licensed therapist in private one-on-one sessions, right from the app.",
-  "@onboardingFeatureTherapyBenefit": {
-    "description": "Onboarding \"what's inside\" screen: one-sentence benefit under the feature card \"Real human therapy\"."
-  },
-  "onboardingFeaturesTitle": "Here to hold you up",
-  "@onboardingFeaturesTitle": {
-    "description": "Heading of the second onboarding screen, which lists what the app offers. Warm, supportive."
-  },
-  "onboardingFeaturesIntro": "A quick look at what's inside — and how each piece helps you feel better, day by day.",
-  "@onboardingFeaturesIntro": {
-    "description": "Intro under onboardingFeaturesTitle."
-  },
   "onboardingCheckinSteady": "Doing okay",
   "@onboardingCheckinSteady": {
     "description": "Onboarding wellbeing check-in: one answer to \"How are you feeling these days?\", written in the first person. Short."
@@ -214,79 +150,13 @@
   "@onboardingGoalsTitle": {
     "description": "Onboarding check-in: heading above chips of goals (sleep, anxiety, stress…) the person can pick."
   },
-  "onboardingNotificationsSessionsTitle": "Your therapy sessions",
-  "@onboardingNotificationsSessionsTitle": {
-    "description": "Notification permission screen: first kind of notification we send. Short title."
-  },
-  "onboardingNotificationsSessionsDetail": "When you're matched, if the time moves, and ten minutes before the call — so a paid session is never missed.",
-  "@onboardingNotificationsSessionsDetail": {
-    "description": "Notification permission screen: explains therapy-session notifications."
-  },
-  "onboardingNotificationsRemindersTitle": "Reminders you choose",
-  "@onboardingNotificationsRemindersTitle": {
-    "description": "Notification permission screen: second kind of notification. Short title."
-  },
-  "onboardingNotificationsRemindersDetail": "A morning check-in, evening pages, a wind-down. Each one is a switch in Settings; none is on until you say.",
-  "@onboardingNotificationsRemindersDetail": {
-    "description": "Notification permission screen: explains optional reminders. \"Evening pages\" = evening journaling."
-  },
-  "onboardingNotificationsNothingElseTitle": "Nothing else",
-  "@onboardingNotificationsNothingElseTitle": {
-    "description": "Notification permission screen: third point — we send no other notifications. Short title."
-  },
-  "onboardingNotificationsNothingElseDetail": "No marketing, no streak guilt, no \"we miss you\" notifications. If it isn't about your care, it won't buzz your phone.",
-  "@onboardingNotificationsNothingElseDetail": {
-    "description": "Notification permission screen: a promise about notifications only. A few emails can still be sent (turned off in Reminders), so don't widen it to everything the app sends."
-  },
-  "onboardingNotificationsTurnOn": "Turn on notifications",
-  "@onboardingNotificationsTurnOn": {
-    "description": "Button on the notification permission screen; triggers the system permission prompt."
-  },
-  "onboardingNotificationsMaybeLater": "Maybe later",
-  "@onboardingNotificationsMaybeLater": {
-    "description": "Button on the notification permission screen: skip for now."
-  },
-  "onboardingNotificationsTitle": "Don't miss what matters",
-  "@onboardingNotificationsTitle": {
-    "description": "Heading of the notification permission screen (last onboarding step)."
-  },
-  "onboardingNotificationsIntro": "Your phone will ask once. Here's exactly what a yes means.",
-  "@onboardingNotificationsIntro": {
-    "description": "Intro on the notification permission screen, before the system prompt."
-  },
-  "onboardingTherapyCrisisTrailing": " This app can't replace emergency care.",
-  "@onboardingTherapyCrisisTrailing": {
-    "description": "Appended (note the leading space) to the crisis-help footer sentence on the onboarding therapy offer screen. Keep the leading space unless your language joins sentences without spaces."
-  },
   "onboardingTherapyYes": "I'd like that",
   "@onboardingTherapyYes": {
     "description": "Button on the onboarding therapy offer: yes, interested in therapy sessions."
   },
-  "onboardingTherapyNo": "Not right now",
-  "@onboardingTherapyNo": {
-    "description": "Button on the onboarding therapy offer: not interested for now. Gentle."
-  },
   "onboardingTherapyTitle": "You don't have to do this alone",
   "@onboardingTherapyTitle": {
     "description": "Heading of the onboarding therapy offer, shown to people who said they are struggling. Warm and supportive."
-  },
-  "onboardingTherapyIntro": "Some seasons are too heavy to carry with an app alone — and that's exactly why we work with real people. MindPillars offers private one-on-one sessions with licensed therapists, right from here.",
-  "@onboardingTherapyIntro": {
-    "description": "Onboarding therapy offer intro. \"MindPillars\" is the app name — keep it as is."
-  },
-  "onboardingTherapyPrice": "A real therapist, {price} a session",
-  "@onboardingTherapyPrice": {
-    "description": "Onboarding therapy offer card title. {price} is a formatted price such as \"$20\".",
-    "placeholders": {
-      "price": {
-        "type": "String",
-        "example": "$20"
-      }
-    }
-  },
-  "onboardingTherapyHowItWorks": "One session at a time, no subscription. You pay when you book, from Talk to a therapist on your Home screen, and our care team matches you within a day.",
-  "@onboardingTherapyHowItWorks": {
-    "description": "Onboarding therapy offer card body. \"Talk to a therapist\" is the name of a button on the Home screen — translate it the same way as that button."
   },
   "billingIntroOffer": "you can try it free first",
   "@billingIntroOffer": {
@@ -888,10 +758,6 @@
   "@authIntroTitle": {
     "description": "Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, \"Welcome back\"). MindPillars is the app's name: keep it as is."
   },
-  "authIntroSubtitle": "Short practices for stress, sleep and hard days, and real therapists when you want one. Making an account is free.",
-  "@authIntroSubtitle": {
-    "description": "Under authIntroTitle: what the app is, in one breath. Therapy sessions are paid separately; the account itself is free."
-  },
   "authFullName": "Full name",
   "@authFullName": {
     "description": "Sign-up text field label for the person's name."
@@ -978,17 +844,9 @@
   "@authSendResetLink": {
     "description": "Submit button on the password-reset screen."
   },
-  "shellTabHome": "Home",
-  "@shellTabHome": {
-    "description": "Bottom navigation tab label. One short word."
-  },
   "shellTabExplore": "Explore",
   "@shellTabExplore": {
     "description": "Bottom navigation tab label: browse all exercises and content. One short word."
-  },
-  "shellTabSettings": "Settings",
-  "@shellTabSettings": {
-    "description": "Bottom navigation tab label. One short word."
   },
   "profileCameraUnavailable": "The camera isn't available right now.",
   "@profileCameraUnavailable": {
@@ -3651,7 +3509,7 @@
   "@cbtTherapistBannerDetail": {
     "description": "Detail line of the banner inviting the person to book a therapist session."
   },
-  "cbtFootnote": "Self-help is not a substitute for care in a crisis. If you're in immediate danger, use Get help now on the Home screen.",
+  "cbtFootnote": "Self-help is not a substitute for care in a crisis. If you're in immediate danger, use Get help now on the Today tab.",
   "@cbtFootnote": {
     "description": "Safety footnote at the end of the CBT toolkit. \"Get help now\" is the name of the crisis button on the Home screen — keep it consistent with that button's translation."
   },
@@ -6531,15 +6389,6 @@
   "@exploreCollectionBreathingSubtitle": {
     "description": "Intro at the top of the breathing exercises list."
   },
-  "exploreCollectionBreathingCount": "{count, plural, other{{count} rhythms}}",
-  "@exploreCollectionBreathingCount": {
-    "description": "Explore tab: number of breathing exercises in the collection, e.g. '8 rhythms'. Followed by ' · ' and a free/Premium count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "exploreCollectionMeditationsTitle": "Guided meditations",
   "@exploreCollectionMeditationsTitle": {
     "description": "Explore tab: collection card and list title for all guided meditations."
@@ -6548,31 +6397,9 @@
   "@exploreCollectionMeditationsSubtitle": {
     "description": "Intro at the top of the guided meditations list."
   },
-  "exploreCollectionMeditationsCount": "{count, plural, other{{count} sessions}}",
-  "@exploreCollectionMeditationsCount": {
-    "description": "Explore tab: number of guided meditations, e.g. '9 sessions'.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "exploreCollectionSoundsTitle": "Wellbeing sounds",
-  "@exploreCollectionSoundsTitle": {
-    "description": "Explore tab: collection card and list title for all ambient sound loops."
-  },
   "exploreCollectionSoundsSubtitle": "Ambient sound for focus, sleep and calm. Plays on with the screen off.",
   "@exploreCollectionSoundsSubtitle": {
     "description": "Intro at the top of the wellbeing sounds list."
-  },
-  "exploreCollectionSoundsCount": "{count, plural, other{{count} loops}}",
-  "@exploreCollectionSoundsCount": {
-    "description": "Explore tab: number of sound loops, e.g. '12 loops'.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "exploreCollectionPromptsTitle": "Journal prompts",
   "@exploreCollectionPromptsTitle": {
@@ -6582,15 +6409,6 @@
   "@exploreCollectionPromptsSubtitle": {
     "description": "Intro at the top of the journal prompts list."
   },
-  "exploreCollectionPromptsCount": "{count, plural, other{{count} prompts}}",
-  "@exploreCollectionPromptsCount": {
-    "description": "Explore tab: number of journal prompts, e.g. '20 prompts'.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "exploreCollectionReadsTitle": "Short reads",
   "@exploreCollectionReadsTitle": {
     "description": "Explore tab: collection card and list title for all short articles/lessons."
@@ -6598,15 +6416,6 @@
   "exploreCollectionReadsSubtitle": "The ideas behind the tools, a few minutes each.",
   "@exploreCollectionReadsSubtitle": {
     "description": "Intro at the top of the short reads list."
-  },
-  "exploreCollectionReadsCount": "{count, plural, other{{count} reads}}",
-  "@exploreCollectionReadsCount": {
-    "description": "Explore tab: number of short reads, e.g. '9 reads'.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "exploreCollectionRecoveryTitle": "Recovery tools",
   "@exploreCollectionRecoveryTitle": {
@@ -6616,29 +6425,6 @@
   "@exploreCollectionRecoverySubtitle": {
     "description": "Intro at the top of the recovery tools list: for people recovering from addiction."
   },
-  "exploreCollectionRecoveryCount": "{count, plural, other{{count} tools}}",
-  "@exploreCollectionRecoveryCount": {
-    "description": "Explore tab: number of recovery tools, e.g. '5 tools'.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "exploreCollectionMeta": "{amount} · {access}",
-  "@exploreCollectionMeta": {
-    "description": "Explore tab: line under a collection title. amount is e.g. '8 rhythms'; access is how many are free or Premium, e.g. '3 free · 5 Premium'. Usually keep as is.",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "8 rhythms"
-      },
-      "access": {
-        "type": "String",
-        "example": "3 free · 5 Premium"
-      }
-    }
-  },
   "exploreNeedsTitle": "What do you need right now?",
   "@exploreNeedsTitle": {
     "description": "Explore tab: heading above chips like 'Sleep', 'Anxious', each opening matching content. Warm, informal."
@@ -6646,34 +6432,6 @@
   "exploreSearch": "Search",
   "@exploreSearch": {
     "description": "Explore tab: search bar label and the search field's placeholder."
-  },
-  "exploreFeaturedTitle": "Our featured programs",
-  "@exploreFeaturedTitle": {
-    "description": "Explore tab: heading over the featured programme cards (CBT, sleep, stress)."
-  },
-  "exploreFeaturedSubtitle": "Step-by-step tools and short reads, each built around one thing.",
-  "@exploreFeaturedSubtitle": {
-    "description": "Explore tab: line under exploreFeaturedTitle; each programme focuses on one topic."
-  },
-  "exploreBookTitle": "Book a session",
-  "@exploreBookTitle": {
-    "description": "Explore tab: floating card title for booking a session with a therapist."
-  },
-  "exploreBookSubtitle": "Speak to a human therapist",
-  "@exploreBookSubtitle": {
-    "description": "Explore tab: under exploreBookTitle; stresses it's a real person, not an app or bot."
-  },
-  "exploreCoursesTitle": "7-day courses",
-  "@exploreCoursesTitle": {
-    "description": "Explore tab: heading over the week-long courses (one step per day)."
-  },
-  "exploreCoursesSubtitle": "One step a day, in an order that builds.",
-  "@exploreCoursesSubtitle": {
-    "description": "Explore tab: line under exploreCoursesTitle; each day builds on the one before."
-  },
-  "exploreCollectionsTitle": "All collections",
-  "@exploreCollectionsTitle": {
-    "description": "Explore tab: heading over the collection cards (breathing, meditations, sounds, ...)."
   },
   "exploreSearchRecent": "Recent",
   "@exploreSearchRecent": {
@@ -6783,7 +6541,7 @@
   "@moodHistoryLoadError": {
     "description": "Mood history: error when the mood check-ins couldn't be loaded."
   },
-  "moodHistoryEmpty": "No check-ins yet. Tap a face on the home screen and this fills in — one day at a time.",
+  "moodHistoryEmpty": "No check-ins yet. Tap a face on the Today tab and this fills in — one day at a time.",
   "@moodHistoryEmpty": {
     "description": "Mood history: empty state before any daily mood check-in."
   },
@@ -6848,7 +6606,7 @@
       }
     }
   },
-  "moodHistoryNoneLately": "No check-ins in the last {days} days. Tap a face on the home screen to pick it up again.",
+  "moodHistoryNoneLately": "No check-ins in the last {days} days. Tap a face on the Today tab to pick it up again.",
   "@moodHistoryNoneLately": {
     "description": "Mood history on the free plan when every check-in is older than the days it shows.",
     "placeholders": {
@@ -7407,38 +7165,6 @@
       }
     }
   },
-  "homeQuickMeditate": "Meditate",
-  "@homeQuickMeditate": {
-    "description": "Home 'Quick access' tile title: opens meditations and breathing. One short word."
-  },
-  "homeQuickMeditateSub": "Breathe & settle",
-  "@homeQuickMeditateSub": {
-    "description": "Home 'Quick access' tile subtitle under 'Meditate'. Very short."
-  },
-  "homeQuickJournal": "Journal",
-  "@homeQuickJournal": {
-    "description": "Home 'Quick access' tile title: opens the journal. One short word."
-  },
-  "homeQuickJournalSub": "Write it out",
-  "@homeQuickJournalSub": {
-    "description": "Home 'Quick access' tile subtitle under 'Journal'. Very short."
-  },
-  "homeQuickSounds": "Sounds",
-  "@homeQuickSounds": {
-    "description": "Home 'Quick access' tile title: opens calming sounds. One short word."
-  },
-  "homeQuickSoundsSub": "Focus · sleep · calm",
-  "@homeQuickSoundsSub": {
-    "description": "Home 'Quick access' tile subtitle under 'Sounds': three uses of the sounds. Very short."
-  },
-  "homeQuickRecovery": "Recovery",
-  "@homeQuickRecovery": {
-    "description": "Home 'Quick access' tile title: opens addiction-recovery tools. One short word."
-  },
-  "homeQuickRecoverySub": "One day at a time",
-  "@homeQuickRecoverySub": {
-    "description": "Home 'Quick access' tile subtitle under 'Recovery': the recovery saying. Very short."
-  },
   "homeThanksForCheckingIn": "Thanks for checking in.",
   "@homeThanksForCheckingIn": {
     "description": "Snackbar after the first mood check-in of the day."
@@ -7491,16 +7217,6 @@
       }
     }
   },
-  "homeLastTime": "Last time: {title}",
-  "@homeLastTime": {
-    "description": "On the practice card: the last thing practised. {title} is a content title.",
-    "placeholders": {
-      "title": {
-        "type": "String",
-        "example": "Body scan"
-      }
-    }
-  },
   "homeSuggestionLow": "Something that might help",
   "@homeSuggestionLow": {
     "description": "Heading above one suggestion after picking a low mood (awful/bad)."
@@ -7513,16 +7229,6 @@
   "@homeSuggestionGood": {
     "description": "Heading above one suggestion after picking a good mood."
   },
-  "homeMoreForNeed": "More for “{need}”",
-  "@homeMoreForNeed": {
-    "description": "Link under the mood suggestion to the full list for that need. {need} is a need chip label, lower-cased in English (e.g. “feeling low”).",
-    "placeholders": {
-      "need": {
-        "type": "String",
-        "example": "feeling low"
-      }
-    }
-  },
   "homeYourWeek": "Your week",
   "@homeYourWeek": {
     "description": "Label above the last seven days of mood faces on Home."
@@ -7534,14 +7240,6 @@
   "homeHowAreYouFeeling": "How are you feeling today?",
   "@homeHowAreYouFeeling": {
     "description": "The mood check-in question on Home."
-  },
-  "homeTodaysPrompt": "TODAY'S PROMPT",
-  "@homeTodaysPrompt": {
-    "description": "Small upper-case label on the card with today's journal prompt."
-  },
-  "homeTodaysRead": "TODAY'S READ",
-  "@homeTodaysRead": {
-    "description": "Small upper-case label on the card with today's short read."
   },
   "homeNeedHelpNow": "Need help now?",
   "@homeNeedHelpNow": {
@@ -7646,10 +7344,6 @@
         "example": "$20"
       }
     }
-  },
-  "homeQuickAccess": "Quick access",
-  "@homeQuickAccess": {
-    "description": "Section heading on Home above four shortcut tiles."
   },
   "downloadAction": "Download for offline",
   "@downloadAction": {
@@ -8832,10 +8526,6 @@
       }
     }
   },
-  "healthOpen": "Open",
-  "@healthOpen": {
-    "description": "Button opening the suggested item."
-  },
   "healthMoodLinksHeading": "Your days and your moods",
   "@healthMoodLinksHeading": {
     "description": "Heading over the mood links (Premium)."
@@ -9058,10 +8748,6 @@
   "@routinePracticeBedtime": {
     "description": "Practice time answer, on a chip. One or two words."
   },
-  "routinePracticeRemind": "Remind me at this time",
-  "@routinePracticeRemind": {
-    "description": "Switch under the practice time chips: a daily reminder at that time, once notifications are allowed."
-  },
   "routineExperienceQuestion": "Have you tried meditation or CBT before?",
   "@routineExperienceQuestion": {
     "description": "Routine step question; also the title of the Settings sheet for it."
@@ -9091,24 +8777,6 @@
     "description": "Under the goal chips once one is picked. {need} is the first goal picked, like \"Can't sleep\".",
     "placeholders": {
       "need": {
-        "type": "String"
-      }
-    }
-  },
-  "onboardingNotificationsCheckinAt": "A check-in nudge at {time}, as you asked. The others stay off until you switch them on in Settings.",
-  "@onboardingNotificationsCheckinAt": {
-    "description": "On the notifications step, when they asked to be reminded during the day. {time} is a time of day, like 8:00.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "onboardingNotificationsWindDownAt": "A wind-down nudge at {time}, as you asked. The others stay off until you switch them on in Settings.",
-  "@onboardingNotificationsWindDownAt": {
-    "description": "On the notifications step, when they asked to be reminded at bedtime. {time} is a time of day, like 22:00.",
-    "placeholders": {
-      "time": {
         "type": "String"
       }
     }
@@ -9201,15 +8869,6 @@
       }
     }
   },
-  "paywallPlanUnlocks": "{count, plural, =1{Premium opens the 1 locked session in your plan.} other{Premium opens the {count} locked sessions in your plan.}} Day 1 is free either way.",
-  "@paywallPlanUnlocks": {
-    "description": "Line on the paywall after the plan: how many of the plan's sessions Premium opens.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "recheckTitle": "How are things now?",
   "@recheckTitle": {
     "description": "Home card a week after onboarding, asking the check-in again; also the Settings sheet title."
@@ -9241,10 +8900,6 @@
   "recheckHelpNow": "Get help now",
   "@recheckHelpNow": {
     "description": "Button after a hard re-check answer: opens crisis help."
-  },
-  "settingsYourPlan": "Your plan",
-  "@settingsYourPlan": {
-    "description": "Settings section label for the onboarding answers and the plan."
   },
   "settingsSeePlan": "See my plan",
   "@settingsSeePlan": {

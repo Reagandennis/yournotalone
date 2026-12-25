@@ -50,7 +50,7 @@ class IntroScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: t.heading.copyWith(fontSize: 16)),
+                Text(title, style: t.heading.copyWith(fontSize: 17)),
                 const SizedBox(height: 2),
                 Text(body, style: t.caption.copyWith(fontSize: 13)),
               ],
@@ -72,14 +72,14 @@ class IntroScreen extends StatelessWidget {
         child: ReadableWidth(
           maxWidth: 440,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.s),
+            padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.s),
             child: Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   l10n.authHaveAccount,
-                  style: t.label.copyWith(fontSize: 14, color: c.textMuted),
+                  style: t.label.copyWith(fontSize: 15, color: c.textMuted),
                 ),
                 TextButton(
                   onPressed: () => _logIn(context),
@@ -98,9 +98,9 @@ class IntroScreen extends StatelessWidget {
               bottom: 28,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
+                  Space.page,
                   Space.xl,
-                  Space.xl,
-                  Space.xl,
+                  Space.page,
                   Space.xl,
                 ),
                 children: [

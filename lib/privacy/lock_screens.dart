@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/dialogs.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
@@ -71,7 +72,7 @@ class _LockedViewState extends State<LockedView> {
       body: SafeArea(
         child: ReadableWidth(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(28, 12, 28, 28),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -97,7 +98,7 @@ class _LockedViewState extends State<LockedView> {
                   l10n.lockLockedTitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 21,
+                    fontSize: 22,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                     height: 1.25,
@@ -107,11 +108,7 @@ class _LockedViewState extends State<LockedView> {
                 Text(
                   l10n.lockLockedBody,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.5,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const Spacer(),
                 SizedBox(
@@ -218,7 +215,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
           child: ListenableBuilder(
             listenable: _lock,
             builder: (context, _) => ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -227,36 +224,25 @@ class _AppLockScreenState extends State<AppLockScreen> {
                 const SizedBox(height: 20),
                 Text(
                   l10n.lockScreenTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   l10n.lockScreenIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 20),
                 Material(
                   color: c.card,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                    side: BorderSide(color: c.border, width: 1.2),
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: c.border),
                   ),
                   child: SwitchListTile.adaptive(
                     value: _lock.enabled,
                     onChanged: _busy ? null : _toggle,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     title: Text(
                       l10n.lockSwitchLabel,
@@ -288,7 +274,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
                             contentPadding: EdgeInsets.zero,
                             title: Text(
                               relockLabel(l10n, option),
-                              style: TextStyle(fontSize: 14.5, color: c.ink),
+                              style: TextStyle(fontSize: 15, color: c.ink),
                             ),
                           ),
                       ],

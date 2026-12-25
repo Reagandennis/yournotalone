@@ -354,7 +354,7 @@ class _MeditationScreenState extends State<MeditationScreen>
         color: _voice ? c.ink : c.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: _voice ? c.ink : c.border, width: 1.2),
+          side: BorderSide(color: _voice ? c.ink : c.border),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
@@ -387,7 +387,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                 Text(
                   context.l10n.meditationVoiceChip,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: _voice ? c.onInk : c.textMuted,
                   ),
@@ -410,7 +410,7 @@ class _MeditationScreenState extends State<MeditationScreen>
         color: selected ? c.ink : c.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: selected ? c.ink : c.border, width: 1.2),
+          side: BorderSide(color: selected ? c.ink : c.border),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
@@ -445,7 +445,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                 Text(
                   label,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: selected ? c.onInk : c.textMuted,
                   ),
@@ -480,7 +480,7 @@ class _MeditationScreenState extends State<MeditationScreen>
         Text(
           context.l10n.meditationSessionComplete,
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 22,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -489,16 +489,16 @@ class _MeditationScreenState extends State<MeditationScreen>
         Text(
           context.l10n.meditationCompleteBody(meditation.minutes),
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
+          style: TextStyle(fontSize: 15, color: c.textMuted, height: 1.6),
         ),
         const SizedBox(height: 8),
         Text(
           context.l10n.meditationAddedToHistory,
-          style: TextStyle(fontSize: 12.5, color: c.accent(meditation.accent)),
+          style: TextStyle(fontSize: 13, color: c.accent(meditation.accent)),
         ),
         const Spacer(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(28, 0, 28, 20),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: SessionCloseOut(
             title: meditation.title,
             slug: practiceSlug(meditation.id),
@@ -539,7 +539,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                   Text(
                     _clockText(_clock.remaining),
                     style: TextStyle(
-                      fontSize: 32,
+                      fontSize: 28,
                       fontWeight: FontWeight.w600,
                       color: c.ink,
                     ),
@@ -682,7 +682,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 12, 28, 0),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(
                         children: [
                           const BackChip(),

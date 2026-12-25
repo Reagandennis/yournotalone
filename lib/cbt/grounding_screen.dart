@@ -68,7 +68,7 @@ class _GroundingScreenState extends State<GroundingScreen> {
             l10n.groundingDoneTitle,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 22,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),
@@ -77,7 +77,7 @@ class _GroundingScreenState extends State<GroundingScreen> {
           Text(
             l10n.groundingDoneBody,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
+            style: TextStyle(fontSize: 15, color: c.textMuted, height: 1.6),
           ),
           const SizedBox(height: 28),
           ElevatedButton.icon(

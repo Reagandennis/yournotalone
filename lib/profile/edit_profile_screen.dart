@@ -137,7 +137,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 leading: Icon(Icons.photo_library_outlined,
                     color: c.textMuted),
                 title: Text(sheetContext.l10n.profileChooseFromLibrary,
-                    style: TextStyle(fontSize: 14.5, color: c.ink)),
+                    style: TextStyle(fontSize: 15, color: c.ink)),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   _pick(ImageSource.gallery);
@@ -147,7 +147,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 leading: Icon(Icons.photo_camera_outlined,
                     color: c.textMuted),
                 title: Text(sheetContext.l10n.profileTakePhoto,
-                    style: TextStyle(fontSize: 14.5, color: c.ink)),
+                    style: TextStyle(fontSize: 15, color: c.ink)),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   _pick(ImageSource.camera);
@@ -157,7 +157,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ListTile(
                   leading: Icon(SysIcons.delete, color: c.red),
                   title: Text(sheetContext.l10n.profileRemovePhoto,
-                      style: TextStyle(fontSize: 14.5, color: c.red)),
+                      style: TextStyle(fontSize: 15, color: c.red)),
                   onTap: () {
                     Navigator.of(sheetContext).pop();
                     setState(() {
@@ -255,7 +255,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               decoration: BoxDecoration(
                 color: c.tint(Pillars.blue, 0.08),
                 shape: BoxShape.circle,
-                border: Border.all(color: c.border, width: 1.2),
+                border: Border.all(color: c.border),
               ),
               child: inner,
             ),
@@ -316,7 +316,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             child: Form(
               key: _formKey,
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(28, 20, 28, 32),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
                 children: [
                   _avatar(),
                   const SizedBox(height: 10),
@@ -347,7 +347,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 18, vertical: 16),
                       decoration: BoxDecoration(
-                        border: Border.all(color: c.border, width: 1.2),
+                        border: Border.all(color: c.border),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(

@@ -186,7 +186,7 @@ class ToolkitCard extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               color: c.textMuted,
                               height: 1.4,
                             ),
@@ -201,7 +201,7 @@ class ToolkitCard extends StatelessWidget {
                                       meta!,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontSize: 11.5,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                         color: c.accent(
                                           ToolkitTheme.of(context).accent,
@@ -335,7 +335,7 @@ class ToolkitStepHeader extends StatelessWidget {
         Text(
           title,
           style: TextStyle(
-            fontSize: 21,
+            fontSize: 22,
             fontWeight: FontWeight.w600,
             color: c.ink,
             height: 1.25,
@@ -346,7 +346,7 @@ class ToolkitStepHeader extends StatelessWidget {
           Text(
             hint!,
             style: TextStyle(
-              fontSize: 13.5,
+              fontSize: 13,
               color: c.textMuted,
               height: 1.5,
             ),
@@ -382,7 +382,6 @@ class ToolkitPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         side: BorderSide(
           color: selected ? c.ink : c.border,
-          width: 1.2,
         ),
       ),
       child: InkWell(
@@ -470,9 +469,9 @@ class ToolkitChoice extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
         color: selected ? c.ink : c.card,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
@@ -489,7 +488,7 @@ class ToolkitChoice extends StatelessWidget {
                       Text(
                         title,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w500,
                           color: fg,
                         ),

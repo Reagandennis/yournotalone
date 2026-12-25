@@ -249,7 +249,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
         Text(
           context.l10n.sleepDiarySliderLabel(label, value.round()),
           style: TextStyle(
-            fontSize: 13.5,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -290,7 +290,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
     Text(
       l10n.sleepDiaryHowDidYouFeel,
       style: TextStyle(
-        fontSize: 13.5,
+        fontSize: 13,
         fontWeight: FontWeight.w600,
         color: context.brand.ink,
       ),
@@ -362,7 +362,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
                   _fmt(window.$2),
                 ),
                 style: TextStyle(
-                  fontSize: 13.5,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: c.accent(sleepAccent),
                 ),
@@ -386,7 +386,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(
               color: c.card,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
@@ -418,7 +418,7 @@ class _SleepDiaryScreenState extends State<SleepDiaryScreen> {
                               _hours(l10n, n.totalSleep),
                             ),
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 13,
                               color: c.ink,
                             ),
                           ),
@@ -507,7 +507,7 @@ class _Stat extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 22,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),

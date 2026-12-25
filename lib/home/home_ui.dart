@@ -95,7 +95,7 @@ void showUpgradeSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (sheetContext) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(28, 26, 28, 30),
+      padding: const EdgeInsets.fromLTRB(20, 26, 20, 30),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -113,7 +113,7 @@ void showUpgradeSheet(
             item == null ? title : l10n.homeUiUnlockItem(item),
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),
@@ -134,7 +134,7 @@ void showUpgradeSheet(
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.5),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
           ),
           const SizedBox(height: 22),
           ElevatedButton(
@@ -195,7 +195,7 @@ class SectionHeader extends StatelessWidget {
           child: Text(
             title,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: context.brand.ink,
             ),

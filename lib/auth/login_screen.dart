@@ -93,7 +93,7 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           Text(
             l10n.authNewHere,
-            style: TextStyle(fontSize: 14, color: context.brand.textMuted),
+            style: TextStyle(fontSize: 15, color: context.brand.textMuted),
           ),
           TextButton(
             onPressed: _signUp,

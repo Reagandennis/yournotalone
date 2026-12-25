@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
@@ -150,14 +151,14 @@ class _HaltScreenState extends State<HaltScreen> {
       child: Material(
         color: on ? c.tint(need.accent, 0.09) : c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           side: BorderSide(
             color: on ? c.accent(need.accent) : c.border,
             width: on ? 1.6 : 1.2,
           ),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: () => setState(() {
             if (!_picked.remove(need.letter)) _picked.add(need.letter);
           }),
@@ -200,7 +201,7 @@ class _HaltScreenState extends State<HaltScreen> {
                       Text(
                         need.question(context.l10n),
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.35,
                         ),
@@ -233,7 +234,7 @@ class _HaltScreenState extends State<HaltScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: c.tint(need.accent, 0.06),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -256,7 +257,7 @@ class _HaltScreenState extends State<HaltScreen> {
             Text(
               need.advice(context.l10n),
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 13,
                 color: c.ink,
                 height: 1.5,
               ),
@@ -268,9 +269,9 @@ class _HaltScreenState extends State<HaltScreen> {
                 onPressed: () => need.open(context),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: accent,
-                  side: BorderSide(color: accent, width: 1.3),
+                  side: BorderSide(color: accent),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
                 child: Text(need.action(context.l10n)),
@@ -292,7 +293,7 @@ class _HaltScreenState extends State<HaltScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -301,23 +302,12 @@ class _HaltScreenState extends State<HaltScreen> {
                 const SizedBox(height: 20),
                 Text(
                   context.l10n.haltTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   context.l10n.haltIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 for (final need in _needs) _option(need),
@@ -327,12 +317,12 @@ class _HaltScreenState extends State<HaltScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: c.tint(Pillars.black, 0.04),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       context.l10n.haltNoneOfThem,
                       style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 13,
                         color: c.textMuted,
                         height: 1.5,
                       ),

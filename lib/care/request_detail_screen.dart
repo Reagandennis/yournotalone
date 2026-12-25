@@ -358,7 +358,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.tint(Pillars.black, 0.04),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

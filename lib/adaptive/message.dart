@@ -288,7 +288,7 @@ class _TopBannerState extends State<_TopBanner>
                         liveRegion: true,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(
@@ -300,13 +300,13 @@ class _TopBannerState extends State<_TopBanner>
                             ],
                           ),
                           child: ClipRRect(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(16),
                             child: BackdropFilter(
                               filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
                                   color: c.card.withValues(alpha: 0.84),
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(16),
                                   border: Border.all(
                                     color: c.border.withValues(alpha: 0.7),
                                     width: 0.5,

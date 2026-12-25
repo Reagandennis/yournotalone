@@ -123,7 +123,7 @@ class _StressCheckinScreenState extends State<StressCheckinScreen> {
               Text(
                 context.l10n.stressCheckinQuestion(i + 1, q.text),
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   color: c.ink,
                   height: 1.4,
                 ),
@@ -179,7 +179,7 @@ class _StressCheckinScreenState extends State<StressCheckinScreen> {
                           Text(
                             '${checkin.score}',
                             style: TextStyle(
-                              fontSize: 10.5,
+                              fontSize: 12,
                               color: c.textMuted,
                             ),
                           ),
@@ -225,7 +225,7 @@ class _StressCheckinScreenState extends State<StressCheckinScreen> {
               recent.first.date,
               recent.last.date,
             ),
-            style: TextStyle(fontSize: 11.5, color: c.textMuted),
+            style: TextStyle(fontSize: 12, color: c.textMuted),
           ),
         ],
       ),
@@ -272,7 +272,7 @@ class _StressCheckinScreenState extends State<StressCheckinScreen> {
                 Text(
                   advice,
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13,
                     color: c.ink,
                     height: 1.5,
                   ),
@@ -286,7 +286,7 @@ class _StressCheckinScreenState extends State<StressCheckinScreen> {
           Text(
             l10n.stressCheckinDisclaimer,
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: 13,
               color: c.textMuted,
               height: 1.5,
             ),
