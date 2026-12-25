@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import 'apple_auth.dart';
 import 'apple_button.dart';
 import 'auth_gate.dart';
+import 'auth_memory.dart';
 import 'auth_ui.dart';
 import 'google_button.dart';
 import 'reset_password_screen.dart';
 import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.initialEmail});
+
+  /// Filled in on the way back from signing up, so the address isn't
+  /// typed twice.
+  final String? initialEmail;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -21,7 +27,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _email = TextEditingController();
+  late final _email = TextEditingController(text: widget.initialEmail);
   final _password = TextEditingController();
   bool _loading = false;
 
@@ -46,10 +52,35 @@ class _LoginScreenState extends State<LoginScreen> {
         MaterialPageRoute(builder: (_) => postAuthDestination()),
       );
     } catch (e) {
-      if (mounted) showAuthError(context, e);
+      if (!mounted) return;
+      if (isEmailNotConfirmed(e)) {
+        // The link may have expired or never arrived: a fresh one is a tap
+        // away, not a dead end.
+        final email = _email.text.trim();
+        final messenger = AppMessenger.of(context);
+        showAppMessage(
+          context,
+          authErrorMessage(context.l10n, e),
+          actionLabel: context.l10n.authResendEmail,
+          onAction: () =>
+              resendConfirmationEmail(email, messenger: messenger),
+          duration: const Duration(seconds: 10),
+          replace: true,
+        );
+      } else {
+        showAuthError(context, e);
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  /// Signing up, and back with the email they used there.
+  Future<void> _signUp() async {
+    final email = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => const SignupScreen()),
+    );
+    if (email != null && email.isNotEmpty && mounted) _email.text = email;
   }
 
   @override
@@ -65,9 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
             style: TextStyle(fontSize: 14, color: context.brand.textMuted),
           ),
           TextButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const SignupScreen()),
-            ),
+            onPressed: _signUp,
             child: Text(l10n.authCreateAnAccount),
           ),
         ],

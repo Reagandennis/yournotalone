@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../adaptive/message.dart';
+import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../courses/course_progress.dart';
 import '../discover/content_index.dart';
@@ -248,11 +249,12 @@ class _PlanScreenState extends State<PlanScreen> {
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ElevatedButton(
-            onPressed: _starting ? null : _start,
-            child: Text(
-              widget.fromOnboarding ? l10n.planStart : l10n.planUseThis,
-            ),
+          // Starting saves the plan to the account, which can take a few
+          // seconds: the button spins rather than sitting grey.
+          AuthSubmitButton(
+            label: widget.fromOnboarding ? l10n.planStart : l10n.planUseThis,
+            loading: _starting,
+            onPressed: _start,
           ),
           if (answers.hardTime) ...[
             const SizedBox(height: 10),

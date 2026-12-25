@@ -15,6 +15,7 @@ import 'app_navigation.dart';
 import 'account/local_data.dart';
 import 'appearance.dart';
 import 'auth/auth_gate.dart';
+import 'auth/auth_memory.dart';
 import 'backgrounds/calm_visuals.dart';
 import 'backgrounds/scene_library.dart';
 import 'auth/login_screen.dart';
@@ -125,6 +126,7 @@ Future<void> _start() async {
   }
   await PurchasesService.instance.init();
   await initOnboardingFlags();
+  await initAuthMemory();
   // Before any screen reads what's on the phone: the signed-in person's own
   // things, not whoever used it last (see LocalData).
   await LocalData.instance.init();
@@ -233,10 +235,17 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         // used (expired, used already, or opened after asking for a newer
         // one) also arrives here. Without a word, the app just opened on the
         // login screen and nothing happened.
+        // When an account made on this phone is still waiting to be
+        // confirmed, a fresh link is one tap away.
         if (error is AuthException && error is! AuthRetryableFetchException) {
+          final pending = pendingConfirmationEmail();
           AppMessenger.root()?.show(
             currentL10n().authLinkFailed,
-            duration: const Duration(seconds: 8),
+            actionLabel: pending == null ? null : currentL10n().authSendNewLink,
+            onAction: pending == null
+                ? null
+                : () => resendConfirmationEmail(pending),
+            duration: const Duration(seconds: 10),
           );
         }
       },
@@ -247,6 +256,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   /// link). Someone else on this phone gets their own local things, not
   /// the last person's (see LocalData), and their own reminders.
   void _signedIn(String? userId) {
+    // Signed out from now on, the app opens on "Welcome back", not the
+    // intro; and the confirmation it may have been waiting for is done.
+    if (userId != null) markSignedInHere();
     if (userId != null && LocalData.instance.signedIn(userId)) {
       CourseStore.instance.reset();
       MediaLinks.instance.clear();

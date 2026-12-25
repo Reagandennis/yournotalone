@@ -48,8 +48,12 @@ Color onAccentFor(Color accent) =>
 
 const toolkitRadius = 18.0;
 
-/// A toolkit page: a solid header bar in the programme's colour with the
-/// title, then a scrolling body. [actions] sit in the bar.
+/// A toolkit page: the app's usual header bar with the title, then a
+/// scrolling body in the programme's colours. [actions] sit in the bar.
+///
+/// The bar used to be filled with the programme's colour, the one place in
+/// the app with a coloured bar: it read as a different app. The colour now
+/// lives in the page itself (cards, art, accents).
 class ToolkitScaffold extends StatelessWidget {
   const ToolkitScaffold({
     super.key,
@@ -65,8 +69,8 @@ class ToolkitScaffold extends StatelessWidget {
 
   final String title;
 
-  /// The programme's colour: the header bar, and through [ToolkitTheme]
-  /// every accent below it.
+  /// The programme's colour: through [ToolkitTheme], every accent on the
+  /// page.
   final Color accent;
   final List<Widget> children;
   final List<Widget> actions;
@@ -93,19 +97,7 @@ class ToolkitScaffold extends StatelessWidget {
         accent: accent,
         onAccent: onAccent,
         child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: accent,
-            foregroundColor: onAccent,
-            titleTextStyle: TextStyle(
-              fontFamily: context.appFont,
-              fontFamilyFallback: appFontFallback,
-              fontSize: 17,
-              fontWeight: FontWeight.w600,
-              color: onAccent,
-            ),
-            title: Text(title),
-            actions: actions,
-          ),
+          appBar: AppBar(title: Text(title), actions: actions),
           body: SafeArea(
             child: ReadableWidth(
               maxWidth: maxWidth,
@@ -531,8 +523,7 @@ class ToolkitChoice extends StatelessWidget {
   }
 }
 
-/// Saves an exercise to the journal, respecting the free plan's cap.
-/// Returns true when it was saved.
+/// Saves an exercise to the journal. Returns true when it was saved.
 Future<bool> toolkitSaveToJournal(
   BuildContext context, {
   required String title,
@@ -543,9 +534,6 @@ Future<bool> toolkitSaveToJournal(
   final messenger = AppMessenger.of(context);
   final l10n = context.l10n;
   try {
-    final count = await journal.countEntries();
-    if (!context.mounted) return false;
-    if (!journalCapAllows(context, count)) return false;
     await journal.create(title: title, content: content);
     Haptics.success();
     messenger.show(l10n.toolkitSavedToJournal, replace: true);

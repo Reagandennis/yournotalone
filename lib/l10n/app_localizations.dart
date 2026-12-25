@@ -261,10 +261,10 @@ abstract class AppLocalizations {
   /// **'friend'**
   String get onboardingWelcomeFriend;
 
-  /// First onboarding screen, under the app name "yournotalone": the story behind the name. The app name itself stays in English; the quoted phrase is its meaning. Warm, reassuring.
+  /// First onboarding screen, under the app name "yournotalone": what the name promises. The app name itself stays in English. Warm, reassuring.
   ///
   /// In en, this message translates to:
-  /// **'It\'s Greek for \"you\'re not alone\" — the promise this app is built on. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.'**
+  /// **'Our name is our promise: you\'re not alone. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.'**
   String get onboardingWelcomeStory;
 
   /// Onboarding "what's inside" screen: title of one feature card. Short.
@@ -447,10 +447,10 @@ abstract class AppLocalizations {
   /// **'Nothing else'**
   String get onboardingNotificationsNothingElseTitle;
 
-  /// Notification permission screen: promise that no marketing notifications are sent.
+  /// Notification permission screen: a promise about notifications only. A few emails can still be sent (turned off in Reminders), so don't widen it to everything the app sends.
   ///
   /// In en, this message translates to:
-  /// **'No marketing, no streak guilt, no \"we miss you\". If it isn\'t about your care, it isn\'t sent.'**
+  /// **'No marketing, no streak guilt, no \"we miss you\" notifications. If it isn\'t about your care, it won\'t buzz your phone.'**
   String get onboardingNotificationsNothingElseDetail;
 
   /// Button on the notification permission screen; triggers the system permission prompt.
@@ -744,12 +744,6 @@ abstract class AppLocalizations {
   /// Paywall Free-vs-Premium table: feature row.
   ///
   /// In en, this message translates to:
-  /// **'Journaling'**
-  String get paywallRowJournaling;
-
-  /// Paywall Free-vs-Premium table: feature row.
-  ///
-  /// In en, this message translates to:
   /// **'Mood history & progress'**
   String get paywallRowMoodHistory;
 
@@ -789,12 +783,6 @@ abstract class AppLocalizations {
   /// **'Urge surfing, any time'**
   String get paywallRowUrgeSurfing;
 
-  /// Paywall table cell in the Premium column (narrow, ~76px).
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited'**
-  String get paywallCellUnlimited;
-
   /// Paywall table cell in the Free column (narrow, ~64px): how many items are free, e.g. "2 free".
   ///
   /// In en, this message translates to:
@@ -807,11 +795,17 @@ abstract class AppLocalizations {
   /// **'All {count}'**
   String paywallCellAll(int count);
 
-  /// Paywall table cell in the Free column (narrow, ~64px): journal entries allowed for free.
+  /// Paywall table cell in the Free column (narrow, ~64px): how much mood history the free plan shows, e.g. "Last 30 days".
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
-  String paywallCellEntries(int count);
+  /// **'Last {count} days'**
+  String paywallCellLastDays(int count);
+
+  /// Paywall table cell in the Premium column (narrow, ~64px): all of the mood history, however far back.
+  ///
+  /// In en, this message translates to:
+  /// **'Full history'**
+  String get paywallCellFullHistory;
 
   /// Snackbar on the paywall when the person already subscribes.
   ///
@@ -1143,6 +1137,12 @@ abstract class AppLocalizations {
   /// **'That link didn\'t work — it may have expired, or a newer one was sent. Ask for a new one and use the latest email.'**
   String get authLinkFailed;
 
+  /// Short action on the authLinkFailed message, shown when an account made on this phone is still waiting to be confirmed: sends a fresh confirmation link.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new link'**
+  String get authSendNewLink;
+
   /// Log-in screen footer, before the "Create an account" button.
   ///
   /// In en, this message translates to:
@@ -1197,10 +1197,10 @@ abstract class AppLocalizations {
   /// **'Confirm your email'**
   String get authConfirmEmailTitle;
 
-  /// Text under authConfirmEmailTitle.
+  /// Text under authConfirmEmailTitle. The link opens the app and signs the person in.
   ///
   /// In en, this message translates to:
-  /// **'We sent a confirmation link to verify it\'s really you. Tap the link, then come back and log in.'**
+  /// **'Tap the link in the email we sent to finish signing up. It can take a minute to arrive, and sometimes lands in spam.'**
   String get authConfirmEmailSubtitle;
 
   /// Button returning to the log-in screen.
@@ -1208,6 +1208,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to log in'**
   String get authBackToLogIn;
+
+  /// Button on the "Confirm your email" screen, and action on the "confirm your email first" message at log in: sends the sign-up confirmation email again.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email'**
+  String get authResendEmail;
+
+  /// The resend button while it waits: another email can be asked for only once a minute. seconds counts down from 60.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email in {seconds}s'**
+  String authResendEmailIn(int seconds);
+
+  /// Message after the confirmation email was sent again. Older links stop working once a new one is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new link to {email}. Use the one in the newest email.'**
+  String authConfirmResent(String email);
 
   /// Sign-up screen footer, before the "Log in" button.
   ///
@@ -1226,6 +1244,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A calmer mind starts here. It only takes a minute.'**
   String get authSignupSubtitle;
+
+  /// Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, "Welcome back"). yournotalone is the app's name: keep it as is, in lower case.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to yournotalone'**
+  String get authIntroTitle;
+
+  /// Under authIntroTitle: what the app is, in one breath. Therapy sessions are paid separately; the account itself is free.
+  ///
+  /// In en, this message translates to:
+  /// **'Short practices for stress, sleep and hard days, and real therapists when you want one. Making an account is free.'**
+  String get authIntroSubtitle;
 
   /// Sign-up text field label for the person's name.
   ///
@@ -6098,17 +6128,35 @@ abstract class AppLocalizations {
   /// **'Same time most nights, and a wake time that never moves.'**
   String get windDownLightsOutHint;
 
-  /// Note pointing to the Reminders screen. "Reminders" is the name of that screen. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime).
-  ///
-  /// In en, this message translates to:
-  /// **'Want a nudge when it\'s time to start? The Wind-down reminder is in Reminders.'**
-  String get windDownReminderNote;
-
-  /// Short button: open Reminders to set the wind-down reminder. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime).
+  /// Short button: turns the wind-down reminder on, at the time the plan starts. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime).
   ///
   /// In en, this message translates to:
   /// **'Set it'**
   String get windDownReminderButton;
+
+  /// Wind-down plan, reminder off: offers it at the time the plan's first step starts (an hour before lights out). Next to windDownReminderButton ("Set it").
+  ///
+  /// In en, this message translates to:
+  /// **'Want a nudge at {time}, when it\'s time to start?'**
+  String windDownReminderOff(String time);
+
+  /// Wind-down plan, reminder on: when it goes off. Next to a "Change" button that opens Reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a nudge at {time} to start winding down.'**
+  String windDownReminderOn(String time);
+
+  /// Message after "Set it" on the wind-down plan turned the reminder on.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for {time}.'**
+  String windDownReminderSet(String time);
+
+  /// Message after a new lights-out time moved the wind-down reminder along with the start of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reminder moved to {time} too.'**
+  String windDownReminderMoved(String time);
 
   /// Above each step: its clock time and how many minutes before bedtime. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime).
   ///
@@ -6284,18 +6332,6 @@ abstract class AppLocalizations {
   /// **'Free includes a prompt to try. Premium unlocks all {count} — and {offer}.'**
   String journalHubPromptPremiumMessage(int count, String offer);
 
-  /// Upgrade sheet title when a free user taps Mood history. Journal & mood hub screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Mood history is part of Premium'**
-  String get journalHubMoodPremiumTitle;
-
-  /// Upgrade sheet message. offer is a separately translated phrase such as "you can try it free first". Journal & mood hub screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking in is always free. Premium keeps the record and shows you the pattern — and {offer}.'**
-  String journalHubMoodPremiumMessage(String offer);
-
   /// Screen title. Journal entry list screen.
   ///
   /// In en, this message translates to:
@@ -6337,12 +6373,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A private place for whatever\'s on your mind.'**
   String get journalIntro;
-
-  /// Intro under the title for free users, with how many of the free entries are used, e.g. "3/5". Journal entry list screen.
-  ///
-  /// In en, this message translates to:
-  /// **'A private place for whatever\'s on your mind · {count}/{limit} free entries used.'**
-  String journalIntroFree(int count, int limit);
 
   /// Kind of practice session, shown in the practice history list (e.g. 'Meditation · Today').
   ///
@@ -7866,18 +7896,6 @@ abstract class AppLocalizations {
   /// **'You\'ve been signed out. Please log in again.'**
   String get homeUiSignedOutError;
 
-  /// Upgrade sheet title when a free user has used up their free journal entries.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve filled your free pages'**
-  String get homeUiJournalCapTitle;
-
-  /// Upgrade sheet message under homeUiJournalCapTitle. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).
-  ///
-  /// In en, this message translates to:
-  /// **'The free plan includes {count} journal entries. Premium unlocks unlimited journaling — and {offer}.'**
-  String homeUiJournalCapMessage(int count, String offer);
-
   /// Snackbar for a feature that isn't built yet; feature is its name, e.g. a Settings row label.
   ///
   /// In en, this message translates to:
@@ -8009,6 +8027,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every check-in'**
   String get moodHistoryEveryCheckIn;
+
+  /// Mood history on the free plan: a card under the last 30 days counting the check-ins older than that, which Premium shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 older check-in} other{{count} older check-ins}}'**
+  String moodHistoryOlderCount(int count);
+
+  /// Under moodHistoryOlderCount. Free and Premium are the plans' names.
+  ///
+  /// In en, this message translates to:
+  /// **'Free shows your last {days} days. Premium keeps every check-in, back to your first.'**
+  String moodHistoryOlderDetail(int days);
+
+  /// Title of the upgrade sheet opened from the older check-ins card in mood history.
+  ///
+  /// In en, this message translates to:
+  /// **'Your whole mood history'**
+  String get moodHistoryOlderSheetTitle;
+
+  /// Upgrade sheet message from mood history. offer is a separately translated phrase such as "you can try it free first".
+  ///
+  /// In en, this message translates to:
+  /// **'Free keeps your last {days} days in view. Premium keeps every check-in, so you can see how the months went — and {offer}.'**
+  String moodHistoryOlderSheetMessage(int days, String offer);
+
+  /// Mood history on the free plan when every check-in is older than the days it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins in the last {days} days. Tap a face on the home screen to pick it up again.'**
+  String moodHistoryNoneLately(int days);
 
   /// Upgrade sheet title when a free user opens mood insights.
   ///
@@ -8705,18 +8753,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re building a habit. Premium keeps every check-in and shows you how the weeks are actually going — and {offer}.'**
   String homeNudgeCheckinsMessage(String offer);
-
-  /// Sheet title when a free user taps their mood week on Home.
-  ///
-  /// In en, this message translates to:
-  /// **'Mood history is part of Premium'**
-  String get homeMoodHistoryPremiumTitle;
-
-  /// Sheet body. {offer} is a phrase about the trial.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking in is always free. Premium keeps the record and shows you the pattern — and {offer}.'**
-  String homeMoodHistoryPremiumMessage(String offer);
 
   /// Greeting at the top of Home before noon; the person's first name follows on the next line.
   ///
@@ -10512,10 +10548,10 @@ abstract class AppLocalizations {
   /// **'Your routine'**
   String get routineTitle;
 
-  /// Intro under the routine step title.
+  /// Intro under the routine step title. The step asks four questions: time per day, when, experience, and how they like to practise.
   ///
   /// In en, this message translates to:
-  /// **'Three quick questions, so your plan fits your day.'**
+  /// **'Four quick questions, so your plan fits your day.'**
   String get routineIntro;
 
   /// Routine step question; also the title of the Settings sheet for it.

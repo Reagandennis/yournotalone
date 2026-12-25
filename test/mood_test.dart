@@ -155,4 +155,68 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('130'), findsOneWidget);
   });
+
+  // The whole screen used to be Premium: checking in for free built up a
+  // record nobody on the free plan could look at.
+  group('on the free plan', () {
+    final checkIns = [
+      daysAgo(0, 4),
+      daysAgo(29, 2), // the 30th day back: still shown
+      daysAgo(30, 1),
+      daysAgo(45, 0),
+    ];
+
+    testWidgets('the last 30 days show, and the rest are counted', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          MoodHistoryScreen(
+            repository: _FakeMoodRepo(checkIns),
+            premium: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('2'), findsOneWidget); // check-ins shown
+      await tester.scrollUntilVisible(find.text('2 older check-ins'), 200);
+      expect(find.text('2 older check-ins'), findsOneWidget);
+      expect(find.text('Okay'), findsWidgets);
+      expect(find.text('Awful'), findsNothing);
+    });
+
+    testWidgets('Premium shows every check-in', (tester) async {
+      await tester.pumpWidget(
+        wrap(
+          MoodHistoryScreen(repository: _FakeMoodRepo(checkIns), premium: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('4'), findsOneWidget); // check-ins
+      expect(find.textContaining('older check-in'), findsNothing);
+    });
+
+    testWidgets('with only older check-ins it says so, not "none yet"', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          MoodHistoryScreen(
+            repository: _FakeMoodRepo([daysAgo(40, 2)]),
+            premium: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('No check-ins in the last 30 days'),
+        findsOneWidget,
+      );
+      expect(find.text('1 older check-in'), findsOneWidget);
+      expect(find.textContaining('No check-ins yet'), findsNothing);
+    });
+  });
 }

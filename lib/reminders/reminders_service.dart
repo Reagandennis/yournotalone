@@ -37,11 +37,14 @@ enum ReminderKind {
     Pillars.red,
     TimeOfDay(hour: 20, minute: 0),
   ),
+  // When the wind-down plan starts by default: an hour before its 10:30
+  // lights out (see WindDownPlan). It went off at 10:00, half an hour into
+  // a plan that had already begun.
   windDown(
     4,
     Icons.bedtime_rounded,
     Pillars.blue,
-    TimeOfDay(hour: 22, minute: 0),
+    TimeOfDay(hour: 21, minute: 30),
   );
 
   const ReminderKind(

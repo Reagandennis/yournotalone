@@ -92,7 +92,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingWelcomeStory =>
-      'Das ist Griechisch für „du bist nicht allein“ – das Versprechen, auf dem diese App aufbaut. Wie die vier Säulen in unserem Logo steht Halt am stärksten Seite an Seite. Was auch immer du trägst: Ab heute trägst du es nicht mehr allein.';
+      'Unser Name ist unser Versprechen: Du bist nicht allein. Wie die vier Säulen in unserem Logo steht Halt am stärksten Seite an Seite. Was auch immer du trägst: Ab heute trägst du es nicht mehr allein.';
 
   @override
   String get onboardingFeatureMoodTitle => 'Stimmung & Tagebuch';
@@ -203,7 +203,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingNotificationsNothingElseDetail =>
-      'Keine Werbung, kein schlechtes Gewissen wegen verpasster Tage, kein „Wir vermissen dich“. Wenn es nicht um deine Begleitung geht, wird es nicht gesendet.';
+      'Keine Werbe-Benachrichtigungen, kein schlechtes Gewissen wegen verpasster Tage, kein „Wir vermissen dich“. Wenn es nicht um deine Begleitung geht, meldet sich dein Handy nicht.';
 
   @override
   String get onboardingNotificationsTurnOn => 'Benachrichtigungen aktivieren';
@@ -410,9 +410,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallRowMeditations => 'Geführte Meditationen & Atmung';
 
   @override
-  String get paywallRowJournaling => 'Tagebuch';
-
-  @override
   String get paywallRowMoodHistory => 'Stimmungsverlauf & Fortschritt';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallRowUrgeSurfing => 'Urge Surfing, jederzeit';
 
   @override
-  String get paywallCellUnlimited => 'Unbegrenzt';
-
-  @override
   String paywallCellFree(int count) {
     return '$count gratis';
   }
@@ -447,15 +441,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String paywallCellEntries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Einträge',
-      one: '1 Eintrag',
-    );
-    return '$_temp0';
+  String paywallCellLastDays(int count) {
+    return 'Letzte $count Tage';
   }
+
+  @override
+  String get paywallCellFullHistory => 'Gesamter Verlauf';
 
   @override
   String get paywallAlreadyPremium =>
@@ -657,6 +648,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Link hat nicht funktioniert – vielleicht ist er abgelaufen oder es wurde ein neuerer verschickt. Fordere einen neuen an und nutze die neueste E-Mail.';
 
   @override
+  String get authSendNewLink => 'Neuen Link senden';
+
+  @override
   String get authNewHere => 'Neu hier?';
 
   @override
@@ -686,10 +680,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get authConfirmEmailSubtitle =>
-      'Wir haben dir einen Bestätigungslink geschickt, um zu prüfen, dass du es wirklich bist. Tippe auf den Link, komm dann zurück und melde dich an.';
+      'Tippe auf den Link in der E-Mail, die wir dir geschickt haben, um die Registrierung abzuschließen. Sie kann eine Minute brauchen und landet manchmal im Spam.';
 
   @override
   String get authBackToLogIn => 'Zurück zur Anmeldung';
+
+  @override
+  String get authResendEmail => 'E-Mail erneut senden';
+
+  @override
+  String authResendEmailIn(int seconds) {
+    return 'E-Mail erneut senden in $seconds s';
+  }
+
+  @override
+  String authConfirmResent(String email) {
+    return 'Wir haben einen neuen Link an $email geschickt. Nutze den aus der neuesten E-Mail.';
+  }
 
   @override
   String get authHaveAccount => 'Du hast schon ein Konto?';
@@ -700,6 +707,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get authSignupSubtitle =>
       'Hier beginnt mehr innere Ruhe. Es dauert nur eine Minute.';
+
+  @override
+  String get authIntroTitle => 'Willkommen bei yournotalone';
+
+  @override
+  String get authIntroSubtitle =>
+      'Kurze Übungen für Stress, Schlaf und schwere Tage – und echte Therapeutinnen und Therapeuten, wenn du sie brauchst. Ein Konto ist kostenlos.';
 
   @override
   String get authFullName => 'Vollständiger Name';
@@ -3746,11 +3760,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'An den meisten Abenden zur selben Zeit – und eine Aufstehzeit, die sich nie verschiebt.';
 
   @override
-  String get windDownReminderNote =>
-      'Willst du einen Hinweis, wenn es Zeit zum Anfangen ist? Die Erinnerung für die Abendroutine findest du unter Erinnerungen.';
+  String get windDownReminderButton => 'Einstellen';
 
   @override
-  String get windDownReminderButton => 'Einstellen';
+  String windDownReminderOff(String time) {
+    return 'Möchtest du um $time einen Hinweis, wenn es Zeit zum Anfangen ist?';
+  }
+
+  @override
+  String windDownReminderOn(String time) {
+    return 'Du bekommst um $time einen Hinweis, um runterzukommen.';
+  }
+
+  @override
+  String windDownReminderSet(String time) {
+    return 'Erinnerung für $time eingestellt.';
+  }
+
+  @override
+  String windDownReminderMoved(String time) {
+    return 'Deine Erinnerung ist jetzt auch auf $time.';
+  }
 
   @override
   String windDownStepTime(String time, int minutes) {
@@ -3853,15 +3883,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get journalHubMoodPremiumTitle =>
-      'Der Stimmungsverlauf gehört zu Premium';
-
-  @override
-  String journalHubMoodPremiumMessage(String offer) {
-    return 'Check-ins sind immer kostenlos. Premium speichert sie und zeigt dir das Muster – und $offer.';
-  }
-
-  @override
   String get journalTitle => 'Tagebuch';
 
   @override
@@ -3883,11 +3904,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get journalIntro =>
       'Ein privater Ort für alles, was dich beschäftigt.';
-
-  @override
-  String journalIntroFree(int count, int limit) {
-    return 'Ein privater Ort für alles, was dich beschäftigt · $count/$limit kostenlose Einträge genutzt.';
-  }
 
   @override
   String get practiceKindMeditation => 'Meditation';
@@ -5062,14 +5078,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Du wurdest abgemeldet. Bitte melde dich erneut an.';
 
   @override
-  String get homeUiJournalCapTitle => 'Deine kostenlosen Seiten sind voll';
-
-  @override
-  String homeUiJournalCapMessage(int count, String offer) {
-    return 'Im kostenlosen Plan sind $count Tagebucheinträge enthalten. Premium schaltet unbegrenztes Schreiben frei – und $offer.';
-  }
-
-  @override
   String homeUiComingSoon(String feature) {
     return '$feature kommt bald – bleib dran.';
   }
@@ -5139,6 +5147,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get moodHistoryEveryCheckIn => 'Alle Check-ins';
+
+  @override
+  String moodHistoryOlderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ältere Check-ins',
+      one: '1 älterer Check-in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moodHistoryOlderDetail(int days) {
+    return 'Kostenlos siehst du deine letzten $days Tage. Premium behält jeden Check-in, bis zu deinem ersten.';
+  }
+
+  @override
+  String get moodHistoryOlderSheetTitle => 'Dein ganzer Stimmungsverlauf';
+
+  @override
+  String moodHistoryOlderSheetMessage(int days, String offer) {
+    return 'Kostenlos bleiben deine letzten $days Tage sichtbar. Premium behält jeden Check-in, damit du siehst, wie die Monate liefen – und $offer.';
+  }
+
+  @override
+  String moodHistoryNoneLately(int days) {
+    return 'Keine Check-ins in den letzten $days Tagen. Tippe auf der Startseite auf ein Gesicht, um wieder anzufangen.';
+  }
 
   @override
   String get moodInsightsUpgradeTitle => 'Einblicke gehören zu Premium';
@@ -5605,15 +5642,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String homeNudgeCheckinsMessage(String offer) {
     return 'Du baust eine Gewohnheit auf. Premium speichert jeden Check-in und zeigt dir, wie die Wochen wirklich laufen – und $offer.';
-  }
-
-  @override
-  String get homeMoodHistoryPremiumTitle =>
-      'Der Stimmungsverlauf gehört zu Premium';
-
-  @override
-  String homeMoodHistoryPremiumMessage(String offer) {
-    return 'Check-ins sind immer kostenlos. Premium speichert sie und zeigt dir das Muster – und $offer.';
   }
 
   @override
@@ -6732,7 +6760,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get routineIntro =>
-      'Drei kurze Fragen, damit dein Plan zu deinem Tag passt.';
+      'Vier kurze Fragen, damit dein Plan zu deinem Tag passt.';
 
   @override
   String get routineTimeQuestion =>

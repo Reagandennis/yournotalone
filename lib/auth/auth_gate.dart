@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../home/home_shell.dart';
 import '../onboarding/onboarding_ui.dart';
 import '../onboarding/welcome_screen.dart';
+import 'auth_memory.dart';
+import 'intro_screen.dart';
 import 'login_screen.dart';
 
 /// Where a signed-in user should land: onboarding on their first time,
@@ -21,7 +23,8 @@ Widget postAuthDestination() {
 }
 
 /// Decides where the app goes after the splash: into the signed-in flow
-/// when a session was restored from a previous run, otherwise to login.
+/// when a session was restored from a previous run, otherwise to login,
+/// or to the intro on a phone where nobody has signed in yet.
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
@@ -29,6 +32,6 @@ class AuthGate extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = Supabase.instance.client.auth.currentSession;
     if (session != null) return postAuthDestination();
-    return const LoginScreen();
+    return signedInBeforeHere() ? const LoginScreen() : const IntroScreen();
   }
 }

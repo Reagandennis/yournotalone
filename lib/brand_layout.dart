@@ -235,3 +235,48 @@ class TwoColumns extends StatelessWidget {
 /// that is the layout that fits them.
 bool isTabletLayout(BuildContext context) =>
     MediaQuery.sizeOf(context).shortestSide >= 600;
+
+/// Fades a scrolling list out over [top] and [bottom] pixels at its edges,
+/// so a line passing under the progress dots or a pinned footer softens
+/// away instead of being sliced in half right against it, which read as
+/// one sitting on top of the other.
+///
+/// Keep each fade within the list's own padding at that edge: then nothing
+/// is faded until it scrolls.
+class ScrollEdgeFade extends StatelessWidget {
+  const ScrollEdgeFade({
+    super.key,
+    required this.child,
+    this.top = 0,
+    this.bottom = 0,
+  });
+
+  final Widget child;
+  final double top;
+  final double bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    if (top <= 0 && bottom <= 0) return child;
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) {
+        final height = bounds.height;
+        final t = height <= 0 ? 0.0 : (top / height).clamp(0.0, 0.5);
+        final b = height <= 0 ? 0.0 : (bottom / height).clamp(0.0, 0.5);
+        return LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            t > 0 ? Colors.transparent : Colors.white,
+            Colors.white,
+            Colors.white,
+            b > 0 ? Colors.transparent : Colors.white,
+          ],
+          stops: [0, t, 1 - b, 1],
+        ).createShader(bounds);
+      },
+      child: child,
+    );
+  }
+}

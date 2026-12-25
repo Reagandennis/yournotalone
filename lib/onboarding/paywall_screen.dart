@@ -6,13 +6,16 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import '../adaptive/dialogs.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
+import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../billing/paywall_copy.dart';
 import '../billing/pricing_copy.dart';
 import '../billing/purchases_service.dart';
 import '../brand.dart';
+import '../discover/content_index.dart';
 import '../home/home_ui.dart';
 import '../home/mood_face.dart';
+import '../home/mood_history_screen.dart';
 import '../home/mood_scale.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
@@ -39,24 +42,43 @@ String _free(AppLocalizations l10n, int n) => l10n.paywallCellFree(n);
 String _all(AppLocalizations l10n, int n) => l10n.paywallCellAll(n);
 
 // Keep this honest: every row here is checked against what the app
-// actually gates. Reminders and urge surfing are free, so they are not
-// sold as Premium. The first three rows are the ones that differ most,
-// because only those show until "See everything" is tapped.
-List<_PlanRow> _rows(AppLocalizations l10n) => [
-  _PlanRow(l10n.paywallRowMeditations, _free(l10n, 2), _all(l10n, 20)),
-  _PlanRow(
-    l10n.paywallRowJournaling,
-    l10n.paywallCellEntries(5),
-    l10n.paywallCellUnlimited,
-  ),
-  _PlanRow(l10n.paywallRowMoodHistory, null, _PlanRow.included),
-  _PlanRow(l10n.paywallRowSounds, _free(l10n, 1), _all(l10n, 13)),
-  _PlanRow(l10n.paywallRowPrompts, _free(l10n, 1), _all(l10n, 19)),
-  _PlanRow(l10n.paywallRowRecovery, null, _PlanRow.included),
-  _PlanRow(l10n.paywallRowCheckins, _PlanRow.included, _PlanRow.included),
-  _PlanRow(l10n.paywallRowReminders, _PlanRow.included, _PlanRow.included),
-  _PlanRow(l10n.paywallRowUrgeSurfing, _PlanRow.included, _PlanRow.included),
-];
+// actually gates. Journaling, reminders and urge surfing are free, so they
+// are not sold as Premium. The first three rows are the ones that differ
+// most, because only those show until "See everything" is tapped.
+List<_PlanRow> _rows(AppLocalizations l10n) {
+  // Counted from what the app offers, so the table can't fall behind the
+  // catalogue: it said "1 free · All 13" sounds when there were 24.
+  (String, String) counts(ContentKind kind) {
+    final items = [
+      for (final item in contentIndex)
+        if (item.kind == kind) item,
+    ];
+    final free = items.where((item) => !item.premium).length;
+    return (_free(l10n, free), _all(l10n, items.length));
+  }
+
+  final meditations = counts(ContentKind.meditation);
+  final sounds = counts(ContentKind.sound);
+  final prompts = counts(ContentKind.prompt);
+  return [
+    _PlanRow(l10n.paywallRowMeditations, meditations.$1, meditations.$2),
+    _PlanRow(
+      l10n.paywallRowMoodHistory,
+      l10n.paywallCellLastDays(freeMoodHistoryDays),
+      l10n.paywallCellFullHistory,
+    ),
+    _PlanRow(l10n.paywallRowSounds, sounds.$1, sounds.$2),
+    _PlanRow(l10n.paywallRowPrompts, prompts.$1, prompts.$2),
+    _PlanRow(l10n.paywallRowRecovery, null, _PlanRow.included),
+    _PlanRow(l10n.paywallRowCheckins, _PlanRow.included, _PlanRow.included),
+    _PlanRow(l10n.paywallRowReminders, _PlanRow.included, _PlanRow.included),
+    _PlanRow(
+      l10n.paywallRowUrgeSurfing,
+      _PlanRow.included,
+      _PlanRow.included,
+    ),
+  ];
+}
 
 const _rowsShownFolded = 3;
 
@@ -115,6 +137,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
   /// Set once this screen has decided how it ends, so a purchase, a
   /// restore and the entitlement listener can't each finish it.
   bool _done = false;
+
+  /// Leaving on the free plan at the end of onboarding: saving the choice.
+  bool _finishingFree = false;
 
   bool _expanded = false;
   List<Package> _packages = const [];
@@ -220,15 +245,18 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   Future<void> _finishFree() async {
     _metric('paywall.dismissed');
-    setState(() => _loading = true);
     // Outside onboarding "maybe later" is just a dismissal — it must not
     // record a downgrade for someone who already pays.
     if (!widget.fromOnboarding) {
       if (mounted) Navigator.of(context).pop();
       return;
     }
+    // Saving to the account can take a while on a slow connection: the
+    // button tapped says it's working. The purchase button used to spin
+    // instead, as if a purchase had started, while this one sat grey.
+    setState(() => _finishingFree = true);
     await _finish('free');
-    if (mounted) setState(() => _loading = false);
+    if (mounted) setState(() => _finishingFree = false);
   }
 
   Future<void> _buy() async {
@@ -757,7 +785,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       ))
                 : l10n.paywallStartPremium,
             loading: _loading || _checking,
-            onPressed: _buy,
+            onPressed: _finishingFree ? null : _buy,
           ),
           const SizedBox(height: 4),
           Text(
@@ -780,17 +808,30 @@ class _PaywallScreenState extends State<PaywallScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               TextButton(
-                onPressed: _loading ? null : _finishFree,
-                child: Text(widget.fromOnboarding
-                    ? l10n.paywallContinueFree
-                    : l10n.paywallMaybeLater),
+                onPressed: _loading || _finishingFree ? null : _finishFree,
+                child: _finishingFree
+                    ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: AppSpinner(strokeWidth: 2),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(l10n.paywallContinueFree),
+                        ],
+                      )
+                    : Text(widget.fromOnboarding
+                        ? l10n.paywallContinueFree
+                        : l10n.paywallMaybeLater),
               ),
               Text(
                 '·',
                 style: TextStyle(color: c.textMuted),
               ),
               TextButton(
-                onPressed: _loading ? null : _restore,
+                onPressed: _loading || _finishingFree ? null : _restore,
                 child: Text(l10n.paywallRestore),
               ),
             ],

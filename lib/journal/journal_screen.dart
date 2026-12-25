@@ -9,14 +9,13 @@ import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
-import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'journal_editor_screen.dart';
 import 'journal_repository.dart';
 import '../privacy/lock_screens.dart';
 
-/// The journal: every entry the user has written, newest first.
-/// Free plan includes [_freeLimit] entries; Premium is unlimited.
+/// The journal: every entry the user has written, newest first. Free and
+/// unlimited on every plan.
 class JournalScreen extends StatefulWidget {
   const JournalScreen({super.key});
 
@@ -34,8 +33,6 @@ class _JournalScreenState extends State<JournalScreen> {
     super.initState();
     _load();
   }
-
-  bool get _isPremium => isPremiumUser();
 
   Future<void> _load() async {
     setState(() {
@@ -66,10 +63,7 @@ class _JournalScreenState extends State<JournalScreen> {
     if (changed == true) _load();
   }
 
-  void _newEntry() {
-    if (!journalCapAllows(context, _entries?.length ?? 0)) return;
-    _openEditor();
-  }
+  void _newEntry() => _openEditor();
 
 
   String _dateLabel(DateTime d) {
@@ -217,7 +211,6 @@ class _JournalScreenState extends State<JournalScreen> {
   Widget _buildPage(BuildContext context) {
     final c = context.brand;
     final l10n = context.l10n;
-    final count = _entries?.length ?? 0;
     final ios = context.isCupertino;
     return Scaffold(
       // iOS has no floating button: there a compose button sits at the top.
@@ -274,9 +267,7 @@ class _JournalScreenState extends State<JournalScreen> {
                 const PillarStripe(),
                 const SizedBox(height: 16),
                 Text(
-                  _isPremium
-                      ? l10n.journalIntro
-                      : l10n.journalIntroFree(count, freeJournalEntryLimit),
+                  l10n.journalIntro,
                   style: TextStyle(
                     fontSize: 14,
                     color: c.textMuted,

@@ -90,7 +90,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingWelcomeStory =>
-      '在希腊语里，它的意思是“你并不孤单”——这也是这款 App 的初心。就像我们标志里的四根柱子，彼此并肩，支撑才最稳固。无论你正背负着什么，从今天起，你不必独自扛着。';
+      '我们的名字就是我们的承诺：你并不孤单。就像我们标志里的四根柱子，彼此并肩，支撑才最稳固。无论你正背负着什么，从今天起，你不必独自扛着。';
 
   @override
   String get onboardingFeatureMoodTitle => '心情追踪与日记';
@@ -186,7 +186,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingNotificationsNothingElseDetail =>
-      '没有营销推送，不会因为节奏中断让你内疚，也没有“我们想你了”。与你的关怀无关的，一概不发。';
+      '没有营销通知，不会因为节奏中断让你内疚，也没有“我们想你了”的推送。与你的关怀无关的，不会让你的手机响起。';
 
   @override
   String get onboardingNotificationsTurnOn => '开启通知';
@@ -376,9 +376,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallRowMeditations => '引导冥想与呼吸';
 
   @override
-  String get paywallRowJournaling => '日记';
-
-  @override
   String get paywallRowMoodHistory => '心情记录与进展';
 
   @override
@@ -400,9 +397,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallRowUrgeSurfing => '随时进行冲动冲浪';
 
   @override
-  String get paywallCellUnlimited => '无限制';
-
-  @override
   String paywallCellFree(int count) {
     return '$count 个免费';
   }
@@ -413,14 +407,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String paywallCellEntries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 篇',
-    );
-    return '$_temp0';
+  String paywallCellLastDays(int count) {
+    return '最近 $count 天';
   }
+
+  @override
+  String get paywallCellFullHistory => '全部记录';
 
   @override
   String get paywallAlreadyPremium => '你已经是高级版——所有内容都已解锁。';
@@ -601,6 +593,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authLinkFailed => '这个链接无法使用——可能已过期，或已发送了更新的链接。请重新获取，并使用最新的那封邮件。';
 
   @override
+  String get authSendNewLink => '发送新链接';
+
+  @override
   String get authNewHere => '第一次来？';
 
   @override
@@ -628,10 +623,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authConfirmEmailTitle => '确认你的邮箱';
 
   @override
-  String get authConfirmEmailSubtitle => '我们发送了一个确认链接，用来验证是你本人。点击链接后，回到这里登录。';
+  String get authConfirmEmailSubtitle =>
+      '点击我们发给你的邮件中的链接，完成注册。邮件可能要等一分钟才到，有时会被归入垃圾邮件。';
 
   @override
   String get authBackToLogIn => '返回登录';
+
+  @override
+  String get authResendEmail => '重新发送邮件';
+
+  @override
+  String authResendEmailIn(int seconds) {
+    return '$seconds 秒后可重新发送';
+  }
+
+  @override
+  String authConfirmResent(String email) {
+    return '我们已向 $email 发送了新链接。请使用最新那封邮件里的链接。';
+  }
 
   @override
   String get authHaveAccount => '已经有账号了？';
@@ -641,6 +650,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get authSignupSubtitle => '平静的心，从这里开始。只需一分钟。';
+
+  @override
+  String get authIntroTitle => '欢迎来到 yournotalone';
+
+  @override
+  String get authIntroSubtitle =>
+      '简短的练习，帮你应对压力、睡眠和难熬的日子；需要时，还有真正的心理咨询师。创建账号免费。';
 
   @override
   String get authFullName => '姓名';
@@ -3508,10 +3524,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get windDownLightsOutHint => '大多数晚上同一时间熄灯，起床时间则始终不变。';
 
   @override
-  String get windDownReminderNote => '想在该开始的时候收到提醒吗？“睡前放松”提醒在“提醒”里。';
+  String get windDownReminderButton => '去设置';
 
   @override
-  String get windDownReminderButton => '去设置';
+  String windDownReminderOff(String time) {
+    return '想在 $time、该开始的时候收到提醒吗？';
+  }
+
+  @override
+  String windDownReminderOn(String time) {
+    return '你会在 $time 收到提醒，开始睡前放松。';
+  }
+
+  @override
+  String windDownReminderSet(String time) {
+    return '已设置 $time 的提醒。';
+  }
+
+  @override
+  String windDownReminderMoved(String time) {
+    return '你的提醒也改到了 $time。';
+  }
 
   @override
   String windDownStepTime(String time, int minutes) {
@@ -3605,14 +3638,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get journalHubMoodPremiumTitle => '心情记录属于高级版';
-
-  @override
-  String journalHubMoodPremiumMessage(String offer) {
-    return '记录心情永远免费。高级版会保存你的记录，帮你看到其中的规律——$offer。';
-  }
-
-  @override
   String get journalTitle => '日记';
 
   @override
@@ -3632,11 +3657,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalIntro => '一个私密的地方，安放你心里的一切。';
-
-  @override
-  String journalIntroFree(int count, int limit) {
-    return '一个私密的地方，安放你心里的一切 · 已使用 $count/$limit 篇免费日记。';
-  }
 
   @override
   String get practiceKindMeditation => '冥想';
@@ -4724,14 +4744,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeUiSignedOutError => '你已退出登录，请重新登录。';
 
   @override
-  String get homeUiJournalCapTitle => '你的免费日记页已经写满了';
-
-  @override
-  String homeUiJournalCapMessage(int count, String offer) {
-    return '免费版包含 $count 篇日记。高级版可以无限写日记——$offer。';
-  }
-
-  @override
   String homeUiComingSoon(String feature) {
     return '$feature即将上线——敬请期待。';
   }
@@ -4798,6 +4810,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get moodHistoryEveryCheckIn => '全部打卡';
+
+  @override
+  String moodHistoryOlderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另有 $count 次更早的打卡',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moodHistoryOlderDetail(int days) {
+    return '免费版显示最近 $days 天。高级版保留每一次打卡，一直追溯到第一次。';
+  }
+
+  @override
+  String get moodHistoryOlderSheetTitle => '你的完整心情记录';
+
+  @override
+  String moodHistoryOlderSheetMessage(int days, String offer) {
+    return '免费版保留最近 $days 天。高级版保留每一次打卡，让你看清这几个月是怎么过来的——$offer。';
+  }
+
+  @override
+  String moodHistoryNoneLately(int days) {
+    return '最近 $days 天没有打卡。在首页点一个表情，重新开始吧。';
+  }
 
   @override
   String get moodInsightsUpgradeTitle => '洞察属于高级版';
@@ -5239,14 +5279,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String homeNudgeCheckinsMessage(String offer) {
     return '你正在养成一个习惯。高级版会保存每一次打卡，让你看到这几周实际过得怎样——$offer。';
-  }
-
-  @override
-  String get homeMoodHistoryPremiumTitle => '心情记录属于高级版';
-
-  @override
-  String homeMoodHistoryPremiumMessage(String offer) {
-    return '记录心情永远免费。高级版会保存你的记录，帮你看到其中的规律——$offer。';
   }
 
   @override
@@ -6294,7 +6326,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineTitle => '你的节奏';
 
   @override
-  String get routineIntro => '三个小问题，让你的计划贴合你的一天。';
+  String get routineIntro => '四个小问题，让你的计划贴合你的一天。';
 
   @override
   String get routineTimeQuestion => '平常一天里，你有多少时间？';

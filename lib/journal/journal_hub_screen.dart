@@ -10,7 +10,6 @@ import '../home/home_ui.dart';
 import '../home/mood_history_screen.dart';
 import '../l10n/l10n.dart';
 import 'journal_prompts.dart';
-import 'journal_repository.dart';
 import 'new_entry.dart';
 import 'journal_screen.dart';
 import '../privacy/lock_screens.dart';
@@ -18,22 +17,14 @@ import '../privacy/lock_screens.dart';
 /// Hub for the journal & mood section: the entry list and a blank page up
 /// top, then guided prompts to pick from.
 class JournalHubScreen extends StatelessWidget {
-  const JournalHubScreen({super.key, this.journal});
-
-  /// Injectable so the free-entry cap can be tested without a backend.
-  final JournalRepository? journal;
+  const JournalHubScreen({super.key});
 
   Future<void> _openEditor(
     BuildContext context, {
     String? title,
     String? content,
   }) =>
-      openNewJournalEntry(
-        context,
-        title: title,
-        content: content,
-        journal: journal,
-      );
+      openNewJournalEntry(context, title: title, content: content);
 
   bool _guardPremium(
     BuildContext context,
@@ -266,22 +257,12 @@ class JournalHubScreen extends StatelessWidget {
                   accent: Pillars.yellow,
                   title: l10n.journalHubMoodHistory,
                   detail: l10n.journalHubMoodHistoryDetail,
-                  locked: !isPremiumUser(),
-                  onTap: () {
-                    if (!_guardPremium(
-                      context,
-                      l10n.journalHubMoodPremiumTitle,
-                      l10n.journalHubMoodPremiumMessage(introOffer),
-                      source: 'sheet:mood_history',
-                    )) {
-                      return;
-                    }
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const MoodHistoryScreen(),
-                      ),
-                    );
-                  },
+                  // Open on every plan: free shows the last 30 days.
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const MoodHistoryScreen(),
+                    ),
+                  ),
                 ),
               ],
             ),

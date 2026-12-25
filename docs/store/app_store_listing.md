@@ -50,7 +50,7 @@ GENTLE REMINDERS
 Optional daily nudges so caring for yourself becomes a habit, not an afterthought.
 
 FREE & PREMIUM
-The essentials are free, including mood check-ins, urge surfing and a taste of everything. Premium unlocks unlimited journaling, the full meditation and sound library, every toolkit exercise and your progress insights.
+The essentials are free, including unlimited journaling, mood check-ins with your last 30 days of history, urge surfing and a taste of everything. Premium unlocks the full meditation and sound library, every toolkit exercise, your whole mood history and your progress insights.
 
 Premium is an auto-renewing subscription, monthly or yearly, each starting with a free trial. Payment is charged to your Apple Account when you confirm the purchase, and the subscription renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel any time in your App Store account settings.
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../adaptive/message.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
@@ -12,10 +13,14 @@ import '../legal/legal_screen.dart';
 import 'apple_auth.dart';
 import 'apple_button.dart';
 import 'auth_gate.dart';
+import 'auth_memory.dart';
 import 'auth_redirect.dart';
 import 'auth_ui.dart';
 import 'google_button.dart';
 
+/// Making an account. Leaving it for the login screen ("Back to log in",
+/// "Log in") pops with the email typed here, possibly empty, so it needn't
+/// be typed twice; going back any other way pops with null.
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
 
@@ -31,17 +36,16 @@ class _SignupScreenState extends State<SignupScreen> {
   final _confirm = TextEditingController();
   bool _loading = false;
   bool _awaitingConfirm = false;
-  late final TapGestureRecognizer _termsTap;
-  late final TapGestureRecognizer _privacyTap;
+  bool _resending = false;
+
+  /// Seconds until another confirmation email may be asked for.
+  int _cooldown = 0;
+  Timer? _cooldownTimer;
   StreamSubscription<AuthState>? _authSub;
 
   @override
   void initState() {
     super.initState();
-    _termsTap = TapGestureRecognizer()
-      ..onTap = () => _openLegal(termsOfService);
-    _privacyTap = TapGestureRecognizer()
-      ..onTap = () => _openLegal(privacyPolicy);
     // When the confirmation link reopens the app on this device, the deep
     // link signs the user in — skip the "come back and log in" step.
     _authSub =
@@ -56,53 +60,45 @@ class _SignupScreenState extends State<SignupScreen> {
     }, onError: (Object e) => debugPrint('Auth stream error: $e'));
   }
 
-  /// "By creating an account you agree to our Terms of Service and Privacy
-  /// Policy.", with the two documents as links wherever the language puts
-  /// them in the sentence.
-  List<InlineSpan> _agreement(AppLocalizations l10n, BrandColors c) {
-    const termsMark = '\u0001', privacyMark = '\u0002';
-    final sentence = l10n.authSignupAgreement(termsMark, privacyMark);
-    final link = TextStyle(fontWeight: FontWeight.w600, color: c.blue);
-    final spans = <InlineSpan>[];
-    final parts = sentence.split(RegExp('(?=[$termsMark$privacyMark])|'
-        '(?<=[$termsMark$privacyMark])'));
-    for (final part in parts) {
-      if (part == termsMark) {
-        spans.add(TextSpan(
-          text: l10n.authTermsOfService,
-          recognizer: _termsTap,
-          style: link,
-        ));
-      } else if (part == privacyMark) {
-        spans.add(TextSpan(
-          text: l10n.authPrivacyPolicy,
-          recognizer: _privacyTap,
-          style: link,
-        ));
-      } else if (part.isNotEmpty) {
-        spans.add(TextSpan(text: part));
-      }
-    }
-    return spans;
-  }
-
-  void _openLegal(LegalDoc doc) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => LegalScreen(doc: doc)),
-    );
-  }
-
   @override
   void dispose() {
     _authSub?.cancel();
+    _cooldownTimer?.cancel();
     _name.dispose();
     _email.dispose();
     _password.dispose();
     _confirm.dispose();
-    _termsTap.dispose();
-    _privacyTap.dispose();
     super.dispose();
   }
+
+  /// Supabase sends another email only once a minute: a countdown on the
+  /// button says so, rather than an error for asking too soon.
+  void _startCooldown() {
+    _cooldownTimer?.cancel();
+    setState(() => _cooldown = 60);
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted || _cooldown <= 1) {
+        timer.cancel();
+        if (mounted) setState(() => _cooldown = 0);
+        return;
+      }
+      setState(() => _cooldown--);
+    });
+  }
+
+  Future<void> _resend() async {
+    setState(() => _resending = true);
+    final sent = await resendConfirmationEmail(
+      _email.text.trim(),
+      messenger: AppMessenger.of(context),
+    );
+    if (!mounted) return;
+    setState(() => _resending = false);
+    if (sent) _startCooldown();
+  }
+
+  /// Back to the login screen, taking the email along.
+  void _toLogin() => Navigator.of(context).maybePop(_email.text.trim());
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
@@ -134,7 +130,10 @@ class _SignupScreenState extends State<SignupScreen> {
         );
       } else {
         // Email confirmation is on: the account exists but needs verifying.
+        // Remembered, so a link that fails later can offer a fresh one.
+        unawaited(rememberPendingConfirmation(_email.text.trim()));
         setState(() => _awaitingConfirm = true);
+        _startCooldown();
       }
     } catch (e) {
       if (mounted) showAuthError(context, e);
@@ -180,8 +179,19 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
           const SizedBox(height: 30),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).maybePop(),
+            onPressed: _toLogin,
             child: Text(l10n.authBackToLogIn),
+          ),
+          const SizedBox(height: 8),
+          // Nothing arrived, it went to spam, or the link ran out: before
+          // this, there was no way to get another one.
+          TextButton(
+            onPressed: _cooldown > 0 || _resending ? null : _resend,
+            child: Text(
+              _cooldown > 0
+                  ? l10n.authResendEmailIn(_cooldown)
+                  : l10n.authResendEmail,
+            ),
           ),
         ],
       );
@@ -197,7 +207,7 @@ class _SignupScreenState extends State<SignupScreen> {
             style: TextStyle(fontSize: 14, color: c.textMuted),
           ),
           TextButton(
-            onPressed: () => Navigator.of(context).maybePop(),
+            onPressed: _toLogin,
             child: Text(l10n.authLogIn),
           ),
         ],
@@ -266,16 +276,73 @@ class _SignupScreenState extends State<SignupScreen> {
         ],
         const GoogleAuthButton(),
         const SizedBox(height: 18),
-        Text.rich(
-          TextSpan(children: _agreement(l10n, c)),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 12,
-            color: c.textMuted,
-            height: 1.5,
-          ),
-        ),
+        const SignupAgreement(),
       ],
+    );
+  }
+}
+
+/// "By creating an account you agree to our Terms of Service and Privacy
+/// Policy.", with the two documents as links wherever the language puts
+/// them in the sentence. Under every way of making an account, Apple and
+/// Google included: signing up through them is still making one.
+class SignupAgreement extends StatefulWidget {
+  const SignupAgreement({super.key});
+
+  @override
+  State<SignupAgreement> createState() => _SignupAgreementState();
+}
+
+class _SignupAgreementState extends State<SignupAgreement> {
+  late final _termsTap = TapGestureRecognizer()
+    ..onTap = () => _open(termsOfService);
+  late final _privacyTap = TapGestureRecognizer()
+    ..onTap = () => _open(privacyPolicy);
+
+  void _open(LegalDoc doc) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => LegalScreen(doc: doc)),
+    );
+  }
+
+  @override
+  void dispose() {
+    _termsTap.dispose();
+    _privacyTap.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.brand;
+    final l10n = context.l10n;
+    const termsMark = '\u0001', privacyMark = '\u0002';
+    final sentence = l10n.authSignupAgreement(termsMark, privacyMark);
+    final link = TextStyle(fontWeight: FontWeight.w600, color: c.blue);
+    final spans = <InlineSpan>[];
+    final parts = sentence.split(RegExp('(?=[$termsMark$privacyMark])|'
+        '(?<=[$termsMark$privacyMark])'));
+    for (final part in parts) {
+      if (part == termsMark) {
+        spans.add(TextSpan(
+          text: l10n.authTermsOfService,
+          recognizer: _termsTap,
+          style: link,
+        ));
+      } else if (part == privacyMark) {
+        spans.add(TextSpan(
+          text: l10n.authPrivacyPolicy,
+          recognizer: _privacyTap,
+          style: link,
+        ));
+      } else if (part.isNotEmpty) {
+        spans.add(TextSpan(text: part));
+      }
+    }
+    return Text.rich(
+      TextSpan(children: spans),
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 12, color: c.textMuted, height: 1.5),
     );
   }
 }

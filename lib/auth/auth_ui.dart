@@ -57,7 +57,11 @@ class AuthScaffold extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
-            child: ListView(
+            // The form fades out above the pinned footer instead of the
+            // last button being sliced in half against it.
+            child: ScrollEdgeFade(
+              bottom: footer == null ? 0 : 28,
+              child: ListView(
               padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
               children: [
                 SizedBox(
@@ -101,6 +105,7 @@ class AuthScaffold extends StatelessWidget {
                 const SizedBox(height: 20),
                 const CrisisFooter(offerBooking: false),
               ],
+            ),
             ),
           ),
         ),
@@ -313,9 +318,7 @@ String authErrorMessage(AppLocalizations l10n, Object error) {
       message.contains('invalid login credentials')) {
     return l10n.authErrorInvalidCredentials;
   }
-  if (code == 'email_not_confirmed' || message.contains('not confirmed')) {
-    return l10n.authErrorEmailNotConfirmed;
-  }
+  if (isEmailNotConfirmed(error)) return l10n.authErrorEmailNotConfirmed;
   if (code == 'user_already_exists' ||
       code == 'email_exists' ||
       message.contains('already registered')) {
@@ -331,6 +334,13 @@ String authErrorMessage(AppLocalizations l10n, Object error) {
   if (status != null && status >= 500) return l10n.authErrorGeneric;
   return error.message;
 }
+
+/// Whether [error] is a sign-in refused because the address hasn't been
+/// confirmed yet: then a fresh confirmation email is worth offering.
+bool isEmailNotConfirmed(Object error) =>
+    error is AuthException &&
+    (error.code == 'email_not_confirmed' ||
+        error.message.toLowerCase().contains('not confirmed'));
 
 final _emailRe = RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
 

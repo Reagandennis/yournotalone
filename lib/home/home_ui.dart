@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import '../adaptive/sheets.dart';
-import '../billing/pricing_copy.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../adaptive/message.dart';
 import '../billing/purchases_service.dart';
 import '../brand.dart';
-import '../journal/journal_repository.dart';
 import '../l10n/l10n.dart';
 import '../onboarding/paywall_screen.dart';
 
@@ -174,23 +172,6 @@ void showUpgradeSheet(
 String errorMessage(Object error, String ifOffline) => error is StateError
     ? currentL10n().homeUiSignedOutError
     : ifOffline;
-
-/// Whether a free user still has room for another journal entry, showing
-/// the upgrade sheet when they don't.
-///
-/// Every route into the editor has to pass through here — the cap used to
-/// live inside the journal list alone, so the hub's "Free write" and its
-/// prompts handed out unlimited entries.
-bool journalCapAllows(BuildContext context, int entryCount) {
-  if (isPremiumUser() || entryCount < freeJournalEntryLimit) return true;
-  final l10n = context.l10n;
-  showUpgradeSheet(
-    context,
-    title: l10n.homeUiJournalCapTitle,
-    message: l10n.homeUiJournalCapMessage(freeJournalEntryLimit, introOffer),
-  );
-  return false;
-}
 
 /// Standard placeholder for features that aren't built yet.
 void showComingSoon(BuildContext context, String feature) {

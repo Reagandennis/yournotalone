@@ -9,7 +9,9 @@ import '../adaptive/pickers.dart';
 import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../l10n/l10n.dart';
+import '../notifications/notification_permission.dart';
 import '../reminders/reminders_screen.dart';
+import '../reminders/reminders_service.dart';
 import '../toolkit/toolkit_ui.dart';
 import 'sleep_content.dart';
 
@@ -58,11 +60,19 @@ class WindDownPlan {
         (bedtime.hour * 60 + bedtime.minute - minutesBefore + 1440) % 1440;
     return TimeOfDay(hour: total ~/ 60, minute: total % 60);
   }
+
+  /// When tonight's plan starts: its first step. The wind-down reminder
+  /// belongs here, not at some other time of its own.
+  TimeOfDay get start => at(windDownStartMinutes);
 }
 
+/// How long before lights out the plan starts: its earliest step.
+final int windDownStartMinutes = windDownSteps
+    .map((step) => step.minutesBefore)
+    .reduce((a, b) => a > b ? a : b);
+
 /// An hour of small steps counted back from a bedtime you choose, ticked
-/// off as the evening goes. The wind-down reminder lives with the other
-/// reminders, one tap away.
+/// off as the evening goes, and a reminder when the first one is due.
 class WindDownScreen extends StatefulWidget {
   const WindDownScreen({super.key, this.clock});
 
@@ -75,23 +85,87 @@ class WindDownScreen extends StatefulWidget {
 class _WindDownScreenState extends State<WindDownScreen> {
   WindDownPlan? _plan;
 
+  /// The wind-down reminder: whether it's on, and when it goes off.
+  bool _reminderOn = false;
+  TimeOfDay? _reminderTime;
+
+  final _reminders = RemindersService.instance;
+
   @override
   void initState() {
     super.initState();
     WindDownPlan.load(widget.clock?.call()).then((p) {
       if (mounted) setState(() => _plan = p);
     });
+    _loadReminder();
+  }
+
+  Future<void> _loadReminder() async {
+    try {
+      final on = await _reminders.isEnabled(ReminderKind.windDown);
+      final time = await _reminders.timeOf(ReminderKind.windDown);
+      if (mounted) {
+        setState(() {
+          _reminderOn = on;
+          _reminderTime = time;
+        });
+      }
+    } catch (e) {
+      debugPrint('Wind-down reminder not read: ${e.runtimeType}');
+    }
   }
 
   Future<void> _pickBedtime() async {
+    final plan = _plan!;
+    final wasStart = plan.start;
     final picked = await pickTime(
       context,
-      initialTime: _plan!.bedtime,
+      initialTime: plan.bedtime,
       helpText: context.l10n.windDownPickerTitle,
     );
     if (picked == null || !mounted) return;
-    setState(() => _plan!.bedtime = picked);
-    await _plan!.save();
+    setState(() => plan.bedtime = picked);
+    await plan.save();
+    // A reminder that went off when the plan started keeps doing so; one
+    // they set to a time of their own stays where they put it.
+    if (_reminderOn && _reminderTime == wasStart && plan.start != wasStart) {
+      await _setReminder(plan.start, moved: true);
+    }
+  }
+
+  /// Turns the wind-down reminder on at [time], asking for notifications
+  /// first if the phone doesn't allow them yet.
+  Future<void> _setReminder(TimeOfDay time, {bool moved = false}) async {
+    final l10n = context.l10n;
+    final messenger = AppMessenger.of(context);
+    if (!moved) {
+      final granted = await NotificationPermission.instance
+          .ensure(context, reason: NotificationReasons.reminders);
+      if (!granted) return;
+    }
+    try {
+      await _reminders.enable(ReminderKind.windDown, time);
+      if (!mounted) return;
+      setState(() {
+        _reminderOn = true;
+        _reminderTime = time;
+      });
+      final label = time.format(context);
+      messenger.show(
+        moved ? l10n.windDownReminderMoved(label) : l10n.windDownReminderSet(label),
+        replace: true,
+      );
+    } catch (e) {
+      debugPrint('Wind-down reminder not set: ${e.runtimeType}');
+      messenger.show(l10n.remindersSetFailed, replace: true);
+    }
+  }
+
+  Future<void> _openReminders() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const RemindersScreen()),
+    );
+    await _loadReminder();
   }
 
   void _toggle(String id) {
@@ -175,13 +249,22 @@ class _WindDownScreenState extends State<WindDownScreen> {
           child: Row(
             children: [
               Icon(
-                Icons.notifications_active_outlined,
-                color: c.textMuted,
+                _reminderOn
+                    ? Icons.notifications_active_outlined
+                    : Icons.notifications_none_rounded,
+                color: _reminderOn ? c.accent(sleepAccent) : c.textMuted,
               ),
               const SizedBox(width: 12),
+              // Says what's set, rather than "Set it" to someone who
+              // already has; and "Set it" sets it, at the time the plan
+              // starts, instead of sending them off to find it.
               Expanded(
                 child: Text(
-                  l10n.windDownReminderNote,
+                  _reminderOn
+                      ? l10n.windDownReminderOn(
+                          (_reminderTime ?? plan.start).format(context),
+                        )
+                      : l10n.windDownReminderOff(plan.start.format(context)),
                   style: TextStyle(
                     fontSize: 13,
                     color: c.ink,
@@ -190,10 +273,14 @@ class _WindDownScreenState extends State<WindDownScreen> {
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const RemindersScreen()),
+                onPressed: _reminderOn
+                    ? _openReminders
+                    : () => _setReminder(plan.start),
+                child: Text(
+                  _reminderOn
+                      ? l10n.commonChange
+                      : l10n.windDownReminderButton,
                 ),
-                child: Text(l10n.windDownReminderButton),
               ),
             ],
           ),

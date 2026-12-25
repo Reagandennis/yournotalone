@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../adaptive/icons.dart';
 import '../brand.dart';
+import '../brand_layout.dart';
 import '../home/home_shell.dart';
 import '../l10n/l10n.dart';
 import '../notifications/notification_permission.dart';
@@ -60,10 +61,17 @@ class OnboardingScaffold extends StatelessWidget {
                     padding: EdgeInsets.only(top: dismissible ? 0 : 18),
                     child: OnboardingDots(step: step!),
                   ),
+                // Text scrolled up fades out before it reaches the dots,
+                // and down before the pinned button, rather than being
+                // cut in half right against them.
                 Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(28, 20, 28, 16),
-                    children: children,
+                  child: ScrollEdgeFade(
+                    top: 20,
+                    bottom: 16,
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(28, 20, 28, 16),
+                      children: children,
+                    ),
                   ),
                 ),
                 if (bottom != null)

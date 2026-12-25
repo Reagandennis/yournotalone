@@ -47,10 +47,11 @@ Optional daily nudges so caring for yourself becomes a habit, not an
 afterthought.
 
 FREE & PREMIUM
-The essentials are free, including mood check-ins, urge surfing and a taste
-of everything. Premium unlocks unlimited journaling, the full meditation
-library, all wellbeing sounds, and progress insights, via an auto-renewing
-subscription you can cancel anytime in Google Play.
+The essentials are free, including unlimited journaling, mood check-ins with
+your last 30 days of history, urge surfing and a taste of everything.
+Premium unlocks the full meditation library, all wellbeing sounds, your whole
+mood history and progress insights, via an auto-renewing subscription you can
+cancel anytime in Google Play.
 
 A NOTE THAT MATTERS
 This app supports your wellbeing, but it is not a medical device and does not

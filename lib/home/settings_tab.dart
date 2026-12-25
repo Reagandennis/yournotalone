@@ -469,9 +469,17 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
             ),
             if (value != null) ...[
-              // Shortened rather than pushed off the edge, on a small
-              // phone with large text.
-              Flexible(
+              const SizedBox(width: 12),
+              // Not flexible: as a Flexible a short value ("Bedtime") took
+              // only its own width and left the rest of its half empty
+              // after the chevron, so chevrons wandered from row to row.
+              // Capped instead, and shortened rather than pushed off the
+              // edge on a small phone with large text; the label takes
+              // whatever is left.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: min(MediaQuery.sizeOf(context).width * 0.42, 220),
+                ),
                 child: Text(
                   value,
                   maxLines: 1,

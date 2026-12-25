@@ -12,7 +12,6 @@ import 'package:yournotalone/content/content_catalog.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/journal/journal_prompts.dart';
-import 'package:yournotalone/journal/journal_repository.dart';
 import 'package:yournotalone/media/media_files.dart';
 import 'package:yournotalone/media/media_source.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
@@ -23,11 +22,6 @@ import 'package:yournotalone/sounds/sounds_screen.dart';
 
 /// Content added only in `content/` (as the admin page will) has no Dart
 /// counterpart. It must still show on the hubs, not just Home and search.
-
-class _NoJournal extends JournalRepository {
-  @override
-  Future<int> countEntries() async => 0;
-}
 
 Map<String, dynamic> _bundledJson() =>
     jsonDecode(File(bundledCatalogAsset).readAsStringSync())
@@ -222,7 +216,7 @@ void main() {
     // A group this build has no heading for goes under the first one.
     expect(prompts['Unheaded prompt']!.group, promptGroups.first);
 
-    await tester.pumpWidget(wrap(JournalHubScreen(journal: _NoJournal())));
+    await tester.pumpWidget(wrap(const JournalHubScreen()));
     await tester.pumpAndSettle();
     await scrollTo(tester, 'Harbour notes');
     expect(find.text('Harbour notes'), findsOneWidget);

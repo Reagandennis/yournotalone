@@ -582,16 +582,9 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     }
   }
 
+  /// Open on every plan: free shows the last 30 days (see
+  /// MoodHistoryScreen).
   void _openMoodHistory() {
-    if (!isPremiumUser()) {
-      showUpgradeSheet(
-        context,
-        title: context.l10n.homeMoodHistoryPremiumTitle,
-        message: context.l10n.homeMoodHistoryPremiumMessage(introOffer),
-        source: 'home:mood_week',
-      );
-      return;
-    }
     Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (_) => const MoodHistoryScreen()));
@@ -707,10 +700,12 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
   Widget _moodSuggestion(int index) {
     final c = context.brand;
     final needs = Need.forMood(index);
-    final picks = recommend(
+    final hard = index <= 1;
+    List<ContentItem> pick({List<ContentItem>? from}) => recommend(
       needs: needs,
+      from: from,
       // After an awful or low check-in, something gentle, not deep work.
-      exclude: index <= 1 ? deepContent : const {},
+      exclude: hard ? deepContent : const {},
       count: 1,
       now: DateTime.now(),
       premium: isPremiumUser(),
@@ -718,6 +713,16 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
       kindBoost: personaliseSuggestions() ? _kindBoost : const {},
       abandoned: personaliseSuggestions() ? _abandoned : const {},
     );
+    // And something to do rather than a background loop: a low day was
+    // answered with "Deep focus", which is for concentrating. A sound only
+    // if nothing else fits.
+    var picks = hard
+        ? pick(from: [
+            for (final item in contentIndex)
+              if (item.kind != ContentKind.sound) item,
+          ])
+        : pick();
+    if (picks.isEmpty && hard) picks = pick();
     if (picks.isEmpty) return const SizedBox.shrink();
     final need = needs.first;
     return Column(

@@ -2,7 +2,7 @@ id: "sound:Rainfall"
 kind: sound
 status: published
 order: 250
-premium: true
+premium: false
 icon: water_drop_outlined
 accent: black
 tags:

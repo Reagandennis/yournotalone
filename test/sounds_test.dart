@@ -95,9 +95,11 @@ void main() {
     }
   });
 
-  test('one sound is free to try, the rest are Premium', () {
+  // Rainfall and white noise are the sounds people reach for most, to
+  // sleep or to focus: free, like Deep focus, not behind the paywall.
+  test('three sounds are free to try, the rest are Premium', () {
     final free = soundsCatalog.where((s) => !s.premium).toList();
-    expect(free.map((s) => s.title), ['Deep focus']);
+    expect(free.map((s) => s.title), ['Deep focus', 'White noise', 'Rainfall']);
     expect(soundsCatalog.length, 13);
   });
 

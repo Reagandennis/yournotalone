@@ -110,9 +110,9 @@
   "@onboardingWelcomeFriend": {
     "description": "Used in place of a first name in onboardingWelcomeTitle when we don't know the person's name (\"Welcome, friend\")."
   },
-  "onboardingWelcomeStory": "It's Greek for \"you're not alone\" — the promise this app is built on. Like the four pillars in our logo, support stands strongest side by side. Whatever you're carrying, from today you don't carry it by yourself.",
+  "onboardingWelcomeStory": "Our name is our promise: you're not alone. Like the four pillars in our logo, support stands strongest side by side. Whatever you're carrying, from today you don't carry it by yourself.",
   "@onboardingWelcomeStory": {
-    "description": "First onboarding screen, under the app name \"yournotalone\": the story behind the name. The app name itself stays in English; the quoted phrase is its meaning. Warm, reassuring."
+    "description": "First onboarding screen, under the app name \"yournotalone\": what the name promises. The app name itself stays in English. Warm, reassuring."
   },
   "onboardingFeatureMoodTitle": "Mood tracking & journaling",
   "@onboardingFeatureMoodTitle": {
@@ -234,9 +234,9 @@
   "@onboardingNotificationsNothingElseTitle": {
     "description": "Notification permission screen: third point — we send no other notifications. Short title."
   },
-  "onboardingNotificationsNothingElseDetail": "No marketing, no streak guilt, no \"we miss you\". If it isn't about your care, it isn't sent.",
+  "onboardingNotificationsNothingElseDetail": "No marketing, no streak guilt, no \"we miss you\" notifications. If it isn't about your care, it won't buzz your phone.",
   "@onboardingNotificationsNothingElseDetail": {
-    "description": "Notification permission screen: promise that no marketing notifications are sent."
+    "description": "Notification permission screen: a promise about notifications only. A few emails can still be sent (turned off in Reminders), so don't widen it to everything the app sends."
   },
   "onboardingNotificationsTurnOn": "Turn on notifications",
   "@onboardingNotificationsTurnOn": {
@@ -483,10 +483,6 @@
   "@paywallRowMeditations": {
     "description": "Paywall Free-vs-Premium table: feature row."
   },
-  "paywallRowJournaling": "Journaling",
-  "@paywallRowJournaling": {
-    "description": "Paywall Free-vs-Premium table: feature row."
-  },
   "paywallRowMoodHistory": "Mood history & progress",
   "@paywallRowMoodHistory": {
     "description": "Paywall Free-vs-Premium table: feature row."
@@ -515,10 +511,6 @@
   "@paywallRowUrgeSurfing": {
     "description": "Paywall Free-vs-Premium table: feature row. \"Urge surfing\" is a recovery technique: riding out a craving."
   },
-  "paywallCellUnlimited": "Unlimited",
-  "@paywallCellUnlimited": {
-    "description": "Paywall table cell in the Premium column (narrow, ~76px)."
-  },
   "paywallCellFree": "{count} free",
   "@paywallCellFree": {
     "description": "Paywall table cell in the Free column (narrow, ~64px): how many items are free, e.g. \"2 free\".",
@@ -537,14 +529,18 @@
       }
     }
   },
-  "paywallCellEntries": "{count, plural, =1{1 entry} other{{count} entries}}",
-  "@paywallCellEntries": {
-    "description": "Paywall table cell in the Free column (narrow, ~64px): journal entries allowed for free.",
+  "paywallCellLastDays": "Last {count} days",
+  "@paywallCellLastDays": {
+    "description": "Paywall table cell in the Free column (narrow, ~64px): how much mood history the free plan shows, e.g. \"Last 30 days\".",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
+  },
+  "paywallCellFullHistory": "Full history",
+  "@paywallCellFullHistory": {
+    "description": "Paywall table cell in the Premium column (narrow, ~64px): all of the mood history, however far back."
   },
   "paywallAlreadyPremium": "You already have Premium — everything is unlocked.",
   "@paywallAlreadyPremium": {
@@ -800,6 +796,10 @@
   "@authLinkFailed": {
     "description": "Message when a sign-in, email-confirmation or password-reset link from an email couldn't be used (expired, already used, or superseded by a newer email)."
   },
+  "authSendNewLink": "Send a new link",
+  "@authSendNewLink": {
+    "description": "Short action on the authLinkFailed message, shown when an account made on this phone is still waiting to be confirmed: sends a fresh confirmation link."
+  },
   "authNewHere": "New here?",
   "@authNewHere": {
     "description": "Log-in screen footer, before the \"Create an account\" button."
@@ -836,13 +836,37 @@
   "@authConfirmEmailTitle": {
     "description": "Heading after sign-up, while waiting for the person to tap the confirmation link."
   },
-  "authConfirmEmailSubtitle": "We sent a confirmation link to verify it's really you. Tap the link, then come back and log in.",
+  "authConfirmEmailSubtitle": "Tap the link in the email we sent to finish signing up. It can take a minute to arrive, and sometimes lands in spam.",
   "@authConfirmEmailSubtitle": {
-    "description": "Text under authConfirmEmailTitle."
+    "description": "Text under authConfirmEmailTitle. The link opens the app and signs the person in."
   },
   "authBackToLogIn": "Back to log in",
   "@authBackToLogIn": {
     "description": "Button returning to the log-in screen."
+  },
+  "authResendEmail": "Resend email",
+  "@authResendEmail": {
+    "description": "Button on the \"Confirm your email\" screen, and action on the \"confirm your email first\" message at log in: sends the sign-up confirmation email again."
+  },
+  "authResendEmailIn": "Resend email in {seconds}s",
+  "@authResendEmailIn": {
+    "description": "The resend button while it waits: another email can be asked for only once a minute. seconds counts down from 60.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "authConfirmResent": "We sent a new link to {email}. Use the one in the newest email.",
+  "@authConfirmResent": {
+    "description": "Message after the confirmation email was sent again. Older links stop working once a new one is sent.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "alex@example.com"
+      }
+    }
   },
   "authHaveAccount": "Already have an account?",
   "@authHaveAccount": {
@@ -855,6 +879,14 @@
   "authSignupSubtitle": "A calmer mind starts here. It only takes a minute.",
   "@authSignupSubtitle": {
     "description": "Sign-up screen subtitle."
+  },
+  "authIntroTitle": "Welcome to yournotalone",
+  "@authIntroTitle": {
+    "description": "Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, \"Welcome back\"). yournotalone is the app's name: keep it as is, in lower case."
+  },
+  "authIntroSubtitle": "Short practices for stress, sleep and hard days, and real therapists when you want one. Making an account is free.",
+  "@authIntroSubtitle": {
+    "description": "Under authIntroTitle: what the app is, in one breath. Therapy sessions are paid separately; the account itself is free."
   },
   "authFullName": "Full name",
   "@authFullName": {
@@ -5085,13 +5117,49 @@
   "@windDownLightsOutHint": {
     "description": "Under the bedtime. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime)."
   },
-  "windDownReminderNote": "Want a nudge when it's time to start? The Wind-down reminder is in Reminders.",
-  "@windDownReminderNote": {
-    "description": "Note pointing to the Reminders screen. \"Reminders\" is the name of that screen. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime)."
-  },
   "windDownReminderButton": "Set it",
   "@windDownReminderButton": {
-    "description": "Short button: open Reminders to set the wind-down reminder. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime)."
+    "description": "Short button: turns the wind-down reminder on, at the time the plan starts. Wind-down plan (sleep toolkit: an hour of steps counted back from bedtime)."
+  },
+  "windDownReminderOff": "Want a nudge at {time}, when it's time to start?",
+  "@windDownReminderOff": {
+    "description": "Wind-down plan, reminder off: offers it at the time the plan's first step starts (an hour before lights out). Next to windDownReminderButton (\"Set it\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "21:30"
+      }
+    }
+  },
+  "windDownReminderOn": "You'll get a nudge at {time} to start winding down.",
+  "@windDownReminderOn": {
+    "description": "Wind-down plan, reminder on: when it goes off. Next to a \"Change\" button that opens Reminders.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "21:30"
+      }
+    }
+  },
+  "windDownReminderSet": "Reminder set for {time}.",
+  "@windDownReminderSet": {
+    "description": "Message after \"Set it\" on the wind-down plan turned the reminder on.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "21:30"
+      }
+    }
+  },
+  "windDownReminderMoved": "Your reminder moved to {time} too.",
+  "@windDownReminderMoved": {
+    "description": "Message after a new lights-out time moved the wind-down reminder along with the start of the plan.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "21:45"
+      }
+    }
   },
   "windDownStepTime": "{time} · {minutes} min before",
   "@windDownStepTime": {
@@ -5229,20 +5297,6 @@
       }
     }
   },
-  "journalHubMoodPremiumTitle": "Mood history is part of Premium",
-  "@journalHubMoodPremiumTitle": {
-    "description": "Upgrade sheet title when a free user taps Mood history. Journal & mood hub screen."
-  },
-  "journalHubMoodPremiumMessage": "Checking in is always free. Premium keeps the record and shows you the pattern — and {offer}.",
-  "@journalHubMoodPremiumMessage": {
-    "description": "Upgrade sheet message. offer is a separately translated phrase such as \"you can try it free first\". Journal & mood hub screen.",
-    "placeholders": {
-      "offer": {
-        "type": "String",
-        "example": "you can try it free first"
-      }
-    }
-  },
   "journalTitle": "Journal",
   "@journalTitle": {
     "description": "Screen title. Journal entry list screen."
@@ -5270,20 +5324,6 @@
   "journalIntro": "A private place for whatever's on your mind.",
   "@journalIntro": {
     "description": "Intro under the title (Premium users). Journal entry list screen."
-  },
-  "journalIntroFree": "A private place for whatever's on your mind · {count}/{limit} free entries used.",
-  "@journalIntroFree": {
-    "description": "Intro under the title for free users, with how many of the free entries are used, e.g. \"3/5\". Journal entry list screen.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      },
-      "limit": {
-        "type": "int",
-        "example": "5"
-      }
-    }
   },
   "practiceKindMeditation": "Meditation",
   "@practiceKindMeditation": {
@@ -6673,23 +6713,6 @@
   "@homeUiSignedOutError": {
     "description": "Error shown when an action failed because the person's session ended."
   },
-  "homeUiJournalCapTitle": "You've filled your free pages",
-  "@homeUiJournalCapTitle": {
-    "description": "Upgrade sheet title when a free user has used up their free journal entries."
-  },
-  "homeUiJournalCapMessage": "The free plan includes {count} journal entries. Premium unlocks unlimited journaling — and {offer}.",
-  "@homeUiJournalCapMessage": {
-    "description": "Upgrade sheet message under homeUiJournalCapTitle. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "offer": {
-        "type": "String",
-        "example": "you can try it free first"
-      }
-    }
-  },
   "homeUiComingSoon": "{feature} is coming soon — stay close.",
   "@homeUiComingSoon": {
     "description": "Snackbar for a feature that isn't built yet; feature is its name, e.g. a Settings row label.",
@@ -6783,6 +6806,53 @@
   "moodHistoryEveryCheckIn": "Every check-in",
   "@moodHistoryEveryCheckIn": {
     "description": "Mood history: section heading over the list of all mood check-ins."
+  },
+  "moodHistoryOlderCount": "{count, plural, =1{1 older check-in} other{{count} older check-ins}}",
+  "@moodHistoryOlderCount": {
+    "description": "Mood history on the free plan: a card under the last 30 days counting the check-ins older than that, which Premium shows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moodHistoryOlderDetail": "Free shows your last {days} days. Premium keeps every check-in, back to your first.",
+  "@moodHistoryOlderDetail": {
+    "description": "Under moodHistoryOlderCount. Free and Premium are the plans' names.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "moodHistoryOlderSheetTitle": "Your whole mood history",
+  "@moodHistoryOlderSheetTitle": {
+    "description": "Title of the upgrade sheet opened from the older check-ins card in mood history."
+  },
+  "moodHistoryOlderSheetMessage": "Free keeps your last {days} days in view. Premium keeps every check-in, so you can see how the months went — and {offer}.",
+  "@moodHistoryOlderSheetMessage": {
+    "description": "Upgrade sheet message from mood history. offer is a separately translated phrase such as \"you can try it free first\".",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      },
+      "offer": {
+        "type": "String",
+        "example": "you can try it free first"
+      }
+    }
+  },
+  "moodHistoryNoneLately": "No check-ins in the last {days} days. Tap a face on the home screen to pick it up again.",
+  "@moodHistoryNoneLately": {
+    "description": "Mood history on the free plan when every check-in is older than the days it shows.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
   },
   "moodInsightsUpgradeTitle": "Insights are part of Premium",
   "@moodInsightsUpgradeTitle": {
@@ -7380,20 +7450,6 @@
   "homeNudgeCheckinsMessage": "You're building a habit. Premium keeps every check-in and shows you how the weeks are actually going — and {offer}.",
   "@homeNudgeCheckinsMessage": {
     "description": "Body of the offer after the third check-in. {offer} is a phrase about the trial.",
-    "placeholders": {
-      "offer": {
-        "type": "String",
-        "example": "you can try it free for 7 days"
-      }
-    }
-  },
-  "homeMoodHistoryPremiumTitle": "Mood history is part of Premium",
-  "@homeMoodHistoryPremiumTitle": {
-    "description": "Sheet title when a free user taps their mood week on Home."
-  },
-  "homeMoodHistoryPremiumMessage": "Checking in is always free. Premium keeps the record and shows you the pattern — and {offer}.",
-  "@homeMoodHistoryPremiumMessage": {
-    "description": "Sheet body. {offer} is a phrase about the trial.",
     "placeholders": {
       "offer": {
         "type": "String",
@@ -8946,9 +9002,9 @@
   "@routineTitle": {
     "description": "Title of the onboarding step asking about time, practice time and experience."
   },
-  "routineIntro": "Three quick questions, so your plan fits your day.",
+  "routineIntro": "Four quick questions, so your plan fits your day.",
   "@routineIntro": {
-    "description": "Intro under the routine step title."
+    "description": "Intro under the routine step title. The step asks four questions: time per day, when, experience, and how they like to practise."
   },
   "routineTimeQuestion": "How much time do you have on a normal day?",
   "@routineTimeQuestion": {

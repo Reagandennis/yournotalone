@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
+import '../billing/pricing_copy.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
@@ -15,18 +16,30 @@ import '../privacy/lock_screens.dart';
 
 /// Everything the daily check-in has added up to: the last month at a
 /// glance, a few numbers worth knowing, then every entry in order.
+///
+/// Free shows the last [freeMoodHistoryDays] days; Premium keeps the rest.
+/// The whole screen used to be Premium, so checking in for free built up a
+/// record the person couldn't look at.
 class MoodHistoryScreen extends StatefulWidget {
-  const MoodHistoryScreen({super.key, this.repository});
+  const MoodHistoryScreen({super.key, this.repository, this.premium});
 
   /// Injectable so the screen can be driven with known check-ins.
   final MoodRepository? repository;
+
+  /// Whether to show everything; null asks the account.
+  final bool? premium;
 
   @override
   State<MoodHistoryScreen> createState() => _MoodHistoryScreenState();
 }
 
+/// How many days of check-ins the free plan shows.
+const freeMoodHistoryDays = 30;
+
 class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
   static const _stripDays = 30;
+
+  bool get _premium => widget.premium ?? isPremiumUser();
 
   late final _repo = widget.repository ?? MoodRepository();
   List<MoodEntry>? _entries;
@@ -197,6 +210,74 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
     );
   }
 
+  /// The check-ins older than the free plan shows: how many, and the way
+  /// to keep them.
+  Widget _olderCard(int hidden) {
+    final c = context.brand;
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Material(
+        color: c.tint(Pillars.yellow, 0.10),
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => showUpgradeSheet(
+            context,
+            title: l10n.moodHistoryOlderSheetTitle,
+            message: l10n.moodHistoryOlderSheetMessage(
+              freeMoodHistoryDays,
+              introOffer,
+            ),
+            source: 'sheet:mood_history_older',
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+            child: Row(
+              children: [
+                Icon(Icons.lock_outline_rounded, size: 20, color: c.yellow),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.moodHistoryOlderCount(hidden),
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                          color: c.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.moodHistoryOlderDetail(freeMoodHistoryDays),
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: c.textMuted,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  l10n.homeUiSeePremium,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: c.blue,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _body() {
     final c = context.brand;
     final l10n = context.l10n;
@@ -227,14 +308,38 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
       );
     }
 
+    // What this plan shows. The streak still counts every day: it's a
+    // number to be proud of, not history.
+    final now = DateTime.now();
+    final shown = _premium
+        ? entries
+        : [
+            for (final entry in entries)
+              if (calendarDaysBetween(entry.date, now) < freeMoodHistoryDays)
+                entry,
+          ];
+    final hidden = entries.length - shown.length;
+    if (shown.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.moodHistoryNoneLately(freeMoodHistoryDays),
+            style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.55),
+          ),
+          const SizedBox(height: 16),
+          _olderCard(hidden),
+        ],
+      );
+    }
+
     final byDate = {
-      for (final entry in entries) MoodRepository.dateKey(entry.date): entry,
+      for (final entry in shown) MoodRepository.dateKey(entry.date): entry,
     };
     final average =
-        entries.map((e) => e.index + 1).reduce((a, b) => a + b) /
-            entries.length;
+        shown.map((e) => e.index + 1).reduce((a, b) => a + b) / shown.length;
     final counts = List.filled(moodLevels.length, 0);
-    for (final entry in entries) {
+    for (final entry in shown) {
       counts[entry.index]++;
     }
     var common = 0;
@@ -272,7 +377,7 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
           ),
           child: Row(
             children: [
-              _stat('${entries.length}', l10n.moodHistoryStatCheckIns),
+              _stat('${shown.length}', l10n.moodHistoryStatCheckIns),
               _stat('${_streak(entries)}', l10n.moodHistoryStatStreak),
               _stat(average.toStringAsFixed(1), l10n.moodHistoryStatAverage),
               _stat(
@@ -285,7 +390,8 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
         const SizedBox(height: 24),
         SectionHeader(title: l10n.moodHistoryEveryCheckIn),
         const SizedBox(height: 12),
-        for (final entry in entries) _entryRow(entry),
+        for (final entry in shown) _entryRow(entry),
+        if (hidden > 0) _olderCard(hidden),
       ],
     );
   }

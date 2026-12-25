@@ -11,8 +11,8 @@ import 'package:yournotalone/home/mood_face.dart';
 import 'package:yournotalone/home/mood_scale.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/home/home_ui.dart';
+import 'package:yournotalone/journal/journal_editor_screen.dart';
 import 'package:yournotalone/journal/journal_hub_screen.dart';
-import 'package:yournotalone/journal/journal_repository.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
 import 'package:yournotalone/onboarding/plan_screen.dart';
@@ -20,15 +20,6 @@ import 'package:yournotalone/onboarding/therapy_offer_screen.dart';
 
 import 'fake_packages.dart';
 
-/// Reports a fixed entry count, so the free cap can be exercised without
-/// a backend.
-class _FullJournal extends JournalRepository {
-  _FullJournal(this.count);
-  final int count;
-
-  @override
-  Future<int> countEntries() async => count;
-}
 
 void main() {
   setUpAll(() async {
@@ -301,33 +292,24 @@ void main() {
     await tester.pumpAndSettle();
 
     // Reminders and urge surfing are free; selling them as Premium was a
-    // promise the app doesn't keep.
+    // promise the app doesn't keep. Journaling is free and unlimited, and
+    // the free plan shows the last 30 days of mood history.
     expect(find.text('Daily reminders'), findsOneWidget);
     expect(find.text('Urge surfing, any time'), findsOneWidget);
     expect(find.text('Progress insights & reminders'), findsNothing);
+    expect(find.text('Journaling'), findsNothing);
+    expect(find.text('Last 30 days'), findsOneWidget);
   });
 
-  testWidgets('the free journal cap holds from the hub too', (tester) async {
+  // Journaling is free and unlimited: it used to stop free users at five
+  // entries, a wall in front of what a hard week most needs.
+  testWidgets('a free user can always start a new entry', (tester) async {
     tallScreen(tester);
-    await tester.pumpWidget(wrap(
-      JournalHubScreen(journal: _FullJournal(freeJournalEntryLimit)),
-    ));
-    await tester.pumpAndSettle();
-
-    // "Free write" used to push the editor unconditionally, handing free
-    // users unlimited entries.
-    await tester.tap(find.text('Free write'));
-    await tester.pumpAndSettle();
-    expect(find.text('You\'ve filled your free pages'), findsOneWidget);
-  });
-
-  testWidgets('under the cap, writing still opens', (tester) async {
-    tallScreen(tester);
-    await tester.pumpWidget(wrap(JournalHubScreen(journal: _FullJournal(1))));
+    await tester.pumpWidget(wrap(const JournalHubScreen()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Free write'));
     await tester.pumpAndSettle();
-    expect(find.text('You\'ve filled your free pages'), findsNothing);
+    expect(find.byType(JournalEditorScreen), findsOneWidget);
   });
 }

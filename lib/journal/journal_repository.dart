@@ -54,9 +54,6 @@ class JournalEntryConflict implements Exception {
   String toString() => 'Journal entry ${current.id} changed since it was opened';
 }
 
-/// How many entries the free plan includes.
-const freeJournalEntryLimit = 5;
-
 /// CRUD for the user's journal, backed by the `journal_entries` table
 /// (row-level security keeps every user inside their own rows).
 class JournalRepository {

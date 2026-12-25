@@ -30,7 +30,7 @@ final _options = [
     (l10n) => l10n.onboardingCheckinSteady,
     (l10n) => l10n.onboardingCheckinSteadyDetail,
   ),
-  _CheckinOption(
+  _CheckinOption( // this is a comment for this line of code 
     'stressed',
     Icons.sentiment_neutral_rounded,
     (l10n) => l10n.onboardingCheckinStressed,

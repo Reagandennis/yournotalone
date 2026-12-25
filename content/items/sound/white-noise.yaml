@@ -2,7 +2,7 @@ id: "sound:White noise"
 kind: sound
 status: published
 order: 220
-premium: true
+premium: false
 icon: blur_on_rounded
 accent: yellow
 tags:

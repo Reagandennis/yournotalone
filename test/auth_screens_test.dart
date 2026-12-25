@@ -4,6 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:yournotalone/auth/auth_gate.dart';
+import 'package:yournotalone/auth/auth_memory.dart';
+import 'package:yournotalone/auth/intro_screen.dart';
 import 'package:yournotalone/auth/login_screen.dart';
 import 'package:yournotalone/auth/signup_screen.dart';
 
@@ -47,5 +50,63 @@ void main() {
     await pumpOnPhone(tester, const SignupScreen());
     expect(find.text('Log in').hitTestable(), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
+  });
+
+  // "Welcome back" used to greet people who had never been here.
+  group('the first screen', () {
+    testWidgets('is the intro on a phone nobody has signed in on',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await initAuthMemory();
+      await tester.pumpWidget(const MaterialApp(home: AuthGate()));
+      await tester.pump();
+
+      expect(find.byType(IntroScreen), findsOneWidget);
+      expect(find.text('Welcome to yournotalone'), findsOneWidget);
+      expect(find.text('Welcome back'), findsNothing);
+    });
+
+    testWidgets('is "Welcome back" once someone has signed in here',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await initAuthMemory();
+      markSignedInHere();
+      await tester.pumpWidget(const MaterialApp(home: AuthGate()));
+      await tester.pump();
+
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.text('Welcome back'), findsOneWidget);
+    });
+
+    testWidgets('counts a phone where onboarding was finished before',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'onboarding_complete_someone': true,
+      });
+      await initAuthMemory();
+      await tester.pumpWidget(const MaterialApp(home: AuthGate()));
+      await tester.pump();
+
+      expect(find.byType(LoginScreen), findsOneWidget);
+    });
+
+    testWidgets('signing in clears a confirmation waiting on this phone',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await initAuthMemory();
+      await rememberPendingConfirmation('alex@example.com');
+      expect(pendingConfirmationEmail(), 'alex@example.com');
+      markSignedInHere();
+      expect(pendingConfirmationEmail(), isNull);
+    });
+  });
+
+  testWidgets('back from signing up, the login keeps the email',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: LoginScreen(initialEmail: 'alex@example.com')),
+    );
+    await tester.pump();
+    expect(find.text('alex@example.com'), findsOneWidget);
   });
 }

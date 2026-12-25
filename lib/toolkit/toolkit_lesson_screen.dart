@@ -24,8 +24,19 @@ class ToolkitLessonScreen extends StatelessWidget {
       accent: accent,
       title: context.l10n.toolkitLearnTitle,
       children: [
-        Center(child: ToolkitArt(kind: lesson.art, size: 140)),
-        const SizedBox(height: 18),
+        // The art draws past its own square (on the cards it runs off the
+        // edge), so it sits in a tile that clips it: loose, it spilled over
+        // the title below.
+        ClipRRect(
+          borderRadius: BorderRadius.circular(toolkitRadius),
+          child: Container(
+            height: 150,
+            color: c.tint(accent, 0.10),
+            alignment: Alignment.center,
+            child: ToolkitArt(kind: lesson.art, size: 140),
+          ),
+        ),
+        const SizedBox(height: 20),
         Text(
           lesson.title,
           style: TextStyle(
