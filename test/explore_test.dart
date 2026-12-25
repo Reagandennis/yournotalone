@@ -4,15 +4,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/courses/course_catalog.dart';
+import 'package:yournotalone/design/components.dart';
+import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/discover/content_widgets.dart';
 import 'package:yournotalone/discover/usage_store.dart';
+import 'package:yournotalone/explore/pillar_pages.dart';
+import 'package:yournotalone/explore/pillar_screen.dart';
 import 'package:yournotalone/home/explore_tab.dart';
 import 'package:yournotalone/l10n/l10n.dart';
 import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/journal/journal_prompts.dart';
 import 'package:yournotalone/meditation/breathing_screen.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
+import 'package:yournotalone/sleep/sleep_screen.dart';
 
 final _en = lookupAppLocalizations(const Locale('en'));
 
@@ -85,28 +91,65 @@ void main() {
     expect(find.text('Sleep habits check'), findsNothing);
   });
 
-  testWidgets('collections count from the index and open their list',
+  testWidgets('the four pillars are four doors, and each opens its page',
       (tester) async {
     await tester.pumpWidget(wrap(const ExploreTab()));
     await tester.pumpAndSettle();
 
-    final breathing = [
+    expect(find.byType(PillarDoor), findsNWidgets(4));
+    for (final page in pillarPages) {
+      final door = find.widgetWithText(PillarDoor, page.title(_en));
+      await tester.ensureVisible(door);
+      await tester.pumpAndSettle();
+      await tester.tap(door);
+      await tester.pumpAndSettle();
+
+      final screen = tester.widget<PillarScreen>(find.byType(PillarScreen));
+      expect(screen.page.pillar, page.pillar);
+      expect(find.text(page.intro(_en)), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('a pillar page starts with something free, then its shelves',
+      (tester) async {
+    final page = pageOf(Pillar.meditate);
+    await tester.pumpWidget(wrap(PillarScreen(page: page)));
+    await tester.pumpAndSettle();
+
+    // "Start here" is free, so the first thing a free user taps opens.
+    final start = page.startHere(const [])!;
+    expect(start.premium, isFalse);
+    expect(find.text('Start here'), findsOneWidget);
+    expect(find.text(start.title), findsOneWidget);
+
+    // A shelf shows a few, free ones first, without repeating the start.
+    final sessions = page.itemsOf(page.shelves.first);
+    expect(sessions.first.premium, isFalse);
+    expect(
+      sessions.skipWhile((i) => !i.premium).every((i) => i.premium),
+      isTrue,
+      reason: 'free first, then the rest',
+    );
+    expect(find.text('Guided meditations'), findsOneWidget);
+    expect(await scrollTo(tester, find.text('Breathing exercises')),
+        findsOneWidget);
+
+    // "See all" opens the whole shelf, counted from the index.
+    final rhythms = [
       for (final item in contentIndex)
         if (item.kind == ContentKind.breathing) item,
     ];
-    expect(
-      await scrollTo(
-        tester,
-        find.text(
-          '${breathing.length} rhythms · ${countLine(breathing)}',
-        ),
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(SectionTitle, 'Breathing exercises'),
+        matching: find.text('See all'),
       ),
-      findsOneWidget,
     );
-
-    await tester.tap(find.text('Breathing exercises'));
     await tester.pumpAndSettle();
     expect(find.byType(ContentListScreen), findsOneWidget);
+    expect(find.text(countLine(rhythms)), findsOneWidget);
     expect(find.text(breathPatterns.first.title), findsOneWidget);
 
     // Items open directly; a locked one shows the upgrade sheet.
@@ -123,17 +166,107 @@ void main() {
     expect(find.byType(BreathingScreen), findsOneWidget);
   });
 
-  testWidgets('journal pillar opens the hub with its prompts',
+  testWidgets('a locked row shows a lock, and not the word Premium',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(wrap(
+      ContentListScreen.forNeed(Need.sleep),
+    ));
+    await tester.pumpAndSettle();
+
+    final sleep = [
+      for (final item in contentIndex)
+        if (item.needs.contains(Need.sleep)) item,
+    ];
+    expect(sleep.any((i) => i.premium), isTrue);
+    expect(find.text('Premium'), findsNothing);
+    // Said to a screen reader, though: the lock isn't only a picture.
+    expect(find.bySemanticsLabel(RegExp('Premium')), findsWidgets);
+    semantics.dispose();
+  });
+
+  testWidgets('every pillar has something free to start with', (tester) async {
+    for (final page in pillarPages) {
+      expect(
+        page.startHere(const []),
+        isNotNull,
+        reason: '${page.pillar.name} has nothing free',
+      );
+      for (final shelf in page.shelves) {
+        expect(
+          page.itemsOf(shelf),
+          isNotEmpty,
+          reason: '${page.pillar.name}/${shelf.id} is empty',
+        );
+      }
+    }
+    // What they came for leads, when the pillar has something for it.
+    final forSleep = pageOf(Pillar.wellbeing).startHere(const [Need.sleep])!;
+    expect(forSleep.needs, contains(Need.sleep));
+    expect(forSleep.premium, isFalse);
+  });
+
+  testWidgets('nothing in the index is left without a shelf', (tester) async {
+    final shelved = {
+      for (final page in pillarPages)
+        for (final shelf in page.shelves)
+          for (final item in page.itemsOf(shelf)) item.id,
+    };
+    expect(
+      [
+        for (final item in contentIndex)
+          if (!shelved.contains(item.id)) '${item.kind.name}: ${item.title}',
+      ],
+      isEmpty,
+    );
+  });
+
+  testWidgets('journal & mood leads to the journal, a blank page and the hub',
       (tester) async {
     await tester.pumpWidget(wrap(const ExploreTab()));
     await tester.pumpAndSettle();
 
-    await tester.tap(await scrollTo(tester, find.text('Journal & mood')));
+    await tester.tap(
+      await scrollTo(tester, find.widgetWithText(PillarDoor, 'Journal & mood')),
+    );
     await tester.pumpAndSettle();
 
-    expect(find.byType(JournalHubScreen), findsOneWidget);
+    expect(find.byType(PillarScreen), findsOneWidget);
+    expect(find.text('My journal'), findsOneWidget);
     expect(find.text('Free write'), findsOneWidget);
+    expect(await scrollTo(tester, find.text('Mood history')), findsOneWidget);
+
+    // The prompts keep their own screen, in their groups.
+    await scrollTo(tester, find.text('Journal prompts'));
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(SectionTitle, 'Journal prompts'),
+        matching: find.text('See all'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(JournalHubScreen), findsOneWidget);
     expect(promptGroups, isNotEmpty);
+  });
+
+  testWidgets('one shelf holds the courses and the toolkits, each labelled',
+      (tester) async {
+    await tester.pumpWidget(wrap(const ExploreTab()));
+    await tester.pumpAndSettle();
+
+    await scrollTo(tester, find.text('Programs'));
+    for (final course in courses) {
+      expect(await scrollTo(tester, find.text(course.title)), findsOneWidget);
+    }
+    expect(find.text('7-day course'), findsNWidgets(courses.length));
+    for (final kit in ['Sleep better', 'Manage stress', 'CBT thought tools']) {
+      expect(await scrollTo(tester, find.text(kit)), findsOneWidget);
+    }
+    expect(find.text('Toolkit'), findsNWidgets(3));
+
+    await tester.tap(find.text('Sleep better'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SleepScreen), findsOneWidget);
   });
 
   testWidgets('search opens the item itself and remembers the query',

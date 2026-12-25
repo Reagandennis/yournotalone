@@ -4821,16 +4821,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explorePillarMeditate => 'Meditate';
 
   @override
-  String get explorePillarWellbeing => 'Well being';
+  String get explorePillarWellbeing => 'Wellbeing';
 
   @override
   String get explorePillarJournal => 'Journal & mood';
 
   @override
-  String get explorePillarRecovery => 'Recovery tools';
+  String get explorePillarRecovery => 'Recovery';
 
   @override
-  String get exploreProgramCbtTitle => 'CBT for Therapy';
+  String get exploreProgramCbtTitle => 'CBT thought tools';
 
   @override
   String get exploreProgramCbtBlurb =>
@@ -7261,4 +7261,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String todayCourseDay(int day, String course) {
     return 'Day $day · $course';
   }
+
+  @override
+  String get exploreDoorMeditateSub => 'Guided meditations and breathing';
+
+  @override
+  String get exploreDoorWellbeingSub => 'Sounds, sleep and stress';
+
+  @override
+  String get exploreDoorJournalSub => 'Writing, prompts and your moods';
+
+  @override
+  String get exploreDoorRecoverySub => 'For urges and the promises you keep';
+
+  @override
+  String get exploreProgramsTitle => 'Programs';
+
+  @override
+  String get exploreProgramsSubtitle =>
+      'Courses that build a day at a time, and toolkits to dip into.';
+
+  @override
+  String exploreLabelCourse(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-day course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreLabelToolkit => 'Toolkit';
+
+  @override
+  String get pillarMeditateIntro =>
+      'A few quiet minutes, with guidance or just your breath.';
+
+  @override
+  String get pillarWellbeingIntro =>
+      'Sound for sleep and focus, and ways to wind down.';
+
+  @override
+  String get pillarJournalIntro =>
+      'Put the day into words, and see how your weeks have gone.';
+
+  @override
+  String get pillarRecoveryIntro =>
+      'For cravings, and the commitments you\'re keeping.';
+
+  @override
+  String get pillarSoundsTitle => 'Sounds';
+
+  @override
+  String get pillarMyRecoveryTitle => 'My recovery';
+
+  @override
+  String get pillarMyRecoverySub => 'Your pledge, urges and milestones';
+
+  @override
+  String get pillarToolkitsTitle => 'Toolkits';
+
+  @override
+  String get pillarJournalLinks => 'Your journal and moods';
 }

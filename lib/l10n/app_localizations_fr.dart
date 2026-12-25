@@ -4897,10 +4897,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get explorePillarJournal => 'Journal et humeur';
 
   @override
-  String get explorePillarRecovery => 'Outils de rétablissement';
+  String get explorePillarRecovery => 'Rétablissement';
 
   @override
-  String get exploreProgramCbtTitle => 'La TCC au quotidien';
+  String get exploreProgramCbtTitle => 'Outils de TCC';
 
   @override
   String get exploreProgramCbtBlurb =>
@@ -7366,4 +7366,67 @@ class AppLocalizationsFr extends AppLocalizations {
   String todayCourseDay(int day, String course) {
     return 'Jour $day · $course';
   }
+
+  @override
+  String get exploreDoorMeditateSub => 'Méditations guidées et respiration';
+
+  @override
+  String get exploreDoorWellbeingSub => 'Sons, sommeil et stress';
+
+  @override
+  String get exploreDoorJournalSub => 'Écriture, suggestions et tes humeurs';
+
+  @override
+  String get exploreDoorRecoverySub => 'Pour les envies et tes engagements';
+
+  @override
+  String get exploreProgramsTitle => 'Programmes';
+
+  @override
+  String get exploreProgramsSubtitle =>
+      'Des cours qui avancent jour après jour, et des boîtes à outils à consulter.';
+
+  @override
+  String exploreLabelCourse(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Cours de $days jours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreLabelToolkit => 'Boîte à outils';
+
+  @override
+  String get pillarMeditateIntro =>
+      'Quelques minutes de calme, guidées ou au rythme de ton souffle.';
+
+  @override
+  String get pillarWellbeingIntro =>
+      'Des sons pour dormir et te concentrer, et des façons de te détendre.';
+
+  @override
+  String get pillarJournalIntro =>
+      'Mets ta journée en mots et vois comment tes semaines se sont passées.';
+
+  @override
+  String get pillarRecoveryIntro =>
+      'Pour les envies et les engagements que tu tiens.';
+
+  @override
+  String get pillarSoundsTitle => 'Sons';
+
+  @override
+  String get pillarMyRecoveryTitle => 'Mon rétablissement';
+
+  @override
+  String get pillarMyRecoverySub => 'Ton engagement, tes envies et tes étapes';
+
+  @override
+  String get pillarToolkitsTitle => 'Boîtes à outils';
+
+  @override
+  String get pillarJournalLinks => 'Ton journal et tes humeurs';
 }

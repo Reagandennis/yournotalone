@@ -22,6 +22,7 @@ import '../media/download_store.dart';
 import '../media/download_strings.dart';
 import '../media/media_links.dart';
 import '../media/now_playing.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import '../practice/practice_repository.dart';
 import '../practice/session_close_out.dart';
@@ -336,10 +337,10 @@ class _MeditationScreenState extends State<MeditationScreen>
       setState(() => _ambient = null);
       _syncEndNotice();
       showAppMessage(context, switch (e) {
-            PremiumRequired() => DownloadStrings.premiumNeeded,
-            MediaUnavailable() => DownloadStrings.needsConnection,
-            _ => DownloadStrings.couldNotPlay,
-          });
+        PremiumRequired() => DownloadStrings.premiumNeeded,
+        MediaUnavailable() => DownloadStrings.needsConnection,
+        _ => DownloadStrings.couldNotPlay,
+      });
     }
   }
 
@@ -427,8 +428,7 @@ class _MeditationScreenState extends State<MeditationScreen>
                 if (sound != null)
                   ValueListenableBuilder<String?>(
                     valueListenable: SoundPlayer.instance.preparing,
-                    builder: (context, preparing, _) =>
-                        preparing == sound.asset
+                    builder: (context, preparing, _) => preparing == sound.asset
                         ? Padding(
                             padding: const EdgeInsets.only(right: 6),
                             child: SizedBox(
@@ -612,37 +612,49 @@ class _MeditationScreenState extends State<MeditationScreen>
           ),
         ),
         const Spacer(),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 28),
-          child: Row(
-            children: [
-              if (_hasVoice) _voiceChip(),
-              _ambientChip(context.l10n.meditationNoSound, null),
-              for (final s in _chipSounds) _ambientChip(s.title, s),
-            ],
-          ),
-        ),
-        const SizedBox(height: 22),
+        // The session's controls, on glass: they float over whatever
+        // background the person has chosen.
         Padding(
-          padding: const EdgeInsets.only(bottom: 26),
-          child: Material(
-            color: inkButton ? c.ink : meditation.accent,
-            shape: const CircleBorder(),
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: () => _setRunning(!_clock.running),
-              child: SizedBox(
-                width: 68,
-                height: 68,
-                child: Icon(
-                  _clock.running
-                      ? SysIcons.pause
-                      : SysIcons.play,
-                  size: 36,
-                  color: inkButton ? c.onInk : Colors.white,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: GlassSurface(
+            radius: 28,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  child: Row(
+                    children: [
+                      if (_hasVoice) _voiceChip(),
+                      _ambientChip(context.l10n.meditationNoSound, null),
+                      for (final s in _chipSounds) _ambientChip(s.title, s),
+                    ],
+                  ),
                 ),
-              ),
+                const SizedBox(height: 16),
+                Padding(
+                  padding: EdgeInsets.zero,
+                  child: Material(
+                    color: inkButton ? c.ink : meditation.accent,
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () => _setRunning(!_clock.running),
+                      child: SizedBox(
+                        width: 68,
+                        height: 68,
+                        child: Icon(
+                          _clock.running ? SysIcons.pause : SysIcons.play,
+                          size: 36,
+                          color: inkButton ? c.onInk : Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

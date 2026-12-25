@@ -7629,7 +7629,7 @@ abstract class AppLocalizations {
   /// Explore tab: tile opening the wellbeing sounds (ambient audio loops). Short; fits a half-width tile, max 2 lines.
   ///
   /// In en, this message translates to:
-  /// **'Well being'**
+  /// **'Wellbeing'**
   String get explorePillarWellbeing;
 
   /// Explore tab: tile opening the journal and mood tracking hub. Short; fits a half-width tile, max 2 lines.
@@ -7641,13 +7641,13 @@ abstract class AppLocalizations {
   /// Explore tab: tile opening the addiction-recovery tools (cravings, sober days). Short; fits a half-width tile, max 2 lines.
   ///
   /// In en, this message translates to:
-  /// **'Recovery tools'**
+  /// **'Recovery'**
   String get explorePillarRecovery;
 
   /// Explore tab: title of the featured cognitive behavioural therapy (CBT) programme card. One line.
   ///
   /// In en, this message translates to:
-  /// **'CBT for Therapy'**
+  /// **'CBT thought tools'**
   String get exploreProgramCbtTitle;
 
   /// Explore tab: one-line description under the CBT programme title.
@@ -11519,6 +11519,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day {day} · {course}'**
   String todayCourseDay(int day, String course);
+
+  /// Explore: the line under "Meditate" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided meditations and breathing'**
+  String get exploreDoorMeditateSub;
+
+  /// Explore: the line under "Wellbeing" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds, sleep and stress'**
+  String get exploreDoorWellbeingSub;
+
+  /// Explore: the line under "Journal & mood" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing, prompts and your moods'**
+  String get exploreDoorJournalSub;
+
+  /// Explore: the line under "Recovery" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'For urges and the promises you keep'**
+  String get exploreDoorRecoverySub;
+
+  /// Explore: heading of the shelf holding the day-by-day courses and the three toolkits.
+  ///
+  /// In en, this message translates to:
+  /// **'Programs'**
+  String get exploreProgramsTitle;
+
+  /// Explore: one line under the Programs heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses that build a day at a time, and toolkits to dip into.'**
+  String get exploreProgramsSubtitle;
+
+  /// Explore, Programs shelf: the small label on a course card.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, other{{days}-day course}}'**
+  String exploreLabelCourse(int days);
+
+  /// Explore, Programs shelf: the small label on a toolkit card (CBT, Sleep better, Manage stress).
+  ///
+  /// In en, this message translates to:
+  /// **'Toolkit'**
+  String get exploreLabelToolkit;
+
+  /// The line under the title at the top of the Meditate page.
+  ///
+  /// In en, this message translates to:
+  /// **'A few quiet minutes, with guidance or just your breath.'**
+  String get pillarMeditateIntro;
+
+  /// The line under the title at the top of the Wellbeing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound for sleep and focus, and ways to wind down.'**
+  String get pillarWellbeingIntro;
+
+  /// The line under the title at the top of the Journal & mood page.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the day into words, and see how your weeks have gone.'**
+  String get pillarJournalIntro;
+
+  /// The line under the title at the top of the Recovery page.
+  ///
+  /// In en, this message translates to:
+  /// **'For cravings, and the commitments you\'re keeping.'**
+  String get pillarRecoveryIntro;
+
+  /// Wellbeing page: heading of the shelf of sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get pillarSoundsTitle;
+
+  /// Recovery page: the row that opens the recovery tracker.
+  ///
+  /// In en, this message translates to:
+  /// **'My recovery'**
+  String get pillarMyRecoveryTitle;
+
+  /// Recovery page: the line under "My recovery".
+  ///
+  /// In en, this message translates to:
+  /// **'Your pledge, urges and milestones'**
+  String get pillarMyRecoverySub;
+
+  /// A pillar page: heading above the rows that open a toolkit.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolkits'**
+  String get pillarToolkitsTitle;
+
+  /// Journal & mood page: heading above the rows for the journal, a blank page and mood history.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal and moods'**
+  String get pillarJournalLinks;
 }
 
 class _AppLocalizationsDelegate

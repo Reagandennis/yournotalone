@@ -251,6 +251,91 @@ class HeroCard extends StatelessWidget {
   }
 }
 
+/// A way into one of the four pillars: its colour, its drawing, its name.
+/// Explore has four of these and nothing else in a solid colour.
+class PillarDoor extends StatelessWidget {
+  const PillarDoor({
+    super.key,
+    required this.pillar,
+    required this.title,
+    required this.subtitle,
+    this.art,
+    this.onTap,
+  });
+
+  final Pillar pillar;
+  final String title;
+
+  /// What is behind the door, in a few words.
+  final String subtitle;
+
+  /// A drawing for the bottom corner, usually a SceneArt.
+  final Widget? art;
+  final VoidCallback? onTap;
+
+  /// The room the drawing takes in the bottom corner.
+  static const artSize = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = context.tone(pillar);
+    final t = context.type;
+    final on = tone.onSolid;
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      child: Material(
+        color: tone.solid,
+        borderRadius: BorderRadius.circular(Radii.hero),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 172),
+            child: Stack(
+              children: [
+                if (art != null)
+                  PositionedDirectional(
+                    end: 0,
+                    bottom: 0,
+                    width: artSize,
+                    height: artSize,
+                    child: art!,
+                  ),
+                Padding(
+                  // The words stay clear of the drawing: longer ones, or
+                  // larger type, make the door taller.
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    Space.l,
+                    Space.l,
+                    Space.l,
+                    art == null ? Space.l : artSize - 6,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: t.heading.copyWith(color: on)),
+                      const SizedBox(height: Space.xs),
+                      Text(
+                        subtitle,
+                        style: t.caption.copyWith(
+                          fontSize: 13,
+                          color: on.withValues(alpha: 0.86),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Everything that is not the hero: a plain card on the page.
 class PlainCard extends StatelessWidget {
   const PlainCard({
@@ -288,6 +373,7 @@ class PlainTile extends StatelessWidget {
   const PlainTile({
     super.key,
     required this.title,
+    this.eyebrow,
     this.subtitle,
     this.icon,
     this.pillar,
@@ -299,6 +385,10 @@ class PlainTile extends StatelessWidget {
   });
 
   final String title;
+
+  /// A small line above the title saying what kind of thing this is:
+  /// "7-day course", "Toolkit".
+  final String? eyebrow;
   final String? subtitle;
 
   /// Drawn in a round holder in [pillar]'s soft colour.
@@ -335,6 +425,13 @@ class PlainTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (eyebrow != null) ...[
+                    Text(
+                      eyebrow!,
+                      style: t.caption.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 2),
+                  ],
                   Text(title, style: t.heading.copyWith(fontSize: 16)),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),

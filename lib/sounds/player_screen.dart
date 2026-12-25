@@ -14,6 +14,7 @@ import '../discover/content_index.dart';
 import '../media/download_buttons.dart';
 import '../media/download_strings.dart';
 import '../media/media_links.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import 'sound_player.dart';
 import 'sounds_catalog.dart';
@@ -290,8 +291,8 @@ class _PlayerScreenState extends State<PlayerScreen>
                     // A sound that isn't in the app is fetched whole first.
                     ValueListenableBuilder<String?>(
                       valueListenable: player.preparing,
-                      builder: (context, preparing, _) => preparing ==
-                              sound.asset
+                      builder: (context, preparing, _) =>
+                          preparing == sound.asset
                           ? Padding(
                               padding: const EdgeInsets.only(top: 12),
                               child: Row(
@@ -341,94 +342,109 @@ class _PlayerScreenState extends State<PlayerScreen>
                       ),
                     ),
                     const Spacer(),
-                    // Media controls
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          tooltip: context.l10n.commonStop,
-                          onPressed: () async {
-                            await player.stop();
-                            if (context.mounted) {
-                              Navigator.of(context).maybePop();
-                            }
-                          },
-                          icon: Icon(
-                            SysIcons.stop,
-                            size: 30,
-                            color: c.textMuted,
-                          ),
-                        ),
-                        const SizedBox(width: 26),
-                        Material(
-                          color: inkButton ? c.ink : accent,
-                          shape: const CircleBorder(),
-                          child: InkWell(
-                            customBorder: const CircleBorder(),
-                            onTap: _togglePlayPause,
-                            child: SizedBox(
-                              width: 76,
-                              height: 76,
-                              child: Icon(
-                                active
-                                    ? SysIcons.pause
-                                    : SysIcons.play,
-                                size: 40,
-                                color: inkButton ? c.onInk : Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 26),
-                        // Opposite the stop button, and the same size.
-                        BackgroundPickerButton(
-                          itemId: _itemId,
-                          kind: ContentKind.sound,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 18),
+                    // Media controls, on glass: they float over whatever
+                    // background the person has chosen.
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 36),
-                      child: Row(
-                        children: [
-                          Icon(
-                            SysIcons.volumeDown,
-                            size: 20,
-                            color: c.textMuted,
-                          ),
-                          Expanded(
-                            child: SliderTheme(
-                              data: SliderThemeData(
-                                trackHeight: 3,
-                                activeTrackColor: c.accent(accent),
-                                inactiveTrackColor: c.border,
-                                thumbColor: c.accent(accent),
-                                overlayColor: c.tint(accent, 0.12),
-                                thumbShape: const RoundSliderThumbShape(
-                                  enabledThumbRadius: 7,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: GlassSurface(
+                        radius: 28,
+                        padding: const EdgeInsets.fromLTRB(4, 18, 4, 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                IconButton(
+                                  tooltip: context.l10n.commonStop,
+                                  onPressed: () async {
+                                    await player.stop();
+                                    if (context.mounted) {
+                                      Navigator.of(context).maybePop();
+                                    }
+                                  },
+                                  icon: Icon(
+                                    SysIcons.stop,
+                                    size: 30,
+                                    color: c.textMuted,
+                                  ),
                                 ),
+                                const SizedBox(width: 26),
+                                Material(
+                                  color: inkButton ? c.ink : accent,
+                                  shape: const CircleBorder(),
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: _togglePlayPause,
+                                    child: SizedBox(
+                                      width: 76,
+                                      height: 76,
+                                      child: Icon(
+                                        active ? SysIcons.pause : SysIcons.play,
+                                        size: 40,
+                                        color: inkButton
+                                            ? c.onInk
+                                            : Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 26),
+                                // Opposite the stop button, and the same size.
+                                BackgroundPickerButton(
+                                  itemId: _itemId,
+                                  kind: ContentKind.sound,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 18),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
                               ),
-                              child: Slider.adaptive(
-                                value: _volume,
-                                onChanged: (v) {
-                                  setState(() => _volume = v);
-                                  SoundPlayer.instance.setVolume(v);
-                                },
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    SysIcons.volumeDown,
+                                    size: 20,
+                                    color: c.textMuted,
+                                  ),
+                                  Expanded(
+                                    child: SliderTheme(
+                                      data: SliderThemeData(
+                                        trackHeight: 3,
+                                        activeTrackColor: c.accent(accent),
+                                        inactiveTrackColor: c.border,
+                                        thumbColor: c.accent(accent),
+                                        overlayColor: c.tint(accent, 0.12),
+                                        thumbShape: const RoundSliderThumbShape(
+                                          enabledThumbRadius: 7,
+                                        ),
+                                      ),
+                                      child: Slider.adaptive(
+                                        value: _volume,
+                                        onChanged: (v) {
+                                          setState(() => _volume = v);
+                                          SoundPlayer.instance.setVolume(v);
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(
+                                    SysIcons.volumeUp,
+                                    size: 20,
+                                    color: c.textMuted,
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                          Icon(
-                            SysIcons.volumeUp,
-                            size: 20,
-                            color: c.textMuted,
-                          ),
-                        ],
+                            const SizedBox(height: 12),
+                            _sleepTimerRow(c.accent(accent)),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 14),
-                    _sleepTimerRow(c.accent(accent)),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
                   ],
                 );
               },

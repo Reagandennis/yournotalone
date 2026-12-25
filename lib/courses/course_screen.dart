@@ -7,6 +7,9 @@ import '../brand_layout.dart';
 import '../discover/content_index.dart';
 import '../home/home_ui.dart';
 import '../media/download_buttons.dart';
+import '../design/components.dart';
+import '../design/content_look.dart';
+import '../design/tokens.dart';
 import '../l10n/l10n.dart';
 import 'course_catalog.dart';
 import 'course_progress.dart';
@@ -89,11 +92,7 @@ class _CourseScreenState extends State<CourseScreen> {
                   ),
                   child: Center(
                     child: done
-                        ? Icon(
-                            SysIcons.check,
-                            size: 20,
-                            color: Colors.white,
-                          )
+                        ? Icon(SysIcons.check, size: 20, color: Colors.white)
                         : Text(
                             '${i + 1}',
                             style: TextStyle(
@@ -273,8 +272,8 @@ String courseStatusLine(
   return l10n.courseCardOpensTomorrow(next + 1);
 }
 
-/// A course as a card: progress if started, the pitch if not. Used on
-/// Explore.
+/// A course on Explore's Programs shelf: that it is a course, its name,
+/// and where you are in it, with a ring that fills as the days are done.
 class CourseCard extends StatelessWidget {
   const CourseCard({super.key, required this.course, this.suggested = false});
 
@@ -285,80 +284,40 @@ class CourseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.brand;
+    final pillar = pillarOfNeed(course.need);
+    final tone = context.tone(pillar);
     return ValueListenableBuilder(
       valueListenable: CourseStore.instance,
       builder: (context, _, _) {
         final progress = CourseStore.instance.of(course);
-        final line = courseStatusLine(
-          course,
-          progress,
-          context.l10n,
-          now: DateTime.now(),
-          suggested: suggested,
-        );
-        return Material(
-          color: c.tint(course.accent, 0.08),
-          borderRadius: BorderRadius.circular(18),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: () => Navigator.of(context).push(CourseScreen.route(course)),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 46,
-                    height: 46,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        CircularProgressIndicator(
-                          value: progress.done.length / course.days.length,
-                          strokeWidth: 3.5,
-                          color: c.accent(course.accent),
-                          backgroundColor: c.tint(course.accent, 0.16),
-                        ),
-                        Icon(
-                          course.icon,
-                          size: 20,
-                          color: c.accent(course.accent),
-                        ),
-                      ],
-                    ),
+        return PlainTile(
+          eyebrow: context.l10n.exploreLabelCourse(course.days.length),
+          title: course.title,
+          subtitle: courseStatusLine(
+            course,
+            progress,
+            context.l10n,
+            now: DateTime.now(),
+            suggested: suggested,
+          ),
+          leading: SizedBox.square(
+            dimension: 44,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                IconHolder(icon: course.icon, pillar: pillar),
+                Positioned.fill(
+                  child: CircularProgressIndicator(
+                    value: progress.done.length / course.days.length,
+                    strokeWidth: 3,
+                    color: tone.onSoft,
+                    backgroundColor: Colors.transparent,
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          course.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: c.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          line,
-                          style: TextStyle(fontSize: 12.5, color: c.textMuted),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Icon(
-                    SysIcons.forward,
-                    size: 14,
-                    color: c.textMuted,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
+          onTap: () => Navigator.of(context).push(CourseScreen.route(course)),
         );
       },
     );

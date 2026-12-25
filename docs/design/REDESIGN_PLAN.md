@@ -140,7 +140,7 @@ What changed for someone using the app: the icon, the name under it and on every
 
 Left for the owner: the store listings still say yournotalone (phase 5 prepares the name, icon and screenshots); the Privacy Policy and Terms on the website need the same one-line name change made in the app and in `docs/legal/`.
 
-### Phase 1: built 26 December 2026, waiting for approval
+### Phase 1: built and approved 26 December 2026
 
 What changed for someone using the app: four tabs instead of three, on a floating glass bar; a new first screen, Today; a You tab; Therapy as a tab of its own; Settings behind the gear on You.
 
@@ -158,6 +158,25 @@ What changed for someone using the app: four tabs instead of three, on a floatin
 - **For looking at it.** `flutter test test/preview_phase1.dart` renders Today in its states and You to `build/phase1/`; pictures from the review are in `docs/design/phase1/`. In debug builds only, `--dart-define=TODAY_HOUR=10` pins the hour Today goes by and `--dart-define=SHELL_TAB=3` opens the app on a given tab.
 
 Still as before, for later phases: Settings keeps its "Your plan" and Support rows until phase 3, so a few rows are in both You and Settings; screens deeper in the app that link to therapy open it as a page; Explore and the inner screens are unchanged.
+
+### Phase 2: built 26 December 2026
+
+Approved in advance with phases 3 to 5 ("I approve everything"), so this was built without stopping. What changed for someone using the app: Explore is one short page instead of five sections, and everything in it is behind one of four doors.
+
+- **Explore.** `lib/home/explore_tab.dart`: search, "What do you need right now?", the four pillars as four doors in their colours with their drawings, and one Programs shelf. The collections list, the featured-programmes panel and the separate courses block are gone; what they held is on the pillar pages. On iPhone the large title and the search field in the bar are kept.
+- **Pillar pages.** `lib/explore/pillar_pages.dart` says what each pillar holds; `lib/explore/pillar_screen.dart` is the one template all four use: the drawing on the pillar's colour, "Start here" with one free thing (for what the person said they came for, when the pillar has something for it), the pillar's own screens, then a shelf per kind with three items, free ones first, and "See all".
+  - Meditate: guided meditations, breathing exercises.
+  - Wellbeing: sounds ("See all" opens the sounds screen with its filters), tools, short reads, and the Sleep better and Manage stress toolkits.
+  - Journal & mood: My journal, Free write, Mood history; journal prompts ("See all" opens the prompts in their groups), CBT tools, short reads, and the CBT toolkit.
+  - Recovery: My recovery (pledge, urges, milestones) and the recovery tools.
+  - A test checks that every item in the index is on some shelf, and that every pillar has something free to start with.
+- **Programs.** The three 7-day courses and the three toolkits on one shelf, each labelled "7-day course" or "Toolkit". A course shows where you are in it ("Day 2 of 7 · ready today") and a ring that fills; the course you are on comes first. "CBT for Therapy" is now "CBT thought tools".
+- **Quiet locks.** A locked item shows a small lock on its thumbnail and nothing else; the yellow "Premium" chip is gone from every list (`ContentRow`, and `PremiumChip`, which the sounds, meditations, journal, recovery, course and toolkit screens use). A screen reader still hears "Premium". The word appears when a locked item is opened, on the sheet that explains it.
+- **Players.** The sound player's controls (stop, play, background, volume, sleep timer) and the meditation session's (voice and sound chips, play) sit on one glass panel at the foot of the screen, over whichever background is chosen.
+- **Design system.** `PillarDoor`; `PlainTile` takes an `eyebrow`; `pillarOfNeed` gives a course its pillar; `ContentRow` uses the system's card, type and icon holder.
+- **For looking at it.** `flutter test test/preview_phase2.dart` renders Explore (phone, tablet, large text), the four pillar pages and the two players to `build/phase2/`; pictures are in `docs/design/phase2/`. The preview tools now share `test/preview_kit.dart`.
+
+Left for phase 5: the screens behind the doors (sounds, meditations, journal hub, recovery, the toolkit hubs) keep their old headers and cards; the strings and pictures the old Explore used are still in the project, unused.
 
 ## Kept as it is
 

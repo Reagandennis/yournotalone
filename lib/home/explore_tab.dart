@@ -4,264 +4,54 @@ import 'package:flutter/material.dart';
 import '../adaptive/icons.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
-import '../cbt/cbt_catalog.dart';
-import '../cbt/cbt_content.dart';
-import '../cbt/cbt_screen.dart';
-import '../content/content_catalog.dart';
 import '../courses/course_catalog.dart';
+import '../courses/course_progress.dart';
 import '../courses/course_screen.dart';
+import '../design/components.dart';
+import '../design/illustration.dart';
+import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
 import '../discover/usage_store.dart';
-import '../journal/journal_hub_screen.dart';
+import '../explore/pillar_pages.dart';
+import '../explore/pillar_screen.dart';
 import '../l10n/l10n.dart';
-import '../meditation/meditations_screen.dart';
-import '../recovery/recovery_screen.dart';
-import '../sleep/sleep_catalog.dart';
-import '../sleep/sleep_content.dart';
-import '../sleep/sleep_screen.dart';
-import '../sounds/sounds_screen.dart';
-import '../stress/stress_catalog.dart';
-import '../stress/stress_content.dart';
-import '../stress/stress_screen.dart';
-import '../toolkit/toolkit_art.dart';
-import '../toolkit/toolkit_hub.dart';
 import 'home_ui.dart';
 
-/// Soft grey used for the tiles and panels on this tab: a wash of ink over
-/// the page, made opaque so the floating card hides what scrolls under it.
+/// Soft grey behind the search field: a wash of ink over the page.
 Color _tile(BrandColors c) =>
     Color.alphaBlend(c.tint(Pillars.black, 0.08), c.background);
 
-/// Solid card fills that carry their own text and art; the same in both
-/// modes.
-const _cardRed = Color(0xFFC53C26);
-const _cardBlue = Color(0xFF3E6AB7);
-const _cardYellow = Color(0xFFF4BB40);
-const _radius = 16.0;
-
-/// One of the four pillars, shown as a tile in the grid at the top.
-class _Pillar {
-  const _Pillar(this.title, this.image, this.open);
-
-  final String Function(AppLocalizations l10n) title;
-  final String image;
-  final WidgetBuilder open;
-}
-
-/// Illustrations lifted from the Canva design, in `assets/explore/`.
-String _art(String name) => 'assets/explore/$name.png';
-
-final _pillars = <_Pillar>[
-  _Pillar(
-    (l) => l.explorePillarMeditate,
-    _art('meditate'),
-    (_) => const MeditationsScreen(),
-  ),
-  _Pillar(
-    (l) => l.explorePillarWellbeing,
-    _art('wellbeing'),
-    (_) => const SoundsScreen(),
-  ),
-  _Pillar(
-    (l) => l.explorePillarJournal,
-    _art('journal'),
-    (_) => const JournalHubScreen(),
-  ),
-  _Pillar(
-    (l) => l.explorePillarRecovery,
-    _art('recovery'),
-    (_) => const RecoveryScreen(),
-  ),
-];
-
-/// A featured programme: a full-width coloured card inside the grey panel.
-class _Program {
-  const _Program(
-    this.title,
-    this.blurb,
-    this.image,
-    this.color,
-    this.open, {
-    required this.counts,
-  });
-
-  final String Function(AppLocalizations l10n) title;
-  final String Function(AppLocalizations l10n) blurb;
-  final String image;
-  final Color color;
-  final RouteBuilder open;
-
-  /// "1 free · 8 Premium", counted from the programme's tools and reads.
-  final String counts;
-}
-
-String _programCounts(Iterable<bool> tools, Iterable<bool> lessons) =>
-    ToolkitHub.countLine([...tools, ...lessons]);
-
-typedef RouteBuilder = Route<void> Function();
-
-// A getter, so the counts follow the catalogue in use.
-List<_Program> get _programs => [
-  _Program(
-    (l) => l.exploreProgramCbtTitle,
-    (l) => l.exploreProgramCbtBlurb,
-    _art('cbt'),
-    _cardRed,
-    CbtScreen.route,
-    counts: _programCounts(
-      toolkitTools(
-        cbtAccent,
-        cbtTools,
-        ToolkitArtKind.learn,
-      ).map((t) => t.premium),
-      toolkitLessons(cbtAccent, cbtLessons).map((l) => l.premium),
-    ),
-  ),
-  _Program(
-    (l) => l.exploreProgramSleepTitle,
-    (l) => l.exploreProgramSleepBlurb,
-    _art('sleep'),
-    _cardBlue,
-    SleepScreen.route,
-    counts: _programCounts(
-      toolkitTools(
-        sleepAccent,
-        sleepTools,
-        ToolkitArtKind.moon,
-      ).map((t) => t.premium),
-      toolkitLessons(sleepAccent, sleepLessons).map((l) => l.premium),
-    ),
-  ),
-  _Program(
-    (l) => l.exploreProgramStressTitle,
-    (l) => l.exploreProgramStressBlurb,
-    _art('stress'),
-    _cardYellow,
-    StressScreen.route,
-    counts: _programCounts(
-      toolkitTools(
-        stressAccent,
-        stressTools,
-        ToolkitArtKind.pause,
-      ).map((t) => t.premium),
-      toolkitLessons(stressAccent, stressLessons).map((l) => l.premium),
-    ),
-  ),
-];
-
-/// A collection: everything of some kinds in the index, so the count can
-/// never drift from what the list it opens offers.
-class _Collection {
-  const _Collection(this.unit, this.color, this.kinds);
-
-  /// Names the collection in the analytics source; never shown.
-  final String unit;
-
-  /// The pillar colour of whatever the collection holds.
-  final Color color;
-  final Set<ContentKind> kinds;
-
-  String title(AppLocalizations l10n) => switch (unit) {
-    'rhythms' => l10n.exploreCollectionBreathingTitle,
-    'sessions' => l10n.exploreCollectionMeditationsTitle,
-    'loops' => l10n.exploreCollectionSoundsTitle,
-    'prompts' => l10n.exploreCollectionPromptsTitle,
-    'reads' => l10n.exploreCollectionReadsTitle,
-    _ => l10n.exploreCollectionRecoveryTitle,
-  };
-
-  /// The intro on the list it opens.
-  String subtitle(AppLocalizations l10n) => switch (unit) {
-    'rhythms' => l10n.exploreCollectionBreathingSubtitle,
-    'sessions' => l10n.exploreCollectionMeditationsSubtitle,
-    'loops' => l10n.exploreCollectionSoundsSubtitle,
-    'prompts' => l10n.exploreCollectionPromptsSubtitle,
-    'reads' => l10n.exploreCollectionReadsSubtitle,
-    _ => l10n.exploreCollectionRecoverySubtitle,
-  };
-
-  /// "12 rhythms", in the collection's own word for what it holds.
-  String amount(AppLocalizations l10n, int count) => switch (unit) {
-    'rhythms' => l10n.exploreCollectionBreathingCount(count),
-    'sessions' => l10n.exploreCollectionMeditationsCount(count),
-    'loops' => l10n.exploreCollectionSoundsCount(count),
-    'prompts' => l10n.exploreCollectionPromptsCount(count),
-    'reads' => l10n.exploreCollectionReadsCount(count),
-    _ => l10n.exploreCollectionRecoveryCount(count),
-  };
-
-  List<ContentItem> get items => [
-    for (final item in contentIndex)
-      if (kinds.contains(item.kind)) item,
-  ];
-
-  /// The card's fill. Ink flips to off-white in the dark, like the logo's
-  /// black pillar; the coloured cards look the same in both modes.
-  Color fill(BrandColors c) => color == Pillars.black ? c.ink : color;
-
-  /// Ink on yellow (in both modes), white on the other colours, and the
-  /// reverse of the ink card on it: keeps the text readable.
-  Color foreground(BrandColors c) => switch (color) {
-    _cardYellow => BrandColors.light.ink,
-    Pillars.black => c.onInk,
-    _ => Colors.white,
-  };
-}
-
-const _collections = <_Collection>[
-  _Collection('rhythms', _cardBlue, {ContentKind.breathing}),
-  _Collection('sessions', Pillars.black, {ContentKind.meditation}),
-  _Collection('loops', _cardYellow, {ContentKind.sound}),
-  _Collection('prompts', _cardRed, {ContentKind.prompt}),
-  _Collection('reads', _cardBlue, {ContentKind.lesson}),
-  _Collection('tools', Pillars.black, {ContentKind.recovery}),
-];
-
-/// Explore tab: search, browse by need, the four pillars as tiles,
-/// featured programmes, the collections, and a way to book a human
-/// therapist.
+/// Explore: search, "what do you need right now?", the four pillars as
+/// four doors, and one shelf of programs. Everything else is behind a
+/// door, on that pillar's page.
 class ExploreTab extends StatelessWidget {
   const ExploreTab({super.key});
 
-  void _push(BuildContext context, WidgetBuilder builder) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: builder));
-
   /// "What do you need right now?": one chip per need, each opening
-  /// everything tagged for it.
+  /// everything tagged for it. The one route that cuts across the pillars.
   Widget _needs(BuildContext context) {
-    final c = context.brand;
     // Their own reasons for being here come first.
     final needs = needsInGoalOrder(userGoals());
+    final scale = MediaQuery.textScalerOf(context).scale(1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 10),
-          child: Text(
-            context.l10n.exploreNeedsTitle,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-            ),
-          ),
-        ),
+        SectionTitle(context.l10n.exploreNeedsTitle),
+        const SizedBox(height: Space.m),
         SizedBox(
-          height: 18 + 22 * MediaQuery.textScalerOf(context).scale(1),
+          height: 22 + 18 * scale,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             itemCount: needs.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => const SizedBox(width: Space.s),
             itemBuilder: (context, i) {
               final need = needs[i];
-              return FilterPill(
+              return TagPill(
                 label: need.label(context.l10n),
                 icon: need.icon,
-                color: need.color,
-                selected: false,
                 onTap: () => Navigator.of(context).push(
                   ContentListScreen.route(ContentListScreen.forNeed(need)),
                 ),
@@ -275,272 +65,114 @@ class ExploreTab extends StatelessWidget {
 
   Widget _searchBar(BuildContext context) {
     final c = context.brand;
-    return Material(
-      color: _tile(c),
-      borderRadius: BorderRadius.circular(_radius),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(_radius),
-        onTap: () => showSearch(
-          context: context,
-          delegate: _ExploreSearchDelegate(context.l10n.exploreSearch),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-          child: Row(
-            children: [
-              Icon(SysIcons.search, size: 22, color: c.ink),
-              const SizedBox(width: 12),
-              Text(
-                context.l10n.exploreSearch,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w500,
-                  color: c.ink,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _pillarTile(BuildContext context, _Pillar pillar) {
-    final c = context.brand;
-    return Material(
-      color: _tile(c),
-      borderRadius: BorderRadius.circular(_radius),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(_radius),
-        onTap: () => _push(context, pillar.open),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 32,
-                height: 32,
-                child: Image.asset(pillar.image, fit: BoxFit.contain),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  pillar.title(context.l10n),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Two by two on a phone, one row of four where there's room.
-  Widget _pillarGrid(BuildContext context) => CardGrid(
-    minTileWidth: 150,
-    maxColumns: 4,
-    spacing: 12,
-    children: [
-      for (final pillar in _pillars)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: _pillarTile(context, pillar),
-        ),
-    ],
-  );
-
-  Widget _programCard(BuildContext context, _Program program) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+    final label = context.l10n.exploreSearch;
+    return Semantics(
+      button: true,
       child: Material(
-        color: program.color,
-        borderRadius: BorderRadius.circular(_radius),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(_radius),
-          onTap: () => Navigator.of(context).push(program.open()),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        program.title(context.l10n),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        program.blurb(context.l10n),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white,
-                          height: 1.3,
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        program.counts,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white70,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Image.asset(program.image, fit: BoxFit.contain),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _featuredPanel(BuildContext context) {
-    final c = context.brand;
-    return Container(
-      decoration: BoxDecoration(
         color: _tile(c),
-        borderRadius: BorderRadius.circular(_radius),
-      ),
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: Text(
-              context.l10n.exploreFeaturedTitle,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: c.ink,
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: Text(
-              context.l10n.exploreFeaturedSubtitle,
-              style: TextStyle(fontSize: 12, color: c.ink, height: 1.4),
-            ),
-          ),
-          const SizedBox(height: 12),
-          CardGrid(
-            minTileWidth: 300,
-            spacing: 12,
-            children: [
-              for (final program in _programs) _programCard(context, program),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _collectionCard(BuildContext context, _Collection collection) {
-    final c = context.brand;
-    final l10n = context.l10n;
-    final foreground = collection.foreground(c);
-    final items = collection.items;
-    final fresh = items.any((i) => i.isNewAt(DateTime.now()));
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Material(
-        color: collection.fill(c),
-        borderRadius: BorderRadius.circular(_radius),
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          borderRadius: BorderRadius.circular(_radius),
-          onTap: () => Navigator.of(context).push(
-            ContentListScreen.route(
-              ContentListScreen(
-                title: collection.title(l10n),
-                subtitle: collection.subtitle(l10n),
-                items: items,
-                source: 'collection:${collection.unit}',
-              ),
-            ),
+          onTap: () => showSearch(
+            context: context,
+            delegate: _ExploreSearchDelegate(label),
           ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              collection.title(l10n),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 15.5,
-                                fontWeight: FontWeight.w600,
-                                color: foreground,
-                              ),
-                            ),
-                          ),
-                          if (fresh) ...[
-                            const SizedBox(width: 8),
-                            const NewChip(),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.exploreCollectionMeta(
-                          collection.amount(l10n, items.length),
-                          countLine(items),
-                        ),
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w500,
-                          color: foreground,
-                        ),
-                      ),
-                    ],
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Row(
+                children: [
+                  Icon(SysIcons.search, size: 22, color: c.textMuted),
+                  const SizedBox(width: Space.m),
+                  Text(
+                    label,
+                    style: context.type.body.copyWith(color: c.textMuted),
                   ),
-                ),
-                Icon(
-                  SysIcons.forward,
-                  size: 14,
-                  color: foreground,
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  /// The four pillars, each a door in its own colour: two by two on a
+  /// phone, four in a row where there is room.
+  Widget _doors(BuildContext context) {
+    final l10n = context.l10n;
+    return CardGrid(
+      minTileWidth: 150,
+      maxColumns: 4,
+      spacing: Space.m,
+      children: [
+        for (final page in pillarPages)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.m),
+            child: PillarDoor(
+              pillar: page.pillar,
+              title: page.title(l10n),
+              subtitle: page.door(l10n),
+              art: SceneArt(
+                page.scene,
+                size: PillarDoor.artSize,
+                on: context.tone(page.pillar),
+              ),
+              onTap: () =>
+                  Navigator.of(context).push(PillarScreen.route(page.pillar)),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// One shelf for everything with more than one sitting to it: the
+  /// courses, a day at a time, and the toolkits. Each says which it is.
+  Widget _programs(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(l10n.exploreProgramsTitle),
+        const SizedBox(height: Space.xs),
+        Text(l10n.exploreProgramsSubtitle, style: context.type.caption),
+        const SizedBox(height: Space.m),
+        // Listens for itself: the course they're on leads.
+        ValueListenableBuilder(
+          valueListenable: CourseStore.instance,
+          builder: (context, _, _) {
+            final active = CourseStore.instance.active;
+            return CardGrid(
+              spacing: Space.m,
+              children: [
+                for (final course in [
+                  ?active,
+                  for (final course in courses)
+                    if (course.id != active?.id) course,
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: CourseCard(course: course),
+                  ),
+                for (final page in pillarPages)
+                  for (final kit in page.toolkits)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: PlainTile(
+                        eyebrow: l10n.exploreLabelToolkit,
+                        title: kit.title(l10n),
+                        subtitle: kit.subtitle(l10n),
+                        icon: kit.icon,
+                        pillar: page.pillar,
+                        onTap: () => kit.open(context),
+                      ),
+                    ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 
@@ -555,78 +187,30 @@ class ExploreTab extends StatelessWidget {
   Widget _list(BuildContext context) {
     return ListView(
       padding: EdgeInsets.fromLTRB(
-        18,
-        16,
-        18,
+        Space.page,
+        Space.l,
+        Space.page,
         // The tab bar's height: the page runs on under it.
-        24 + MediaQuery.paddingOf(context).bottom,
+        Space.xl + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
+        PageHeader(title: context.l10n.shellTabExplore),
+        const SizedBox(height: Space.l),
         _searchBar(context),
-        const SizedBox(height: 20),
+        const SizedBox(height: Space.xl),
         ..._sections(context),
       ],
     );
   }
 
-  /// Everything under the search bar.
-  List<Widget> _sections(BuildContext context) {
-    return [
-      _needs(context),
-      const SizedBox(height: 22),
-      _pillarGrid(context),
-      const SizedBox(height: 10),
-      Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 4),
-        child: Text(
-          context.l10n.exploreCoursesTitle,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: context.brand.ink,
-          ),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 12),
-        child: Text(
-          context.l10n.exploreCoursesSubtitle,
-          style: TextStyle(fontSize: 12.5, color: context.brand.textMuted),
-        ),
-      ),
-      CardGrid(
-        spacing: 12,
-        children: [
-          for (final course in courses)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: CourseCard(course: course),
-            ),
-        ],
-      ),
-      const SizedBox(height: 12),
-      _featuredPanel(context),
-      const SizedBox(height: 22),
-      Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 12),
-        child: Text(
-          context.l10n.exploreCollectionsTitle,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: context.brand.ink,
-          ),
-        ),
-      ),
-      CardGrid(
-        spacing: 12,
-        children: [
-          for (final collection in _collections)
-            _collectionCard(context, collection),
-        ],
-      ),
-    ];
-  }
+  /// Everything under the title and the search field.
+  List<Widget> _sections(BuildContext context) => [
+    _needs(context),
+    const SizedBox(height: Space.xl),
+    _doors(context),
+    const SizedBox(height: Space.m),
+    _programs(context),
+  ];
 }
 
 /// Whether [item] matches [query]: title, meta, blurb, its English text
@@ -683,10 +267,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
   @override
   List<Widget> buildActions(BuildContext context) => [
     if (query.isNotEmpty)
-      IconButton(
-        icon: Icon(SysIcons.close),
-        onPressed: () => query = '',
-      ),
+      IconButton(icon: Icon(SysIcons.close), onPressed: () => query = ''),
   ];
 
   @override
@@ -714,9 +295,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
     },
     onClose: () => close(context, null),
   );
-
 }
-
 
 /// What search shows: recent searches and needs before anything is typed,
 /// then everything in the index that matches [query]. Drawn by the search
@@ -892,7 +471,8 @@ class _SearchBody extends StatelessWidget {
         );
       },
     );
-  }}
+  }
+}
 
 /// iPhone: Explore under an iOS large title, with the search field in the
 /// bar. Tapping it folds the title away and shows search in the page.
@@ -930,50 +510,52 @@ class _CupertinoExploreState extends State<_CupertinoExplore> {
     // The tab bar's height: the page runs on under it.
     final inset = MediaQuery.paddingOf(context).bottom;
     return CustomScrollView(
-          slivers: [
-            CupertinoSliverNavigationBar.search(
-              largeTitle: Text(l10n.shellTabExplore),
-              automaticallyImplyLeading: false,
-              // More than one tab has a bar and stays built, so none flies
-              // into the next page.
-              transitionBetweenRoutes: false,
-              backgroundColor: c.background.withValues(alpha: 0.86),
-              border: null,
-              searchField: CupertinoSearchTextField(
-                controller: _search,
-                autofocus: _searching,
-                placeholder: l10n.exploreSearch,
-                onChanged: (_) => setState(() {}),
+      slivers: [
+        CupertinoSliverNavigationBar.search(
+          largeTitle: Text(l10n.shellTabExplore),
+          automaticallyImplyLeading: false,
+          // More than one tab has a bar and stays built, so none flies
+          // into the next page.
+          transitionBetweenRoutes: false,
+          backgroundColor: c.background.withValues(alpha: 0.86),
+          border: null,
+          searchField: CupertinoSearchTextField(
+            controller: _search,
+            autofocus: _searching,
+            placeholder: l10n.exploreSearch,
+            onChanged: (_) => setState(() {}),
+          ),
+          onSearchableBottomTap: (active) => setState(() {
+            _searching = active;
+            if (!active) _search.clear();
+          }),
+        ),
+        if (_searching)
+          SliverFillRemaining(
+            child: PrimaryScrollController.none(
+              child: _SearchBody(
+                query: _search.text,
+                onRecent: _query,
+                onCleared: () => _query(''),
+                // Search stays open behind what's opened, as on iOS.
+                onClose: () {},
+                bottomInset: inset,
               ),
-              onSearchableBottomTap: (active) => setState(() {
-                _searching = active;
-                if (!active) _search.clear();
-              }),
             ),
-            if (_searching)
-              SliverFillRemaining(
-                child: PrimaryScrollController.none(
-                  child: _SearchBody(
-                    query: _search.text,
-                    onRecent: _query,
-                    onCleared: () => _query(''),
-                    // Search stays open behind what's opened, as on iOS.
-                    onClose: () {},
-                    bottomInset: inset,
-                  ),
-                ),
-              )
-            else
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  18,
-                  8,
-                  18,
-                  24 + inset,
-                ),
-                sliver: SliverList.list(children: widget.sections),
-              ),
-          ],
+          )
+        else
+          SliverPadding(
+            // The large title's own margin, so the page hangs from one
+            // edge.
+            padding: EdgeInsets.fromLTRB(
+              Space.l,
+              Space.s,
+              Space.l,
+              Space.xl + inset,
+            ),
+            sliver: SliverList.list(children: widget.sections),
+          ),
+      ],
     );
   }
 }

@@ -6,6 +6,9 @@ import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../home/home_ui.dart';
+import '../design/components.dart';
+import '../design/content_look.dart';
+import '../design/tokens.dart';
 import '../l10n/l10n.dart';
 import 'content_index.dart';
 import 'saved_store.dart';
@@ -184,45 +187,46 @@ class ContentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.brand;
     final locked = item.premium && !isPremiumUser();
-    // New and Premium together need about 160pt beside the title. On a
-    // narrow screen (a 320pt phone, iPad Slide Over) Premium, which
-    // changes what a tap does, wins over New. (The screen's width, not
-    // the card's: cards in a grid are measured for their height, which a
-    // LayoutBuilder can't take part in.)
-    final isNew = item.isNewAt(DateTime.now()) &&
-        (!locked || MediaQuery.sizeOf(context).width >= 360);
+    final isNew = item.isNewAt(DateTime.now());
+    final t = context.type;
+    final pillar = pillarOf(item);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: c.border, width: 1.2),
+          borderRadius: BorderRadius.circular(Radii.card),
+          side: BorderSide(color: c.border),
         ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
           onTap: () => openContent(context, item, source: source),
           onLongPress: suggested
               ? () => _offerNotForMe(context, item, source)
               : null,
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 4, 12),
             child: Row(
               children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: c.tint(item.accent, 0.10),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    item.icon,
-                    size: 20,
-                    color: c.accent(item.accent),
+                // The lock sits on the thumbnail: what a tap will ask for,
+                // without the word on every row.
+                SizedBox.square(
+                  dimension: 46,
+                  child: Stack(
+                    children: [
+                      IconHolder(icon: item.icon, pillar: pillar),
+                      if (locked)
+                        PositionedDirectional(
+                          end: 0,
+                          bottom: 0,
+                          child: _ThumbLock(
+                            label: context.l10n.homeUiPremiumChip,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,29 +238,21 @@ class ContentRow extends StatelessWidget {
                               item.title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: c.ink,
-                              ),
+                              style: t.heading.copyWith(fontSize: 15),
                             ),
                           ),
                           if (isNew) ...[
                             const SizedBox(width: 6),
                             const NewChip(),
                           ],
-                          if (locked) ...[
-                            const SizedBox(width: 6),
-                            const PremiumChip(),
-                          ],
                         ],
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 2),
                       Text(
                         item.meta(context.l10n),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                        style: t.caption.copyWith(fontSize: 13),
                       ),
                     ],
                   ),
@@ -266,6 +262,32 @@ class ContentRow extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The lock on a locked item's thumbnail.
+class _ThumbLock extends StatelessWidget {
+  const _ThumbLock({required this.label});
+
+  /// What a screen reader says for it.
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.brand;
+    return Semantics(
+      label: label,
+      child: Container(
+        width: 20,
+        height: 20,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: c.ink,
+          border: Border.all(color: c.card, width: 2),
+        ),
+        child: Icon(Icons.lock_rounded, size: 10, color: c.onInk),
       ),
     );
   }

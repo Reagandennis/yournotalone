@@ -36,3 +36,12 @@ Scene sceneOf(ContentItem item) {
     Pillar.wellbeing => Scene.wellbeing,
   };
 }
+
+/// The pillar most of what answers [need] lives in: the colour of a course
+/// or a list that is about that one need.
+Pillar pillarOfNeed(Need need) => switch (need) {
+  Need.urges => Pillar.recovery,
+  Need.sleep || Need.stressed || Need.focus => Pillar.wellbeing,
+  Need.anxious || Need.panic || Need.angry => Pillar.meditate,
+  Need.low || Need.motivation || Need.reflect || Need.good => Pillar.journal,
+};

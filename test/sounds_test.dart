@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/content/content_catalog.dart';
+import 'package:yournotalone/home/home_ui.dart';
 import 'package:yournotalone/media/media_links.dart';
 import 'package:yournotalone/media/media_source.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
@@ -111,13 +112,15 @@ void main() {
     expect(find.text('Wellbeing sounds'), findsOneWidget);
     expect(find.text('Deep focus'), findsOneWidget);
 
-    // Locked sounds carry the Premium chip; the free one doesn't.
+    // Locked sounds carry the lock; the free one doesn't. The word
+    // "Premium" waits until one is opened.
     Finder chipIn(String title) => find.descendant(
           of: find
               .ancestor(of: find.text(title), matching: find.byType(Material))
               .first,
-          matching: find.text('Premium'),
+          matching: find.byType(PremiumChip),
         );
+    expect(find.text('Premium'), findsNothing);
     expect(chipIn('Deep focus'), findsNothing);
     expect(chipIn('White noise'), findsOneWidget);
 

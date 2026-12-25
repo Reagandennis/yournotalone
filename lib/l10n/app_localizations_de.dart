@@ -4888,7 +4888,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get explorePillarRecovery => 'Genesung';
 
   @override
-  String get exploreProgramCbtTitle => 'KVT für die Therapie';
+  String get exploreProgramCbtTitle => 'KVT-Gedankenwerkzeuge';
 
   @override
   String get exploreProgramCbtBlurb =>
@@ -7344,4 +7344,68 @@ class AppLocalizationsDe extends AppLocalizations {
   String todayCourseDay(int day, String course) {
     return 'Tag $day · $course';
   }
+
+  @override
+  String get exploreDoorMeditateSub => 'Geführte Meditationen und Atemübungen';
+
+  @override
+  String get exploreDoorWellbeingSub => 'Klänge, Schlaf und Stress';
+
+  @override
+  String get exploreDoorJournalSub => 'Schreiben, Impulse und deine Stimmungen';
+
+  @override
+  String get exploreDoorRecoverySub => 'Für Verlangen und deine Vorsätze';
+
+  @override
+  String get exploreProgramsTitle => 'Programme';
+
+  @override
+  String get exploreProgramsSubtitle =>
+      'Kurse, die Tag für Tag aufbauen, und Toolkits zum Hineinschauen.';
+
+  @override
+  String exploreLabelCourse(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-Tage-Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreLabelToolkit => 'Toolkit';
+
+  @override
+  String get pillarMeditateIntro =>
+      'Ein paar ruhige Minuten, mit Anleitung oder nur mit deinem Atem.';
+
+  @override
+  String get pillarWellbeingIntro =>
+      'Klänge für Schlaf und Konzentration, und Wege, zur Ruhe zu kommen.';
+
+  @override
+  String get pillarJournalIntro =>
+      'Bring den Tag in Worte und sieh, wie deine Wochen verlaufen sind.';
+
+  @override
+  String get pillarRecoveryIntro =>
+      'Für Verlangen und die Zusagen, die du einhältst.';
+
+  @override
+  String get pillarSoundsTitle => 'Klänge';
+
+  @override
+  String get pillarMyRecoveryTitle => 'Meine Genesung';
+
+  @override
+  String get pillarMyRecoverySub =>
+      'Dein Versprechen, Verlangen und Meilensteine';
+
+  @override
+  String get pillarToolkitsTitle => 'Toolkits';
+
+  @override
+  String get pillarJournalLinks => 'Dein Tagebuch und deine Stimmungen';
 }

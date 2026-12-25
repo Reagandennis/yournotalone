@@ -6487,7 +6487,7 @@
   "@explorePillarMeditate": {
     "description": "Explore tab: tile opening meditations and breathing. Short; fits a half-width tile, max 2 lines."
   },
-  "explorePillarWellbeing": "Well being",
+  "explorePillarWellbeing": "Wellbeing",
   "@explorePillarWellbeing": {
     "description": "Explore tab: tile opening the wellbeing sounds (ambient audio loops). Short; fits a half-width tile, max 2 lines."
   },
@@ -6495,11 +6495,11 @@
   "@explorePillarJournal": {
     "description": "Explore tab: tile opening the journal and mood tracking hub. Short; fits a half-width tile, max 2 lines."
   },
-  "explorePillarRecovery": "Recovery tools",
+  "explorePillarRecovery": "Recovery",
   "@explorePillarRecovery": {
     "description": "Explore tab: tile opening the addiction-recovery tools (cravings, sober days). Short; fits a half-width tile, max 2 lines."
   },
-  "exploreProgramCbtTitle": "CBT for Therapy",
+  "exploreProgramCbtTitle": "CBT thought tools",
   "@exploreProgramCbtTitle": {
     "description": "Explore tab: title of the featured cognitive behavioural therapy (CBT) programme card. One line."
   },
@@ -9729,5 +9729,79 @@
         "example": "7 days to better sleep"
       }
     }
+  },
+  "exploreDoorMeditateSub": "Guided meditations and breathing",
+  "@exploreDoorMeditateSub": {
+    "description": "Explore: the line under \"Meditate\" on its door."
+  },
+  "exploreDoorWellbeingSub": "Sounds, sleep and stress",
+  "@exploreDoorWellbeingSub": {
+    "description": "Explore: the line under \"Wellbeing\" on its door."
+  },
+  "exploreDoorJournalSub": "Writing, prompts and your moods",
+  "@exploreDoorJournalSub": {
+    "description": "Explore: the line under \"Journal & mood\" on its door."
+  },
+  "exploreDoorRecoverySub": "For urges and the promises you keep",
+  "@exploreDoorRecoverySub": {
+    "description": "Explore: the line under \"Recovery\" on its door."
+  },
+  "exploreProgramsTitle": "Programs",
+  "@exploreProgramsTitle": {
+    "description": "Explore: heading of the shelf holding the day-by-day courses and the three toolkits."
+  },
+  "exploreProgramsSubtitle": "Courses that build a day at a time, and toolkits to dip into.",
+  "@exploreProgramsSubtitle": {
+    "description": "Explore: one line under the Programs heading."
+  },
+  "exploreLabelCourse": "{days, plural, other{{days}-day course}}",
+  "@exploreLabelCourse": {
+    "description": "Explore, Programs shelf: the small label on a course card.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "exploreLabelToolkit": "Toolkit",
+  "@exploreLabelToolkit": {
+    "description": "Explore, Programs shelf: the small label on a toolkit card (CBT, Sleep better, Manage stress)."
+  },
+  "pillarMeditateIntro": "A few quiet minutes, with guidance or just your breath.",
+  "@pillarMeditateIntro": {
+    "description": "The line under the title at the top of the Meditate page."
+  },
+  "pillarWellbeingIntro": "Sound for sleep and focus, and ways to wind down.",
+  "@pillarWellbeingIntro": {
+    "description": "The line under the title at the top of the Wellbeing page."
+  },
+  "pillarJournalIntro": "Put the day into words, and see how your weeks have gone.",
+  "@pillarJournalIntro": {
+    "description": "The line under the title at the top of the Journal & mood page."
+  },
+  "pillarRecoveryIntro": "For cravings, and the commitments you're keeping.",
+  "@pillarRecoveryIntro": {
+    "description": "The line under the title at the top of the Recovery page."
+  },
+  "pillarSoundsTitle": "Sounds",
+  "@pillarSoundsTitle": {
+    "description": "Wellbeing page: heading of the shelf of sounds."
+  },
+  "pillarMyRecoveryTitle": "My recovery",
+  "@pillarMyRecoveryTitle": {
+    "description": "Recovery page: the row that opens the recovery tracker."
+  },
+  "pillarMyRecoverySub": "Your pledge, urges and milestones",
+  "@pillarMyRecoverySub": {
+    "description": "Recovery page: the line under \"My recovery\"."
+  },
+  "pillarToolkitsTitle": "Toolkits",
+  "@pillarToolkitsTitle": {
+    "description": "A pillar page: heading above the rows that open a toolkit."
+  },
+  "pillarJournalLinks": "Your journal and moods",
+  "@pillarJournalLinks": {
+    "description": "Journal & mood page: heading above the rows for the journal, a blank page and mood history."
   }
 }

@@ -4569,10 +4569,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get explorePillarJournal => '日记与心情';
 
   @override
-  String get explorePillarRecovery => '康复工具';
+  String get explorePillarRecovery => '康复';
 
   @override
-  String get exploreProgramCbtTitle => '认知行为疗法（CBT）';
+  String get exploreProgramCbtTitle => 'CBT 思维工具';
 
   @override
   String get exploreProgramCbtBlurb => '应对焦虑和低落想法的工具与短文';
@@ -6858,6 +6858,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String todayCourseDay(int day, String course) {
     return '第 $day 天 · $course';
   }
+
+  @override
+  String get exploreDoorMeditateSub => '引导冥想和呼吸练习';
+
+  @override
+  String get exploreDoorWellbeingSub => '声音、睡眠与压力';
+
+  @override
+  String get exploreDoorJournalSub => '书写、提示和你的心情';
+
+  @override
+  String get exploreDoorRecoverySub => '应对冲动，守住承诺';
+
+  @override
+  String get exploreProgramsTitle => '课程与工具包';
+
+  @override
+  String get exploreProgramsSubtitle => '每天一步的课程，以及随时可用的工具包。';
+
+  @override
+  String exploreLabelCourse(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天课程',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exploreLabelToolkit => '工具包';
+
+  @override
+  String get pillarMeditateIntro => '几分钟的安静，有引导，或只跟随呼吸。';
+
+  @override
+  String get pillarWellbeingIntro => '助眠和专注的声音，以及放松下来的方法。';
+
+  @override
+  String get pillarJournalIntro => '把这一天写下来，看看这几周过得怎样。';
+
+  @override
+  String get pillarRecoveryIntro => '应对渴求，守住你的承诺。';
+
+  @override
+  String get pillarSoundsTitle => '声音';
+
+  @override
+  String get pillarMyRecoveryTitle => '我的康复';
+
+  @override
+  String get pillarMyRecoverySub => '你的承诺、冲动和里程碑';
+
+  @override
+  String get pillarToolkitsTitle => '工具包';
+
+  @override
+  String get pillarJournalLinks => '你的日记和心情';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
