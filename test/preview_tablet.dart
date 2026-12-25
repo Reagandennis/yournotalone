@@ -60,7 +60,8 @@ void main() {
   final screens = <String, Widget Function()>{
     'home': () => const HomeShell(),
     'explore': () => const HomeShell(),
-    'settings': () => const HomeShell(),
+    'therapy': () => const HomeShell(),
+    'you': () => const HomeShell(),
     'sounds': () => const SoundsScreen(),
     'meditations': () => const MeditationsScreen(),
     'recovery': () => const RecoveryScreen(),
@@ -88,7 +89,11 @@ void main() {
           ),
         ));
         await tester.pump(const Duration(milliseconds: 500));
-        final tab = {'explore': 1, 'settings': 2}[entry.key];
+        final tab = {
+          'explore': ShellTab.explore,
+          'therapy': ShellTab.therapy,
+          'you': ShellTab.you,
+        }[entry.key];
         if (tab != null) {
           homeTabRequest.value = tab;
           await tester.pump(const Duration(milliseconds: 500));

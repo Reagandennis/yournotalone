@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../brand.dart';
+import '../design/pillars_mark.dart';
 import '../l10n/l10n.dart';
 import 'features_screen.dart';
 import 'onboarding_ui.dart';
@@ -96,7 +97,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           end: 0.30,
           drift: 12,
           child: Center(
-            child: Image.asset(c.pillarsAsset, height: 150),
+            child: const PillarsMark(height: 150),
           ),
         ),
         const SizedBox(height: 30),
@@ -124,7 +125,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           begin: 0.50,
           end: 0.74,
           child: Text(
-            'yournotalone',
+            appName,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 30,

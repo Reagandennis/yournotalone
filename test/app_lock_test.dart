@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:yournotalone/account/local_data.dart';
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/design/pillars_mark.dart';
 import 'package:yournotalone/privacy/app_lock.dart';
 import 'package:yournotalone/privacy/lock_screens.dart';
 
@@ -238,15 +239,15 @@ void main() {
       await tester.pumpWidget(
         wrap(const PrivacyCover(child: Text('Dear diary'))),
       );
-      expect(find.byType(Image), findsNothing);
+      expect(find.byType(PillarsMark), findsNothing);
 
       lock.didChangeAppLifecycleState(AppLifecycleState.inactive);
       await tester.pump();
-      expect(find.byType(Image), findsOneWidget);
+      expect(find.byType(PillarsMark), findsOneWidget);
 
       lock.didChangeAppLifecycleState(AppLifecycleState.resumed);
       await tester.pump();
-      expect(find.byType(Image), findsNothing);
+      expect(find.byType(PillarsMark), findsNothing);
     });
 
     testWidgets('settings: a phone without a screen lock is told why',

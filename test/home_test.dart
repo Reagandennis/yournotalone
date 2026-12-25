@@ -13,8 +13,10 @@ import 'package:yournotalone/home/home_tab.dart';
 import 'package:yournotalone/home/mood_face.dart';
 import 'package:yournotalone/home/mood_repository.dart';
 import 'package:yournotalone/home/settings_tab.dart';
+import 'package:yournotalone/l10n/app_localizations.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
 import 'package:yournotalone/therapy/therapy_repository.dart';
+import 'package:yournotalone/therapy/therapy_screen.dart';
 
 class _NoPractice extends PracticeRepository {
   @override
@@ -89,35 +91,35 @@ void main() {
     );
   });
 
-  testWidgets('home shell switches between the three tabs', (tester) async {
+  testWidgets('home shell switches between the four tabs', (tester) async {
     await tester.pumpWidget(
       MaterialApp(theme: buildAppTheme(), home: const HomeShell()),
     );
     await tester.pumpAndSettle();
 
-    // Home tab is up first: mood check-in, then quick access further down.
+    // Today is up first, with the check-in.
+    expect(find.byType(HomeTab), findsOneWidget);
     expect(find.text('How are you feeling today?'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Quick access'),
-      200,
-      scrollable: find
-          .descendant(
-            of: find.byType(HomeTab),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.text('Quick access'), findsOneWidget);
 
     await tester.tap(find.text('Explore'));
     await tester.pumpAndSettle();
     expect(find.text('What do you need right now?'), findsOneWidget);
     expect(find.text('Search'), findsOneWidget);
 
-    await tester.tap(find.text('Settings'));
+    // Therapy is a tab of its own, built when it's first opened.
+    expect(find.byType(TherapyScreen), findsNothing);
+    await tester.tap(find.text('Therapy'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(TherapyScreen), findsOneWidget);
+
+    await tester.tap(find.text('You'));
     await tester.pumpAndSettle();
     expect(find.text('Free plan'), findsOneWidget);
+    expect(find.text('My things'), findsOneWidget);
 
+    // Settings is behind the gear.
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
     final logoutFinder = find.text('Log out');
     await tester.scrollUntilVisible(
       logoutFinder,
@@ -132,19 +134,85 @@ void main() {
     expect(logoutFinder, findsOneWidget);
   });
 
-  testWidgets('mood check-in lights up the selected face', (tester) async {
+  testWidgets('Today leads with one practice, and two more to try', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final noon = DateTime(now.year, now.month, now.day, 12);
+    await withClock(Clock.fixed(noon), () async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(),
+          home: Scaffold(
+            body: HomeTab(practice: _NoPractice(), mood: _Moods()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Your practice for today'), findsOneWidget);
+      final practice = tester.widget<TodayPractice>(
+        find.byType(TodayPractice),
+      );
+      expect(find.text(practice.hero.title), findsOneWidget);
+      expect(practice.alternatives, hasLength(2));
+      // Three different things.
+      expect(
+        {practice.hero.id, for (final (item, _) in practice.alternatives) item.id},
+        hasLength(3),
+      );
+      // What used to crowd Home has moved to Explore and You.
+      expect(find.text('Quick access'), findsNothing);
+      expect(find.text('Saved'), findsNothing);
+    });
+  });
+
+  testWidgets('Today names the day in the app\'s language, Simplified '
+      'Chinese included', (tester) async {
+    // A phone in Simplified Chinese runs the app as zh_Hans, which has no
+    // date names of its own: the day was shown in English.
+    const locales = [
+      (Locale('de'), 'Dezember'),
+      (Locale('fr'), 'décembre'),
+      (Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'), '12月26日'),
+    ];
+    for (final (locale, expected) in locales) {
+      await withClock(Clock.fixed(DateTime(2026, 12, 26, 12)), () async {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey(locale),
+            theme: buildAppTheme(),
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: HomeTab(
+                practice: _NoPractice(),
+                therapyRequests: () async => const [],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining(expected),
+          findsOneWidget,
+          reason: '$locale',
+        );
+        expect(find.textContaining('December'), findsNothing);
+      });
+    }
+  });
+
+  testWidgets('the check-in folds to one line once answered, and can be '
+      'changed', (tester) async {
+    final moods = _Moods();
     await tester.pumpWidget(
       MaterialApp(
         theme: buildAppTheme(),
-        home: Scaffold(
-          body: HomeTab(practice: _NoPractice(), mood: _Moods()),
-        ),
+        home: Scaffold(body: HomeTab(practice: _NoPractice(), mood: moods)),
       ),
     );
     await tester.pumpAndSettle();
-
-    // Only the faces in the check-in row: an Awful pick opens a sheet with
-    // its own, and the week strip below repeats today's pick.
     MoodFace face(String label) => tester.widget<MoodFace>(
           find
               .descendant(
@@ -155,20 +223,40 @@ void main() {
               )
               .first,
         );
+    // The card folding or unfolding: a frame to start, then its length.
+    Future<void> fold() async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
     // Nothing picked yet: every face is in full colour.
     expect(face('Great').dimmed, isFalse);
     expect(face('Awful').dimmed, isFalse);
 
     await tester.tap(find.text('Great'));
     await tester.pumpAndSettle();
+    // Answered: one line, with the face that was picked and no others.
+    expect(find.text('Feeling great'), findsOneWidget);
+    expect(find.text('How are you feeling today?'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(HomeTab),
+        matching: find.byType(MoodFace),
+      ),
+      findsOneWidget,
+    );
+
+    // "Change" brings the five back: the pick lit, the rest stepped back.
+    await tester.tap(find.text('Change'));
+    await fold();
     expect(face('Great').dimmed, isFalse);
     expect(face('Awful').dimmed, isTrue);
 
-    // Picking a different mood moves the emphasis.
-    await tester.tap(find.text('Awful'));
+    // Picking a different mood moves it.
+    await tester.tap(find.text('Low'));
     await tester.pumpAndSettle();
-    expect(face('Awful').dimmed, isFalse);
-    expect(face('Great').dimmed, isTrue);
+    expect(find.text('Feeling low'), findsOneWidget);
+    expect(moods.saved, [4, 1]);
   });
 
   testWidgets('a check-in that fails to save does not stay lit as saved', (
@@ -197,7 +285,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Couldn\'t save your mood — check your connection.'),
         findsOneWidget);
-    // Back to nothing picked: every face in full colour.
+    // Back to nothing picked: the five faces, every one in full colour.
+    expect(find.text('Feeling great'), findsNothing);
     expect(face('Great').dimmed, isFalse);
     expect(face('Awful').dimmed, isFalse);
 
@@ -205,7 +294,7 @@ void main() {
     await tester.tap(find.text('Great'));
     await tester.pumpAndSettle();
     expect(moods.saved, [4]);
-    expect(face('Awful').dimmed, isTrue);
+    expect(find.text('Feeling great'), findsOneWidget);
   });
 
   testWidgets('two picks whose saves fail in turn leave nothing lit', (
@@ -229,17 +318,25 @@ void main() {
               )
               .first,
         );
+    // The card folding or unfolding: a frame to start, then its length.
+    Future<void> fold() async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
 
     await tester.tap(find.text('Great'));
-    await tester.pump();
+    await fold();
+    await tester.tap(find.text('Change'));
+    await fold();
     await tester.tap(find.text('Good'));
-    await tester.pump();
+    await fold();
     expect(moods.held, hasLength(2));
     moods.held[0].completeError(Exception('offline'));
     await tester.pump();
     moods.held[1].completeError(Exception('offline'));
     await tester.pumpAndSettle();
     // Neither was saved, so neither stays lit.
+    expect(find.textContaining('Feeling '), findsNothing);
     expect(face('Great').dimmed, isFalse);
     expect(face('Good').dimmed, isFalse);
     expect(face('Awful').dimmed, isFalse);
@@ -255,27 +352,22 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    MoodFace face(String label) => tester.widget<MoodFace>(
-          find
-              .descendant(
-                of: find.byType(HomeTab),
-                matching: find.byWidgetPredicate(
-                  (w) => w is MoodFace && w.level.label == label,
-                ),
-              )
-              .first,
-        );
+    Future<void> fold() async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
 
     await tester.tap(find.text('Low'));
-    await tester.pump();
+    await fold();
+    await tester.tap(find.text('Change'));
+    await fold();
     await tester.tap(find.text('Low'));
-    await tester.pump();
+    await fold();
     moods.held[1].complete();
     await tester.pump();
     moods.held[0].completeError(Exception('offline'));
     await tester.pumpAndSettle();
-    expect(face('Low').dimmed, isFalse);
-    expect(face('Great').dimmed, isTrue);
+    expect(find.text('Feeling low'), findsOneWidget);
   });
 
   group('Home catches up', () {
@@ -392,8 +484,7 @@ void main() {
       await withClock(Clock(() => now), () async {
         await tester.pumpWidget(home());
         await tester.pumpAndSettle();
-        expect(face(tester, 'Good').dimmed, isFalse);
-        expect(face(tester, 'Great').dimmed, isTrue);
+        expect(find.text('Feeling good'), findsOneWidget);
 
         // The next morning, and the server can't be reached: the check-in
         // goes dark anyway.
@@ -401,6 +492,7 @@ void main() {
         moods.offline = true;
         _awayAndBack(tester);
         await tester.pumpAndSettle();
+        expect(find.textContaining('Feeling '), findsNothing);
         expect(face(tester, 'Good').dimmed, isFalse);
         expect(face(tester, 'Great').dimmed, isFalse);
 
@@ -411,8 +503,7 @@ void main() {
         now = now.add(const Duration(minutes: 1));
         _awayAndBack(tester);
         await tester.pumpAndSettle();
-        expect(face(tester, 'Low').dimmed, isFalse);
-        expect(face(tester, 'Good').dimmed, isTrue);
+        expect(find.text('Feeling low'), findsOneWidget);
       });
     });
   });

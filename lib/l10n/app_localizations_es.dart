@@ -92,7 +92,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingWelcomeStory =>
-      'Nuestro nombre es nuestra promesa: no estás solo. Como los cuatro pilares de nuestro logo, el apoyo es más fuerte cuando está unido. Cargues lo que cargues, desde hoy no lo llevas sin compañía.';
+      'No estás solo: esa es nuestra promesa. Como los cuatro pilares de nuestro logo, el apoyo es más fuerte cuando está unido. Cargues lo que cargues, desde hoy no lo llevas sin compañía.';
 
   @override
   String get onboardingFeatureMoodTitle => 'Estado de ánimo y diario';
@@ -233,7 +233,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingTherapyIntro =>
-      'Hay etapas demasiado pesadas para llevarlas solo con una app, y precisamente por eso trabajamos con personas reales. yournotalone ofrece sesiones privadas individuales con terapeutas acreditados, desde aquí mismo.';
+      'Hay etapas demasiado pesadas para llevarlas solo con una app, y precisamente por eso trabajamos con personas reales. MindPillars ofrece sesiones privadas individuales con terapeutas acreditados, desde aquí mismo.';
 
   @override
   String onboardingTherapyPrice(String price) {
@@ -709,7 +709,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una mente más tranquila empieza aquí. Solo te llevará un minuto.';
 
   @override
-  String get authIntroTitle => 'Te damos la bienvenida a yournotalone';
+  String get brandTagline => 'No estás solo';
+
+  @override
+  String get authIntroTitle => 'Te damos la bienvenida a MindPillars';
 
   @override
   String get authIntroSubtitle =>
@@ -1800,11 +1803,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get faqSectionUsingApp => 'Uso de la app';
 
   @override
-  String get faqWhatIsQ => '¿Qué es yournotalone?';
+  String get faqWhatIsQ => '¿Qué es MindPillars?';
 
   @override
   String get faqWhatIsA =>
-      'No estás solo: ese es el nombre y la idea. Es un compañero de bienestar para los momentos entre los difíciles. Registra tu estado de ánimo, lleva un diario privado, sigue meditaciones guiadas y ejercicios de respiración, relájate con sonidos tranquilos, haz seguimiento de tu recuperación y contacta con un terapeuta acreditado cuando lo necesites.';
+      'Un compañero de bienestar basado en una idea: no estás solo. Está ahí para los momentos entre los difíciles. Registra tu estado de ánimo, lleva un diario privado, sigue meditaciones guiadas y ejercicios de respiración, relájate con sonidos tranquilos, haz seguimiento de tu recuperación y contacta con un terapeuta acreditado cuando lo necesites.';
 
   @override
   String get faqSubstituteQ =>
@@ -7058,7 +7061,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tu semana está bloqueada · toca para desbloquear';
 
   @override
-  String get settingsRateApp => 'Valorar yournotalone';
+  String get settingsRateApp => 'Valorar MindPillars';
 
   @override
   String get settingsRateAppFailed =>
@@ -7259,4 +7262,78 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get safetyPlanOpen => 'Abrir mi plan de seguridad';
+
+  @override
+  String get shellTabToday => 'Hoy';
+
+  @override
+  String get shellTabTherapy => 'Terapia';
+
+  @override
+  String get shellTabYou => 'Tú';
+
+  @override
+  String todayFeeling(String mood) {
+    return 'Hoy: $mood';
+  }
+
+  @override
+  String get todayPracticeTitle => 'Tu práctica de hoy';
+
+  @override
+  String get todayStart => 'Empezar';
+
+  @override
+  String todayStartMinutes(int minutes) {
+    return 'Empezar · $minutes min';
+  }
+
+  @override
+  String get todayOrTry => 'O prueba';
+
+  @override
+  String get todayKeepGoing => 'Sigue así';
+
+  @override
+  String get youProgress => 'Progreso';
+
+  @override
+  String get youMyThings => 'Mis cosas';
+
+  @override
+  String get youMyPlan => 'Mi plan';
+
+  @override
+  String get youMyPlanSub => 'Tu primera semana y en qué se basa';
+
+  @override
+  String get youJournalSub => 'Tus entradas y propuestas para escribir';
+
+  @override
+  String youSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guardados',
+      one: '1 guardado',
+      zero: 'Nada guardado todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youSavedSub =>
+      'Lo que has marcado con un corazón, lo más reciente primero.';
+
+  @override
+  String get youMoodHistorySub => 'Tus registros, día a día';
+
+  @override
+  String get youDownloadsSub =>
+      'En este teléfono, para cuando no tengas conexión';
+
+  @override
+  String todayCourseDay(int day, String course) {
+    return 'Día $day · $course';
+  }
 }

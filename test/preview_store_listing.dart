@@ -20,6 +20,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:yournotalone/billing/purchases_service.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/cbt/cbt_screen.dart';
+import 'package:yournotalone/design/pillars_mark.dart';
 import 'package:yournotalone/home/home_shell.dart';
 import 'package:yournotalone/home/mood_face.dart';
 import 'package:yournotalone/home/mood_scale.dart';
@@ -519,10 +520,13 @@ Widget _brandBody(double height) {
         right: 0,
         child: Column(
           children: [
-            Image.asset('assets/brand/pillars.png', height: tall ? 168 : 124),
+            PillarsMark(
+              height: tall ? 168 : 124,
+              colours: PillarsMark.lightColours,
+            ),
             SizedBox(height: tall ? 18 : 12),
             const Text(
-              'yournotalone',
+              appName,
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 34,
@@ -888,10 +892,6 @@ void main() {
         // Pictures (the logo, Home's sunrise) decode off the fake clock.
         await tester.runAsync(() async {
           final context = key.currentContext!;
-          await precacheImage(
-            const AssetImage('assets/brand/pillars.png'),
-            context,
-          );
           await precacheImage(
             const AssetImage('assets/rhythm/sunrise.jpg'),
             context,

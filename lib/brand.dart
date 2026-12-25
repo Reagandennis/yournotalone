@@ -5,6 +5,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// The name the app goes by on its own screens. One place, so the splash,
+/// the welcome screen, Settings and the support email all agree with the
+/// name under the icon.
+const appName = 'MindPillars';
+
 /// The logo's four pillar colours, exactly as drawn. They never change
 /// with light or dark mode.
 ///
@@ -116,10 +121,6 @@ class BrandColors extends ThemeExtension<BrandColors> {
   List<Color> get pillars => isDark
       ? [red, blue, ink, yellow]
       : const [Pillars.red, Pillars.blue, Color(0xFF1A2238), Pillars.yellow];
-
-  /// The four-pillar artwork. In the dark the black pillar is white.
-  String get pillarsAsset =>
-      isDark ? 'assets/brand/pillars_dark.png' : 'assets/brand/pillars.png';
 
   /// Status bar and Android navigation bar to match the page.
   SystemUiOverlayStyle get systemOverlayStyle =>
@@ -311,8 +312,8 @@ class PillarStripe extends StatelessWidget {
 }
 
 /// Where text goes for glyphs Poppins doesn't have — Chinese, above all:
-/// the system's CJK font, PingFang on iOS and Noto Sans CJK on Android, in
-/// its Simplified Chinese cut.
+/// the system's CJK font (Noto Sans CJK on Android), in its Simplified
+/// Chinese cut. Not used on iPhone: see [fontFallbackFor].
 const appFontFallback = <String>[
   'PingFang SC',
   'Noto Sans CJK SC',
@@ -330,6 +331,13 @@ bool isCupertinoPlatform(TargetPlatform platform) =>
 String fontFamilyFor(TargetPlatform platform) =>
     isCupertinoPlatform(platform) ? 'CupertinoSystemText' : 'Poppins';
 
+/// The fonts to fall back on by name on [platform]. None on iPhone and
+/// iPad: with PingFang listed there, the whole app was drawn in it instead
+/// of the system font (wide dots and hyphens, loose words), and iOS finds
+/// PingFang for Chinese on its own, in the cut for the text's language.
+List<String>? fontFallbackFor(TargetPlatform platform) =>
+    isCupertinoPlatform(platform) ? null : appFontFallback;
+
 extension AppPlatformContext on BuildContext {
   /// Whether this part of the app is drawn with the iPhone look. Read from
   /// the theme, so a test can show either look on any machine.
@@ -337,6 +345,9 @@ extension AppPlatformContext on BuildContext {
 
   /// The app's font here: see [fontFamilyFor].
   String get appFont => fontFamilyFor(Theme.of(this).platform);
+
+  /// The fonts to fall back on here: see [fontFallbackFor].
+  List<String>? get appFallback => fontFallbackFor(Theme.of(this).platform);
 }
 
 /// App-wide theme: navy-ink on paper (or off-white on navy), with the
@@ -349,6 +360,7 @@ ThemeData buildAppTheme([
 ]) {
   final os = platform ?? defaultTargetPlatform;
   final font = fontFamilyFor(os);
+  final fallback = fontFallbackFor(os);
   final c = brightness == Brightness.dark ? BrandColors.dark : BrandColors.light;
   final scheme = ColorScheme.fromSeed(
     seedColor: Pillars.blue,
@@ -370,7 +382,7 @@ ThemeData buildAppTheme([
     platform: os,
     colorScheme: scheme,
     fontFamily: font,
-    fontFamilyFallback: appFontFallback,
+    fontFamilyFallback: fallback,
     scaffoldBackgroundColor: c.background,
     canvasColor: c.background,
     extensions: [c],
@@ -383,7 +395,7 @@ ThemeData buildAppTheme([
       systemOverlayStyle: c.systemOverlayStyle,
       titleTextStyle: TextStyle(
         fontFamily: font,
-        fontFamilyFallback: appFontFallback,
+        fontFamilyFallback: fallback,
         fontSize: 17,
         fontWeight: FontWeight.w600,
         color: c.ink,
@@ -433,7 +445,7 @@ ThemeData buildAppTheme([
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: TextStyle(
           fontFamily: font,
-          fontFamilyFallback: appFontFallback,
+          fontFamilyFallback: fallback,
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
@@ -447,7 +459,7 @@ ThemeData buildAppTheme([
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         textStyle: TextStyle(
           fontFamily: font,
-          fontFamilyFallback: appFontFallback,
+          fontFamilyFallback: fallback,
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
@@ -467,7 +479,7 @@ ThemeData buildAppTheme([
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
           fontFamily: font,
-          fontFamilyFallback: appFontFallback,
+          fontFamilyFallback: fallback,
           fontSize: 12,
           fontWeight: states.contains(WidgetState.selected)
               ? FontWeight.w600
@@ -510,14 +522,14 @@ ThemeData buildAppTheme([
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       titleTextStyle: TextStyle(
         fontFamily: font,
-        fontFamilyFallback: appFontFallback,
+        fontFamilyFallback: fallback,
         fontSize: 17,
         fontWeight: FontWeight.w600,
         color: c.ink,
       ),
       contentTextStyle: TextStyle(
         fontFamily: font,
-        fontFamilyFallback: appFontFallback,
+        fontFamilyFallback: fallback,
         fontSize: 14,
         color: c.textMuted,
         height: 1.55,
@@ -543,7 +555,7 @@ ThemeData buildAppTheme([
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       contentTextStyle: TextStyle(
         fontFamily: font,
-        fontFamilyFallback: appFontFallback,
+        fontFamilyFallback: fallback,
         fontSize: 14,
         color: c.onInk,
       ),
@@ -641,7 +653,6 @@ TextTheme _iosTextTheme(TextTheme t) {
 ThemeData _withCupertinoLook(ThemeData theme, BrandColors c, String font) {
   TextStyle label(double size, FontWeight weight) => TextStyle(
         fontFamily: font,
-        fontFamilyFallback: appFontFallback,
         fontSize: size,
         fontWeight: weight,
         letterSpacing: iosTracking(size),
@@ -775,10 +786,7 @@ CupertinoThemeData _cupertinoTheme(BrandColors c) {
     barBackgroundColor: c.card.withValues(alpha: 0.86),
     textTheme: CupertinoTextThemeData(
       primaryColor: c.blue,
-      textStyle: base.textStyle.copyWith(
-        color: c.ink,
-        fontFamilyFallback: appFontFallback,
-      ),
+      textStyle: base.textStyle.copyWith(color: c.ink),
       actionTextStyle: base.actionTextStyle.copyWith(color: c.blue),
       navTitleTextStyle: base.navTitleTextStyle.copyWith(color: c.ink),
       navLargeTitleTextStyle:

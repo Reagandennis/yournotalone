@@ -248,8 +248,33 @@ class _CourseScreenState extends State<CourseScreen> {
   }
 }
 
+/// Where someone is in [course], in a line: the pitch before it's started
+/// ("7 days · a step a day", or "Picked for you · 7 days" when [suggested]),
+/// then the day that's ready, the one that opens tomorrow, or that it's
+/// finished.
+String courseStatusLine(
+  Course course,
+  CourseProgress progress,
+  AppLocalizations l10n, {
+  required DateTime now,
+  bool suggested = false,
+}) {
+  final next = progress.nextDay(course);
+  final days = course.days.length;
+  if (!progress.underway) {
+    return suggested
+        ? l10n.courseCardPickedForYou(days)
+        : l10n.courseCardStepADay(days);
+  }
+  if (next == null) return l10n.courseCardFinished(days);
+  if (progress.isOpen(course, next, now)) {
+    return l10n.courseCardReadyToday(next + 1, days);
+  }
+  return l10n.courseCardOpensTomorrow(next + 1);
+}
+
 /// A course as a card: progress if started, the pitch if not. Used on
-/// Home and Explore.
+/// Explore.
 class CourseCard extends StatelessWidget {
   const CourseCard({super.key, required this.course, this.suggested = false});
 
@@ -265,22 +290,13 @@ class CourseCard extends StatelessWidget {
       valueListenable: CourseStore.instance,
       builder: (context, _, _) {
         final progress = CourseStore.instance.of(course);
-        final next = progress.nextDay(course);
-        final now = DateTime.now();
-        final l10n = context.l10n;
-        final days = course.days.length;
-        final String line;
-        if (!progress.underway) {
-          line = suggested
-              ? l10n.courseCardPickedForYou(days)
-              : l10n.courseCardStepADay(days);
-        } else if (next == null) {
-          line = l10n.courseCardFinished(days);
-        } else if (progress.isOpen(course, next, now)) {
-          line = l10n.courseCardReadyToday(next + 1, days);
-        } else {
-          line = l10n.courseCardOpensTomorrow(next + 1);
-        }
+        final line = courseStatusLine(
+          course,
+          progress,
+          context.l10n,
+          now: DateTime.now(),
+          suggested: suggested,
+        );
         return Material(
           color: c.tint(course.accent, 0.08),
           borderRadius: BorderRadius.circular(18),

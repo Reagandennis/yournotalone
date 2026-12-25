@@ -89,14 +89,20 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
+  # Drawn by test/export_brand_icons.dart from the in-app mark. iPhones on
+  # iOS 26 and later use the layered ios/Runner/AppIcon.icon instead, which
+  # the system lights as glass; these flat ones are for everything older.
   image_path: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#ffffff"
+  image_path_ios_dark_transparent: "assets/icon/app_icon_dark.png"
+  image_path_ios_tinted_grayscale: "assets/icon/app_icon_tinted.png"
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/app_icon_monochrome.png"
   web:
     generate: true
     image_path: "assets/icon/app_icon.png"
-    background_color: "#ffffff"
-    theme_color: "#ffffff"
+    background_color: "#F8F5F0"
+    theme_color: "#F8F5F0"
   windows:
     generate: true
     image_path: "assets/icon/app_icon.png"
@@ -119,7 +125,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/splash/
     - assets/brand/
     # The starter pack (about 3 MB): the free sound, the chime, and a few
     # small ones that work offline from the first launch. Every other

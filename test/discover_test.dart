@@ -251,14 +251,27 @@ void main() {
         );
 
     testWidgets('a check-in answers with something to try', (tester) async {
-      await tester.pumpWidget(home());
-      await tester.pumpAndSettle();
-      expect(find.textContaining('More for'), findsNothing);
+      final now = DateTime.now();
+      final noon = DateTime(now.year, now.month, now.day, 12);
+      await withClock(Clock.fixed(noon), () async {
+        await tester.pumpWidget(home());
+        await tester.pumpAndSettle();
+        expect(find.text('Something that might help'), findsNothing);
 
-      await tester.tap(find.text('Low'));
-      await tester.pumpAndSettle();
-      expect(find.text('Something that might help'), findsOneWidget);
-      expect(find.text('More for “feeling low”'), findsOneWidget);
+        await tester.tap(find.text('Low'));
+        await tester.pumpAndSettle();
+        // The day's practice is now one for a low day: gentle, and
+        // something to do rather than a sound to leave on.
+        expect(find.text('Feeling low'), findsOneWidget);
+        expect(find.text('Something that might help'), findsOneWidget);
+        final after = tester
+            .widget<TodayPractice>(find.byType(TodayPractice))
+            .hero;
+        expect(after.needs.intersection(Need.forMood(1)), isNotEmpty);
+        expect(after.kind, isNot(ContentKind.sound));
+        expect(deepContent, isNot(contains(after.id)));
+        expect(find.text(after.title), findsOneWidget);
+      });
     });
 
     testWidgets('shows today\'s prompt or read', (tester) async {
@@ -278,7 +291,10 @@ void main() {
       await withClock(Clock.fixed(threeAm), () async {
         await tester.pumpWidget(home());
         await tester.pumpAndSettle();
-        expect(find.text('CAN’T SLEEP?'), findsOneWidget);
+        expect(find.text('Can’t sleep?'), findsOneWidget);
+        // In place of the day's practice, not beside it.
+        expect(find.byType(TodayPractice), findsNothing);
+        expect(find.text('Keep going'), findsNothing);
         final step = chooseNextStep(now: threeAm, premium: false)!;
         expect(find.text(step.item.title), findsWidgets);
         final read = dailyPick(now: threeAm, premium: false)!;
@@ -325,24 +341,6 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Finding your therapist'), findsOneWidget);
-    });
-
-    testWidgets('quick access puts the most-used tile first',
-        (tester) async {
-      for (var i = 0; i < 3; i++) {
-        await UsageStore.instance.recordOpen(ContentKind.sound);
-      }
-      await tester.pumpWidget(home());
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('Quick access'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      final sounds = tester.getTopLeft(find.text('Sounds'));
-      final meditate = tester.getTopLeft(find.text('Meditate'));
-      expect(sounds.dx < meditate.dx || sounds.dy < meditate.dy, isTrue);
     });
   });
 }

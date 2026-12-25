@@ -1,0 +1,171 @@
+# MindPillars redesign plan
+
+Branch: `design-new`. Written 2026-12-25 from a review of the live app and the owner's answers.
+Nothing here removes a feature; it regroups what exists and gives it one look.
+
+## Decisions
+
+| Question | Decision |
+| --- | --- |
+| What feels wrong | Home, Explore, the overall look, and the app in general |
+| The one daily action | Check in, then one practice |
+| Navigation | Today · Explore · Therapy · You |
+| Feel | Headspace: warm, bold colour, rounded, illustrated |
+| App name | MindPillars (tagline: "You're not alone") |
+| Icon | Four glass columns, no text. Light by default, navy in dark mode |
+| Glass inside the app | Bars and sheets only; cards stay solid |
+| The four pillars | Journal & mood (red), Meditate (blue), Recovery (ink), Wellbeing (yellow) |
+| Illustration | Drawn in code, grown from the blob mood faces and the two-figure therapy art |
+| First run | Account first, cut from about ten screens to six |
+| Main audience | Adults in the UK and US |
+| Rollout | Phase by phase, each approved in the simulator before the next |
+
+## What is wrong today
+
+1. Three names for one product: yournotalone, Δεν είσαι μόνος, MindPillars.
+2. Three tabs (Home, Explore, Settings). Settings holds a third of the bar; therapy, journal and progress have no place of their own; "Your plan" sits inside Settings.
+3. Home stacks up to 14 cards of equal weight, so there is no single next step.
+4. Explore sorts the same content five ways (need chips, four tiles, 7-day courses, featured programs, collections) under a floating "Book a session" card. "Well being" opens Sounds.
+5. No visual system: the four-colour stripe under every title, colours without meaning, about five card styles, four header styles, lists that read as a wall of Premium locks.
+6. About ten screens between install and the first useful moment.
+7. The icon carries a name and tagline nobody can read at icon size, on a drawing that fills half the tile.
+
+## Structure
+
+### Today
+Top to bottom, and nothing else:
+1. Greeting and date, with the crisis shield always in the top right.
+2. Check-in: the five faces. Once answered it folds to one line ("Feeling low · change").
+3. Your practice for today: one large illustrated card in its pillar colour with a Start button, chosen by mood, then plan step, then time of day (the existing recommendation logic). Two small "or try" alternatives under it.
+4. Keep going: course progress and the weekly rhythm as one compact strip.
+5. A session card, only when a therapy session is coming up (and the therapist banner under the check-in for people having a hard time, as now).
+
+The night card stays: late at night, one quiet thing replaces 3 and 4.
+
+### Explore
+1. Search.
+2. "What do you need right now?" chips (the one route that cuts across everything).
+3. The four pillars as four large illustrated doors, each in its colour.
+4. Programmes: one shelf for the 7-day courses and the three toolkits (CBT, Sleep, Stress), each labelled as what it is.
+
+Every pillar page uses one template: illustrated header in the pillar colour, "Start here" with a free item, then shelves by type. Free items come first. A locked item shows a small lock on its thumbnail; the word Premium appears only when it is opened.
+
+| Pillar | Colour | Holds |
+| --- | --- | --- |
+| Meditate | Blue | Guided meditations, breathing exercises |
+| Wellbeing | Yellow | Sounds, Sleep better, Manage stress, reads |
+| Journal & mood | Red | Journal, prompts, mood history, CBT thought tools |
+| Recovery | Ink | Recovery tools, pledge, milestones, insights |
+
+### Therapy
+- Before a first request: illustration, what it is, the price for their country, three steps, Request a session, common questions.
+- After: a status line (Requested, Matched, Scheduled), the next session with Join, a prep note, past sessions and ratings.
+
+### You
+- Header: photo, name, Free or Premium. A gear opens Settings.
+- Progress: weekly rhythm, mood week and history, insights.
+- My things: Journal, Saved, Downloads.
+- My plan: the six plan rows now in Settings become one screen.
+- Support: crisis resources, safety plan, FAQ, contact.
+- Care team tools, for admins and therapists only.
+- Settings (behind the gear): account, reminders, app lock, health, appearance, language, calm visuals, restore purchases, legal, log out, delete account.
+
+### Where each current thing goes
+
+| Today it is | It moves to |
+| --- | --- |
+| Home: quick access tiles | Explore, as the four pillar doors |
+| Home: health link prompt | You → Settings → Health, offered once after the first week |
+| Home: today's read | One of the "or try" alternatives, and Wellbeing → reads |
+| Home: saved strip | You → Saved |
+| Home: insights teaser | You → Progress |
+| Home: therapy banner | Therapy tab (banner stays for hard-time users) |
+| Explore: collections list | Inside each pillar page |
+| Explore: floating Book a session | Therapy tab |
+| Settings tab | You → gear |
+| Settings: Your plan rows | You → My plan |
+
+## First run: ten screens to six
+
+1. Welcome: three illustrated promises, Create account, Apple, Google, Log in (intro, welcome and features merged).
+2. Create account (email sign-up keeps its confirm-and-resend step).
+3. How are you feeling these days, and what would help.
+4. How much time, and when.
+5. Your plan, with the reminder time and the notification request inside it.
+6. Premium offer showing the plan and "Day 1 is free", then straight into Today with Day 1 as the practice.
+
+## Design system: warm and illustrated
+
+- **Type.** Poppins on Android, San Francisco on iPhone (as already decided). Six sizes only: 28, 22, 17, 15, 13, 12.
+- **Colour.** Paper and ink stay. Each pillar colour gets three steps (solid, soft, tint) for light and dark. A colour appears only where it names its pillar. Red also stays for crisis and errors, always with its shield or warning icon.
+- **The four-colour stripe** appears on brand moments only (splash, welcome, the You header), not under every title.
+- **Shape.** Radius 24 on hero cards, 16 on plain cards, fully rounded buttons.
+- **Cards.** Two kinds: Hero (solid pillar colour with an illustration) and Plain (the card colour). The tinted and grey variants retire.
+- **Headers.** One pattern: large left-aligned title, a round back button, no stripe.
+- **Buttons.** Primary is an ink pill, secondary a soft pill, then plain text.
+- **Illustration.** One code-drawn family of blob characters and simple shapes (sun, moon, waves, columns), used for hero cards, pillar doors, empty states, first run and therapy.
+- **Glass.** Frosted tab bar, top bar once the page scrolls, bottom sheets and player controls. Solid fallback where blur is costly or Reduce Transparency is on.
+- **Motion.** Short and soft (200 to 300 ms); follows the existing calm-visuals setting.
+- **Access.** AA contrast, 48-point touch targets, text up to 130% without clipping.
+
+## Icon and name
+
+- Four glass columns, no text, filling the tile. Concepts C (light) and D (navy) were chosen; the final art is redrawn cleanly and tested from 29 to 1024 px.
+- iPhone: a layered icon so the system applies its own glass, with light, dark and tinted versions; a flat PNG set for older iOS.
+- Android: adaptive icon (columns over paper) plus a single-colour layer for themed icons. Android has no dark-mode launcher icon, so it shows the light one.
+- The same mark replaces the logo on the splash (columns rise, then "MindPillars"), welcome screen, privacy cover, Settings footer, web favicon, desktop icons and the 512 px store icon.
+- "MindPillars" replaces "yournotalone" in the app title, the name under the icon and every screen that names the app, in all five languages.
+- The bundle and package ids do not change. Renaming the store listings and replacing store screenshots are store-console steps for the owner; assets and copy are prepared in phase 5.
+
+## Phases
+
+Each phase ends with: analyzer clean, test suite green, the app in the iOS simulator and an Android emulator, and the owner's approval.
+
+0. **Foundations, icon and name.** Colour steps, type scale, the two cards, header, buttons, glass bar, illustration kit; the new icon, splash and name. Review: icon on the home screen, splash, and a debug-only gallery of the components.
+1. **Navigation and Today.** Four tabs on a glass bar; the new Today; You and Therapy as shells holding today's content regrouped.
+2. **Explore.** The four doors, Programmes shelf, pillar page template, quiet locks, player controls.
+3. **Therapy and You.** Therapy states; You with progress, my things, my plan; Settings behind the gear.
+4. **First run and Premium offer.** Six screens, new welcome, restyled paywall.
+5. **Sweep.** Inner screens (journal, tools, recovery, crisis, safety plan, care dashboards), dark mode, iPad, iPhone variants, five languages, large text, golden previews, store icon, screenshot list and listing copy.
+
+### Phase 0: built and approved 26 December 2026
+
+What changed for someone using the app: the icon, the name under it and on every screen that names the app (MindPillars), the splash, and the logo wherever it appears. No screen's layout has changed yet.
+
+- **Mark.** `lib/design/pillars_mark.dart` draws the four columns. The splash, the logo on Home, sign-in, welcome and the lock cover, and every icon file come from it. The old logo pictures moved to `docs/design/old_logo/`; the splash layer pictures are gone from the bundle.
+- **Icon.** iPhones on iOS 26 and later use `ios/Runner/AppIcon.icon`, a layered Icon Composer file the system lights as glass, with light, dark (navy), tinted and clear versions. Older iPhones, Android (adaptive, with a themed single-colour layer), web and desktop use flat pictures. To change the drawing: edit the painter, run `flutter test test/export_brand_icons.dart`, copy `build/brand_icons/column_*.png` into `ios/Runner/AppIcon.icon/Assets/`, then `dart run flutter_launcher_icons`.
+- **Design system.** `lib/design/tokens.dart` (four pillars at two strengths each, type scale, spacing, radii), `components.dart` (pill button, hero card, plain card and tile, page header, tags, glass surface, glass tab bar, lock mark), `illustration.dart` (seven drawings in one family).
+- **Gallery.** `lib/design/gallery_screen.dart`, debug builds only: Settings, bottom of the page, "Design gallery". `flutter test test/preview_design_gallery.dart` renders it to `build/design_gallery/`. Pictures from the review are in `docs/design/phase0/`.
+- **Name.** One constant, `appName` in `lib/brand.dart`; strings in five languages; the Android label, the iPhone display name, the widget extension and the web manifest. Package and bundle ids, URL schemes and channel names are unchanged.
+
+Left for the owner: the store listings still say yournotalone (phase 5 prepares the name, icon and screenshots); the Privacy Policy and Terms on the website need the same one-line name change made in the app and in `docs/legal/`.
+
+### Phase 1: built 26 December 2026, waiting for approval
+
+What changed for someone using the app: four tabs instead of three, on a floating glass bar; a new first screen, Today; a You tab; Therapy as a tab of its own; Settings behind the gear on You.
+
+- **Tabs.** `lib/home/home_shell.dart`: Today · Explore · Therapy · You (`ShellTab`), on the glass bar on phones (iPhone and Android) and a rail on iPad and wide windows. Therapy and You are built the first time they are opened. A session notification opens the Therapy tab; the check-in reminder opens Today.
+- **Today.** `lib/home/home_tab.dart` (the class is still `HomeTab`). Top to bottom: date and greeting with the crisis shield in the top right; the check-in, which folds to one line once answered ("Feeling good · Change"); one practice for today as a hero card in its pillar's colour, with up to two "Or try" rows (`TodayPractice`); "Keep going", the weekly rhythm and course progress in one card (`lib/home/keep_going_card.dart`); a session card only when a session is booked.
+- **How the practice is chosen.** In this order: after an awful or low check-in, something gentle; else the open day of the course under way (starting it ticks the day off); else what fits the check-in; else the first suggestion for the time of day; else the day's prompt or read. A course day that opens tomorrow is not offered today, whoever suggests it. Between midnight and five the night card, restyled as the same hero card, replaces the practice and Keep going.
+- **You.** `lib/home/you_tab.dart`: Progress (rhythm, the week of moods, practice, insights), My things (Journal, Saved, Downloads), My plan, Support, Care team (staff only), and the gear to Settings (`SettingsScreen`).
+- **Therapy.** `TherapyScreen(embedded: true)` is the third tab, with the content it had. Explore's floating "Book a session" card is gone.
+- **Off Today**, as the table above says: quick-access tiles, the health prompt, the saved strip, the week of faces, the practice summary and the insights teaser. Also gone, with nothing in their place yet: "Continue" for the last practice and the "More for …" link.
+- **Colour and drawing per item.** `lib/design/content_look.dart` decides which pillar and which drawing a piece of content gets.
+- **Fixed on the way.**
+  - iPhone text was drawn in PingFang, the Chinese fallback font, in place of San Francisco, across the whole app (wide dots and hyphens, loose words). The named fallback is now for Android only and iOS finds its own font for Chinese (`fontFallbackFor` in `lib/brand.dart`). Seen in the simulator; `main` has the same code, so the released iPhone app is worth a look.
+  - A phone set to Simplified Chinese showed dates in English, on Today and in therapy: the app runs as `zh_Hans` there, which has no date names of its own. Both now use the language's.
+  - "Not for me" was drawn in the system font, not the app's.
+- **For looking at it.** `flutter test test/preview_phase1.dart` renders Today in its states and You to `build/phase1/`; pictures from the review are in `docs/design/phase1/`. In debug builds only, `--dart-define=TODAY_HOUR=10` pins the hour Today goes by and `--dart-define=SHELL_TAB=3` opens the app on a given tab.
+
+Still as before, for later phases: Settings keeps its "Your plan" and Support rows until phase 3, so a few rows are in both You and Settings; screens deeper in the app that link to therapy open it as a page; Explore and the inner screens are unchanged.
+
+## Kept as it is
+
+- Every feature, the backend and the recommendation logic.
+- The iPhone-native behaviours built on `ios-native-look` (sheets, menus, banners), restyled to match.
+- Paper and Navy as the base colours.
+
+## Noticed, outside this plan
+
+- Therapy payment wording tells UK and US users to pay by M-Pesa or Airtel Money; cards are not enabled.
+- Meditations have no voice narration.

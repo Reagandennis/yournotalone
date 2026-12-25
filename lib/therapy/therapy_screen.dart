@@ -9,6 +9,8 @@ import '../adaptive/message.dart';
 import '../adaptive/spinner.dart';
 import '../billing/session_payments.dart';
 import '../brand.dart';
+import '../design/components.dart';
+import '../design/tokens.dart';
 import '../brand_layout.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
@@ -38,7 +40,18 @@ class TherapyScreen extends StatefulWidget {
     this.notifications,
     this.clock,
     this.readCountrySignals,
+    this.embedded = false,
+    this.reselected,
   });
+
+  /// Shown as the Therapy tab rather than a page of its own: no bar with a
+  /// way back, the tab's title at the top, and room at the end of the list
+  /// for the tab bar it runs under.
+  final bool embedded;
+
+  /// Fires when the Therapy tab is picked in the shell, so a session
+  /// booked or moved since the last look shows up.
+  final Listenable? reselected;
 
   /// Injectable so the booking flow can be exercised without a backend.
   final TherapyRepository? repository;
@@ -151,6 +164,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
   @override
   void initState() {
     super.initState();
+    widget.reselected?.addListener(_catchUp);
     _load();
     // Schedules the reminder for a booked session straight away.
     SessionNotifications.instance.start();
@@ -166,9 +180,17 @@ class _TherapyScreenState extends State<TherapyScreen> {
 
   @override
   void dispose() {
+    widget.reselected?.removeListener(_catchUp);
     _ticker?.cancel();
     _quoteListenable.dispose();
     super.dispose();
+  }
+
+  /// Back on the tab: what's shown stays while it's fetched again, unless
+  /// the last try failed and there's nothing to keep.
+  void _catchUp() {
+    if (!mounted || _paying) return;
+    _load(quiet: _requests != null);
   }
 
   /// [quiet] keeps what's on screen while it refreshes, for after an action.
@@ -1242,34 +1264,35 @@ class _TherapyScreenState extends State<TherapyScreen> {
     final c = context.brand;
     final l10n = context.l10n;
     final requests = _requests;
+    final content = _failed
+        ? Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  l10n.therapyLoadFailed,
+                  style: TextStyle(fontSize: 14, color: c.textMuted),
+                ),
+                const SizedBox(height: 10),
+                TextButton(
+                  onPressed: _load,
+                  child: Text(l10n.commonTryAgain),
+                ),
+              ],
+            ),
+          )
+        : requests == null
+        ? const Center(child: AppSpinner())
+        : ReadableWidth(child: _body(requests));
+    // As a tab, the shell is the page: it has the safe area and the bar.
+    if (widget.embedded) return content;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.therapyTitle),
         // The hero art carries the screen; a heavy bar above it competes.
         backgroundColor: Colors.transparent,
       ),
-      body: SafeArea(
-        child: _failed
-            ? Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      l10n.therapyLoadFailed,
-                      style: TextStyle(fontSize: 14, color: c.textMuted),
-                    ),
-                    const SizedBox(height: 10),
-                    TextButton(
-                      onPressed: _load,
-                      child: Text(l10n.commonTryAgain),
-                    ),
-                  ],
-                ),
-              )
-            : requests == null
-                ? const Center(child: AppSpinner())
-                : ReadableWidth(child: _body(requests)),
-      ),
+      body: SafeArea(child: content),
     );
   }
 
@@ -1283,6 +1306,10 @@ class _TherapyScreenState extends State<TherapyScreen> {
       ...requests.where((r) => !r.isCurrent && r.submittedAt != null),
     ];
     final children = <Widget>[
+      if (widget.embedded) ...[
+        PageHeader(title: l10n.shellTabTherapy),
+        const SizedBox(height: Space.l),
+      ],
       const TherapyArt(height: 156),
       const SizedBox(height: 18),
       Text(
@@ -1322,7 +1349,16 @@ class _TherapyScreenState extends State<TherapyScreen> {
       const SizedBox(height: 24),
       CrisisFooter(trailing: l10n.therapyCrisisTrailing),
     ];
-    const padding = EdgeInsets.fromLTRB(28, 12, 28, 28);
+    // As a tab the list runs on under the tab bar, whose height is the
+    // bottom padding it sees.
+    final padding = widget.embedded
+        ? EdgeInsets.fromLTRB(
+            Space.page,
+            Space.l,
+            Space.page,
+            Space.xl + MediaQuery.paddingOf(context).bottom,
+          )
+        : const EdgeInsets.fromLTRB(28, 12, 28, 28);
     // iPhone: iOS's pull-to-refresh, its spinner drawn above the list as it
     // comes down. Android keeps Material's ring.
     if (context.isCupertino) {

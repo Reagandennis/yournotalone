@@ -110,9 +110,9 @@
   "@onboardingWelcomeFriend": {
     "description": "Used in place of a first name in onboardingWelcomeTitle when we don't know the person's name (\"Welcome, friend\")."
   },
-  "onboardingWelcomeStory": "Our name is our promise: you're not alone. Like the four pillars in our logo, support stands strongest side by side. Whatever you're carrying, from today you don't carry it by yourself.",
+  "onboardingWelcomeStory": "You're not alone: that's our promise. Like the four pillars in our logo, support stands strongest side by side. Whatever you're carrying, from today you don't carry it by yourself.",
   "@onboardingWelcomeStory": {
-    "description": "First onboarding screen, under the app name \"yournotalone\": what the name promises. The app name itself stays in English. Warm, reassuring."
+    "description": "First onboarding screen, under the app name \"MindPillars\": the promise behind it (\"you're not alone\", the tagline). The app name itself stays in English. Warm, reassuring."
   },
   "onboardingFeatureMoodTitle": "Mood tracking & journaling",
   "@onboardingFeatureMoodTitle": {
@@ -270,9 +270,9 @@
   "@onboardingTherapyTitle": {
     "description": "Heading of the onboarding therapy offer, shown to people who said they are struggling. Warm and supportive."
   },
-  "onboardingTherapyIntro": "Some seasons are too heavy to carry with an app alone — and that's exactly why we work with real people. yournotalone offers private one-on-one sessions with licensed therapists, right from here.",
+  "onboardingTherapyIntro": "Some seasons are too heavy to carry with an app alone — and that's exactly why we work with real people. MindPillars offers private one-on-one sessions with licensed therapists, right from here.",
   "@onboardingTherapyIntro": {
-    "description": "Onboarding therapy offer intro. \"yournotalone\" is the app name — keep it as is."
+    "description": "Onboarding therapy offer intro. \"MindPillars\" is the app name — keep it as is."
   },
   "onboardingTherapyPrice": "A real therapist, {price} a session",
   "@onboardingTherapyPrice": {
@@ -814,7 +814,7 @@
   },
   "authLoginSubtitle": "You are not alone. Log in to pick up right where you left off.",
   "@authLoginSubtitle": {
-    "description": "Log-in screen subtitle. \"You are not alone\" echoes the app name (yournotalone)."
+    "description": "Log-in screen subtitle. \"You are not alone\" echoes the app's tagline (see brandTagline)."
   },
   "authEmail": "Email",
   "@authEmail": {
@@ -880,9 +880,13 @@
   "@authSignupSubtitle": {
     "description": "Sign-up screen subtitle."
   },
-  "authIntroTitle": "Welcome to yournotalone",
+  "brandTagline": "You're not alone",
+  "@brandTagline": {
+    "description": "The app's tagline, shown under its name, MindPillars, on the splash screen. Short and warm, with no full stop."
+  },
+  "authIntroTitle": "Welcome to MindPillars",
   "@authIntroTitle": {
-    "description": "Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, \"Welcome back\"). yournotalone is the app's name: keep it as is, in lower case."
+    "description": "Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, \"Welcome back\"). MindPillars is the app's name: keep it as is."
   },
   "authIntroSubtitle": "Short practices for stress, sleep and hard days, and real therapists when you want one. Making an account is free.",
   "@authIntroSubtitle": {
@@ -2419,13 +2423,13 @@
   "@faqSectionUsingApp": {
     "description": "FAQ section heading (shown in capitals)."
   },
-  "faqWhatIsQ": "What is yournotalone?",
+  "faqWhatIsQ": "What is MindPillars?",
   "@faqWhatIsQ": {
-    "description": "FAQ question (a heading people tap to open the answer). Keep the app name \"yournotalone\" as is."
+    "description": "FAQ question (a heading people tap to open the answer). Keep the app name \"MindPillars\" as is."
   },
-  "faqWhatIsA": "You're not alone — that's the name and the idea. It's a wellbeing companion for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.",
+  "faqWhatIsA": "A wellbeing companion built on one idea: you're not alone. It's there for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.",
   "@faqWhatIsA": {
-    "description": "FAQ answer, shown when the question is opened. Help text: warm, plain, second person. The first sentence explains the app name \"yournotalone\" (= \"you're not alone\")."
+    "description": "FAQ answer, shown when the question is opened. Help text: warm, plain, second person. The first sentence gives the idea behind the app (\"you're not alone\", its tagline)."
   },
   "faqSubstituteQ": "Is the app a substitute for therapy or medical care?",
   "@faqSubstituteQ": {
@@ -8972,7 +8976,7 @@
   },
   "nightCardTitle": "Can’t sleep?",
   "@nightCardTitle": {
-    "description": "Small label at the top of Home's card between midnight and 5am. Shown in capitals."
+    "description": "Small line above the title of Today's card between midnight and 5am."
   },
   "notificationPrepTitle": "Your session is in an hour",
   "@notificationPrepTitle": {
@@ -9382,9 +9386,9 @@
   "@lockWeekLocked": {
     "description": "On Home, in place of the week's mood faces while the lock is on."
   },
-  "settingsRateApp": "Rate yournotalone",
+  "settingsRateApp": "Rate MindPillars",
   "@settingsRateApp": {
-    "description": "Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'yournotalone' as is."
+    "description": "Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'MindPillars' as is."
   },
   "settingsRateAppFailed": "Couldn't open the store. Please try again later.",
   "@settingsRateAppFailed": {
@@ -9621,5 +9625,109 @@
   "safetyPlanOpen": "Open my safety plan",
   "@safetyPlanOpen": {
     "description": "Link on the sheet shown after an 'Awful' check-in, when a plan exists."
+  },
+  "shellTabToday": "Today",
+  "@shellTabToday": {
+    "description": "Tab bar: the first tab, with the check-in and the day's practice."
+  },
+  "shellTabTherapy": "Therapy",
+  "@shellTabTherapy": {
+    "description": "Tab bar: the tab for sessions with a therapist."
+  },
+  "shellTabYou": "You",
+  "@shellTabYou": {
+    "description": "Tab bar: the tab with the person's progress, saved things and Settings."
+  },
+  "todayFeeling": "Feeling {mood}",
+  "@todayFeeling": {
+    "description": "The check-in once answered, folded to one line. {mood} is a mood name in lower case.",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "example": "low"
+      }
+    }
+  },
+  "todayPracticeTitle": "Your practice for today",
+  "@todayPracticeTitle": {
+    "description": "Today tab: heading above the one large practice card."
+  },
+  "todayStart": "Start",
+  "@todayStart": {
+    "description": "Today tab: the button on the practice card when it has no set length."
+  },
+  "todayStartMinutes": "Start · {minutes} min",
+  "@todayStartMinutes": {
+    "description": "Today tab: the button on the practice card, with its length.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "todayOrTry": "Or try",
+  "@todayOrTry": {
+    "description": "Today tab: heading above two smaller alternatives to the day's practice."
+  },
+  "todayKeepGoing": "Keep going",
+  "@todayKeepGoing": {
+    "description": "Today tab: heading above the week's rhythm and the course in progress."
+  },
+  "youProgress": "Progress",
+  "@youProgress": {
+    "description": "You tab: heading above the weekly rhythm, mood week and insights."
+  },
+  "youMyThings": "My things",
+  "@youMyThings": {
+    "description": "You tab: heading above Journal, Saved and Downloads."
+  },
+  "youMyPlan": "My plan",
+  "@youMyPlan": {
+    "description": "You tab: heading above the link to the person's plan."
+  },
+  "youMyPlanSub": "Your first week, and what it is built around",
+  "@youMyPlanSub": {
+    "description": "You tab: line under \"See my plan\"."
+  },
+  "youJournalSub": "Your entries and prompts",
+  "@youJournalSub": {
+    "description": "You tab: line under Journal."
+  },
+  "youSavedCount": "{count, plural, =0{Nothing saved yet} one{1 saved} other{{count} saved}}",
+  "@youSavedCount": {
+    "description": "You tab: line under Saved, counting what they hearted.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "youSavedSub": "What you have hearted, newest first.",
+  "@youSavedSub": {
+    "description": "Under the title of the Saved list."
+  },
+  "youMoodHistorySub": "Your check-ins, day by day",
+  "@youMoodHistorySub": {
+    "description": "You tab: line under Mood history, shown before there is a week of faces to show."
+  },
+  "youDownloadsSub": "Kept on this phone for when you are offline",
+  "@youDownloadsSub": {
+    "description": "You tab: line under Downloads."
+  },
+  "todayCourseDay": "Day {day} · {course}",
+  "@todayCourseDay": {
+    "description": "Today tab: the line above the title of the practice card when it is the next step of a course. {course} is the course title.",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "3"
+      },
+      "course": {
+        "type": "String",
+        "example": "7 days to better sleep"
+      }
+    }
   }
 }

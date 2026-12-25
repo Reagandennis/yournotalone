@@ -97,10 +97,14 @@ class NotForMeButton extends StatelessWidget {
     style: TextButton.styleFrom(
       foregroundColor: context.brand.textMuted,
       visualDensity: VisualDensity.compact,
-      textStyle: const TextStyle(fontSize: 13),
     ),
     onPressed: () => notForMe(context, item, source: source),
-    child: Text(context.l10n.contentNotForMe),
+    // Sized here rather than in the button's style, which would drop the
+    // app's font for the system's.
+    child: Text(
+      context.l10n.contentNotForMe,
+      style: const TextStyle(fontSize: 13),
+    ),
   );
 }
 

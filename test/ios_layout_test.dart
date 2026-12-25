@@ -1,6 +1,6 @@
-// The iPhone layouts: the iOS tab bar, Settings as an iOS grouped list,
-// Explore under a large title with its search in the bar — and Android
-// left as it was.
+// The iPhone layouts: the glass tab bar with Apple's icons, Settings as an
+// iOS grouped list behind the gear, Explore under a large title with its
+// search in the bar — and Android with Material's.
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/home/explore_tab.dart';
 import 'package:yournotalone/home/home_shell.dart';
 import 'package:yournotalone/home/settings_tab.dart';
@@ -43,20 +44,32 @@ void main() {
   }
 
   group('tab bar', () {
-    testWidgets('iPhone: the iOS tab bar switches tabs', (tester) async {
+    testWidgets('iPhone: the glass bar switches tabs, with Apple\'s icons', (
+      tester,
+    ) async {
       phone(tester);
       await tester.pumpWidget(
         MaterialApp(theme: buildAppTheme(), home: const HomeShell()),
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(CupertinoTabBar), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsOneWidget);
+      expect(find.byType(CupertinoTabBar), findsNothing);
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.byIcon(CupertinoIcons.house_fill), findsOneWidget);
+      expect(find.byIcon(CupertinoIcons.sun_max_fill), findsOneWidget);
 
-      await tester.tap(find.text('Settings').last);
+      // Settings is an iOS grouped list, behind the gear on You, with a
+      // way back.
+      await tester.tap(find.text('You').last);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(CupertinoIcons.person_fill), findsOneWidget);
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       expect(find.byType(CupertinoListSection), findsWidgets);
+      expect(find.byType(CupertinoNavigationBarBackButton), findsOneWidget);
+      await tester.tap(find.byType(CupertinoNavigationBarBackButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoListSection), findsNothing);
 
       await tester.tap(find.text('Explore').last);
       await tester.pumpAndSettle();
@@ -64,16 +77,30 @@ void main() {
       expect(find.byIcon(CupertinoIcons.compass_fill), findsOneWidget);
     }, variant: _ios);
 
-    testWidgets('Android: the Material bar, as before', (tester) async {
+    testWidgets('Android: the same bar, with Material\'s icons', (
+      tester,
+    ) async {
       phone(tester);
       await tester.pumpWidget(
         MaterialApp(theme: buildAppTheme(), home: const HomeShell()),
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
       expect(find.byType(CupertinoTabBar), findsNothing);
-      expect(find.byIcon(Icons.home_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.wb_sunny_rounded), findsOneWidget);
+
+      // Settings behind the gear, with the round back button.
+      await tester.tap(find.text('You').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsTab), findsOneWidget);
+      expect(find.byType(CupertinoListSection), findsNothing);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsTab), findsNothing);
     }, variant: _android);
 
     testWidgets('iPad: the side rail with iOS icons', (tester) async {
@@ -86,8 +113,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(NavigationRail), findsOneWidget);
-      expect(find.byType(CupertinoTabBar), findsNothing);
-      expect(find.byIcon(CupertinoIcons.house_fill), findsOneWidget);
+      expect(find.byType(GlassTabBar), findsNothing);
+      expect(find.byIcon(CupertinoIcons.sun_max_fill), findsOneWidget);
     }, variant: _ios);
   });
 

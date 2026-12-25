@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../adaptive/icons.dart';
+import '../design/components.dart';
+import '../design/illustration.dart';
+import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
@@ -10,9 +13,9 @@ import '../l10n/l10n.dart';
 import '../onboarding/plan_answers.dart';
 import 'next_step.dart';
 
-/// Home between midnight and five, in place of the health card and the
-/// day's reading: one quiet thing for getting back to sleep (the tool for
-/// lying awake, for those who can open it), and nothing else to do.
+/// Today between midnight and five, in place of the day's practice and
+/// progress: one quiet thing for getting back to sleep (the tool for lying
+/// awake, for those who can open it), and nothing else to do.
 class NightCard extends StatelessWidget {
   const NightCard({super.key, required this.now, required this.premium});
 
@@ -31,82 +34,38 @@ class NightCard extends StatelessWidget {
         personalise: personaliseSuggestions(),
       );
       if (step == null) return const SizedBox.shrink();
-      final c = context.brand;
       final l10n = context.l10n;
       final item = step.item;
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Material(
-          color: c.tint(Pillars.blue, 0.06),
-          borderRadius: BorderRadius.circular(18),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: () => openContent(context, item, source: 'home:night'),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 16, 10, 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.nightCardTitle.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.8,
-                      color: c.accent(Pillars.blue),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    step.line(l10n),
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: c.textMuted,
-                      height: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Icon(item.icon, size: 22, color: c.accent(item.accent)),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: c.ink,
-                              ),
-                            ),
-                            Text(
-                              item.meta(l10n),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                color: c.textMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: NotForMeButton(item: item, source: 'home:night'),
-                  ),
-                ],
-              ),
+      // Always the calm blue, whatever the item's own pillar: nothing
+      // bright at three in the morning.
+      const pillar = Pillar.meditate;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          HeroCard(
+            pillar: pillar,
+            eyebrow: l10n.nightCardTitle,
+            title: item.title,
+            body: step.line(l10n),
+            bodyLines: 3,
+            action: item.minutes == null
+                ? l10n.todayStart
+                : l10n.todayStartMinutes(item.minutes!),
+            actionIcon: item.premium && !premium
+                ? Icons.lock_rounded
+                : SysIcons.play,
+            art: SceneArt(
+              Scene.rest,
+              size: HeroCard.artSize,
+              on: context.tone(pillar),
             ),
+            onTap: () => openContent(context, item, source: 'home:night'),
           ),
-        ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: NotForMeButton(item: item, source: 'home:night'),
+          ),
+        ],
       );
     },
   );

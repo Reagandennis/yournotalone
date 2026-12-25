@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,11 +8,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/home/home_tab.dart';
+import 'package:yournotalone/home/keep_going_card.dart';
+import 'package:yournotalone/home/you_tab.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
 import 'package:yournotalone/meditation/meditation_screen.dart';
 import 'package:yournotalone/practice/pending_practice.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
 import 'package:yournotalone/practice/practice_screen.dart';
+import 'package:yournotalone/rhythm/rhythm_card.dart';
 
 class _FakePractice extends PracticeRepository {
   _FakePractice([this.sessions = const []]);
@@ -287,21 +291,55 @@ void main() {
     expect(find.textContaining('Nothing here yet'), findsOneWidget);
   });
 
-  testWidgets('home stays quiet until there is practice to show', (
+  testWidgets('You stays quiet until there is practice to show', (
     tester,
   ) async {
     await tester.pumpWidget(
-      wrap(Scaffold(body: HomeTab(practice: _FakePractice()))),
+      wrap(Scaffold(body: YouTab(practice: _FakePractice()))),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Your practice'), findsNothing);
     expect(find.textContaining('minutes this week'), findsNothing);
   });
 
-  testWidgets('home shows practice and the week\'s sunrise', (tester) async {
+  testWidgets('Today shows the week\'s rhythm under Keep going', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    await withClock(
+      Clock.fixed(DateTime(now.year, now.month, now.day, 12)),
+      () async {
+        await tester.pumpWidget(
+          wrap(
+            Scaffold(
+              body: HomeTab(
+                practice: _FakePractice([session(0, 10), session(1, 8)]),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(seconds: 2));
+        await tester.scrollUntilVisible(
+          find.byType(KeepGoingCard),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        // Both days count towards the rhythm, whatever day of the week
+        // it is.
+        expect(find.textContaining('2 days in total'), findsOneWidget);
+        // The count of minutes and sessions lives on You.
+        expect(find.text('Your practice'), findsNothing);
+      },
+    );
+  });
+
+  testWidgets('You shows practice so far and the week\'s sunrise', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(
         Scaffold(
-          body: HomeTab(
+          body: YouTab(
             practice: _FakePractice([session(0, 10), session(1, 8)]),
           ),
         ),
@@ -309,7 +347,7 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 2));
 
-    // Both days count towards the rhythm, whatever day of the week it is.
+    expect(find.byType(RhythmCard), findsOneWidget);
     expect(find.textContaining('2 days in total'), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -319,8 +357,9 @@ void main() {
     );
     expect(find.text('Your practice'), findsOneWidget);
     expect(find.textContaining('18 minutes this week'), findsOneWidget);
-    expect(find.text('Last time: Body scan'), findsOneWidget);
-    // And one tap back into it.
-    expect(find.text('Continue'), findsOneWidget);
+    // And into the history.
+    await tester.tap(find.text('Your practice'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PracticeScreen), findsOneWidget);
   });
 }

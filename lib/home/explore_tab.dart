@@ -25,7 +25,6 @@ import '../sounds/sounds_screen.dart';
 import '../stress/stress_catalog.dart';
 import '../stress/stress_content.dart';
 import '../stress/stress_screen.dart';
-import '../therapy/therapy_screen.dart';
 import '../toolkit/toolkit_art.dart';
 import '../toolkit/toolkit_hub.dart';
 import 'home_ui.dart';
@@ -53,7 +52,6 @@ class _Pillar {
 
 /// Illustrations lifted from the Canva design, in `assets/explore/`.
 String _art(String name) => 'assets/explore/$name.png';
-const _bookArt = 'assets/explore/book.png';
 
 final _pillars = <_Pillar>[
   _Pillar(
@@ -546,78 +544,12 @@ class ExploreTab extends StatelessWidget {
     );
   }
 
-  Widget _bookSession(BuildContext context) {
-    final c = context.brand;
-    return Material(
-      color: _tile(c),
-      elevation: 8,
-      shadowColor: Colors.black.withValues(alpha: 0.35),
-      borderRadius: BorderRadius.circular(_radius),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(_radius),
-        onTap: () => Navigator.of(context).push(TherapyScreen.route()),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 34,
-                height: 34,
-                child: Image.asset(_bookArt, fit: BoxFit.contain),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.exploreBookTitle,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: c.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      context.l10n.exploreBookSubtitle,
-                      style: TextStyle(fontSize: 12.5, color: c.ink),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Room left under the list so the last collection can scroll clear of
-  /// the floating card.
-  static const _floatingCardClearance = 96.0;
-
   @override
   Widget build(BuildContext context) {
     if (context.isCupertino) {
-      return _CupertinoExplore(
-        sections: _sections(context),
-        bookSession: _bookSession(context),
-      );
+      return _CupertinoExplore(sections: _sections(context));
     }
-    return Stack(
-      children: [
-        _list(context),
-        Positioned(
-          left: 18,
-          right: 18,
-          // Above the iPhone tab bar, which the page runs under (zero on
-          // Android).
-          bottom: 12 + MediaQuery.paddingOf(context).bottom,
-          child: ReadableWidth(child: _bookSession(context)),
-        ),
-      ],
-    );
+    return _list(context);
   }
 
   Widget _list(BuildContext context) {
@@ -626,7 +558,8 @@ class ExploreTab extends StatelessWidget {
         18,
         16,
         18,
-        _floatingCardClearance + MediaQuery.paddingOf(context).bottom,
+        // The tab bar's height: the page runs on under it.
+        24 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
         _searchBar(context),
@@ -739,7 +672,7 @@ class _ExploreSearchDelegate extends SearchDelegate<void> {
       textTheme: theme.textTheme.copyWith(
         titleLarge: TextStyle(
           fontFamily: context.appFont,
-          fontFamilyFallback: appFontFallback,
+          fontFamilyFallback: context.appFallback,
           fontSize: 16,
           color: c.ink,
         ),
@@ -964,10 +897,9 @@ class _SearchBody extends StatelessWidget {
 /// iPhone: Explore under an iOS large title, with the search field in the
 /// bar. Tapping it folds the title away and shows search in the page.
 class _CupertinoExplore extends StatefulWidget {
-  const _CupertinoExplore({required this.sections, required this.bookSession});
+  const _CupertinoExplore({required this.sections});
 
   final List<Widget> sections;
-  final Widget bookSession;
 
   @override
   State<_CupertinoExplore> createState() => _CupertinoExploreState();
@@ -997,15 +929,13 @@ class _CupertinoExploreState extends State<_CupertinoExplore> {
     final l10n = context.l10n;
     // The tab bar's height: the page runs on under it.
     final inset = MediaQuery.paddingOf(context).bottom;
-    return Stack(
-      children: [
-        CustomScrollView(
+    return CustomScrollView(
           slivers: [
             CupertinoSliverNavigationBar.search(
               largeTitle: Text(l10n.shellTabExplore),
               automaticallyImplyLeading: false,
-              // Explore and Settings both have a bar and both stay built,
-              // so neither flies into the next page.
+              // More than one tab has a bar and stays built, so none flies
+              // into the next page.
               transitionBetweenRoutes: false,
               backgroundColor: c.background.withValues(alpha: 0.86),
               border: null,
@@ -1039,20 +969,11 @@ class _CupertinoExploreState extends State<_CupertinoExplore> {
                   18,
                   8,
                   18,
-                  ExploreTab._floatingCardClearance + inset,
+                  24 + inset,
                 ),
                 sliver: SliverList.list(children: widget.sections),
               ),
           ],
-        ),
-        if (!_searching)
-          Positioned(
-            left: 18,
-            right: 18,
-            bottom: 12 + inset,
-            child: ReadableWidth(child: widget.bookSession),
-          ),
-      ],
     );
   }
 }

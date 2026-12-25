@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,6 +14,8 @@ import 'package:yournotalone/discover/goals.dart';
 import 'package:yournotalone/discover/saved_store.dart';
 import 'package:yournotalone/home/home_shell.dart';
 import 'package:yournotalone/home/home_tab.dart';
+import 'package:yournotalone/home/keep_going_card.dart';
+import 'package:yournotalone/home/you_tab.dart';
 import 'package:yournotalone/home/mood_insights.dart';
 import 'package:yournotalone/home/mood_insights_screen.dart';
 import 'package:yournotalone/home/mood_repository.dart';
@@ -303,34 +306,95 @@ void main() {
     testWidgets('help is one tap away', (tester) async {
       await tester.pumpWidget(home());
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Need help now?'));
+      await tester.tap(find.byTooltip('Need help now?'));
       await tester.pumpAndSettle();
       expect(find.byType(CrisisScreen), findsOneWidget);
     });
 
-    testWidgets('saved items get their own row', (tester) async {
+    testWidgets('saved items are kept on You, and open as a list', (
+      tester,
+    ) async {
       final item = contentIndex.firstWhere((i) => i.title == 'Box breathing');
       await SavedStore.instance.toggle(item);
-      await tester.pumpWidget(home());
+      await tester.pumpWidget(_wrap(YouTab(practice: _NoPractice())));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.text('Saved'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Saved'), findsOneWidget);
+      expect(find.text('1 saved'), findsOneWidget);
+      await tester.ensureVisible(find.text('Saved'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Saved'));
+      await tester.pumpAndSettle();
+      expect(find.text('Box breathing'), findsOneWidget);
     });
 
-    testWidgets('a course in progress shows on Home', (tester) async {
-      await CourseStore.instance.completeDay(courses[2], 0);
-      await tester.pumpWidget(home());
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text(courses[2].title),
-        200,
-        scrollable: find.byType(Scrollable).first,
+    testWidgets('a course in progress shows on Today, under Keep going', (
+      tester,
+    ) async {
+      final now = DateTime.now();
+      final noon = DateTime(now.year, now.month, now.day, 12);
+      await CourseStore.instance.completeDay(courses[2], 0, now: noon);
+      await withClock(Clock.fixed(noon), () async {
+        await tester.pumpWidget(home());
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('Keep going'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        final card = find.byType(KeepGoingCard);
+        await tester.scrollUntilVisible(
+          card,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(
+          find.descendant(of: card, matching: find.text(courses[2].title)),
+          findsOneWidget,
+        );
+        // Day 1 was done today, so day 2 waits for tomorrow.
+        expect(
+          find.descendant(
+            of: card,
+            matching: find.text('Day 2 opens tomorrow'),
+          ),
+          findsOneWidget,
+        );
+      });
+    });
+
+    testWidgets('the day\'s step of a course is the practice for today', (
+      tester,
+    ) async {
+      final now = DateTime.now();
+      final noon = DateTime(now.year, now.month, now.day, 12);
+      final course = courses.firstWhere(
+        (c) => !c.days.first.item.premium && !c.days[1].item.premium,
+        orElse: () => courses.first,
       );
-      expect(find.text(courses[2].title), findsOneWidget);
+      // Day 1 done yesterday: day 2 is open.
+      await CourseStore.instance.completeDay(
+        course,
+        0,
+        now: noon.subtract(const Duration(days: 1)),
+      );
+      await withClock(Clock.fixed(noon), () async {
+        await tester.pumpWidget(home());
+        await tester.pumpAndSettle();
+        final practice = tester.widget<TodayPractice>(
+          find.byType(TodayPractice),
+        );
+        if (!course.days[1].item.premium) {
+          expect(practice.hero.id, course.days[1].itemId);
+          expect(practice.eyebrow, 'Day 2 · ${course.title}');
+          // A step of their own course isn't a suggestion to turn down.
+          expect(practice.onStart, isNotNull);
+          expect(find.text('Not for me'), findsNothing);
+        }
+      });
     });
 
     testWidgets('a booked session offers a note to prepare',
@@ -413,7 +477,7 @@ void main() {
       openReminderTarget(key.currentState!, ReminderKind.checkin.name);
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);
-      expect(homeTabRequest.value, 0);
+      expect(homeTabRequest.value, ShellTab.today);
     });
 
     test('reminder payloads name their kind', () {

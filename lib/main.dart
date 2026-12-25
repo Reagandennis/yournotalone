@@ -23,6 +23,7 @@ import 'auth/new_password_screen.dart';
 import 'billing/purchases_service.dart';
 import 'content/content_catalog.dart';
 import 'courses/course_progress.dart';
+import 'design/gallery_screen.dart';
 import 'discover/saved_store.dart';
 import 'engagement/engagement_service.dart';
 import 'engagement/review_prompt.dart';
@@ -49,6 +50,11 @@ import 'support/crisis_resources.dart';
 /// public identifier and ships in the binary.
 const _sentryDsn =
     'https://cbe3a2de2666c01da0c597028501567c@o4512097235238912.ingest.us.sentry.io/4512097243430912';
+
+/// Debug builds only: a build made with
+/// `--dart-define=DESIGN_GALLERY=true` opens the design gallery after the
+/// splash instead of the app, for looking at it on a device with no account.
+const _galleryAsked = kDebugMode && bool.fromEnvironment('DESIGN_GALLERY');
 
 Future<void> main() async {
   // Sentry wraps the whole launch: it installs the framework and platform
@@ -319,7 +325,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         // get a RouteSettings name.
         navigatorObservers: [SentryNavigatorObserver(), appRoutes, appRouteObserver],
         debugShowCheckedModeBanner: false,
-        title: 'yournotalone',
+        title: appName,
         theme: buildAppTheme(Brightness.light),
         darkTheme: buildAppTheme(Brightness.dark),
         themeMode: AppearanceSetting.instance.value,
@@ -342,7 +348,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           // With the journal lock on, the app switcher sees the logo.
           child: PrivacyCover(child: child!),
         ),
-        home: const SplashScreen(next: AuthGate()),
+        home: SplashScreen(
+          next: _galleryAsked
+              ? const GalleryScreen(exitTo: AuthGate())
+              : const AuthGate(),
+        ),
       ),
     );
   }

@@ -480,7 +480,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                     ),
                     textStyle: TextStyle(
                       fontFamily: context.appFont,
-                      fontFamilyFallback: appFontFallback,
+                      fontFamilyFallback: context.appFallback,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),

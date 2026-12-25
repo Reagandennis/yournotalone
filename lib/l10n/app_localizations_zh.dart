@@ -90,7 +90,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingWelcomeStory =>
-      '我们的名字就是我们的承诺：你并不孤单。就像我们标志里的四根柱子，彼此并肩，支撑才最稳固。无论你正背负着什么，从今天起，你不必独自扛着。';
+      '你并不孤单——这是我们的承诺。就像我们标志里的四根柱子，彼此并肩，支撑才最稳固。无论你正背负着什么，从今天起，你不必独自扛着。';
 
   @override
   String get onboardingFeatureMoodTitle => '心情追踪与日记';
@@ -214,7 +214,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingTherapyIntro =>
-      '有些日子太沉重，光靠一个 App 扛不住——这正是我们与真人合作的原因。yournotalone 提供与持证咨询师的私密一对一咨询，就在这里。';
+      '有些日子太沉重，光靠一个 App 扛不住——这正是我们与真人合作的原因。MindPillars 提供与持证咨询师的私密一对一咨询，就在这里。';
 
   @override
   String onboardingTherapyPrice(String price) {
@@ -652,7 +652,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authSignupSubtitle => '平静的心，从这里开始。只需一分钟。';
 
   @override
-  String get authIntroTitle => '欢迎来到 yournotalone';
+  String get brandTagline => '你并不孤单';
+
+  @override
+  String get authIntroTitle => '欢迎来到 MindPillars';
 
   @override
   String get authIntroSubtitle =>
@@ -1667,11 +1670,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get faqSectionUsingApp => '使用 App';
 
   @override
-  String get faqWhatIsQ => 'yournotalone 是什么？';
+  String get faqWhatIsQ => 'MindPillars 是什么？';
 
   @override
   String get faqWhatIsA =>
-      '你并不孤单——这既是我们的名字，也是我们的初心。它是一个身心健康伙伴，陪你度过艰难时刻之间的日子。记录心情、写私密日记、跟着引导做冥想和呼吸练习、用舒缓的声音放松、追踪你的康复进展，需要时还能联系持证咨询师。';
+      '一个身心健康伙伴，初心只有一个：你并不孤单。它陪你度过艰难时刻之间的日子。记录心情、写私密日记、跟着引导做冥想和呼吸练习、用舒缓的声音放松、追踪你的康复进展，需要时还能联系持证咨询师。';
 
   @override
   String get faqSubstituteQ => '这个 App 能替代心理治疗或医疗吗？';
@@ -6609,7 +6612,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockWeekLocked => '这一周的心情已上锁 · 点按解锁';
 
   @override
-  String get settingsRateApp => '给 yournotalone 评分';
+  String get settingsRateApp => '给 MindPillars 评分';
 
   @override
   String get settingsRateAppFailed => '无法打开应用商店，请稍后再试。';
@@ -6784,6 +6787,77 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get safetyPlanOpen => '打开我的安全计划';
+
+  @override
+  String get shellTabToday => '今天';
+
+  @override
+  String get shellTabTherapy => '咨询';
+
+  @override
+  String get shellTabYou => '我的';
+
+  @override
+  String todayFeeling(String mood) {
+    return '今天：$mood';
+  }
+
+  @override
+  String get todayPracticeTitle => '今天的练习';
+
+  @override
+  String get todayStart => '开始';
+
+  @override
+  String todayStartMinutes(int minutes) {
+    return '开始 · $minutes 分钟';
+  }
+
+  @override
+  String get todayOrTry => '或者试试';
+
+  @override
+  String get todayKeepGoing => '继续保持';
+
+  @override
+  String get youProgress => '进展';
+
+  @override
+  String get youMyThings => '我的内容';
+
+  @override
+  String get youMyPlan => '我的计划';
+
+  @override
+  String get youMyPlanSub => '你的第一周，以及它的依据';
+
+  @override
+  String get youJournalSub => '你的日记和写作提示';
+
+  @override
+  String youSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已收藏 $count 项',
+      zero: '还没有收藏',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youSavedSub => '你收藏的内容，最新的在前。';
+
+  @override
+  String get youMoodHistorySub => '你的每日心情记录';
+
+  @override
+  String get youDownloadsSub => '保存在这部手机上，离线也能用';
+
+  @override
+  String todayCourseDay(int day, String course) {
+    return '第 $day 天 · $course';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

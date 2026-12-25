@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../adaptive/sheets.dart';
 import '../billing/pricing_copy.dart';
@@ -29,6 +30,8 @@ import '../brand_layout.dart';
 import '../care/care_dashboard_screen.dart';
 import '../care/care_repository.dart';
 import '../care/therapist_sessions_screen.dart';
+import '../design/components.dart';
+import '../design/gallery_screen.dart';
 import '../content/content_catalog.dart';
 import '../discover/content_widgets.dart';
 import '../discover/goals.dart';
@@ -59,9 +62,31 @@ import '../privacy/app_lock.dart';
 import '../privacy/lock_screens.dart';
 import '../safety_plan/safety_plan_screen.dart';
 
-/// Settings tab: profile, plan, account, support, legal, and log out.
+/// Settings as the page behind the gear on the You tab.
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  static Route<void> route() =>
+      MaterialPageRoute(builder: (_) => const SettingsScreen());
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    // iPhone: the list runs to the foot of the screen under its own
+    // padding, as it does everywhere else.
+    body: SafeArea(
+      bottom: !context.isCupertino,
+      child: const SettingsTab(asPage: true),
+    ),
+  );
+}
+
+/// Settings: profile, plan, account, support, legal, and log out.
 class SettingsTab extends StatefulWidget {
-  const SettingsTab({super.key});
+  const SettingsTab({super.key, this.asPage = false});
+
+  /// Opened as a page of its own, so it shows a way back, and leaves the
+  /// care team's tools to the You tab it was opened from.
+  final bool asPage;
 
   @override
   State<SettingsTab> createState() => _SettingsTabState();
@@ -129,7 +154,7 @@ class _SettingsTabState extends State<SettingsTab> {
     final uri = Uri(
       scheme: 'mailto',
       path: legalContactEmail,
-      queryParameters: {'subject': 'yournotalone — support'},
+      queryParameters: {'subject': '$appName — support'},
     );
     try {
       final launched = await launchUrl(
@@ -976,7 +1001,7 @@ class _SettingsTabState extends State<SettingsTab> {
         _profileCard(context),
         const SizedBox(height: 14),
         _planCard(context),
-        _careSection(context),
+        if (!widget.asPage) _careSection(context),
         ..._group(
           context,
           context.l10n.settingsYourPlan,
@@ -1190,12 +1215,22 @@ class _SettingsTabState extends State<SettingsTab> {
                 ? ''
                 : ' · v${info.version} (${info.buildNumber})';
             return Text(
-              'yournotalone$version',
+              '$appName$version',
               style: TextStyle(fontSize: 12, color: c.textMuted),
             );
           },
         ),
       ),
+      // For the people building the app: every shared piece on one screen.
+      if (kDebugMode)
+        Center(
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const GalleryScreen()),
+            ),
+            child: const Text('Design gallery'),
+          ),
+        ),
     ];
 
     // iPhone: an iOS large title that shrinks into the bar on scroll, the
@@ -1205,9 +1240,9 @@ class _SettingsTabState extends State<SettingsTab> {
         slivers: [
           CupertinoSliverNavigationBar(
             largeTitle: Text(context.l10n.settingsTitle),
-            automaticallyImplyLeading: false,
-            // Explore and Settings both have a bar and both stay built,
-            // so neither flies into the next page.
+            automaticallyImplyLeading: widget.asPage,
+            previousPageTitle: widget.asPage ? context.l10n.shellTabYou : null,
+            // Its own bar, not one shared with the page it came from.
             transitionBetweenRoutes: false,
             backgroundColor: c.background.withValues(alpha: 0.86),
             border: null,
@@ -1228,17 +1263,21 @@ class _SettingsTabState extends State<SettingsTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
       children: [
-        Text(
-          context.l10n.settingsTitle,
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w600,
-            color: c.ink,
-            height: 1.2,
+        if (widget.asPage)
+          PageHeader(title: context.l10n.settingsTitle, back: true)
+        else ...[
+          Text(
+            context.l10n.settingsTitle,
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w600,
+              color: c.ink,
+              height: 1.2,
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
-        const PillarStripe(),
+          const SizedBox(height: 12),
+          const PillarStripe(),
+        ],
         const SizedBox(height: 24),
         columns,
         ...footer,

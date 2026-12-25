@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../adaptive/dialogs.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
+import '../design/pillars_mark.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
 import 'app_lock.dart';
@@ -150,15 +151,7 @@ class PrivacyCover extends StatelessWidget {
               child: ColoredBox(
                 color: context.brand.background,
                 child: Center(
-                  child: Image.asset(
-                    context.brand.pillarsAsset,
-                    width: 120,
-                    errorBuilder: (_, _, _) => Icon(
-                      Icons.lock_rounded,
-                      size: 40,
-                      color: context.brand.textMuted,
-                    ),
-                  ),
+                  child: const PillarsMark(height: 100),
                 ),
               ),
             ),

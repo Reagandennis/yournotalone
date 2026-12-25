@@ -18,10 +18,15 @@ const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 /// are loaded (the localization delegates load them); null otherwise, for
 /// the English forms below.
 String? _otherLocale() {
-  final locale = currentL10n().localeName;
-  if (locale == 'en') return null;
+  final name = currentL10n().localeName;
+  if (name == 'en') return null;
   try {
-    return DateFormat.localeExists(locale) ? locale : null;
+    // "zh_Hans" has no date names of its own; its language ("zh") has.
+    return Intl.verifiedLocale(
+      name,
+      DateFormat.localeExists,
+      onFailure: (_) => null,
+    );
   } catch (_) {
     // No date names loaded at all (a test, or before the app is up).
     return null;

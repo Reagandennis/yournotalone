@@ -11,6 +11,7 @@ import '../adaptive/message.dart';
 import '../adaptive/sheets.dart';
 import '../adaptive/spinner.dart';
 import '../brand.dart';
+import '../design/pillars_mark.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
 import '../support/crisis_screen.dart';
@@ -75,7 +76,7 @@ class AuthScaffold extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Center(
-                  child: Image.asset(c.pillarsAsset, height: 96),
+                  child: const PillarsMark(height: 96),
                 ),
                 const SizedBox(height: 36),
                 Text(

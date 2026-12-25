@@ -92,7 +92,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingWelcomeStory =>
-      'Our name is our promise: you\'re not alone. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.';
+      'You\'re not alone: that\'s our promise. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.';
 
   @override
   String get onboardingFeatureMoodTitle => 'Mood tracking & journaling';
@@ -231,7 +231,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingTherapyIntro =>
-      'Some seasons are too heavy to carry with an app alone — and that\'s exactly why we work with real people. yournotalone offers private one-on-one sessions with licensed therapists, right from here.';
+      'Some seasons are too heavy to carry with an app alone — and that\'s exactly why we work with real people. MindPillars offers private one-on-one sessions with licensed therapists, right from here.';
 
   @override
   String onboardingTherapyPrice(String price) {
@@ -705,7 +705,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A calmer mind starts here. It only takes a minute.';
 
   @override
-  String get authIntroTitle => 'Welcome to yournotalone';
+  String get brandTagline => 'You\'re not alone';
+
+  @override
+  String get authIntroTitle => 'Welcome to MindPillars';
 
   @override
   String get authIntroSubtitle =>
@@ -1790,11 +1793,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqSectionUsingApp => 'Using the app';
 
   @override
-  String get faqWhatIsQ => 'What is yournotalone?';
+  String get faqWhatIsQ => 'What is MindPillars?';
 
   @override
   String get faqWhatIsA =>
-      'You\'re not alone — that\'s the name and the idea. It\'s a wellbeing companion for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.';
+      'A wellbeing companion built on one idea: you\'re not alone. It\'s there for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.';
 
   @override
   String get faqSubstituteQ =>
@@ -6988,7 +6991,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockWeekLocked => 'Your week is locked · tap to unlock';
 
   @override
-  String get settingsRateApp => 'Rate yournotalone';
+  String get settingsRateApp => 'Rate MindPillars';
 
   @override
   String get settingsRateAppFailed =>
@@ -7186,4 +7189,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get safetyPlanOpen => 'Open my safety plan';
+
+  @override
+  String get shellTabToday => 'Today';
+
+  @override
+  String get shellTabTherapy => 'Therapy';
+
+  @override
+  String get shellTabYou => 'You';
+
+  @override
+  String todayFeeling(String mood) {
+    return 'Feeling $mood';
+  }
+
+  @override
+  String get todayPracticeTitle => 'Your practice for today';
+
+  @override
+  String get todayStart => 'Start';
+
+  @override
+  String todayStartMinutes(int minutes) {
+    return 'Start · $minutes min';
+  }
+
+  @override
+  String get todayOrTry => 'Or try';
+
+  @override
+  String get todayKeepGoing => 'Keep going';
+
+  @override
+  String get youProgress => 'Progress';
+
+  @override
+  String get youMyThings => 'My things';
+
+  @override
+  String get youMyPlan => 'My plan';
+
+  @override
+  String get youMyPlanSub => 'Your first week, and what it is built around';
+
+  @override
+  String get youJournalSub => 'Your entries and prompts';
+
+  @override
+  String youSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved',
+      one: '1 saved',
+      zero: 'Nothing saved yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youSavedSub => 'What you have hearted, newest first.';
+
+  @override
+  String get youMoodHistorySub => 'Your check-ins, day by day';
+
+  @override
+  String get youDownloadsSub => 'Kept on this phone for when you are offline';
+
+  @override
+  String todayCourseDay(int day, String course) {
+    return 'Day $day · $course';
+  }
 }

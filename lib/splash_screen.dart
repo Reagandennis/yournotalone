@@ -3,12 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'brand.dart';
+import 'design/pillars_mark.dart';
+import 'l10n/l10n.dart';
 
 /// Animated splash screen: the four pillars rise into place one after
-/// another, then the wordmark fades in beneath them.
+/// another, then the app's name and its promise fade in beneath them.
 ///
-/// The layer images in assets/splash/ all share the same canvas size and
-/// were cut from "white logo v1.png", so stacking them reproduces the logo.
+/// Drawn in code from the same mark as the app icon (see [PillarsMark]),
+/// so the picture someone taps on their home screen is the one that greets
+/// them.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.next});
 
@@ -22,8 +25,6 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-
-  static const _layerAspect = 780 / 937; // canvas size of the layer images
 
   @override
   void initState() {
@@ -70,76 +71,100 @@ class _SplashScreenState extends State<SplashScreen>
     super.dispose();
   }
 
-  /// A layer that rises from [offset] pixels below while fading in,
-  /// active during [begin]..[end] of the controller's timeline. A
-  /// [recolour] paints the layer's shape in that colour instead.
-  Widget _risingLayer(
-    String asset, {
+  /// How far the intro is through [begin]..[end] of its timeline, eased.
+  double _phase(double begin, double end) => Curves.easeOutCubic.transform(
+    ((_controller.value - begin) / (end - begin)).clamp(0.0, 1.0),
+  );
+
+  /// [child] rising from [offset] pixels below while fading in, during
+  /// [begin]..[end] of the timeline.
+  Widget _rising({
     required double begin,
     required double end,
-    double offset = 90,
-    Color? recolour,
+    required double offset,
+    required Widget child,
   }) {
-    final curved = CurvedAnimation(
-      parent: _controller,
-      curve: Interval(begin, end, curve: Curves.easeOutCubic),
-    );
     return AnimatedBuilder(
-      animation: curved,
-      builder: (context, child) => Opacity(
-        opacity: curved.value,
-        child: Transform.translate(
-          offset: Offset(0, offset * (1 - curved.value)),
-          child: child,
-        ),
-      ),
-      child: Image.asset(
-        asset,
-        fit: BoxFit.contain,
-        color: recolour,
-        colorBlendMode: recolour == null ? null : BlendMode.srcIn,
-      ),
+      animation: _controller,
+      child: child,
+      builder: (context, child) {
+        final t = _phase(begin, end);
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, offset * (1 - t)),
+            child: child,
+          ),
+        );
+      },
     );
   }
 
   /// Most of a phone's width, as designed — but not most of an iPad's,
   /// where it would be a poster, and never taller than the screen allows
   /// in landscape.
-  static double _logoWidth(Size screen) => math.min(
-        math.min(screen.width * 0.72, 360),
-        screen.height * 0.6 * _layerAspect,
-      );
+  static double _markHeight(Size screen) => math.min(
+    math.min(screen.width * 0.66, 330) / PillarsMark.aspect,
+    screen.height * 0.34,
+  );
 
   @override
   Widget build(BuildContext context) {
     final c = context.brand;
-    // The black pillar and the wordmark turn off-white on navy, as on the
-    // dark logo.
-    final ink = c.isDark ? c.ink : null;
+    final height = _markHeight(MediaQuery.sizeOf(context));
     return Scaffold(
       backgroundColor: c.background,
       body: Center(
-        child: SizedBox(
-          width: _logoWidth(MediaQuery.sizeOf(context)),
-          child: AspectRatio(
-            aspectRatio: _layerAspect,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                _risingLayer('assets/splash/pillar_red.png',
-                    begin: 0.00, end: 0.38),
-                _risingLayer('assets/splash/pillar_blue.png',
-                    begin: 0.12, end: 0.50),
-                _risingLayer('assets/splash/pillar_black.png',
-                    begin: 0.24, end: 0.62, recolour: ink),
-                _risingLayer('assets/splash/pillar_yellow.png',
-                    begin: 0.36, end: 0.74),
-                _risingLayer('assets/splash/title.png',
-                    begin: 0.62, end: 0.86, offset: 30, recolour: ink),
-                _risingLayer('assets/splash/subtitle.png',
-                    begin: 0.76, end: 1.00, offset: 20, recolour: ink),
-              ],
-            ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedBuilder(
+                animation: _controller,
+                builder: (context, _) => PillarsMark(
+                  height: height,
+                  finish: MarkFinish.glass,
+                  // Red, blue, ink, yellow: each starts a beat after the
+                  // one before.
+                  rise: [
+                    for (var i = 0; i < 4; i++)
+                      _phase(i * 0.12, i * 0.12 + 0.38),
+                  ],
+                ),
+              ),
+              SizedBox(height: height * 0.13),
+              _rising(
+                begin: 0.62,
+                end: 0.86,
+                offset: 24,
+                child: Text(
+                  appName,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 34,
+                    fontWeight: FontWeight.w700,
+                    height: 1.1,
+                    color: c.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              _rising(
+                begin: 0.76,
+                end: 1.00,
+                offset: 16,
+                child: Text(
+                  context.l10n.brandTagline,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: c.textMuted,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

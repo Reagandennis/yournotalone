@@ -261,10 +261,10 @@ abstract class AppLocalizations {
   /// **'friend'**
   String get onboardingWelcomeFriend;
 
-  /// First onboarding screen, under the app name "yournotalone": what the name promises. The app name itself stays in English. Warm, reassuring.
+  /// First onboarding screen, under the app name "MindPillars": the promise behind it ("you're not alone", the tagline). The app name itself stays in English. Warm, reassuring.
   ///
   /// In en, this message translates to:
-  /// **'Our name is our promise: you\'re not alone. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.'**
+  /// **'You\'re not alone: that\'s our promise. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.'**
   String get onboardingWelcomeStory;
 
   /// Onboarding "what's inside" screen: title of one feature card. Short.
@@ -501,10 +501,10 @@ abstract class AppLocalizations {
   /// **'You don\'t have to do this alone'**
   String get onboardingTherapyTitle;
 
-  /// Onboarding therapy offer intro. "yournotalone" is the app name — keep it as is.
+  /// Onboarding therapy offer intro. "MindPillars" is the app name — keep it as is.
   ///
   /// In en, this message translates to:
-  /// **'Some seasons are too heavy to carry with an app alone — and that\'s exactly why we work with real people. yournotalone offers private one-on-one sessions with licensed therapists, right from here.'**
+  /// **'Some seasons are too heavy to carry with an app alone — and that\'s exactly why we work with real people. MindPillars offers private one-on-one sessions with licensed therapists, right from here.'**
   String get onboardingTherapyIntro;
 
   /// Onboarding therapy offer card title. {price} is a formatted price such as "$20".
@@ -1161,7 +1161,7 @@ abstract class AppLocalizations {
   /// **'Welcome back'**
   String get authLoginTitle;
 
-  /// Log-in screen subtitle. "You are not alone" echoes the app name (yournotalone).
+  /// Log-in screen subtitle. "You are not alone" echoes the app's tagline (see brandTagline).
   ///
   /// In en, this message translates to:
   /// **'You are not alone. Log in to pick up right where you left off.'**
@@ -1245,10 +1245,16 @@ abstract class AppLocalizations {
   /// **'A calmer mind starts here. It only takes a minute.'**
   String get authSignupSubtitle;
 
-  /// Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, "Welcome back"). yournotalone is the app's name: keep it as is, in lower case.
+  /// The app's tagline, shown under its name, MindPillars, on the splash screen. Short and warm, with no full stop.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to yournotalone'**
+  /// **'You\'re not alone'**
+  String get brandTagline;
+
+  /// Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, "Welcome back"). MindPillars is the app's name: keep it as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to MindPillars'**
   String get authIntroTitle;
 
   /// Under authIntroTitle: what the app is, in one breath. Therapy sessions are paid separately; the account itself is free.
@@ -2951,16 +2957,16 @@ abstract class AppLocalizations {
   /// **'Using the app'**
   String get faqSectionUsingApp;
 
-  /// FAQ question (a heading people tap to open the answer). Keep the app name "yournotalone" as is.
+  /// FAQ question (a heading people tap to open the answer). Keep the app name "MindPillars" as is.
   ///
   /// In en, this message translates to:
-  /// **'What is yournotalone?'**
+  /// **'What is MindPillars?'**
   String get faqWhatIsQ;
 
-  /// FAQ answer, shown when the question is opened. Help text: warm, plain, second person. The first sentence explains the app name "yournotalone" (= "you're not alone").
+  /// FAQ answer, shown when the question is opened. Help text: warm, plain, second person. The first sentence gives the idea behind the app ("you're not alone", its tagline).
   ///
   /// In en, this message translates to:
-  /// **'You\'re not alone — that\'s the name and the idea. It\'s a wellbeing companion for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.'**
+  /// **'A wellbeing companion built on one idea: you\'re not alone. It\'s there for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.'**
   String get faqWhatIsA;
 
   /// FAQ question (a heading people tap to open the answer).
@@ -10500,7 +10506,7 @@ abstract class AppLocalizations {
   /// **'You felt better after this last time'**
   String get nextStepHelpedBefore;
 
-  /// Small label at the top of Home's card between midnight and 5am. Shown in capitals.
+  /// Small line above the title of Today's card between midnight and 5am.
   ///
   /// In en, this message translates to:
   /// **'Can’t sleep?'**
@@ -11058,10 +11064,10 @@ abstract class AppLocalizations {
   /// **'Your week is locked · tap to unlock'**
   String get lockWeekLocked;
 
-  /// Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'yournotalone' as is.
+  /// Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'MindPillars' as is.
   ///
   /// In en, this message translates to:
-  /// **'Rate yournotalone'**
+  /// **'Rate MindPillars'**
   String get settingsRateApp;
 
   /// Snackbar when the store page can't be opened.
@@ -11399,6 +11405,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open my safety plan'**
   String get safetyPlanOpen;
+
+  /// Tab bar: the first tab, with the check-in and the day's practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get shellTabToday;
+
+  /// Tab bar: the tab for sessions with a therapist.
+  ///
+  /// In en, this message translates to:
+  /// **'Therapy'**
+  String get shellTabTherapy;
+
+  /// Tab bar: the tab with the person's progress, saved things and Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get shellTabYou;
+
+  /// The check-in once answered, folded to one line. {mood} is a mood name in lower case.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling {mood}'**
+  String todayFeeling(String mood);
+
+  /// Today tab: heading above the one large practice card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your practice for today'**
+  String get todayPracticeTitle;
+
+  /// Today tab: the button on the practice card when it has no set length.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get todayStart;
+
+  /// Today tab: the button on the practice card, with its length.
+  ///
+  /// In en, this message translates to:
+  /// **'Start · {minutes} min'**
+  String todayStartMinutes(int minutes);
+
+  /// Today tab: heading above two smaller alternatives to the day's practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Or try'**
+  String get todayOrTry;
+
+  /// Today tab: heading above the week's rhythm and the course in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get todayKeepGoing;
+
+  /// You tab: heading above the weekly rhythm, mood week and insights.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get youProgress;
+
+  /// You tab: heading above Journal, Saved and Downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'My things'**
+  String get youMyThings;
+
+  /// You tab: heading above the link to the person's plan.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan'**
+  String get youMyPlan;
+
+  /// You tab: line under "See my plan".
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week, and what it is built around'**
+  String get youMyPlanSub;
+
+  /// You tab: line under Journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries and prompts'**
+  String get youJournalSub;
+
+  /// You tab: line under Saved, counting what they hearted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing saved yet} one{1 saved} other{{count} saved}}'**
+  String youSavedCount(int count);
+
+  /// Under the title of the Saved list.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have hearted, newest first.'**
+  String get youSavedSub;
+
+  /// You tab: line under Mood history, shown before there is a week of faces to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-ins, day by day'**
+  String get youMoodHistorySub;
+
+  /// You tab: line under Downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone for when you are offline'**
+  String get youDownloadsSub;
+
+  /// Today tab: the line above the title of the practice card when it is the next step of a course. {course} is the course title.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · {course}'**
+  String todayCourseDay(int day, String course);
 }
 
 class _AppLocalizationsDelegate
