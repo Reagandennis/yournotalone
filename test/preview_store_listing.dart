@@ -1,8 +1,8 @@
 // Renders the store-listing pictures: a flat colour with a sun in it, a
 // short headline and a real app screen in a phone, one of the pillars never
-// far away. In three sizes — the App Store's 6.9" iPhone (1290 × 2796) and
-// 13" iPad (2064 × 2752), and Google Play's phone (1080 × 1920) — plus
-// Play's wide banner (1024 × 500).
+// far away. In four sizes — the App Store's 6.9" iPhone (1290 × 2796) and
+// 13" iPad (2064 × 2752), and Google Play's phone (1080 × 1920) and tablets
+// (1620 × 2880) — plus Play's wide banner (1024 × 500).
 // Not a test: the name keeps it out of `flutter test`'s default run.
 // Run with:
 //   flutter test test/preview_store_listing.dart
@@ -54,6 +54,8 @@ const _targets = [
   ('app_store_ipad', 2064, 2752),
   // Google Play phone, 9:16 — the shape Play features.
   ('play', 1080, 1920),
+  // Google Play tablets, 7" and 10": the same shape, a tablet's layout.
+  ('play_tablet', 1620, 2880),
 ];
 
 const _navy = Color(0xFF1A2238);
@@ -227,14 +229,18 @@ TextStyle _words(double size, Color colour, {double height = 1.08}) =>
 class _Phone extends StatelessWidget {
   const _Phone({
     required this.width,
-    required this.ipad,
+    required this.tablet,
+    required this.screen,
     required this.child,
     required this.dark,
     required this.statusInk,
   });
 
   final double width;
-  final bool ipad;
+  final bool tablet;
+
+  /// The app's own size inside, in points.
+  final Size screen;
   final Widget child;
   final bool dark;
   final Color statusInk;
@@ -243,9 +249,8 @@ class _Phone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screen = ipad ? const Size(834, 1112) : const Size(390, 844);
-    final corner = ipad ? 26.0 : 52.0;
-    final safe = ipad
+    final corner = tablet ? 26.0 : 52.0;
+    final safe = tablet
         ? const EdgeInsets.only(top: 32, bottom: 20)
         : const EdgeInsets.only(top: 50, bottom: 30);
     final inner = width - bezel * 2;
@@ -282,7 +287,7 @@ class _Phone extends StatelessWidget {
                     Positioned(
                       left: 34,
                       right: 28,
-                      top: ipad ? 7 : 17,
+                      top: tablet ? 7 : 17,
                       child: _StatusBar(color: statusInk),
                     ),
                   ],
@@ -391,10 +396,13 @@ Widget _four(_Slide slide, double height) {
 
 /// A whole picture, [height] points tall.
 class _Picture extends StatelessWidget {
-  const _Picture(this.slide, {required this.height});
+  const _Picture(this.slide, {required this.height, required this.tablet});
 
   final _Slide slide;
   final double height;
+
+  /// The phone is a tablet: an iPad, or Android's longer one.
+  final bool tablet;
 
   @override
   Widget build(BuildContext context) {
@@ -453,8 +461,13 @@ class _Picture extends StatelessWidget {
                   right: 0,
                   child: Center(
                     child: _Phone(
-                      width: ipad ? 374 : 352,
-                      ipad: ipad,
+                      width: tablet ? 374 : 352,
+                      tablet: tablet,
+                      screen: ipad
+                          ? const Size(834, 1112)
+                          : tablet
+                          ? const Size(800, 1340)
+                          : const Size(390, 844),
                       dark: slide.darkScreen,
                       statusInk: slide.statusInk,
                       child: screen(),
@@ -704,7 +717,15 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   home: Material(
                     type: MaterialType.transparency,
-                    child: Stack(children: [_Picture(slide, height: height)]),
+                    child: Stack(
+                      children: [
+                        _Picture(
+                          slide,
+                          height: height,
+                          tablet: store.contains(RegExp('ipad|tablet')),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

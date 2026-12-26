@@ -29,6 +29,6 @@ class HealthPermissionsRationaleActivity : Activity() {
     }
 
     private companion object {
-        const val POLICY_URL = "https://yournotalone.techgetafrica.com/privacy-policy#health"
+        const val POLICY_URL = "https://mindpillars.app/privacy-policy#health"
     }
 }

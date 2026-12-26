@@ -77,7 +77,7 @@ Release to Open testing (beta track). Same options as internal
 [bundle exec] fastlane android production
 ```
 
-Release to Production with a staged rollout. Options: rollout:0.1 (default PLAY_DEFAULT_ROLLOUT) plus the internal lane options
+Release to Production with a staged rollout. Options: rollout:0.1 (default PLAY_DEFAULT_ROLLOUT) plus the internal lane options, skip_build:true (the last AAB again) and pictures:true (icon, banner and screenshots too)
 
 ### android promote
 

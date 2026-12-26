@@ -47,13 +47,21 @@ Build a signed release IPA (obfuscated). Options: build_number:N version_name:x.
 
 Test, build and upload to TestFlight. Options: changelog:'...' build_number:N version_name:x.y.z skip_tests:true skip_build:true
 
+### ios listing
+
+```sh
+[bundle exec] fastlane ios listing
+```
+
+Upload the App Store text (fastlane/metadata) and screenshots (fastlane/screenshots) to the version in pubspec.yaml, without submitting
+
 ### ios release
 
 ```sh
 [bundle exec] fastlane ios release
 ```
 
-Upload to App Store Connect and attach it to the App Store version. Options: submit:true (send for review), plus the beta lane options
+Upload to App Store Connect and attach it to the App Store version. Options: submit:true (send for review), auto_release:true (live as soon as it's approved), plus the beta lane options
 
 ----
 

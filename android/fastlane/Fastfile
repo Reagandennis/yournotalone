@@ -133,7 +133,7 @@ def write_changelog(version_code, text)
   UI.success("Wrote release notes to #{path}")
 end
 
-def upload_bundle(track:, rollout: nil, status: nil, version_code: nil)
+def upload_bundle(track:, rollout: nil, status: nil, version_code: nil, pictures: false)
   UI.user_error!("AAB not found at #{AAB_PATH}; run the build lane first") unless File.exist?(AAB_PATH)
   status ||= rollout ? "inProgress" : "completed"
   params = {
@@ -141,11 +141,15 @@ def upload_bundle(track:, rollout: nil, status: nil, version_code: nil)
     aab: AAB_PATH,
     release_status: status,
     skip_upload_metadata: true,
-    skip_upload_images: true,
-    skip_upload_screenshots: true,
+    # The icon, banner and screenshots go up in the same edit as the build
+    # they show, so neither is live without the other.
+    skip_upload_images: !pictures,
+    skip_upload_screenshots: !pictures,
+    sync_image_upload: pictures,
     skip_upload_changelogs: false,
     skip_upload_apk: true,
   }
+  params[:validate_only] = true if ENV["PLAY_VALIDATE_ONLY"] == "1"
   params[:rollout] = rollout.to_s if rollout
   params[:version_code] = version_code if version_code
   params[:mapping] = MAPPING_PATH if File.exist?(MAPPING_PATH)
@@ -246,10 +250,15 @@ platform :android do
       bump(version_name: options[:version_name], build_number: options[:build_number])
     end
     test unless options[:skip_tests]
-    build(build_number: options[:build_number] || pubspec_version[:code])
+    if options[:skip_build]
+      lane_context[:VERSION_NAME] = pubspec_version[:name]
+      lane_context[:VERSION_CODE] = pubspec_version[:code]
+    else
+      build(build_number: options[:build_number] || pubspec_version[:code])
+    end
     code = lane_context[:VERSION_CODE]
     write_changelog(code, options[:changelog])
-    upload_bundle(track: track, rollout: options[:rollout], status: options[:status], version_code: code)
+    upload_bundle(track: track, rollout: options[:rollout], status: options[:status], version_code: code, pictures: !!options[:pictures])
     UI.success("Uploaded #{lane_context[:VERSION_NAME]}+#{code} to the #{track} track")
     upload_symbols_to_sentry
     UI.important("Remember to commit the pubspec.yaml version bump.") unless options[:skip_bump]
@@ -270,7 +279,7 @@ platform :android do
     release_to(options.merge(track: "beta"))
   end
 
-  desc "Release to Production with a staged rollout. Options: rollout:0.1 (default PLAY_DEFAULT_ROLLOUT) plus the internal lane options"
+  desc "Release to Production with a staged rollout. Options: rollout:0.1 (default PLAY_DEFAULT_ROLLOUT) plus the internal lane options, skip_build:true (the last AAB again) and pictures:true (icon, banner and screenshots too)"
   lane :production do |options|
     rollout = (options[:rollout] || ENV.fetch("PLAY_DEFAULT_ROLLOUT", "0.1")).to_f
     UI.user_error!("rollout must be between 0 and 1") unless rollout > 0 && rollout <= 1.0
