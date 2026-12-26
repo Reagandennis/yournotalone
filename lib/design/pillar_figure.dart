@@ -12,9 +12,13 @@ import 'tokens.dart';
 /// Drawn from scratch in 3D (docs/design/headspace_look/column.py) and kept
 /// in assets/pillars/ with nothing behind them.
 class PillarFigure extends StatelessWidget {
-  const PillarFigure(this.pillar, {super.key, required this.width});
+  const PillarFigure(Pillar this.pillar, {super.key, required this.width});
 
-  final Pillar pillar;
+  /// Pale as the moon, with its eyes shut: for the small hours.
+  const PillarFigure.asleep({super.key, required this.width}) : pillar = null;
+
+  /// Which of the four; null for the one asleep.
+  final Pillar? pillar;
   final double width;
 
   /// Height over width of every picture in assets/pillars/.
@@ -22,11 +26,12 @@ class PillarFigure extends StatelessWidget {
 
   /// The picture of [pillar]. In the dark the ink pillar turns off-white,
   /// as it does in the logo.
-  static ImageProvider image(Pillar pillar, {required bool dark}) => AssetImage(
-    dark && pillar == Pillar.recovery
-        ? 'assets/pillars/recovery_dark.webp'
-        : 'assets/pillars/${pillar.name}.webp',
-  );
+  static ImageProvider image(Pillar? pillar, {required bool dark}) =>
+      AssetImage(switch (pillar) {
+        null => 'assets/pillars/asleep.webp',
+        Pillar.recovery when dark => 'assets/pillars/recovery_dark.webp',
+        _ => 'assets/pillars/${pillar.name}.webp',
+      });
 
   /// Decodes all four ahead of the first screen that shows them, so none
   /// arrives a moment after the page it stands on.
@@ -55,9 +60,12 @@ class PillarFigure extends StatelessWidget {
 /// its head at the top of the box and the rest cut off below. In a box
 /// taller than it is, it stands on the edge instead.
 class PillarPeek extends StatelessWidget {
-  const PillarPeek(this.pillar, {super.key, required this.width});
+  const PillarPeek(Pillar this.pillar, {super.key, required this.width});
 
-  final Pillar pillar;
+  /// The one with its eyes shut; see [PillarFigure.asleep].
+  const PillarPeek.asleep({super.key, required this.width}) : pillar = null;
+
+  final Pillar? pillar;
   final double width;
 
   /// The least height, over [width], that shows the whole face.
@@ -67,9 +75,78 @@ class PillarPeek extends StatelessWidget {
   Widget build(BuildContext context) => ClipRect(
     child: CustomSingleChildLayout(
       delegate: _PeekLayout(Size(width, width * PillarFigure.aspect)),
-      child: PillarFigure(pillar, width: width),
+      child: switch (pillar) {
+        final pillar? => PillarFigure(pillar, width: width),
+        null => PillarFigure.asleep(width: width),
+      },
     ),
   );
+}
+
+/// A pillar looking up inside a circle of its own light colour: beside a
+/// few words, or over the line on a page with nothing on it yet.
+class PillarBadge extends StatelessWidget {
+  const PillarBadge(this.pillar, {super.key, required this.size});
+
+  final Pillar pillar;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ClipOval(
+    child: ColoredBox(
+      color: context.tone(pillar).wash,
+      child: SizedBox.square(
+        dimension: size,
+        child: Padding(
+          padding: EdgeInsets.only(top: size * 0.16),
+          child: PillarPeek(pillar, width: size * 0.62),
+        ),
+      ),
+    ),
+  );
+}
+
+/// All four side by side in the logo's order, [width] across in all.
+class PillarRow extends StatelessWidget {
+  const PillarRow({super.key, required this.width, this.rise});
+
+  final double width;
+
+  /// How far each has come up, 0 to 1, from below its own foot; all the
+  /// way when null.
+  final List<double>? rise;
+
+  /// Width over height of the row.
+  static double heightOf(double width) =>
+      (width - 3 * _gap(width)) / 4 * PillarFigure.aspect;
+
+  static double _gap(double width) => width * 0.017;
+
+  @override
+  Widget build(BuildContext context) {
+    final gap = _gap(width);
+    final each = (width - 3 * gap) / 4;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final pillar in Pillar.values) ...[
+          if (pillar.index > 0) SizedBox(width: gap),
+          if (rise case final rise?)
+            ClipRect(
+              child: Transform.translate(
+                offset: Offset(
+                  0,
+                  each * PillarFigure.aspect * (1 - rise[pillar.index]),
+                ),
+                child: PillarFigure(pillar, width: each),
+              ),
+            )
+          else
+            PillarFigure(pillar, width: each),
+        ],
+      ],
+    );
+  }
 }
 
 class _PeekLayout extends SingleChildLayoutDelegate {
@@ -126,6 +203,24 @@ class Sky {
     Color(0xFF2A56AA),
   ], Colors.white);
 
+  /// Over a page of one pillar's own: its light colour, brighter towards the
+  /// middle of the sun. In the dark the brightest ring is that colour, so
+  /// that white words read on every one.
+  factory Sky.of(PillarTone tone, BrandColors c) {
+    Color mix(Color other, double t) => Color.lerp(tone.wash, other, t)!;
+    return c.isDark
+        ? Sky._(mix(Colors.black, 0.42), [
+            mix(Colors.black, 0.30),
+            mix(Colors.black, 0.16),
+            tone.wash,
+          ], tone.onWash)
+        : Sky._(tone.wash, [
+            mix(Colors.white, 0.24),
+            mix(Colors.white, 0.44),
+            mix(Colors.white, 0.64),
+          ], tone.onWash);
+  }
+
   static const _welcome = Sky._(Color(0xFF2B6BEA), _sun, Colors.white);
 
   /// Over Today at [hour]. Always the night's in dark mode: a yellow
@@ -140,6 +235,33 @@ class Sky {
 
   /// Whether the status bar's icons should be light over it.
   bool get isDark => on == Colors.white;
+}
+
+/// The rise in the page along the foot of a sky: [height] high in the
+/// middle, down to nothing at the edges, at any width.
+class HillPainter extends CustomPainter {
+  const HillPainter(this.colour, this.height);
+
+  final Color colour;
+  final double height;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height + 1));
+    canvas.drawOval(
+      Rect.fromLTWH(
+        -size.width * 0.25,
+        size.height - height,
+        size.width * 1.5,
+        height * 7.86,
+      ),
+      Paint()..color = colour,
+    );
+  }
+
+  @override
+  bool shouldRepaint(HillPainter oldDelegate) =>
+      oldDelegate.colour != colour || oldDelegate.height != height;
 }
 
 /// Paints a [Sky]: the ground, then the sun, centred [centre] across and
@@ -178,19 +300,7 @@ class SkyPainter extends CustomPainter {
     for (final (i, colour) in sky.bands.indexed) {
       canvas.drawCircle(sun, outer * (1 - i * 0.24), Paint()..color = colour);
     }
-    if (hill case final colour?) {
-      canvas.drawOval(
-        Rect.fromLTWH(
-          -size.width * 0.25,
-          size.height - 44,
-          size.width * 1.5,
-          // 44 lower at the edges of the box than in the middle, at any
-          // width.
-          346,
-        ),
-        Paint()..color = colour,
-      );
-    }
+    if (hill case final colour?) HillPainter(colour, 44).paint(canvas, size);
   }
 
   @override

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../auth/auth_ui.dart';
+import '../brand.dart';
 import '../brand_layout.dart';
 import '../content/content_catalog.dart';
 import '../design/components.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../design/tokens.dart';
 import '../discover/library_widgets.dart';
 import '../discover/saved_store.dart';
@@ -159,7 +161,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
       ];
       return [
         if (kept.isEmpty)
-          LibraryNote(l10n.soundsSavedEmpty)
+          EmptyNote(l10n.soundsSavedEmpty, pillar: Pillar.wellbeing)
         else
           SoundGrid(sounds: kept, source: 'sounds:saved'),
       ];
@@ -211,70 +213,64 @@ class _SoundsScreenState extends State<SoundsScreen> {
     final player = SoundPlayer.instance;
     final query = _query.trim();
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: Stack(
+      body: Stack(
+        children: [
+          ListenableBuilder(
+            listenable: Listenable.merge([
+              SavedStore.instance,
+              player.nowPlaying,
+            ]),
+            builder: (context, _) => SkyPage(
+              maxWidth: kWideMaxWidth,
+              keyboardDismiss: ScrollViewKeyboardDismissBehavior.onDrag,
+              header: (banner) => SkyHeader(
+                sky: Sky.of(context.tone(Pillar.wellbeing), context.brand),
+                back: true,
+                title: context.l10n.soundsTitle,
+                friend: Pillar.wellbeing,
+                figure: 100,
+                banner: banner,
+              ),
+              padding: EdgeInsets.fromLTRB(
+                Space.page,
+                Space.l,
+                Space.page,
+                // Room for the bar that floats over the foot.
+                player.nowPlaying.value == null
+                    ? Space.xxl
+                    : Space.xxl + NowPlayingBar.clearance,
+              ),
               children: [
-                ListenableBuilder(
-                  listenable: Listenable.merge([
-                    SavedStore.instance,
-                    player.nowPlaying,
-                  ]),
-                  builder: (context, _) => ListView(
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: EdgeInsets.fromLTRB(
-                      Space.page,
-                      Space.m,
-                      Space.page,
-                      // Room for the bar that floats over the foot.
-                      player.nowPlaying.value == null
-                          ? Space.xxl
-                          : Space.xxl + NowPlayingBar.clearance,
-                    ),
-                    children: [
-                      const Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: BackChip(),
-                      ),
-                      const SizedBox(height: Space.page),
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          context.l10n.soundsTitle,
-                          style: context.type.display,
-                        ),
-                      ),
-                      const SizedBox(height: Space.l),
-                      LibrarySearchField(
-                        controller: _search,
-                        hint: context.l10n.soundsSearchHint,
-                        clearTooltip: context.l10n.soundsSearchClear,
-                        onChanged: (value) => setState(() => _query = value),
-                      ),
-                      // Typing searches every sound, whatever was picked.
-                      if (query.isEmpty) ...[
-                        const SizedBox(height: Space.m),
-                        _chips(context),
-                      ],
-                      const SizedBox(height: Space.page),
-                      ..._body(context, soundLibrary, query),
-                    ],
-                  ),
+                LibrarySearchField(
+                  controller: _search,
+                  hint: context.l10n.soundsSearchHint,
+                  clearTooltip: context.l10n.soundsSearchClear,
+                  onChanged: (value) => setState(() => _query = value),
                 ),
-                const Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.m),
-                    child: NowPlayingBar(),
-                  ),
-                ),
+                // Typing searches every sound, whatever was picked.
+                if (query.isEmpty) ...[
+                  const SizedBox(height: Space.m),
+                  _chips(context),
+                ],
+                const SizedBox(height: Space.page),
+                ..._body(context, soundLibrary, query),
               ],
             ),
           ),
-        ),
+          const Align(
+            alignment: Alignment.bottomCenter,
+            child: SafeArea(
+              top: false,
+              child: ReadableWidth(
+                maxWidth: kWideMaxWidth,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.m),
+                  child: NowPlayingBar(),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

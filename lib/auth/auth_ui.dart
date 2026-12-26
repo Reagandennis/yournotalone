@@ -13,13 +13,14 @@ import '../adaptive/sheets.dart';
 import '../adaptive/spinner.dart';
 import '../brand.dart';
 import '../design/components.dart';
-import '../design/pillars_mark.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
 import '../support/crisis_screen.dart';
 
-/// Layout shared by all auth screens: the pillars mark up top, a heading
-/// underlined by the [PillarStripe], a muted subtitle, then the form.
+/// Layout shared by all auth screens: the four pillars under the welcome
+/// screen's sky, a heading, a muted subtitle, then the form.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -56,52 +57,39 @@ class AuthScaffold extends StatelessWidget {
                 ),
               ),
             ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            // The form fades out above the pinned footer instead of the
-            // last button being sliced in half against it.
-            child: ScrollEdgeFade(
-              bottom: footer == null ? 0 : 28,
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-              children: [
-                SizedBox(
-                  height: 44,
-                  child: canPop
-                      ? Align(
-                          alignment: Alignment.centerLeft,
-                          child: const BackChip(),
-                        )
-                      : null,
-                ),
-                const SizedBox(height: 4),
-                Center(
-                  child: const PillarsMark(height: 96),
-                ),
-                const SizedBox(height: 36),
-                Text(
-                  title,
-                  style: context.type.display,
-                ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
-                Text(
-                  subtitle,
-                  style: context.type.body.copyWith(color: c.textMuted),
-                ),
-                const SizedBox(height: 30),
-                ...children,
-                // Crisis numbers need no account: someone signed out, or
-                // who hasn't made one yet, can still reach them.
-                const SizedBox(height: 20),
-                const CrisisFooter(offerBooking: false),
-              ],
-            ),
-            ),
+      // The form fades out above the pinned footer instead of the last
+      // button being sliced in half against it.
+      body: ScrollEdgeFade(
+        bottom: footer == null ? 0 : 28,
+        child: SkyPage(
+          maxWidth: 440,
+          // The welcome screen's four, watching from behind the page.
+          header: (banner) => SkyHeader(
+            sky: Sky.welcome(c),
+            back: canPop,
+            middle: canPop ? null : const SizedBox.shrink(),
+            stage: Pillar.values,
+            stageWidth: 58,
+            banner: banner,
           ),
+          padding: const EdgeInsets.fromLTRB(20, Space.l, 20, 32),
+          children: [
+            Semantics(
+              header: true,
+              child: Text(title, style: context.type.display),
+            ),
+            const SizedBox(height: Space.s),
+            Text(
+              subtitle,
+              style: context.type.body.copyWith(color: c.textMuted),
+            ),
+            const SizedBox(height: 24),
+            ...children,
+            // Crisis numbers need no account: someone signed out, or
+            // who hasn't made one yet, can still reach them.
+            const SizedBox(height: 20),
+            const CrisisFooter(offerBooking: false),
+          ],
         ),
       ),
     );

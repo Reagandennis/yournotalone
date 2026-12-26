@@ -677,6 +677,39 @@ class PageHeader extends StatelessWidget {
   }
 }
 
+/// A page with nothing on it yet: the pillar it belongs to, and the line
+/// that says what will fill it.
+class EmptyNote extends StatelessWidget {
+  const EmptyNote(this.text, {super.key, required this.pillar});
+
+  final String text;
+  final Pillar pillar;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: Space.xl),
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 340),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PillarBadge(pillar, size: 124),
+            const SizedBox(height: Space.l),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: context.type.body.copyWith(
+                color: context.brand.textMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// The heading of a group of cards, with an optional way to see the rest.
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.title, {super.key, this.action, this.onAction});

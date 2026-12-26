@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../adaptive/icons.dart';
 import '../design/components.dart';
-import '../design/illustration.dart';
+import '../design/pillar_figure.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
@@ -54,11 +54,8 @@ class NightCard extends StatelessWidget {
             actionIcon: item.premium && !premium
                 ? Icons.lock_rounded
                 : SysIcons.play,
-            art: SceneArt(
-              Scene.rest,
-              size: HeroCard.artSize,
-              on: context.tone(pillar),
-            ),
+            // Asleep already, and saying so.
+            art: const PillarPeek.asleep(width: 100),
             onTap: () => openContent(context, item, source: 'home:night'),
           ),
           Align(

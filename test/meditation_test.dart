@@ -44,7 +44,7 @@ void main() {
       80,
       scrollable: find
           .descendant(
-            of: find.byType(ListView),
+            of: find.byType(CustomScrollView),
             matching: find.byType(Scrollable),
           )
           .first,
@@ -149,6 +149,8 @@ void main() {
     await tester.pumpWidget(wrap(const MeditationsScreen()));
     await tester.pumpAndSettle();
 
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -250));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Morning grounding').first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));

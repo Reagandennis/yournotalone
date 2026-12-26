@@ -10,6 +10,7 @@ import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import 'journal_editor_screen.dart';
 import 'journal_repository.dart';
@@ -179,19 +180,7 @@ class _JournalScreenState extends State<JournalScreen> {
       );
     }
     if (entries.isEmpty) {
-      return Column(
-        children: [
-          const SizedBox(height: 40),
-          Icon(Icons.edit_note_rounded, size: 40, color: c.border),
-          const SizedBox(height: 14),
-          Text(
-            l10n.journalEmpty,
-            textAlign: TextAlign.center,
-            style:
-                TextStyle(fontSize: 15, color: c.textMuted, height: 1.6),
-          ),
-        ],
-      );
+      return EmptyNote(l10n.journalEmpty, pillar: Pillar.journal);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

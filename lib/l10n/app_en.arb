@@ -754,10 +754,6 @@
   "@brandTagline": {
     "description": "The app's tagline, shown under its name, MindPillars, on the splash screen. Short and warm, with no full stop."
   },
-  "authIntroTitle": "Welcome to MindPillars",
-  "@authIntroTitle": {
-    "description": "Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, \"Welcome back\"). MindPillars is the app's name: keep it as is."
-  },
   "authFullName": "Full name",
   "@authFullName": {
     "description": "Sign-up text field label for the person's name."
@@ -9511,29 +9507,9 @@
   "@myPlanNotSet": {
     "description": "My plan screen: shown under a question that has no answer yet."
   },
-  "introPromiseDailyTitle": "One small thing a day",
-  "@introPromiseDailyTitle": {
-    "description": "Welcome screen, first of three promises: title."
-  },
   "introPromiseDailyBody": "A check-in, then a short practice that fits how you feel.",
   "@introPromiseDailyBody": {
     "description": "Welcome screen, first promise: one line."
-  },
-  "introPromiseToolsTitle": "Help for the hard moments",
-  "@introPromiseToolsTitle": {
-    "description": "Welcome screen, second promise: title."
-  },
-  "introPromiseToolsBody": "Meditations, sounds, journaling and recovery tools, in one place.",
-  "@introPromiseToolsBody": {
-    "description": "Welcome screen, second promise: one line."
-  },
-  "introPromisePeopleTitle": "A person when you want one",
-  "@introPromisePeopleTitle": {
-    "description": "Welcome screen, third promise: title."
-  },
-  "introPromisePeopleBody": "Private sessions with licensed therapists.",
-  "@introPromisePeopleBody": {
-    "description": "Welcome screen, third promise: one line."
   },
   "introGetStarted": "Get started",
   "@introGetStarted": {
@@ -9542,10 +9518,6 @@
   "introHaveAccount": "I have an account",
   "@introHaveAccount": {
     "description": "Welcome screen: the button under the main one. Opens the log-in page."
-  },
-  "introFree": "Making an account is free.",
-  "@introFree": {
-    "description": "Welcome screen: small line above the buttons."
   },
   "planReminderTitle": "Remind me at {time}",
   "@planReminderTitle": {

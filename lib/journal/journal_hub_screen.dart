@@ -3,10 +3,11 @@ import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../billing/pricing_copy.dart';
 
-import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../content/content_catalog.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../home/home_ui.dart';
 import '../home/mood_history_screen.dart';
 import '../l10n/l10n.dart';
@@ -153,31 +154,20 @@ class JournalHubScreen extends StatelessWidget {
   /// entitlement changes — buying from inside the app used to leave the
   /// screen you bought from still locked.
   Widget _buildContent(BuildContext context) {
-    final c = context.brand;
     final l10n = context.l10n;
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+      body: SkyPage(
+              maxWidth: kWideMaxWidth,
+              header: (banner) => SkyHeader(
+                sky: Sky.of(context.tone(Pillar.journal), context.brand),
+                back: true,
+                title: l10n.journalHubTitle,
+                line: l10n.journalHubIntro,
+                friend: Pillar.journal,
+                figure: 112,
+                banner: banner,
+              ),
               children: [
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackChip(),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  l10n.journalHubTitle,
-                  style: context.type.display,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.journalHubIntro,
-                  style: context.type.body.copyWith(color: c.textMuted),
-                ),
-                const SizedBox(height: 24),
                 SectionHeader(title: l10n.journalHubWriteSection),
                 const SizedBox(height: 12),
                 _card(
@@ -256,9 +246,6 @@ class JournalHubScreen extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

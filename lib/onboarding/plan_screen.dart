@@ -6,7 +6,7 @@ import '../brand.dart';
 import '../courses/course_progress.dart';
 import '../design/components.dart';
 import '../design/content_look.dart';
-import '../design/illustration.dart';
+import '../design/pillar_figure.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/taste_store.dart';
@@ -142,6 +142,18 @@ class _PlanScreenState extends State<PlanScreen> {
       // leave the plan spinning. Settings can ask again.
       debugPrint('Notification permission request failed: $e');
     }
+  }
+
+  /// The pillar the plan leans on. In a hard time never the laughing one.
+  Pillar get _friend {
+    final pillar = switch ((_plan.course, _plan.first)) {
+      (final course?, _) => pillarOfNeed(course.need),
+      (_, final first?) => pillarOf(first),
+      _ => Pillar.meditate,
+    };
+    return widget.answers.hardTime && pillar == Pillar.wellbeing
+        ? Pillar.meditate
+        : pillar;
   }
 
   Widget _tag(IconData icon, String label) {
@@ -322,7 +334,7 @@ class _PlanScreenState extends State<PlanScreen> {
         children: [
           Row(
             children: [
-              const ExcludeSemantics(child: SceneArt(Scene.therapy, size: 52)),
+              const PillarBadge(Pillar.journal, size: 56),
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
@@ -358,6 +370,9 @@ class _PlanScreenState extends State<PlanScreen> {
       step: widget.fromOnboarding ? 2 : null,
       back: widget.fromOnboarding,
       dismissible: !widget.fromOnboarding,
+      title: l10n.planTitle,
+      intro: answers.hardTime ? l10n.planIntroGentle : l10n.planIntro,
+      friend: _friend,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -375,11 +390,6 @@ class _PlanScreenState extends State<PlanScreen> {
         ],
       ),
       children: [
-        OnboardingHeading(
-          title: l10n.planTitle,
-          intro: answers.hardTime ? l10n.planIntroGentle : l10n.planIntro,
-        ),
-        const SizedBox(height: Space.l),
         Wrap(
           spacing: Space.s,
           runSpacing: Space.s,

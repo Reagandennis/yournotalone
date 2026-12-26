@@ -6,8 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/design/gallery_screen.dart';
-import 'package:yournotalone/design/illustration.dart';
 import 'package:yournotalone/design/pillar_figure.dart';
+import 'package:yournotalone/design/sky_header.dart';
 import 'package:yournotalone/design/pillars_mark.dart';
 import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/splash_screen.dart';
@@ -165,7 +165,7 @@ void main() {
               title: 'A slower breath',
               body: 'Five minutes.',
               action: 'Begin',
-              art: const SceneArt(Scene.meditate, size: HeroCard.artSize),
+              friend: HeroCard.friendOf(Pillar.meditate),
               onTap: () => taps++,
             ),
           ),
@@ -380,6 +380,17 @@ void main() {
             );
           }
         }
+        // Nor on the pages of the four, which have a sky each.
+        for (final pillar in Pillar.values) {
+          final sky = Sky.of(pillar.tone(c), c);
+          for (final colour in [sky.ground, ...sky.bands]) {
+            expect(
+              _contrast(sky.on, colour),
+              greaterThanOrEqualTo(4.5),
+              reason: '$pillar',
+            );
+          }
+        }
         // The welcome keeps its words on the ground, off the sun.
         final welcome = Sky.welcome(c);
         expect(_contrast(welcome.on, welcome.ground), greaterThan(4.5));
@@ -394,6 +405,55 @@ void main() {
       expect(Sky.at(9, BrandColors.light), Sky.day);
       expect(Sky.at(19, BrandColors.light), Sky.evening);
       expect(Sky.at(22, BrandColors.light), Sky.night);
+    });
+
+    testWidgets('a page top keeps its words clear of the pillar, on a small '
+        'phone with large text too', (tester) async {
+      addTearDown(tester.view.reset);
+      for (final (width, scale) in [(390.0, 1.0), (320.0, 1.3), (320.0, 2.0)]) {
+        tester.view
+          ..devicePixelRatio = 1
+          ..physicalSize = Size(width, 700);
+        await tester.pumpWidget(
+          _app(
+            MediaQuery(
+              data: MediaQueryData(
+                size: Size(width, 700),
+                textScaler: TextScaler.linear(scale),
+              ),
+              child: SkyPage(
+                maxWidth: 640,
+                header: (banner) => SkyHeader(
+                  sky: Sky.day,
+                  back: true,
+                  title: 'Meditations & breathing',
+                  line: 'A few quiet minutes, with guidance.',
+                  friend: Pillar.meditate,
+                  banner: banner,
+                ),
+                children: const [Text('Under it')],
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        final figure = tester.getRect(find.byType(PillarFigure));
+        for (final words in [
+          'Meditations & breathing',
+          'A few quiet minutes, with guidance.',
+        ]) {
+          expect(
+            tester.getRect(find.text(words)).right,
+            lessThanOrEqualTo(figure.left),
+            reason: '$words at $width, $scale',
+          );
+        }
+        // The whole sky is above what follows it.
+        expect(
+          tester.getTopLeft(find.text('Under it')).dy,
+          greaterThanOrEqualTo(tester.getRect(find.byType(SkyHeader)).bottom),
+        );
+      }
     });
 
     test('no card has its own pillar for a friend', () {
@@ -466,42 +526,6 @@ void main() {
     });
   });
 
-  group('drawings', () {
-    testWidgets('every scene paints on the page and on every card, in both '
-        'modes', (tester) async {
-      for (final brightness in Brightness.values) {
-        final colours = brightness == Brightness.dark
-            ? BrandColors.dark
-            : BrandColors.light;
-        await tester.pumpWidget(
-          _app(
-            SingleChildScrollView(
-              child: Wrap(
-                children: [
-                  for (final scene in Scene.values) ...[
-                    SceneArt(scene, size: 80),
-                    for (final pillar in Pillar.values)
-                      SceneArt(scene, size: 80, on: pillar.tone(colours)),
-                  ],
-                ],
-              ),
-            ),
-            brightness: brightness,
-          ),
-        );
-        expect(tester.takeException(), isNull);
-        expect(find.byType(SceneArt), findsNWidgets(Scene.values.length * 5));
-      }
-    });
-
-    testWidgets('a drawing says nothing to a screen reader', (tester) async {
-      final handle = tester.ensureSemantics();
-      await tester.pumpWidget(_app(const SceneArt(Scene.therapy)));
-      expect(tester.getSemantics(find.byType(SceneArt)).label, isEmpty);
-      handle.dispose();
-    });
-  });
-
   group('the gallery', () {
     for (final (name, size, scale) in [
       ('a small phone', const Size(320, 568), 1.0),
@@ -563,8 +587,7 @@ void main() {
           home: const SplashScreen(next: Scaffold(body: Text('NEXT'))),
         ),
       );
-      PillarsMark mark() =>
-          tester.widget<PillarsMark>(find.byType(PillarsMark));
+      PillarRow mark() => tester.widget<PillarRow>(find.byType(PillarRow));
       // Nothing has come up yet, and the name is still unseen.
       expect(mark().rise, everyElement(0));
       Opacity nameOpacity() => tester.widget<Opacity>(

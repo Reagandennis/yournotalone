@@ -5,6 +5,7 @@ import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
+import '../design/components.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'recovery_repository.dart';
@@ -199,10 +200,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
       );
     }
     if (logs.isEmpty) {
-      return Text(
-        l10n.triggerInsightsEmpty,
-        style: context.type.body.copyWith(color: c.textMuted),
-      );
+      return EmptyNote(l10n.triggerInsightsEmpty, pillar: Pillar.recovery);
     }
 
     final triggers = _ranked(logs, (log) => log.trigger);

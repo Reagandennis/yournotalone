@@ -6,6 +6,7 @@ import '../auth/auth_ui.dart';
 import '../billing/pricing_copy.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import '../practice/feeling_store.dart';
 import '../practice/practice_repository.dart';
@@ -177,9 +178,9 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
                       child: Center(child: AppSpinner()),
                     )
                   else if (snapshot.data?.isEmpty ?? true)
-                    Text(
+                    EmptyNote(
                       context.l10n.moodInsightsEmpty,
-                      style: context.type.body.copyWith(color: c.textMuted),
+                      pillar: Pillar.journal,
                     )
                   else
                     for (final insight in snapshot.data!) _card(insight),

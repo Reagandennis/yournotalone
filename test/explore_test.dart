@@ -62,7 +62,14 @@ void main() {
       120,
       scrollable: find
           .descendant(
-            of: find.byType(ListView).first,
+            // The page on top's own list, whichever kind it is.
+            of: find
+                .byWidgetPredicate(
+                  (widget) =>
+                      widget is ScrollView &&
+                      widget.scrollDirection == Axis.vertical,
+                )
+                .first,
             matching: find.byType(Scrollable),
           )
           .first,

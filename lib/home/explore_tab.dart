@@ -410,13 +410,11 @@ class _SearchBody extends StatelessWidget {
     final q = query.trim().toLowerCase();
     final hits = searchContent(contentIndex, q);
     if (hits.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Text(
-            context.l10n.exploreSearchEmpty,
-            style: TextStyle(color: c.textMuted, fontSize: 15),
-          ),
+      return SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(32, 0, 32, bottomInset),
+        child: EmptyNote(
+          context.l10n.exploreSearchEmpty,
+          pillar: Pillar.meditate,
         ),
       );
     }

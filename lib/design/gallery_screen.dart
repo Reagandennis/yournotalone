@@ -4,7 +4,6 @@ import '../adaptive/icons.dart';
 import '../auth/intro_screen.dart';
 import '../brand.dart';
 import 'components.dart';
-import 'illustration.dart';
 import 'pillar_figure.dart';
 import 'pillars_mark.dart';
 import 'tokens.dart';
@@ -282,11 +281,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               body: 'Chosen for a tense afternoon.',
               action: 'Begin',
               actionIcon: SysIcons.play,
-              art: SceneArt(
-                Scene.meditate,
-                size: HeroCard.artSize,
-                on: context.tone(Pillar.meditate),
-              ),
+              friend: HeroCard.friendOf(Pillar.meditate),
               onTap: () {},
             ),
             const SizedBox(height: Space.m),
@@ -296,11 +291,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               title: 'How are you, really?',
               body: 'Ten seconds. It shapes what we suggest.',
               action: 'Check in',
-              art: SceneArt(
-                Scene.journal,
-                size: HeroCard.artSize,
-                on: context.tone(Pillar.journal),
-              ),
+              friend: HeroCard.friendOf(Pillar.journal),
               onTap: () {},
             ),
             const SizedBox(height: Space.m),
@@ -310,11 +301,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               title: 'One more step',
               body: 'Your streak is the longest yet.',
               action: 'Log today',
-              art: SceneArt(
-                Scene.recovery,
-                size: HeroCard.artSize,
-                on: context.tone(Pillar.recovery),
-              ),
+              friend: HeroCard.friendOf(Pillar.recovery),
               onTap: () {},
             ),
             const SizedBox(height: Space.m),
@@ -325,11 +312,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               body: 'Forty minutes, then it fades out.',
               action: 'Listen',
               actionIcon: SysIcons.play,
-              art: SceneArt(
-                Scene.wellbeing,
-                size: HeroCard.artSize,
-                on: context.tone(Pillar.wellbeing),
-              ),
+              friend: HeroCard.friendOf(Pillar.wellbeing),
               onTap: () {},
             ),
           ]),
@@ -371,7 +354,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
             PlainCard(
               child: Row(
                 children: [
-                  const SceneArt(Scene.rest, size: 84),
+                  const PillarBadge(Pillar.meditate, size: 84),
                   const SizedBox(width: Space.l),
                   Expanded(
                     child: Column(
@@ -410,24 +393,6 @@ class _GalleryScreenState extends State<GalleryScreen> {
               ],
             ),
           ]),
-          _section('Drawings', [
-            PlainCard(
-              child: Wrap(
-                alignment: WrapAlignment.spaceEvenly,
-                runSpacing: Space.l,
-                children: [
-                  for (final scene in Scene.values)
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SceneArt(scene, size: 148),
-                        Text(scene.name, style: t.caption),
-                      ],
-                    ),
-                ],
-              ),
-            ),
-          ]),
           _section('Glass: the tab bar and sheets only', [
             ClipRRect(
               borderRadius: BorderRadius.circular(Radii.hero),
@@ -440,20 +405,12 @@ class _GalleryScreenState extends State<GalleryScreen> {
                     PositionedDirectional(
                       start: 12,
                       top: 0,
-                      child: SceneArt(
-                        Scene.today,
-                        size: 170,
-                        on: context.tone(Pillar.meditate),
-                      ),
+                      child: const PillarFigure(Pillar.wellbeing, width: 90),
                     ),
                     PositionedDirectional(
                       end: 8,
                       top: 28,
-                      child: SceneArt(
-                        Scene.therapy,
-                        size: 150,
-                        on: context.tone(Pillar.meditate),
-                      ),
+                      child: const PillarFigure(Pillar.journal, width: 90),
                     ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 132, 16, 16),

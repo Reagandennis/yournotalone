@@ -600,9 +600,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get brandTagline => 'Du bist nicht allein';
 
   @override
-  String get authIntroTitle => 'Willkommen bei MindPillars';
-
-  @override
   String get authFullName => 'Vollständiger Name';
 
   @override
@@ -7149,34 +7146,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myPlanNotSet => 'Noch nicht beantwortet';
 
   @override
-  String get introPromiseDailyTitle => 'Jeden Tag ein kleiner Schritt';
-
-  @override
   String get introPromiseDailyBody =>
       'Ein Check-in, dann eine kurze Übung, die zu deiner Stimmung passt.';
-
-  @override
-  String get introPromiseToolsTitle => 'Hilfe für schwere Momente';
-
-  @override
-  String get introPromiseToolsBody =>
-      'Meditationen, Klänge, Tagebuch und Werkzeuge zur Genesung, an einem Ort.';
-
-  @override
-  String get introPromisePeopleTitle => 'Ein Mensch, wenn du einen brauchst';
-
-  @override
-  String get introPromisePeopleBody =>
-      'Private Sitzungen mit zugelassenen Therapeutinnen und Therapeuten.';
 
   @override
   String get introGetStarted => 'Los geht’s';
 
   @override
   String get introHaveAccount => 'Ich habe schon ein Konto';
-
-  @override
-  String get introFree => 'Ein Konto zu erstellen ist kostenlos.';
 
   @override
   String planReminderTitle(String time) {

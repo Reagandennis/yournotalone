@@ -366,11 +366,31 @@ The icon answer replaces the four glass columns chosen on 25 December. Everythin
 
 **To look at it.** `flutter test test/preview_headspace.dart` draws 15 states light and dark to `build/headspace/`. In a debug build, Settings, Design gallery, "Open the welcome screen" shows Welcome to someone signed in.
 
-**After the owner has looked**
+The owner approved the three screens on 26 December.
 
-- The other screens: pillar pages, Therapy, You, first run, the night card, empty states.
-- The icon, splash and logo, then the store pictures (they show the screens), social posts and poster.
-- Seven strings the old welcome used are still in the language files.
+### The rest of the app, built 26 December 2026
+
+One piece makes every page top: `SkyHeader` (and `SkyPage`, the scrolling page under it) in `lib/design/sky_header.dart`. Today uses the same sky.
+
+| Where | What |
+| --- | --- |
+| Pillar pages, and the Meditations, Sounds, Journal & mood and Recovery pages | A sky in the pillar's light colour, with that pillar looking up from behind the page |
+| Therapy | Two of them side by side on a first visit; one that listens once there is a request |
+| You | Name, plan and settings on the sky, all four along its foot (the stripe is gone) |
+| Sign up, log in, password | The welcome screen's sky and four |
+| First run | A pillar for each step: Meditate, Recovery, then the one the plan leans on (in a hard time never the laughing one). The four answers have the check-in's faces |
+| Premium | The day's sky and the pillar that looks at you |
+| Today at night | A fifth, pale one, asleep (`assets/pillars/asleep.webp`) |
+| Splash | The sun comes up and the four rise in front of it, leading into Welcome. The launch window is the same blue on both platforms |
+| Lock, app switcher, empty pages | A pillar in a circle, or the four |
+
+**Left plain on purpose:** crisis help, the safety plan, reading pages, settings and the long lists. Explore keeps the plain top the owner approved.
+
+**Taken out:** the code-drawn people (`illustration.dart`), and the seven strings of the old welcome.
+
+**Launch screen on iPhone.** iOS keeps the old cream launch picture until the version number changes or the phone restarts.
+
+**Still to do:** the icon and logo (the owner picks from drawn options), then the store pictures, social posts and poster.
 
 ## Kept as it is
 

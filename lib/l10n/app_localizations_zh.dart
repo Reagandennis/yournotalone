@@ -554,9 +554,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get brandTagline => '你并不孤单';
 
   @override
-  String get authIntroTitle => '欢迎来到 MindPillars';
-
-  @override
   String get authFullName => '姓名';
 
   @override
@@ -6675,31 +6672,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPlanNotSet => '尚未回答';
 
   @override
-  String get introPromiseDailyTitle => '每天一件小事';
-
-  @override
   String get introPromiseDailyBody => '先记录心情，再做一个适合你当下状态的简短练习。';
-
-  @override
-  String get introPromiseToolsTitle => '难熬时刻的帮助';
-
-  @override
-  String get introPromiseToolsBody => '冥想、声音、日记和康复工具，尽在一处。';
-
-  @override
-  String get introPromisePeopleTitle => '需要时，有人在';
-
-  @override
-  String get introPromisePeopleBody => '与持证治疗师进行私密咨询。';
 
   @override
   String get introGetStarted => '开始';
 
   @override
   String get introHaveAccount => '我已有账号';
-
-  @override
-  String get introFree => '注册账号免费。';
 
   @override
   String planReminderTitle(String time) {

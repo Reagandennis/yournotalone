@@ -105,12 +105,14 @@ class _RoutineScreenState extends State<RoutineScreen> {
     return OnboardingScaffold(
       step: 1,
       back: true,
+      title: l10n.routineTitle,
+      intro: l10n.routineIntro,
+      friend: Pillar.recovery,
       bottom: ElevatedButton(
         onPressed: _answered ? _continue : null,
         child: Text(l10n.commonContinue),
       ),
       children: [
-        OnboardingHeading(title: l10n.routineTitle, intro: l10n.routineIntro),
         _question<TimeBudget>(
           title: l10n.routineTimeQuestion,
           options: TimeBudget.values,

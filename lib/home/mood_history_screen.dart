@@ -8,6 +8,7 @@ import '../billing/pricing_copy.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import 'home_ui.dart';
 import 'mood_repository.dart';
@@ -303,10 +304,7 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
       );
     }
     if (entries.isEmpty) {
-      return Text(
-        l10n.moodHistoryEmpty,
-        style: context.type.body.copyWith(color: c.textMuted),
-      );
+      return EmptyNote(l10n.moodHistoryEmpty, pillar: Pillar.journal);
     }
 
     // What this plan shows. The streak still counts every day: it's a

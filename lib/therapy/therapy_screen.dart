@@ -12,7 +12,8 @@ import '../brand.dart';
 import '../design/components.dart';
 import '../design/tokens.dart';
 import '../brand_layout.dart';
-import '../design/illustration.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../home/home_ui.dart';
 import '../journal/new_entry.dart';
 import '../l10n/l10n.dart';
@@ -1348,15 +1349,24 @@ class _TherapyScreenState extends State<TherapyScreen> {
         : requests == null
         ? const Center(child: AppSpinner())
         : ReadableWidth(child: _body(requests));
-    // As a tab, the shell is the page: it has the safe area and the bar.
-    if (widget.embedded) return content;
+    // Once it has loaded, the page has a sky of its own that runs up behind
+    // the status bar (except on a wide screen, where it is a banner).
+    final ready = !_failed && requests != null;
+    final body = SafeArea(
+      top: !ready || SkyPage.isBanner(context, kReadableMaxWidth),
+      bottom: false,
+      child: content,
+    );
+    // As a tab, the shell is the page and has the bar.
+    if (widget.embedded) return body;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.therapyTitle),
-        // The hero art carries the screen; a heavy bar above it competes.
-        backgroundColor: Colors.transparent,
-      ),
-      body: SafeArea(child: content),
+      appBar: ready
+          ? null
+          : AppBar(
+              title: Text(l10n.therapyTitle),
+              backgroundColor: Colors.transparent,
+            ),
+      body: body,
     );
   }
 
@@ -1370,11 +1380,29 @@ class _TherapyScreenState extends State<TherapyScreen> {
       ...requests.where((r) => !r.isCurrent && r.submittedAt != null),
     ];
     final t = context.type;
+    final banner = SkyPage.isBanner(context, kReadableMaxWidth);
+    final sky = Sky.of(context.tone(Pillar.meditate), c);
+    // A first visit gets two of them side by side and what this is; someone
+    // who has asked, or had a session, knows, and gets a short page top.
+    final header = active == null && past.isEmpty
+        ? SkyHeader(
+            sky: sky,
+            back: !widget.embedded,
+            eyebrow: l10n.shellTabTherapy,
+            title: l10n.therapyHeadline,
+            stage: const [Pillar.journal, Pillar.meditate],
+            stageWidth: 108,
+            banner: banner,
+          )
+        : SkyHeader(
+            sky: sky,
+            back: !widget.embedded,
+            title: l10n.shellTabTherapy,
+            friend: Pillar.journal,
+            figure: 100,
+            banner: banner,
+          );
     final children = <Widget>[
-      if (widget.embedded) ...[
-        PageHeader(title: l10n.shellTabTherapy),
-        const SizedBox(height: Space.l),
-      ],
       if (active != null) ...[
         // Where the request is, then the session itself.
         _StatusLine(request: active),
@@ -1385,16 +1413,7 @@ class _TherapyScreenState extends State<TherapyScreen> {
           _prepTile(),
         ],
       ] else ...[
-        // A first visit gets the picture and what this is; someone who has
-        // had a session knows, and gets the offer straight away.
         if (past.isEmpty) ...[
-          const Center(child: SceneArt(Scene.therapy, size: 148)),
-          const SizedBox(height: Space.m),
-          Semantics(
-            header: true,
-            child: Text(l10n.therapyHeadline, style: t.title),
-          ),
-          const SizedBox(height: Space.s),
           Text(l10n.therapyIntro, style: t.body.copyWith(color: c.textMuted)),
           const SizedBox(height: Space.xl),
         ],
@@ -1427,14 +1446,18 @@ class _TherapyScreenState extends State<TherapyScreen> {
     ];
     // As a tab the list runs on under the tab bar, whose height is the
     // bottom padding it sees.
-    final padding = widget.embedded
-        ? EdgeInsets.fromLTRB(
-            Space.page,
-            Space.l,
-            Space.page,
-            Space.xl + MediaQuery.paddingOf(context).bottom,
-          )
-        : const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, 28);
+    final slivers = SkyPage.slivers(
+      context,
+      banner: banner,
+      header: header,
+      padding: EdgeInsets.fromLTRB(
+        Space.page,
+        Space.l,
+        Space.page,
+        widget.embedded ? Space.xl : 28,
+      ),
+      children: children,
+    );
     // iPhone: iOS's pull-to-refresh, its spinner drawn above the list as it
     // comes down. Android keeps Material's ring.
     if (context.isCupertino) {
@@ -1444,16 +1467,16 @@ class _TherapyScreenState extends State<TherapyScreen> {
         ),
         slivers: [
           CupertinoSliverRefreshControl(onRefresh: () => _load(quiet: true)),
-          SliverPadding(
-            padding: padding,
-            sliver: SliverList.list(children: children),
-          ),
+          ...slivers,
         ],
       );
     }
     return RefreshIndicator(
       onRefresh: () => _load(quiet: true),
-      child: ListView(padding: padding, children: children),
+      child: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: slivers,
+      ),
     );
   }
 }

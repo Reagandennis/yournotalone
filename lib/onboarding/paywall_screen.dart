@@ -14,12 +14,11 @@ import '../billing/purchases_service.dart';
 import '../brand.dart';
 import '../design/components.dart';
 import '../design/content_look.dart';
+import '../design/pillar_figure.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../home/home_ui.dart';
-import '../home/mood_face.dart';
 import '../home/mood_history_screen.dart';
-import '../home/mood_scale.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
 import '../legal/legal_screen.dart';
@@ -480,18 +479,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
     );
   }
 
-  Widget _faces() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final (i, level) in moodLevels.indexed) ...[
-          if (i != 0) const SizedBox(width: 10),
-          MoodFace(level: level, size: 40),
-        ],
-      ],
-    );
-  }
-
   Widget _trust() {
     final c = context.brand;
     final l10n = context.l10n;
@@ -867,6 +854,16 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final days = selected == null ? null : trialDays(selected);
     return OnboardingScaffold(
       dismissible: !widget.fromOnboarding,
+      title: switch (widget.plan) {
+        final p? when p.course != null => l10n.paywallPlanHeadlineCourse(
+          p.course!.title,
+        ),
+        _? => l10n.paywallPlanHeadline,
+        null => copy.headline,
+      },
+      intro: copy.detail,
+      friend: Pillar.journal,
+      sky: context.brand.isDark ? Sky.night : Sky.day,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -942,32 +939,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ],
       ),
       children: [
-        if (widget.plan == null) ...[
-          _faces(),
-          const SizedBox(height: Space.l),
-        ],
-        Semantics(
-          header: true,
-          child: Text(
-            switch (widget.plan) {
-              final p? when p.course != null =>
-                l10n.paywallPlanHeadlineCourse(p.course!.title),
-              _? => l10n.paywallPlanHeadline,
-              null => copy.headline,
-            },
-            style: context.type.display,
-          ),
-        ),
-        const SizedBox(height: Space.s),
-        Text(
-          copy.detail,
-          style: context.type.body.copyWith(color: c.textMuted),
-        ),
         if (widget.plan case final p?) ...[
-          const SizedBox(height: Space.l),
           _planCard(p),
+          const SizedBox(height: Space.l),
         ],
-        const SizedBox(height: Space.l),
         _trust(),
         if (_packages.isNotEmpty) ...[
           const SizedBox(height: 22),

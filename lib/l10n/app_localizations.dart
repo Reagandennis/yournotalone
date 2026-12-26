@@ -1065,12 +1065,6 @@ abstract class AppLocalizations {
   /// **'You\'re not alone'**
   String get brandTagline;
 
-  /// Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, "Welcome back"). MindPillars is the app's name: keep it as is.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to MindPillars'**
-  String get authIntroTitle;
-
   /// Sign-up text field label for the person's name.
   ///
   /// In en, this message translates to:
@@ -11262,41 +11256,11 @@ abstract class AppLocalizations {
   /// **'Not answered yet'**
   String get myPlanNotSet;
 
-  /// Welcome screen, first of three promises: title.
-  ///
-  /// In en, this message translates to:
-  /// **'One small thing a day'**
-  String get introPromiseDailyTitle;
-
   /// Welcome screen, first promise: one line.
   ///
   /// In en, this message translates to:
   /// **'A check-in, then a short practice that fits how you feel.'**
   String get introPromiseDailyBody;
-
-  /// Welcome screen, second promise: title.
-  ///
-  /// In en, this message translates to:
-  /// **'Help for the hard moments'**
-  String get introPromiseToolsTitle;
-
-  /// Welcome screen, second promise: one line.
-  ///
-  /// In en, this message translates to:
-  /// **'Meditations, sounds, journaling and recovery tools, in one place.'**
-  String get introPromiseToolsBody;
-
-  /// Welcome screen, third promise: title.
-  ///
-  /// In en, this message translates to:
-  /// **'A person when you want one'**
-  String get introPromisePeopleTitle;
-
-  /// Welcome screen, third promise: one line.
-  ///
-  /// In en, this message translates to:
-  /// **'Private sessions with licensed therapists.'**
-  String get introPromisePeopleBody;
 
   /// Welcome screen: the main button. Opens the page where an account is made.
   ///
@@ -11309,12 +11273,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I have an account'**
   String get introHaveAccount;
-
-  /// Welcome screen: small line above the buttons.
-  ///
-  /// In en, this message translates to:
-  /// **'Making an account is free.'**
-  String get introFree;
 
   /// First-run plan: the switch that turns on one daily reminder at the time they picked.
   ///

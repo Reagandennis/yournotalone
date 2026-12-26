@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../adaptive/icons.dart';
+import '../brand.dart';
 import '../brand_layout.dart';
 import '../design/components.dart';
-import '../design/illustration.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
@@ -12,7 +13,7 @@ import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'pillar_pages.dart';
 
-/// One pillar, on the template all four share: its drawing on its colour,
+/// One pillar, on the template all four share: itself on its colour,
 /// one free thing to start with, its own screens, then what it holds by
 /// kind, a few of each with a way to the rest.
 class PillarScreen extends StatelessWidget {
@@ -76,56 +77,39 @@ class PillarScreen extends StatelessWidget {
         if (goals.contains(need)) need,
     ]);
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(
-                Space.page,
-                Space.m,
-                Space.page,
-                Space.xxl,
-              ),
-              children: [
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: RoundIconButton(
-                    icon: SysIcons.back,
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
-                    onPressed: () => Navigator.of(context).maybePop(),
-                  ),
-                ),
-                const SizedBox(height: Space.l),
-                _PillarHeader(page: page),
-                if (start != null) ...[
-                  const SizedBox(height: Space.xl),
-                  SectionTitle(l10n.planStartHere),
-                  const SizedBox(height: Space.m),
-                  ContentRow(item: start, source: '$_source:start'),
-                ],
-                if (page.links.isNotEmpty) ...[
-                  const SizedBox(height: Space.l),
-                  if (page.linksTitle != null) ...[
-                    SectionTitle(page.linksTitle!(l10n)),
-                    const SizedBox(height: Space.m),
-                  ],
-                  _links(context, page.links),
-                ],
-                for (final shelf in page.shelves)
-                  ..._shelf(context, shelf, skip: start),
-                if (page.toolkits.isNotEmpty) ...[
-                  const SizedBox(height: Space.l),
-                  SectionTitle(l10n.pillarToolkitsTitle),
-                  const SizedBox(height: Space.m),
-                  _links(context, page.toolkits),
-                ],
-              ],
-            ),
-          ),
+      body: SkyPage(
+        maxWidth: kWideMaxWidth,
+        header: (banner) => SkyHeader(
+          sky: Sky.of(context.tone(page.pillar), context.brand),
+          back: true,
+          title: page.title(l10n),
+          line: page.intro(l10n),
+          friend: page.pillar,
+          banner: banner,
         ),
+        children: [
+        if (start != null) ...[
+          SectionTitle(l10n.planStartHere),
+          const SizedBox(height: Space.m),
+          ContentRow(item: start, source: '$_source:start'),
+        ],
+        if (page.links.isNotEmpty) ...[
+          const SizedBox(height: Space.l),
+          if (page.linksTitle != null) ...[
+            SectionTitle(page.linksTitle!(l10n)),
+            const SizedBox(height: Space.m),
+          ],
+          _links(context, page.links),
+        ],
+        for (final shelf in page.shelves)
+          ..._shelf(context, shelf, skip: start),
+        if (page.toolkits.isNotEmpty) ...[
+          const SizedBox(height: Space.l),
+          SectionTitle(l10n.pillarToolkitsTitle),
+          const SizedBox(height: Space.m),
+          _links(context, page.toolkits),
+        ],
+        ],
       ),
     );
   }
@@ -173,73 +157,5 @@ class PillarScreen extends StatelessWidget {
         ],
       ),
     ];
-  }
-}
-
-/// The top of a pillar page: its name and one line on its colour, with
-/// its drawing.
-class _PillarHeader extends StatelessWidget {
-  const _PillarHeader({required this.page});
-
-  final PillarPage page;
-
-  static const _art = 132.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final tone = context.tone(page.pillar);
-    final t = context.type;
-    final on = tone.onSolid;
-    final l10n = context.l10n;
-    return Material(
-      color: tone.solid,
-      borderRadius: BorderRadius.circular(Radii.hero),
-      clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 168),
-        child: Stack(
-          alignment: AlignmentDirectional.centerStart,
-          children: [
-            PositionedDirectional(
-              end: 4,
-              bottom: 0,
-              width: _art,
-              height: _art,
-              child: SceneArt(page.scene, size: _art, on: tone),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                Space.page,
-                Space.xl,
-                _art + 4,
-                Space.xl,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: WholeWords(
-                      page.title(l10n),
-                      style: t.display.copyWith(color: on),
-                    ),
-                  ),
-                  const SizedBox(height: Space.s),
-                  Text(
-                    page.intro(l10n),
-                    style: t.body.copyWith(
-                      fontSize: 15,
-                      height: 1.4,
-                      color: on.withValues(alpha: 0.88),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

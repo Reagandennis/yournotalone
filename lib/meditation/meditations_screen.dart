@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../auth/auth_ui.dart';
+import '../brand.dart';
 import '../brand_layout.dart';
 import '../design/components.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/library_widgets.dart';
@@ -210,7 +212,7 @@ class _MeditationsScreenState extends State<MeditationsScreen> {
       ];
       return [
         if (kept.isEmpty)
-          LibraryNote(l10n.sessionsSavedEmpty)
+          EmptyNote(l10n.sessionsSavedEmpty, pillar: Pillar.meditate)
         else
           SessionGrid(items: kept, source: 'sessions:saved'),
       ];
@@ -259,52 +261,34 @@ class _MeditationsScreenState extends State<MeditationsScreen> {
         need,
     ];
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: ListenableBuilder(
-              listenable: SavedStore.instance,
-              builder: (context, _) => ListView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsets.fromLTRB(
-                  Space.page,
-                  Space.m,
-                  Space.page,
-                  Space.xxl,
-                ),
-                children: [
-                  const Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: BackChip(),
-                  ),
-                  const SizedBox(height: Space.page),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.meditationsTitle,
-                      style: context.type.display,
-                    ),
-                  ),
-                  const SizedBox(height: Space.l),
-                  LibrarySearchField(
-                    controller: _search,
-                    hint: l10n.sessionsSearchHint,
-                    clearTooltip: l10n.soundsSearchClear,
-                    onChanged: (value) => setState(() => _query = value),
-                  ),
-                  // Typing searches every session, whatever was picked.
-                  if (query.isEmpty) ...[
-                    const SizedBox(height: Space.m),
-                    _chips(context, needs),
-                  ],
-                  const SizedBox(height: Space.page),
-                  ..._body(context, items, query),
-                ],
-              ),
-            ),
+      body: ListenableBuilder(
+        listenable: SavedStore.instance,
+        builder: (context, _) => SkyPage(
+          maxWidth: kWideMaxWidth,
+          keyboardDismiss: ScrollViewKeyboardDismissBehavior.onDrag,
+          header: (banner) => SkyHeader(
+            sky: Sky.of(context.tone(Pillar.meditate), context.brand),
+            back: true,
+            title: l10n.meditationsTitle,
+            friend: Pillar.meditate,
+            figure: 100,
+            banner: banner,
           ),
+          children: [
+            LibrarySearchField(
+              controller: _search,
+              hint: l10n.sessionsSearchHint,
+              clearTooltip: l10n.soundsSearchClear,
+              onChanged: (value) => setState(() => _query = value),
+            ),
+            // Typing searches every session, whatever was picked.
+            if (query.isEmpty) ...[
+              const SizedBox(height: Space.m),
+              _chips(context, needs),
+            ],
+            const SizedBox(height: Space.page),
+            ..._body(context, items, query),
+          ],
         ),
       ),
     );

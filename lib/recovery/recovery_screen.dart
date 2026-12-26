@@ -15,6 +15,8 @@ import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
 import '../content/content_catalog.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import '../meditation/meditation_catalog.dart';
@@ -841,28 +843,18 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
     final habits = _habits;
     final cravings = _cravings;
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+      body: SkyPage(
+              maxWidth: kWideMaxWidth,
+              header: (banner) => SkyHeader(
+                sky: Sky.of(context.tone(Pillar.recovery), context.brand),
+                back: true,
+                title: l10n.recoveryTitle,
+                line: l10n.recoverySubtitle,
+                friend: Pillar.recovery,
+                figure: 112,
+                banner: banner,
+              ),
               children: [
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackChip(),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  l10n.recoveryTitle,
-                  style: context.type.display,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.recoverySubtitle,
-                  style: context.type.body.copyWith(color: c.textMuted),
-                ),
-                const SizedBox(height: 24),
                 // SOS — free for everyone.
                 Material(
                   color: c.tint(Pillars.red, 0.08),
@@ -1101,9 +1093,6 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

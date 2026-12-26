@@ -10,6 +10,8 @@ import '../care/care_repository.dart';
 import '../care/therapist_sessions_screen.dart';
 import '../content/content_catalog.dart';
 import '../design/components.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../design/tokens.dart';
 import '../discover/content_widgets.dart';
 import '../discover/saved_store.dart';
@@ -150,10 +152,12 @@ class _YouTabState extends State<YouTab> {
     if (mounted) setState(() => _rhythm = _rhythm?.withGoal(goal));
   }
 
-  Widget _header(bool premium) {
+  /// Whose page it is, and the four of them along the foot of the sky.
+  Widget _header(bool premium, {required bool banner}) {
     final c = context.brand;
     final t = context.type;
     final l10n = context.l10n;
+    final sky = Sky.of(context.tone(Pillar.recovery), c);
     final meta = Supabase.instance.client.auth.currentUser?.userMetadata;
     final name = (meta?['full_name'] as String?)?.trim();
     final displayName = (name == null || name.isEmpty)
@@ -164,23 +168,30 @@ class _YouTabState extends State<YouTab> {
       child: ExcludeSemantics(
         child: Text(
           displayName.characters.first.toUpperCase(),
-          style: t.title,
+          style: t.title.copyWith(color: c.ink),
         ),
       ),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+    return SkyHeader(
+      sky: sky,
+      banner: banner,
+      stage: Pillar.values,
+      stageWidth: 56,
+      action: RoundIconButton(
+        icon: SysIcons.settings,
+        tooltip: l10n.settingsTitle,
+        onPressed: () => _open(SettingsScreen.route()),
+      ),
+      words: Padding(
+        // Clear of the settings button.
+        padding: EdgeInsetsDirectional.only(top: banner ? Space.m : 0, end: 56),
+        child: Row(
           children: [
             Container(
               width: 56,
               height: 56,
               clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: c.ink.withValues(alpha: c.isDark ? 0.12 : 0.06),
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: c.card, shape: BoxShape.circle),
               child: avatarUrl.isEmpty
                   ? initial
                   : Image.network(
@@ -198,30 +209,22 @@ class _YouTabState extends State<YouTab> {
                     header: true,
                     child: Text(
                       displayName,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: t.title,
+                      style: t.title.copyWith(color: sky.on),
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     premium ? l10n.settingsPremiumPlan : l10n.settingsFreePlan,
-                    style: t.body.copyWith(color: c.textMuted),
+                    style: t.body.copyWith(color: sky.on),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: Space.s),
-            RoundIconButton(
-              icon: SysIcons.settings,
-              tooltip: l10n.settingsTitle,
-              onPressed: () => _open(SettingsScreen.route()),
-            ),
           ],
         ),
-        const SizedBox(height: Space.l),
-        const PillarStripe(),
-      ],
+      ),
     );
   }
 
@@ -508,17 +511,17 @@ class _YouTabState extends State<YouTab> {
 
   @override
   Widget build(BuildContext context) => PremiumBuilder(
-    builder: (context, premium) => ListView(
-      // The bottom padding is the tab bar's height: the page runs on
-      // under it.
-      padding: EdgeInsets.fromLTRB(
+    builder: (context, premium) => SkyPage(
+      maxWidth: kWideMaxWidth,
+      header: (banner) => _header(premium, banner: banner),
+      // The first heading brings its own gap.
+      padding: const EdgeInsets.fromLTRB(
         Space.page,
-        Space.l,
+        0,
         Space.page,
-        Space.xl + MediaQuery.paddingOf(context).bottom,
+        Space.xl,
       ),
       children: [
-        _header(premium),
         // Side by side where there's room: how it's going on the left,
         // everything else on the right.
         TwoColumns(

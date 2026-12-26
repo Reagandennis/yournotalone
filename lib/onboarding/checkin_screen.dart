@@ -6,16 +6,20 @@ import '../design/components.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/goals.dart';
+import '../home/mood_face.dart';
+import '../home/mood_scale.dart';
 import '../l10n/l10n.dart';
 import 'onboarding_ui.dart';
 import 'plan_answers.dart';
 import 'routine_screen.dart';
 
 class _CheckinOption {
-  const _CheckinOption(this.key, this.icon, this.label, this.detail);
+  const _CheckinOption(this.key, this.mood, this.label, this.detail);
 
   final String key;
-  final IconData icon;
+
+  /// The face beside it, the same as on Today's check-in.
+  final int mood;
   final String Function(AppLocalizations l10n) label;
   final String Function(AppLocalizations l10n) detail;
 }
@@ -23,25 +27,25 @@ class _CheckinOption {
 final _options = [
   _CheckinOption(
     'steady',
-    Icons.sentiment_satisfied_alt_rounded,
+    3,
     (l10n) => l10n.onboardingCheckinSteady,
     (l10n) => l10n.onboardingCheckinSteadyDetail,
   ),
   _CheckinOption(
     'stressed',
-    Icons.sentiment_neutral_rounded,
+    2,
     (l10n) => l10n.onboardingCheckinStressed,
     (l10n) => l10n.onboardingCheckinStressedDetail,
   ),
   _CheckinOption(
     'struggling',
-    Icons.sentiment_dissatisfied_rounded,
+    1,
     (l10n) => l10n.onboardingCheckinStruggling,
     (l10n) => l10n.onboardingCheckinStrugglingDetail,
   ),
   _CheckinOption(
     'dark_place',
-    Icons.sentiment_very_dissatisfied_rounded,
+    0,
     (l10n) => l10n.onboardingCheckinDarkPlace,
     (l10n) => l10n.onboardingCheckinDarkPlaceDetail,
   ),
@@ -102,22 +106,20 @@ class _CheckinScreenState extends State<CheckinScreen> {
     final l10n = context.l10n;
     return OnboardingScaffold(
       step: 0,
+      eyebrow: _greeting(l10n),
+      title: l10n.onboardingCheckinTitle,
+      intro: l10n.onboardingCheckinIntro,
+      friend: Pillar.meditate,
       bottom: ElevatedButton(
         onPressed: _selected == null ? null : _continue,
         child: Text(l10n.commonContinue),
       ),
       children: [
-        OnboardingHeading(
-          eyebrow: _greeting(l10n),
-          title: l10n.onboardingCheckinTitle,
-          intro: l10n.onboardingCheckinIntro,
-        ),
-        const SizedBox(height: Space.xl),
         for (final option in _options)
           OnboardingChoiceCard(
             title: option.label(l10n),
             detail: option.detail(l10n),
-            icon: option.icon,
+            leading: MoodFace(level: moodLevels[option.mood], size: 36),
             selected: option == _selected,
             onTap: () => setState(() => _selected = option),
           ),

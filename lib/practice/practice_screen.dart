@@ -7,6 +7,7 @@ import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
+import '../design/components.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'feeling_store.dart';
@@ -227,10 +228,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       );
     }
     if (sessions.isEmpty) {
-      return Text(
-        l10n.practiceEmpty,
-        style: context.type.body.copyWith(color: c.textMuted),
-      );
+      return EmptyNote(l10n.practiceEmpty, pillar: Pillar.meditate);
     }
 
     final summary = PracticeRepository.summarise(sessions);

@@ -8,7 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/courses/course_catalog.dart';
 import 'package:yournotalone/courses/course_screen.dart';
-import 'package:yournotalone/design/pillars_mark.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/discover/content_widgets.dart';
 import 'package:yournotalone/home/mood_insights_screen.dart';
@@ -681,7 +681,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('splash logo: most of a phone\'s width, capped on iPad',
+  testWidgets('splash pillars: most of a phone\'s width, capped on iPad',
       (tester) async {
     addTearDown(tester.view.reset);
     Future<double> logoWidth(Size size) async {
@@ -690,13 +690,13 @@ void main() {
         size,
         const SplashScreen(next: Scaffold(body: Text('NEXT'))),
       );
-      return tester.getSize(find.byType(PillarsMark)).width;
+      return tester.getSize(find.byType(PillarRow)).width;
     }
 
-    expect(await logoWidth(const Size(390, 844)), closeTo(390 * 0.66, 0.01));
-    expect(await logoWidth(const Size(1024, 1366)), closeTo(330, 0.01));
+    expect(await logoWidth(const Size(390, 844)), closeTo(390 * 0.8, 0.01));
+    expect(await logoWidth(const Size(1024, 1366)), closeTo(440, 0.01));
     final landscape = await logoWidth(const Size(1366, 1024));
-    expect(landscape, lessThanOrEqualTo(330));
+    expect(landscape, lessThanOrEqualTo(440));
     // A phone on its side: the mark, the name and the line under it all fit.
     await logoWidth(const Size(844, 390));
     expect(tester.takeException(), isNull);

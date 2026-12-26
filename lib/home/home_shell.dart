@@ -299,24 +299,15 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           reselected: _shown[ShellTab.today],
           therapyPrice: widget.therapyPrice,
         ),
-        // Today's sky runs up behind the status bar; the others start
-        // below it.
+        // The others have a sky that runs up behind the status bar;
+        // Explore starts below it.
         const SafeArea(bottom: false, child: ExploreTab()),
         if (_opened.contains(ShellTab.therapy))
-          SafeArea(
-            bottom: false,
-            child: TherapyScreen(
-              embedded: true,
-              reselected: _shown[ShellTab.therapy],
-            ),
-          )
+          TherapyScreen(embedded: true, reselected: _shown[ShellTab.therapy])
         else
           const SizedBox.shrink(),
         if (_opened.contains(ShellTab.you))
-          SafeArea(
-            bottom: false,
-            child: YouTab(reselected: _shown[ShellTab.you]),
-          )
+          YouTab(reselected: _shown[ShellTab.you])
         else
           const SizedBox.shrink(),
       ],

@@ -6,7 +6,7 @@ import '../design/tokens.dart';
 import '../adaptive/dialogs.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
-import '../design/pillars_mark.dart';
+import '../design/pillar_figure.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
 import 'app_lock.dart';
@@ -79,18 +79,29 @@ class _LockedViewState extends State<LockedView> {
                 const BackChip(),
                 const Spacer(),
                 Center(
-                  child: Container(
-                    width: 76,
-                    height: 76,
-                    decoration: BoxDecoration(
-                      color: c.tint(Pillars.blue, 0.12),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.lock_rounded,
-                      size: 34,
-                      color: c.accent(Pillars.blue),
-                    ),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const PillarBadge(Pillar.recovery, size: 132),
+                      PositionedDirectional(
+                        end: 0,
+                        bottom: 0,
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: c.card,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: c.border),
+                          ),
+                          child: Icon(
+                            Icons.lock_rounded,
+                            size: 22,
+                            color: c.ink,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -148,7 +159,7 @@ class PrivacyCover extends StatelessWidget {
               child: ColoredBox(
                 color: context.brand.background,
                 child: Center(
-                  child: const PillarsMark(height: 100),
+                  child: const PillarRow(width: 220),
                 ),
               ),
             ),

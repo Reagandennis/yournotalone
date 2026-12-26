@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../cbt/cbt_screen.dart';
 import '../design/content_look.dart';
-import '../design/illustration.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../home/mood_history_screen.dart';
@@ -71,7 +70,6 @@ class PillarShelf {
 class PillarPage {
   const PillarPage({
     required this.pillar,
-    required this.scene,
     required this.title,
     required this.door,
     required this.intro,
@@ -82,7 +80,6 @@ class PillarPage {
   });
 
   final Pillar pillar;
-  final Scene scene;
   final String Function(AppLocalizations l10n) title;
 
   /// What is behind the door, in a few words, on Explore.
@@ -133,7 +130,6 @@ void _push(BuildContext context, WidgetBuilder builder) =>
 final pillarPages = <PillarPage>[
   PillarPage(
     pillar: Pillar.meditate,
-    scene: Scene.meditate,
     title: (l) => l.explorePillarMeditate,
     door: (l) => l.exploreDoorMeditateSub,
     intro: (l) => l.pillarMeditateIntro,
@@ -151,7 +147,6 @@ final pillarPages = <PillarPage>[
   ),
   PillarPage(
     pillar: Pillar.wellbeing,
-    scene: Scene.wellbeing,
     title: (l) => l.explorePillarWellbeing,
     door: (l) => l.exploreDoorWellbeingSub,
     intro: (l) => l.pillarWellbeingIntro,
@@ -195,7 +190,6 @@ final pillarPages = <PillarPage>[
   ),
   PillarPage(
     pillar: Pillar.journal,
-    scene: Scene.journal,
     title: (l) => l.explorePillarJournal,
     door: (l) => l.exploreDoorJournalSub,
     intro: (l) => l.pillarJournalIntro,
@@ -252,7 +246,6 @@ final pillarPages = <PillarPage>[
   ),
   PillarPage(
     pillar: Pillar.recovery,
-    scene: Scene.recovery,
     title: (l) => l.explorePillarRecovery,
     door: (l) => l.exploreDoorRecoverySub,
     intro: (l) => l.pillarRecoveryIntro,

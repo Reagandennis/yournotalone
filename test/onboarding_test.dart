@@ -38,7 +38,7 @@ void main() {
       80,
       scrollable: find
           .descendant(
-            of: find.byType(ListView),
+            of: find.byType(CustomScrollView),
             matching: find.byType(Scrollable),
           )
           .first,
@@ -200,6 +200,7 @@ void main() {
     );
     expect(find.text('Keep the good days coming'), findsNothing);
     // The offer shows the plan, and that its first day costs nothing.
+    await scrollTo(tester, 'YOUR PLAN');
     expect(find.text('YOUR PLAN'), findsOneWidget);
     expect(find.textContaining('Day 1 is free: '), findsOneWidget);
     expect(find.text('Start with Day 1, free'), findsOneWidget);

@@ -4,11 +4,11 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:yournotalone/design/pillar_figure.dart';
+import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/billing/purchases_service.dart';
 import 'package:yournotalone/billing/paywall_copy.dart';
 import 'package:yournotalone/billing/trial_reminder.dart';
-import 'package:yournotalone/home/mood_face.dart';
-import 'package:yournotalone/home/mood_scale.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/home/home_ui.dart';
 import 'package:yournotalone/journal/journal_editor_screen.dart';
@@ -128,7 +128,11 @@ void main() {
 
     expect(find.text('Support for the hard weeks'), findsOneWidget);
     expect(find.text('Licensed therapists'), findsOneWidget);
-    expect(find.byType(MoodFace), findsNWidgets(moodLevels.length));
+    // Someone who listens, not someone laughing.
+    expect(
+      tester.widget<PillarFigure>(find.byType(PillarFigure)).pillar,
+      Pillar.journal,
+    );
   });
 
   testWidgets('with a store: yearly first for steady, priced per month, '

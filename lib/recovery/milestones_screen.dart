@@ -9,6 +9,7 @@ import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import 'recovery_repository.dart';
 
@@ -234,10 +235,7 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
       );
     }
     if (habits.isEmpty) {
-      return Text(
-        l10n.milestonesEmpty,
-        style: context.type.body.copyWith(color: c.textMuted),
-      );
+      return EmptyNote(l10n.milestonesEmpty, pillar: Pillar.recovery);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

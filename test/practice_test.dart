@@ -358,6 +358,8 @@ void main() {
     expect(find.text('Your practice'), findsOneWidget);
     expect(find.textContaining('18 minutes this week'), findsOneWidget);
     // And into the history.
+    await tester.ensureVisible(find.text('Your practice'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Your practice'));
     await tester.pumpAndSettle();
     expect(find.byType(PracticeScreen), findsOneWidget);

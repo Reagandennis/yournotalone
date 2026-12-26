@@ -115,7 +115,7 @@ void main() {
         for (final figure in tester.widgetList<PillarFigure>(
           find.byType(PillarFigure, skipOffstage: false),
         ))
-          figure.pillar,
+          ?figure.pillar,
       };
     }
 

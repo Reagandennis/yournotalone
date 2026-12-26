@@ -80,6 +80,7 @@ class Shot {
     this.textScale = 1,
     this.locale,
     this.act,
+    this.settle,
   });
 
   final Widget Function() screen;
@@ -94,6 +95,10 @@ class Shot {
 
   /// Taps to make once the screen is up, before the picture is taken.
   final Future<void> Function(WidgetTester tester)? act;
+
+  /// How long after it opens the picture is taken, for one of a screen on
+  /// its way in; long enough for everything to arrive otherwise.
+  final Duration? settle;
 }
 
 /// Draws every one of [shots], light and dark, into build/[folder]/.
@@ -137,9 +142,9 @@ void renderShots(String folder, Map<String, Shot> shots) {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(context).copyWith(
-                    textScaler: TextScaler.linear(shot.textScale),
-                  ),
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(textScaler: TextScaler.linear(shot.textScale)),
                   child: child!,
                 ),
                 home: shot.screen(),
@@ -149,8 +154,12 @@ void renderShots(String folder, Map<String, Shot> shots) {
           await tester.runAsync(
             () => PillarFigure.precache(tester.element(find.byType(Navigator))),
           );
-          await tester.pump(const Duration(seconds: 2));
-          await tester.pump(const Duration(seconds: 1));
+          if (shot.settle case final settle?) {
+            await tester.pump(settle);
+          } else {
+            await tester.pump(const Duration(seconds: 2));
+            await tester.pump(const Duration(seconds: 1));
+          }
           if (shot.act case final act?) {
             await act(tester);
             await tester.pump(const Duration(seconds: 1));
@@ -168,6 +177,9 @@ void renderShots(String folder, Map<String, Shot> shots) {
             '${out.path}/${name}_${brightness.name}.png',
           ).writeAsBytesSync(bytes!.buffer.asUint8List());
         });
+        // Off the screen, with its timers run out.
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(seconds: 1));
       });
     }
   }
