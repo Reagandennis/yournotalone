@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/dialogs.dart';
 import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
@@ -48,8 +49,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
         decoration: BoxDecoration(
           color: c.card,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: c.border, width: 1.2),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: c.border),
         ),
         child: Row(
           children: [
@@ -62,7 +63,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   Text(
                     DownloadStrings.wifiOnly,
                     style: TextStyle(
-                      fontSize: 14.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: c.ink,
                     ),
@@ -71,7 +72,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   Text(
                     DownloadStrings.wifiOnlyDetail,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: c.textMuted,
                       height: 1.4,
                     ),
@@ -91,7 +92,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     child: Text(
       label.toUpperCase(),
       style: TextStyle(
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.8,
         color: context.brand.textMuted,
@@ -129,12 +130,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   state.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 14.5, color: c.ink),
+                  style: TextStyle(fontSize: 15, color: c.ink),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   status,
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: TextStyle(fontSize: 13, color: c.textMuted),
                 ),
               ],
             ),
@@ -176,7 +177,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     if (e.value.status != DownloadStatus.done) e,
                 ];
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                   children: [
                     const Align(
                       alignment: Alignment.centerLeft,
@@ -185,23 +186,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     const SizedBox(height: 20),
                     Text(
                       DownloadStrings.title,
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w600,
-                        color: c.ink,
-                        height: 1.2,
-                      ),
+                      style: context.type.display,
                     ),
-                    const SizedBox(height: 12),
-                    const PillarStripe(),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 6),
                     Text(
                       DownloadStrings.intro,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: c.textMuted,
-                        height: 1.55,
-                      ),
+                      style: context.type.body.copyWith(color: c.textMuted),
                     ),
                     const SizedBox(height: 20),
                     _wifiRow(),
@@ -216,7 +206,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                         child: Text(
                           DownloadStrings.empty,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 13,
                             color: c.textMuted,
                             height: 1.5,
                           ),

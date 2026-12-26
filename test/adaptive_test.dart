@@ -65,7 +65,7 @@ void main() {
     expect(android.textTheme.bodyMedium!.fontFamily, 'Poppins');
     expect(
       android.elevatedButtonTheme.style!.minimumSize!.resolve({}),
-      const Size.fromHeight(56),
+      const Size.fromHeight(52),
     );
     expect(android.inputDecorationTheme.filled, isFalse);
     expect(android.adaptationMap, isEmpty);

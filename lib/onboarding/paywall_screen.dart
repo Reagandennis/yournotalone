@@ -12,11 +12,13 @@ import '../billing/paywall_copy.dart';
 import '../billing/pricing_copy.dart';
 import '../billing/purchases_service.dart';
 import '../brand.dart';
+import '../design/components.dart';
+import '../design/content_look.dart';
+import '../design/pillar_figure.dart';
+import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../home/home_ui.dart';
-import '../home/mood_face.dart';
 import '../home/mood_history_screen.dart';
-import '../home/mood_scale.dart';
 import '../l10n/l10n.dart';
 import '../legal/legal_content.dart';
 import '../legal/legal_screen.dart';
@@ -388,15 +390,92 @@ class _PaywallScreenState extends State<PaywallScreen> {
     return ((1 - yearlyPrice / monthlyTotal) * 100).round();
   }
 
-  Widget _faces() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final (i, level) in moodLevels.indexed) ...[
-          if (i != 0) const SizedBox(width: 10),
-          MoodFace(level: level, size: 40),
+  /// The plan's first session, when it needs no payment: what "free"
+  /// means on this screen, said by name.
+  ContentItem? get _freeFirst {
+    final first = widget.plan?.first;
+    return first == null || first.premium ? null : first;
+  }
+
+  bool get _dayOneFree => _freeFirst != null;
+
+  /// What was just built for them: the plan by name, the first session
+  /// that is theirs either way, and how much of the rest Premium opens.
+  Widget _planCard(FirstWeekPlan plan) {
+    final c = context.brand;
+    final t = context.type;
+    final l10n = context.l10n;
+    final first = _freeFirst;
+    final lead = plan.course != null && plan.courseItems.isNotEmpty
+        ? plan.courseItems.first
+        : plan.first;
+    Widget line(IconData icon, String text) => Padding(
+      padding: const EdgeInsets.only(top: Space.s),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(icon, size: 18, color: c.ink),
+          ),
+          const SizedBox(width: Space.s),
+          Expanded(
+            child: Text(
+              text,
+              style: t.caption.copyWith(fontSize: 13, color: c.ink),
+            ),
+          ),
         ],
-      ],
+      ),
+    );
+    return Container(
+      padding: const EdgeInsets.all(Space.l),
+      decoration: BoxDecoration(
+        color: c.card,
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(Radii.hero),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              if (lead != null) ...[
+                IconHolder(icon: lead.icon, pillar: pillarOf(lead)),
+                const SizedBox(width: 14),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.paywallPlanCardEyebrow.toUpperCase(),
+                      style: t.caption.copyWith(
+                        color: c.textMuted,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.4,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      plan.course?.title ?? l10n.planTitle,
+                      style: t.heading,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.xs),
+          if (first != null)
+            line(SysIcons.check, l10n.paywallDayOneFree(first.title)),
+          if (plan.lockedCount > 0)
+            line(
+              Icons.lock_outline_rounded,
+              l10n.paywallPlanLocked(plan.lockedCount),
+            ),
+        ],
+      ),
     );
   }
 
@@ -417,7 +496,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
             decoration: BoxDecoration(
               color: c.card,
-              border: Border.all(color: c.border, width: 1.2),
+              border: Border.all(color: c.border),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -475,7 +554,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         Text(
                           _packageName(p),
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: c.ink,
                           ),
@@ -486,7 +565,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14.5,
+                            fontSize: 15,
                             fontWeight: FontWeight.w700,
                             color: c.ink,
                           ),
@@ -499,7 +578,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 12,
                             color: c.textMuted,
                           ),
                         ),
@@ -518,7 +597,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                             child: Text(
                               context.l10n.paywallSave(savings),
                               style: TextStyle(
-                                fontSize: 9.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.5,
                                 color: c.ink,
@@ -554,7 +633,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       decoration: BoxDecoration(
         color: c.tint(Pillars.black, 0.04),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         children: [
@@ -597,7 +676,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           Text(
                             step.day,
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: c.ink,
                             ),
@@ -606,7 +685,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                           Text(
                             step.detail,
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 13,
                               color: c.textMuted,
                               height: 1.4,
                             ),
@@ -636,7 +715,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       value,
       textAlign: TextAlign.center,
       style: TextStyle(
-        fontSize: 11.5,
+        fontSize: 12,
         fontWeight: premium ? FontWeight.w600 : FontWeight.w400,
         color: color,
         height: 1.2,
@@ -695,7 +774,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 child: Text(
                   row.label,
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13,
                     color: c.ink,
                     height: 1.35,
                   ),
@@ -745,7 +824,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
             minimumSize: const Size(0, 36),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             foregroundColor: c.textMuted,
-            textStyle: const TextStyle(
+            // The app's own type, so the links aren't set in the phone's
+            // default face next to everything else.
+            textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontSize: 12,
               decoration: TextDecoration.underline,
             ),
@@ -773,6 +854,16 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final days = selected == null ? null : trialDays(selected);
     return OnboardingScaffold(
       dismissible: !widget.fromOnboarding,
+      title: switch (widget.plan) {
+        final p? when p.course != null => l10n.paywallPlanHeadlineCourse(
+          p.course!.title,
+        ),
+        _? => l10n.paywallPlanHeadline,
+        null => copy.headline,
+      },
+      intro: copy.detail,
+      friend: Pillar.journal,
+      sky: context.brand.isDark ? Sky.night : Sky.day,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -819,12 +910,20 @@ class _PaywallScreenState extends State<PaywallScreen> {
                             child: AppSpinner(strokeWidth: 2),
                           ),
                           const SizedBox(width: 8),
-                          Text(l10n.paywallContinueFree),
+                          Text(
+                            _dayOneFree
+                                ? l10n.paywallStartFree
+                                : l10n.paywallContinueFree,
+                          ),
                         ],
                       )
-                    : Text(widget.fromOnboarding
-                        ? l10n.paywallContinueFree
-                        : l10n.paywallMaybeLater),
+                    : Text(
+                        !widget.fromOnboarding
+                            ? l10n.paywallMaybeLater
+                            : _dayOneFree
+                            ? l10n.paywallStartFree
+                            : l10n.paywallContinueFree,
+                      ),
               ),
               Text(
                 '·',
@@ -840,55 +939,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ],
       ),
       children: [
-        _faces(),
-        const SizedBox(height: 18),
-        Text(
-          switch (widget.plan) {
-            final p? when p.course != null =>
-              l10n.paywallPlanHeadlineCourse(p.course!.title),
-            _? => l10n.paywallPlanHeadline,
-            null => copy.headline,
-          },
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w600,
-            color: c.ink,
-            height: 1.2,
-          ),
-        ),
-        const SizedBox(height: 12),
-        const PillarStripe(),
-        const SizedBox(height: 14),
-        Text(
-          copy.detail,
-          style: TextStyle(
-            fontSize: 14,
-            color: c.textMuted,
-            height: 1.55,
-          ),
-        ),
-        if (widget.plan case final p? when p.lockedCount > 0) ...[
-          const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.lock_open_rounded, size: 18, color: c.accent(Pillars.yellow)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l10n.paywallPlanUnlocks(p.lockedCount),
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.45,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        if (widget.plan case final p?) ...[
+          _planCard(p),
+          const SizedBox(height: Space.l),
         ],
-        const SizedBox(height: 16),
         _trust(),
         if (_packages.isNotEmpty) ...[
           const SizedBox(height: 22),
@@ -898,7 +952,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           Text(
             introOfferSentence,
             style: TextStyle(
-              fontSize: 13.5,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),

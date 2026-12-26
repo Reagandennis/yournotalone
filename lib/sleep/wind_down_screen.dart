@@ -221,7 +221,7 @@ class _WindDownScreenState extends State<WindDownScreen> {
                     Text(
                       l10n.windDownLightsOutHint,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: c.textMuted,
                         height: 1.4,
                       ),
@@ -343,7 +343,7 @@ class _StepTile extends StatelessWidget {
                       Text(
                         context.l10n.windDownStepTime(time, step.minutesBefore),
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: done ? mutedOnInk : c.accent(sleepAccent),
                           letterSpacing: 0.3,
@@ -353,7 +353,7 @@ class _StepTile extends StatelessWidget {
                       Text(
                         step.title,
                         style: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: done ? c.onInk : c.ink,
                         ),
@@ -362,7 +362,7 @@ class _StepTile extends StatelessWidget {
                       Text(
                         step.detail,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: done ? mutedOnInk : c.textMuted,
                           height: 1.4,
                         ),

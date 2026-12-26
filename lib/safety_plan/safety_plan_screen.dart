@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
 import '../adaptive/spinner.dart';
@@ -122,7 +123,7 @@ Future<void> showReachPeopleSheet(BuildContext context, SafetyPlan plan) {
               Text(
                 l10n.safetyPlanReachSheetTitle,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: c.ink,
                 ),
@@ -173,9 +174,9 @@ class ContactActions extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             foregroundColor: c.ink,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-            side: BorderSide(color: c.border, width: 1.3),
+            side: BorderSide(color: c.border),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
             ),
           ),
         ),
@@ -197,7 +198,7 @@ class ContactActions extends StatelessWidget {
           if (contact.name.isNotEmpty && contact.phone.isNotEmpty)
             Text(
               contact.phone,
-              style: TextStyle(fontSize: 12.5, color: c.textMuted),
+              style: TextStyle(fontSize: 13, color: c.textMuted),
             ),
           if (contact.reachable) ...[
             const SizedBox(height: 8),
@@ -271,28 +272,20 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.brand;
     final l10n = context.l10n;
     final plan = _plan;
     return Scaffold(
       body: SafeArea(
         child: ReadableWidth(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
             children: [
               const Align(alignment: Alignment.centerLeft, child: BackChip()),
               const SizedBox(height: 20),
               Text(
                 l10n.safetyPlanTitle,
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w600,
-                  color: c.ink,
-                  height: 1.2,
-                ),
+                style: context.type.display,
               ),
-              const SizedBox(height: 12),
-              const PillarStripe(),
               const SizedBox(height: 16),
               if (plan == null)
                 const Padding(
@@ -330,7 +323,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
             Text(
               l10n.safetyPlanIntroTitle,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: c.ink,
                 height: 1.3,
@@ -339,7 +332,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
             const SizedBox(height: 10),
             Text(
               l10n.safetyPlanIntroBody,
-              style: TextStyle(fontSize: 14, color: c.ink, height: 1.55),
+              style: TextStyle(fontSize: 15, color: c.ink, height: 1.55),
             ),
             const SizedBox(height: 10),
             Text(
@@ -360,7 +353,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
               Expanded(
                 child: Text(
                   step.title(l10n),
-                  style: TextStyle(fontSize: 14, color: c.ink),
+                  style: TextStyle(fontSize: 15, color: c.ink),
                 ),
               ),
             ],
@@ -375,7 +368,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
       Text(
         l10n.safetyPlanPrivate,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12.5, color: c.textMuted),
+        style: TextStyle(fontSize: 13, color: c.textMuted),
       ),
     ];
   }
@@ -431,7 +424,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
                 Expanded(
                   child: Text(
                     text,
-                    style: TextStyle(fontSize: 14.5, color: c.ink, height: 1.45),
+                    style: TextStyle(fontSize: 15, color: c.ink, height: 1.45),
                   ),
                 ),
               ],
@@ -486,7 +479,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
     return [
       Text(
         l10n.safetyPlanSubtitle,
-        style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.55),
+        style: context.type.body.copyWith(color: c.textMuted),
       ),
       if (plan.reachablePeople.isNotEmpty) ...[
         const SizedBox(height: 18),
@@ -508,8 +501,8 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
               decoration: BoxDecoration(
                 color: c.card,
-                border: Border.all(color: c.border, width: 1.2),
-                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: c.border),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -522,7 +515,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
                         child: Text(
                           step.title(l10n),
                           style: TextStyle(
-                            fontSize: 15.5,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: c.ink,
                           ),
@@ -553,7 +546,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
           l10n.safetyPlanPrivate,
         ].join(' · '),
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12.5, color: c.textMuted),
+        style: TextStyle(fontSize: 13, color: c.textMuted),
       ),
     ];
   }
@@ -565,9 +558,9 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
     final number = defaultCrisisRegion().emergency;
     return Material(
       color: c.tint(Pillars.red, 0.08),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: () => openPlanLink(context, Uri(scheme: 'tel', path: number)),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -582,7 +575,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
                     Text(
                       l10n.crisisCallEmergency(number),
                       style: TextStyle(
-                        fontSize: 15.5,
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: c.ink,
                       ),
@@ -591,7 +584,7 @@ class _SafetyPlanScreenState extends State<SafetyPlanScreen> {
                     Text(
                       l10n.crisisEmergencyHint,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: c.textMuted,
                         height: 1.4,
                       ),

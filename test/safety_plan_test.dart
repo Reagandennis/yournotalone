@@ -205,7 +205,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ActionChip, 'Feeling hopeless'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded));
+      await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsOneWidget);
     });

@@ -44,7 +44,7 @@ void main() {
       80,
       scrollable: find
           .descendant(
-            of: find.byType(ListView),
+            of: find.byType(CustomScrollView),
             matching: find.byType(Scrollable),
           )
           .first,
@@ -53,22 +53,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('hub lists breathing exercises and meditations',
+  testWidgets('the library lists breathing exercises and meditations',
       (tester) async {
     await tester.pumpWidget(wrap(const MeditationsScreen()));
     await tester.pumpAndSettle();
 
     expect(find.text('Meditations & breathing'), findsOneWidget);
-    expect(find.text('Box breathing'), findsOneWidget);
+    // What a free plan opens is gathered at the top.
+    expect(find.text('Free to try'), findsOneWidget);
+    expect(find.text('Box breathing'), findsWidgets);
+    expect(find.text('Morning grounding'), findsWidgets);
+    await scrollTo(tester, '4-7-8 calm');
     expect(find.text('4-7-8 calm'), findsOneWidget);
-    await scrollTo(tester, 'Morning grounding');
-    expect(find.text('Morning grounding'), findsOneWidget);
   });
 
   testWidgets('locked session opens the upgrade sheet', (tester) async {
     await tester.pumpWidget(wrap(const MeditationsScreen()));
     await tester.pumpAndSettle();
 
+    await scrollTo(tester, '4-7-8 calm');
     await tester.tap(find.text('4-7-8 calm'));
     await tester.pumpAndSettle();
     expect(find.text('This session is part of Premium'), findsOneWidget);
@@ -79,7 +82,7 @@ void main() {
     await tester.pumpWidget(wrap(const MeditationsScreen()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Box breathing'));
+    await tester.tap(find.text('Box breathing').first);
     // Not pumpAndSettle: the session backdrop animates continuously, so
     // there is no settled state to wait for. Pump the route transition.
     await tester.pump();
@@ -146,8 +149,9 @@ void main() {
     await tester.pumpWidget(wrap(const MeditationsScreen()));
     await tester.pumpAndSettle();
 
-    await scrollTo(tester, 'Morning grounding');
-    await tester.tap(find.text('Morning grounding'));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -250));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Morning grounding').first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
 

@@ -198,7 +198,7 @@ class _Label extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 14,
+          fontSize: 15,
           fontWeight: FontWeight.w600,
           color: context.brand.ink,
         ),

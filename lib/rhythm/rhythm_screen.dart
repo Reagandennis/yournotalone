@@ -43,7 +43,7 @@ class _RhythmScreenState extends State<RhythmScreen> {
           SunriseArt(
             progress: r.progress,
             height: 210,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(24),
           ),
           const SizedBox(height: 20),
           Text(
@@ -58,7 +58,7 @@ class _RhythmScreenState extends State<RhythmScreen> {
           const SizedBox(height: 6),
           Text(
             rhythmDetail(r, l10n),
-            style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.4),
+            style: TextStyle(fontSize: 15, color: c.textMuted, height: 1.4),
           ),
           const SizedBox(height: 18),
           RhythmWeek(rhythm: r, size: 28),
@@ -67,7 +67,7 @@ class _RhythmScreenState extends State<RhythmScreen> {
           const SizedBox(height: 6),
           Text(
             l10n.rhythmWeeklyGoalBody,
-            style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.4),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.4),
           ),
           const SizedBox(height: 12),
           if (context.isCupertino)
@@ -95,7 +95,7 @@ class _RhythmScreenState extends State<RhythmScreen> {
           const SizedBox(height: 6),
           Text(
             l10n.rhythmDaysAWeek(r.goal),
-            style: TextStyle(fontSize: 12.5, color: c.textMuted),
+            style: TextStyle(fontSize: 13, color: c.textMuted),
           ),
           const SizedBox(height: 28),
           _heading(context, l10n.rhythmLastTwelveWeeks),
@@ -148,7 +148,7 @@ class _RhythmScreenState extends State<RhythmScreen> {
                   Expanded(
                     child: Text(
                       text,
-                      style: TextStyle(fontSize: 14, color: c.ink),
+                      style: TextStyle(fontSize: 15, color: c.ink),
                     ),
                   ),
                 ],

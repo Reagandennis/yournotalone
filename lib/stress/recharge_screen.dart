@@ -198,7 +198,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                   child: Text(
                     l10n.rechargeToday(pick),
                     style: TextStyle(
-                      fontSize: 14.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: c.ink,
                     ),
@@ -240,7 +240,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                 ActionChip(
                   avatar: Icon(idea.icon, size: 16, color: c.ink),
                   label: Text(idea.label),
-                  labelStyle: TextStyle(fontSize: 12.5, color: c.ink),
+                  labelStyle: TextStyle(fontSize: 13, color: c.ink),
                   backgroundColor: c.card,
                   side: BorderSide(color: c.border),
                   onPressed: () {

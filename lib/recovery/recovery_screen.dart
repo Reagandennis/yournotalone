@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import '../design/tokens.dart';
 import '../adaptive/dialogs.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
@@ -14,6 +15,8 @@ import '../brand.dart';
 import '../brand_layout.dart';
 import '../calendar_days.dart';
 import '../content/content_catalog.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import '../meditation/meditation_catalog.dart';
@@ -154,7 +157,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
               Text(
                 l10n.recoveryAddHabitTitle,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: c.ink,
                 ),
@@ -340,8 +343,8 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
       padding: const EdgeInsets.fromLTRB(16, 14, 8, 16),
       decoration: BoxDecoration(
         color: c.card,
-        border: Border.all(color: c.border, width: 1.2),
-        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -363,7 +366,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
               Text(
                 l10n.recoveryDayNumber(habit.daysIn),
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: FontWeight.w700,
                   color: c.blue,
                 ),
@@ -473,14 +476,14 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                   onPressed: () => _pledge(habit),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: c.ink,
-                    side: BorderSide(color: c.ink, width: 1.3),
+                    side: BorderSide(color: c.ink),
                     minimumSize: const Size(0, 40),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                     textStyle: TextStyle(
                       fontFamily: context.appFont,
-                      fontFamilyFallback: appFontFallback,
+                      fontFamilyFallback: context.appFallback,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -524,7 +527,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                 Text(
                   l10n.recoveryLogCravingTitle,
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                   ),
@@ -695,7 +698,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                 Text(
                   recoveryTriggerLabel(context.l10n, log.trigger),
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                   ),
@@ -706,7 +709,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: c.textMuted,
                     ),
                   ),
@@ -715,7 +718,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
           ),
           Text(
             _relativeTime(log.createdAt),
-            style: TextStyle(fontSize: 11.5, color: c.textMuted),
+            style: TextStyle(fontSize: 12, color: c.textMuted),
           ),
         ],
       ),
@@ -739,9 +742,9 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
         color: locked ? c.tint(Pillars.black, 0.04) : c.tint(accent, 0.06),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: locked
               ? _showLockedSheet
               : () => Navigator.of(context)
@@ -781,7 +784,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.4,
                         ),
@@ -807,21 +810,19 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
     final c = context.brand;
     return Material(
       color: c.tint(Pillars.black, 0.04),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: _showLockedSheet,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              Icon(Icons.lock_rounded, size: 20, color: c.textMuted),
-              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   text,
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13,
                     color: c.textMuted,
                     height: 1.45,
                   ),
@@ -842,45 +843,24 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
     final habits = _habits;
     final cravings = _cravings;
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+      body: SkyPage(
+              maxWidth: kWideMaxWidth,
+              header: (banner) => SkyHeader(
+                sky: Sky.of(context.tone(Pillar.recovery), context.brand),
+                back: true,
+                title: l10n.recoveryTitle,
+                line: l10n.recoverySubtitle,
+                friend: Pillar.recovery,
+                figure: 112,
+                banner: banner,
+              ),
               children: [
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackChip(),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  l10n.recoveryTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.recoverySubtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
-                ),
-                const SizedBox(height: 24),
                 // SOS — free for everyone.
                 Material(
                   color: c.tint(Pillars.red, 0.08),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(16),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => const MeditationScreen(
@@ -997,7 +977,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                           Text(
                             l10n.recoveryLoadError,
                             style:
-                                TextStyle(fontSize: 13.5, color: c.textMuted),
+                                TextStyle(fontSize: 13, color: c.textMuted),
                           ),
                           TextButton(
                               onPressed: _load, child: Text(l10n.commonTryAgain)),
@@ -1019,7 +999,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                         child: Text(
                           l10n.recoveryCommitmentsEmpty,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 13,
                             color: c.textMuted,
                             height: 1.5,
                           ),
@@ -1060,7 +1040,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
                             color: c.tint(Pillars.yellow, 0.12),
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(16),
                           ),
                           child: Row(
                             children: [
@@ -1075,7 +1055,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                                     ),
                                   ),
                                   style: TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: 13,
                                     color: c.ink,
                                     height: 1.45,
                                   ),
@@ -1088,7 +1068,7 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                         Text(
                           l10n.recoveryCravingsEmpty,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 13,
                             color: c.textMuted,
                             height: 1.5,
                           ),
@@ -1113,9 +1093,6 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

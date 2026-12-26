@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../billing/pricing_copy.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import '../practice/feeling_store.dart';
 import '../practice/practice_repository.dart';
@@ -91,7 +93,7 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: c.tint(insight.color, 0.07),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +155,7 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
             child: FutureBuilder<List<Insight>>(
               future: _insights,
               builder: (context, snapshot) => ListView(
-                padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                 children: [
                   const Align(
                     alignment: Alignment.centerLeft,
@@ -162,23 +164,12 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
                   const SizedBox(height: 20),
                   Text(
                     context.l10n.moodInsightsTitle,
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w600,
-                      color: c.ink,
-                      height: 1.2,
-                    ),
+                    style: context.type.display,
                   ),
-                  const SizedBox(height: 12),
-                  const PillarStripe(),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 6),
                   Text(
                     context.l10n.moodInsightsIntro,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: c.textMuted,
-                      height: 1.5,
-                    ),
+                    style: context.type.body.copyWith(color: c.textMuted),
                   ),
                   const SizedBox(height: 20),
                   if (snapshot.connectionState != ConnectionState.done)
@@ -187,13 +178,9 @@ class _MoodInsightsScreenState extends State<MoodInsightsScreen> {
                       child: Center(child: AppSpinner()),
                     )
                   else if (snapshot.data?.isEmpty ?? true)
-                    Text(
+                    EmptyNote(
                       context.l10n.moodInsightsEmpty,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: c.textMuted,
-                        height: 1.5,
-                      ),
+                      pillar: Pillar.journal,
                     )
                   else
                     for (final insight in snapshot.data!) _card(insight),

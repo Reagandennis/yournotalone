@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:yournotalone/account/local_data.dart';
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
 import 'package:yournotalone/privacy/app_lock.dart';
 import 'package:yournotalone/privacy/lock_screens.dart';
 
@@ -230,7 +231,7 @@ void main() {
       expect(find.text('Dear diary'), findsOneWidget);
     });
 
-    testWidgets('the app switcher sees the logo, not the page',
+    testWidgets('the app switcher sees the pillars, not the page',
         (tester) async {
       final lock = AppLock.instance;
       lock.debugSet(enabled: true, unlocked: true);
@@ -238,15 +239,15 @@ void main() {
       await tester.pumpWidget(
         wrap(const PrivacyCover(child: Text('Dear diary'))),
       );
-      expect(find.byType(Image), findsNothing);
+      expect(find.byType(PillarRow), findsNothing);
 
       lock.didChangeAppLifecycleState(AppLifecycleState.inactive);
       await tester.pump();
-      expect(find.byType(Image), findsOneWidget);
+      expect(find.byType(PillarRow), findsOneWidget);
 
       lock.didChangeAppLifecycleState(AppLifecycleState.resumed);
       await tester.pump();
-      expect(find.byType(Image), findsNothing);
+      expect(find.byType(PillarRow), findsNothing);
     });
 
     testWidgets('settings: a phone without a screen lock is told why',

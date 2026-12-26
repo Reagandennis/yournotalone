@@ -62,7 +62,7 @@ void main() {
       await tester.pump();
 
       expect(find.byType(IntroScreen), findsOneWidget);
-      expect(find.text('Welcome to yournotalone'), findsOneWidget);
+      expect(find.text('Get started'), findsOneWidget);
       expect(find.text('Welcome back'), findsNothing);
     });
 

@@ -4,4 +4,7 @@
     <!-- The app's page colour: warm paper, or the logo navy in dark mode
          (values-night). Shown while the app starts, before Flutter draws. -->
     <color name="app_background">#F8F5F0</color>
+    <!-- The splash screen's sky (Sky.welcome), so that it starts in the
+         colour the launch window ends in. -->
+    <color name="launch_background">#2B6BEA</color>
 </resources>

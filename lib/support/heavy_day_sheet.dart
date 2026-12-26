@@ -102,9 +102,9 @@ class _HeavyDaySheet extends StatelessWidget {
             foregroundColor: c.ink,
             alignment: Alignment.centerLeft,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-            side: BorderSide(color: c.border, width: 1.3),
+            side: BorderSide(color: c.border),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
             ),
           ),
         ),
@@ -130,7 +130,7 @@ class _HeavyDaySheet extends StatelessWidget {
     ];
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(28, 24, 28, 20),
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -141,7 +141,7 @@ class _HeavyDaySheet extends StatelessWidget {
               l10n.heavyDayTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 19,
+                fontSize: 22,
                 fontWeight: FontWeight.w600,
                 color: c.ink,
                 height: 1.25,
@@ -152,7 +152,7 @@ class _HeavyDaySheet extends StatelessWidget {
               l10n.heavyDayBody,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 13,
                 color: c.textMuted,
                 height: 1.5,
               ),

@@ -14,8 +14,12 @@ import '../discover/content_index.dart';
 import '../media/download_buttons.dart';
 import '../media/download_strings.dart';
 import '../media/media_links.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
+import '../discover/content_widgets.dart';
 import 'sound_player.dart';
+import 'sound_wave.dart';
+import 'sound_widgets.dart';
 import 'sounds_catalog.dart';
 
 /// Full-screen "now playing" view: the sound's identity up top, a living
@@ -126,7 +130,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                   color: c.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(color: c.border, width: 1.2),
+                    side: BorderSide(color: c.border),
                   ),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
@@ -141,7 +145,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                       child: Text(
                         context.l10n.playerSleepTimerOption(minutes),
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: c.ink,
                         ),
@@ -187,11 +191,15 @@ class _PlayerScreenState extends State<PlayerScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 12, 28, 0),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(
                         children: [
                           const BackChip(),
                           const Spacer(),
+                          // Saved sounds have their own filter in the
+                          // library: this is where one gets saved.
+                          if (soundItem(sound) case final item?)
+                            SaveButton(item: item),
                           DownloadButton(
                             itemId: downloadableItemAt(sound.asset),
                             accent: accent,
@@ -207,9 +215,9 @@ class _PlayerScreenState extends State<PlayerScreen>
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              sound.category.label,
+                              sound.category.text(context.l10n),
                               style: TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: c.accent(accent),
                               ),
@@ -269,7 +277,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                       sound.title,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w600,
                         color: c.ink,
                       ),
@@ -281,7 +289,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                         sound.detail,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.5,
                         ),
@@ -290,8 +298,8 @@ class _PlayerScreenState extends State<PlayerScreen>
                     // A sound that isn't in the app is fetched whole first.
                     ValueListenableBuilder<String?>(
                       valueListenable: player.preparing,
-                      builder: (context, preparing, _) => preparing ==
-                              sound.asset
+                      builder: (context, preparing, _) =>
+                          preparing == sound.asset
                           ? Padding(
                               padding: const EdgeInsets.only(top: 12),
                               child: Row(
@@ -309,7 +317,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                                   Text(
                                     DownloadStrings.preparing,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       color: c.textMuted,
                                     ),
                                   ),
@@ -330,7 +338,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                           curve: Curves.easeOut,
                           builder: (context, energy, _) => CustomPaint(
                             size: const Size(double.infinity, 110),
-                            painter: _WavePainter(
+                            painter: SoundWavePainter(
                               t: _wave.value,
                               sound: sound,
                               energy: energy,
@@ -341,94 +349,109 @@ class _PlayerScreenState extends State<PlayerScreen>
                       ),
                     ),
                     const Spacer(),
-                    // Media controls
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          tooltip: context.l10n.commonStop,
-                          onPressed: () async {
-                            await player.stop();
-                            if (context.mounted) {
-                              Navigator.of(context).maybePop();
-                            }
-                          },
-                          icon: Icon(
-                            SysIcons.stop,
-                            size: 30,
-                            color: c.textMuted,
-                          ),
-                        ),
-                        const SizedBox(width: 26),
-                        Material(
-                          color: inkButton ? c.ink : accent,
-                          shape: const CircleBorder(),
-                          child: InkWell(
-                            customBorder: const CircleBorder(),
-                            onTap: _togglePlayPause,
-                            child: SizedBox(
-                              width: 76,
-                              height: 76,
-                              child: Icon(
-                                active
-                                    ? SysIcons.pause
-                                    : SysIcons.play,
-                                size: 40,
-                                color: inkButton ? c.onInk : Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 26),
-                        // Opposite the stop button, and the same size.
-                        BackgroundPickerButton(
-                          itemId: _itemId,
-                          kind: ContentKind.sound,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 18),
+                    // Media controls, on glass: they float over whatever
+                    // background the person has chosen.
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 36),
-                      child: Row(
-                        children: [
-                          Icon(
-                            SysIcons.volumeDown,
-                            size: 20,
-                            color: c.textMuted,
-                          ),
-                          Expanded(
-                            child: SliderTheme(
-                              data: SliderThemeData(
-                                trackHeight: 3,
-                                activeTrackColor: c.accent(accent),
-                                inactiveTrackColor: c.border,
-                                thumbColor: c.accent(accent),
-                                overlayColor: c.tint(accent, 0.12),
-                                thumbShape: const RoundSliderThumbShape(
-                                  enabledThumbRadius: 7,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: GlassSurface(
+                        radius: 28,
+                        padding: const EdgeInsets.fromLTRB(4, 18, 4, 12),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                IconButton(
+                                  tooltip: context.l10n.commonStop,
+                                  onPressed: () async {
+                                    await player.stop();
+                                    if (context.mounted) {
+                                      Navigator.of(context).maybePop();
+                                    }
+                                  },
+                                  icon: Icon(
+                                    SysIcons.stop,
+                                    size: 30,
+                                    color: c.textMuted,
+                                  ),
                                 ),
+                                const SizedBox(width: 26),
+                                Material(
+                                  color: inkButton ? c.ink : accent,
+                                  shape: const CircleBorder(),
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: _togglePlayPause,
+                                    child: SizedBox(
+                                      width: 76,
+                                      height: 76,
+                                      child: Icon(
+                                        active ? SysIcons.pause : SysIcons.play,
+                                        size: 40,
+                                        color: inkButton
+                                            ? c.onInk
+                                            : Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 26),
+                                // Opposite the stop button, and the same size.
+                                BackgroundPickerButton(
+                                  itemId: _itemId,
+                                  kind: ContentKind.sound,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 18),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
                               ),
-                              child: Slider.adaptive(
-                                value: _volume,
-                                onChanged: (v) {
-                                  setState(() => _volume = v);
-                                  SoundPlayer.instance.setVolume(v);
-                                },
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    SysIcons.volumeDown,
+                                    size: 20,
+                                    color: c.textMuted,
+                                  ),
+                                  Expanded(
+                                    child: SliderTheme(
+                                      data: SliderThemeData(
+                                        trackHeight: 3,
+                                        activeTrackColor: c.accent(accent),
+                                        inactiveTrackColor: c.border,
+                                        thumbColor: c.accent(accent),
+                                        overlayColor: c.tint(accent, 0.12),
+                                        thumbShape: const RoundSliderThumbShape(
+                                          enabledThumbRadius: 7,
+                                        ),
+                                      ),
+                                      child: Slider.adaptive(
+                                        value: _volume,
+                                        onChanged: (v) {
+                                          setState(() => _volume = v);
+                                          SoundPlayer.instance.setVolume(v);
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(
+                                    SysIcons.volumeUp,
+                                    size: 20,
+                                    color: c.textMuted,
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                          Icon(
-                            SysIcons.volumeUp,
-                            size: 20,
-                            color: c.textMuted,
-                          ),
-                        ],
+                            const SizedBox(height: 12),
+                            _sleepTimerRow(c.accent(accent)),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 14),
-                    _sleepTimerRow(c.accent(accent)),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
                   ],
                 );
               },
@@ -438,68 +461,4 @@ class _PlayerScreenState extends State<PlayerScreen>
       ),
     );
   }
-}
-
-/// Layered travelling sine waves in the sound's accent colour. Each sound
-/// has its own frequency, speed, and height; crickets pulse. [energy]
-/// scales everything down to a near-flat line when paused.
-class _WavePainter extends CustomPainter {
-  const _WavePainter({
-    required this.t,
-    required this.sound,
-    required this.energy,
-    required this.color,
-  });
-
-  final double t;
-  final Sound sound;
-  final double energy;
-
-  /// The sound's accent, resolved for the mode.
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final mid = size.height / 2;
-    final phase = t * 2 * math.pi;
-    var amp = size.height * 0.42 * sound.waveHeight * energy;
-    if (sound.pulse) {
-      final throb = math.sin(phase * 6);
-      amp *= 0.55 + 0.45 * throb * throb;
-    }
-
-    for (var layer = 0; layer < 3; layer++) {
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = 2.6 - layer * 0.6
-        ..color = color.withValues(alpha: 0.55 - layer * 0.17);
-      final freq = sound.waveFreq * (1 + layer * 0.35);
-      final speed = sound.waveSpeed * (layer.isEven ? 1 : -1);
-      final layerAmp = amp * (1 - layer * 0.28);
-      final path = Path();
-      for (double x = 0; x <= size.width; x += 3) {
-        final u = x / size.width;
-        final taper = math.sin(u * math.pi); // fade out at the edges
-        final y =
-            mid +
-            layerAmp *
-                taper *
-                math.sin(u * freq * 2 * math.pi + phase * speed + layer);
-        if (x == 0) {
-          path.moveTo(x, y);
-        } else {
-          path.lineTo(x, y);
-        }
-      }
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_WavePainter oldDelegate) =>
-      oldDelegate.t != t ||
-      oldDelegate.energy != energy ||
-      oldDelegate.sound != sound ||
-      oldDelegate.color != color;
 }

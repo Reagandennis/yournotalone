@@ -37,7 +37,7 @@ class AppSegmented<T extends Object> extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 15,
                 fontWeight:
                     key == selected ? FontWeight.w600 : FontWeight.w500,
                 color: c.ink,

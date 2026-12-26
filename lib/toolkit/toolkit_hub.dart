@@ -127,7 +127,7 @@ class ToolkitHub extends StatelessWidget {
         Text(
           intro,
           style: TextStyle(
-            fontSize: 13.5,
+            fontSize: 13,
             color: c.textMuted,
             height: 1.55,
           ),
@@ -239,9 +239,9 @@ class ToolkitBanner extends StatelessWidget {
     final c = context.brand;
     return Material(
       color: tint ?? c.tint(Pillars.blue, 0.06),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -265,7 +265,7 @@ class ToolkitBanner extends StatelessWidget {
                     Text(
                       detail,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: c.textMuted,
                         height: 1.45,
                       ),

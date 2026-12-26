@@ -255,102 +255,6 @@ abstract class AppLocalizations {
   /// **'Welcome, {name}'**
   String onboardingWelcomeTitle(String name);
 
-  /// Used in place of a first name in onboardingWelcomeTitle when we don't know the person's name ("Welcome, friend").
-  ///
-  /// In en, this message translates to:
-  /// **'friend'**
-  String get onboardingWelcomeFriend;
-
-  /// First onboarding screen, under the app name "yournotalone": what the name promises. The app name itself stays in English. Warm, reassuring.
-  ///
-  /// In en, this message translates to:
-  /// **'Our name is our promise: you\'re not alone. Like the four pillars in our logo, support stands strongest side by side. Whatever you\'re carrying, from today you don\'t carry it by yourself.'**
-  String get onboardingWelcomeStory;
-
-  /// Onboarding "what's inside" screen: title of one feature card. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'Mood tracking & journaling'**
-  String get onboardingFeatureMoodTitle;
-
-  /// Onboarding "what's inside" screen: one-sentence benefit under the feature card "Mood tracking & journaling".
-  ///
-  /// In en, this message translates to:
-  /// **'Check in with yourself daily and put feelings into words, in a space that\'s completely private.'**
-  String get onboardingFeatureMoodBenefit;
-
-  /// Onboarding "what's inside" screen: title of one feature card. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'Guided meditations & breathing'**
-  String get onboardingFeatureMeditationTitle;
-
-  /// Onboarding "what's inside" screen: one-sentence benefit under the feature card "Guided meditations & breathing".
-  ///
-  /// In en, this message translates to:
-  /// **'Short guided sessions that steady your breath and quiet a racing mind.'**
-  String get onboardingFeatureMeditationBenefit;
-
-  /// Onboarding "what's inside" screen: title of one feature card. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'Wellbeing sounds'**
-  String get onboardingFeatureSoundsTitle;
-
-  /// Onboarding "what's inside" screen: one-sentence benefit under the feature card "Wellbeing sounds".
-  ///
-  /// In en, this message translates to:
-  /// **'Soundscapes for focus, sleep, and calming down — whenever you need to reset.'**
-  String get onboardingFeatureSoundsBenefit;
-
-  /// Onboarding "what's inside" screen: title of one feature card. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress insights & reminders'**
-  String get onboardingFeatureInsightsTitle;
-
-  /// Onboarding "what's inside" screen: one-sentence benefit under the feature card "Progress insights & reminders".
-  ///
-  /// In en, this message translates to:
-  /// **'See your patterns over time and get gentle nudges that keep you going.'**
-  String get onboardingFeatureInsightsBenefit;
-
-  /// Onboarding "what's inside" screen: title of one feature card. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'Addiction recovery tools'**
-  String get onboardingFeatureRecoveryTitle;
-
-  /// Onboarding "what's inside" screen: one-sentence benefit under the feature card "Addiction recovery tools".
-  ///
-  /// In en, this message translates to:
-  /// **'Practical resources for fighting addiction — one day at a time.'**
-  String get onboardingFeatureRecoveryBenefit;
-
-  /// Onboarding "what's inside" screen: title of one feature card. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'Real human therapy'**
-  String get onboardingFeatureTherapyTitle;
-
-  /// Onboarding "what's inside" screen: one-sentence benefit under the feature card "Real human therapy".
-  ///
-  /// In en, this message translates to:
-  /// **'Talk with a licensed therapist in private one-on-one sessions, right from the app.'**
-  String get onboardingFeatureTherapyBenefit;
-
-  /// Heading of the second onboarding screen, which lists what the app offers. Warm, supportive.
-  ///
-  /// In en, this message translates to:
-  /// **'Here to hold you up'**
-  String get onboardingFeaturesTitle;
-
-  /// Intro under onboardingFeaturesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A quick look at what\'s inside — and how each piece helps you feel better, day by day.'**
-  String get onboardingFeaturesIntro;
-
   /// Onboarding wellbeing check-in: one answer to "How are you feeling these days?", written in the first person. Short.
   ///
   /// In en, this message translates to:
@@ -417,107 +321,17 @@ abstract class AppLocalizations {
   /// **'What would help most?'**
   String get onboardingGoalsTitle;
 
-  /// Notification permission screen: first kind of notification we send. Short title.
-  ///
-  /// In en, this message translates to:
-  /// **'Your therapy sessions'**
-  String get onboardingNotificationsSessionsTitle;
-
-  /// Notification permission screen: explains therapy-session notifications.
-  ///
-  /// In en, this message translates to:
-  /// **'When you\'re matched, if the time moves, and ten minutes before the call — so a paid session is never missed.'**
-  String get onboardingNotificationsSessionsDetail;
-
-  /// Notification permission screen: second kind of notification. Short title.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders you choose'**
-  String get onboardingNotificationsRemindersTitle;
-
-  /// Notification permission screen: explains optional reminders. "Evening pages" = evening journaling.
-  ///
-  /// In en, this message translates to:
-  /// **'A morning check-in, evening pages, a wind-down. Each one is a switch in Settings; none is on until you say.'**
-  String get onboardingNotificationsRemindersDetail;
-
-  /// Notification permission screen: third point — we send no other notifications. Short title.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing else'**
-  String get onboardingNotificationsNothingElseTitle;
-
-  /// Notification permission screen: a promise about notifications only. A few emails can still be sent (turned off in Reminders), so don't widen it to everything the app sends.
-  ///
-  /// In en, this message translates to:
-  /// **'No marketing, no streak guilt, no \"we miss you\" notifications. If it isn\'t about your care, it won\'t buzz your phone.'**
-  String get onboardingNotificationsNothingElseDetail;
-
-  /// Button on the notification permission screen; triggers the system permission prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on notifications'**
-  String get onboardingNotificationsTurnOn;
-
-  /// Button on the notification permission screen: skip for now.
-  ///
-  /// In en, this message translates to:
-  /// **'Maybe later'**
-  String get onboardingNotificationsMaybeLater;
-
-  /// Heading of the notification permission screen (last onboarding step).
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t miss what matters'**
-  String get onboardingNotificationsTitle;
-
-  /// Intro on the notification permission screen, before the system prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Your phone will ask once. Here\'s exactly what a yes means.'**
-  String get onboardingNotificationsIntro;
-
-  /// Appended (note the leading space) to the crisis-help footer sentence on the onboarding therapy offer screen. Keep the leading space unless your language joins sentences without spaces.
-  ///
-  /// In en, this message translates to:
-  /// **' This app can\'t replace emergency care.'**
-  String get onboardingTherapyCrisisTrailing;
-
   /// Button on the onboarding therapy offer: yes, interested in therapy sessions.
   ///
   /// In en, this message translates to:
   /// **'I\'d like that'**
   String get onboardingTherapyYes;
 
-  /// Button on the onboarding therapy offer: not interested for now. Gentle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not right now'**
-  String get onboardingTherapyNo;
-
   /// Heading of the onboarding therapy offer, shown to people who said they are struggling. Warm and supportive.
   ///
   /// In en, this message translates to:
   /// **'You don\'t have to do this alone'**
   String get onboardingTherapyTitle;
-
-  /// Onboarding therapy offer intro. "yournotalone" is the app name — keep it as is.
-  ///
-  /// In en, this message translates to:
-  /// **'Some seasons are too heavy to carry with an app alone — and that\'s exactly why we work with real people. yournotalone offers private one-on-one sessions with licensed therapists, right from here.'**
-  String get onboardingTherapyIntro;
-
-  /// Onboarding therapy offer card title. {price} is a formatted price such as "$20".
-  ///
-  /// In en, this message translates to:
-  /// **'A real therapist, {price} a session'**
-  String onboardingTherapyPrice(String price);
-
-  /// Onboarding therapy offer card body. "Talk to a therapist" is the name of a button on the Home screen — translate it the same way as that button.
-  ///
-  /// In en, this message translates to:
-  /// **'One session at a time, no subscription. You pay when you book, from Talk to a therapist on your Home screen, and our care team matches you within a day.'**
-  String get onboardingTherapyHowItWorks;
 
   /// Clause about the free trial, inserted at the end of other sentences such as "Unlock every session — and {introOffer}." Starts lower-case, no final full stop. Never names a trial length.
   ///
@@ -1161,7 +975,7 @@ abstract class AppLocalizations {
   /// **'Welcome back'**
   String get authLoginTitle;
 
-  /// Log-in screen subtitle. "You are not alone" echoes the app name (yournotalone).
+  /// Log-in screen subtitle. "You are not alone" echoes the app's tagline (see brandTagline).
   ///
   /// In en, this message translates to:
   /// **'You are not alone. Log in to pick up right where you left off.'**
@@ -1245,17 +1059,11 @@ abstract class AppLocalizations {
   /// **'A calmer mind starts here. It only takes a minute.'**
   String get authSignupSubtitle;
 
-  /// Title of the first screen on a phone where nobody has signed in yet (returning people get authLoginTitle, "Welcome back"). yournotalone is the app's name: keep it as is, in lower case.
+  /// The app's tagline, shown under its name, MindPillars, on the splash screen. Short and warm, with no full stop.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to yournotalone'**
-  String get authIntroTitle;
-
-  /// Under authIntroTitle: what the app is, in one breath. Therapy sessions are paid separately; the account itself is free.
-  ///
-  /// In en, this message translates to:
-  /// **'Short practices for stress, sleep and hard days, and real therapists when you want one. Making an account is free.'**
-  String get authIntroSubtitle;
+  /// **'You\'re not alone'**
+  String get brandTagline;
 
   /// Sign-up text field label for the person's name.
   ///
@@ -1371,23 +1179,11 @@ abstract class AppLocalizations {
   /// **'Send reset link'**
   String get authSendResetLink;
 
-  /// Bottom navigation tab label. One short word.
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get shellTabHome;
-
   /// Bottom navigation tab label: browse all exercises and content. One short word.
   ///
   /// In en, this message translates to:
   /// **'Explore'**
   String get shellTabExplore;
-
-  /// Bottom navigation tab label. One short word.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get shellTabSettings;
 
   /// Snackbar on Edit profile when the camera cannot be opened.
   ///
@@ -2951,16 +2747,16 @@ abstract class AppLocalizations {
   /// **'Using the app'**
   String get faqSectionUsingApp;
 
-  /// FAQ question (a heading people tap to open the answer). Keep the app name "yournotalone" as is.
+  /// FAQ question (a heading people tap to open the answer). Keep the app name "MindPillars" as is.
   ///
   /// In en, this message translates to:
-  /// **'What is yournotalone?'**
+  /// **'What is MindPillars?'**
   String get faqWhatIsQ;
 
-  /// FAQ answer, shown when the question is opened. Help text: warm, plain, second person. The first sentence explains the app name "yournotalone" (= "you're not alone").
+  /// FAQ answer, shown when the question is opened. Help text: warm, plain, second person. The first sentence gives the idea behind the app ("you're not alone", its tagline).
   ///
   /// In en, this message translates to:
-  /// **'You\'re not alone — that\'s the name and the idea. It\'s a wellbeing companion for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.'**
+  /// **'A wellbeing companion built on one idea: you\'re not alone. It\'s there for the moments between the hard ones. Check in with your mood, keep a private journal, follow guided meditations and breathing exercises, unwind with calming sounds, track your recovery, and reach a licensed therapist when you need one.'**
   String get faqWhatIsA;
 
   /// FAQ question (a heading people tap to open the answer).
@@ -4394,7 +4190,7 @@ abstract class AppLocalizations {
   /// Safety footnote at the end of the CBT toolkit. "Get help now" is the name of the crisis button on the Home screen — keep it consistent with that button's translation.
   ///
   /// In en, this message translates to:
-  /// **'Self-help is not a substitute for care in a crisis. If you\'re in immediate danger, use Get help now on the Home screen.'**
+  /// **'Self-help is not a substitute for care in a crisis. If you\'re in immediate danger, use Get help now on the Today tab.'**
   String get cbtFootnote;
 
   /// App bar title of the stress toolkit's front page.
@@ -7623,7 +7419,7 @@ abstract class AppLocalizations {
   /// Explore tab: tile opening the wellbeing sounds (ambient audio loops). Short; fits a half-width tile, max 2 lines.
   ///
   /// In en, this message translates to:
-  /// **'Well being'**
+  /// **'Wellbeing'**
   String get explorePillarWellbeing;
 
   /// Explore tab: tile opening the journal and mood tracking hub. Short; fits a half-width tile, max 2 lines.
@@ -7635,13 +7431,13 @@ abstract class AppLocalizations {
   /// Explore tab: tile opening the addiction-recovery tools (cravings, sober days). Short; fits a half-width tile, max 2 lines.
   ///
   /// In en, this message translates to:
-  /// **'Recovery tools'**
+  /// **'Recovery'**
   String get explorePillarRecovery;
 
   /// Explore tab: title of the featured cognitive behavioural therapy (CBT) programme card. One line.
   ///
   /// In en, this message translates to:
-  /// **'CBT for Therapy'**
+  /// **'CBT thought tools'**
   String get exploreProgramCbtTitle;
 
   /// Explore tab: one-line description under the CBT programme title.
@@ -7674,59 +7470,11 @@ abstract class AppLocalizations {
   /// **'Bring the body down, then sort the load'**
   String get exploreProgramStressBlurb;
 
-  /// Explore tab: collection card and list title for all breathing exercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Breathing exercises'**
-  String get exploreCollectionBreathingTitle;
-
-  /// Intro at the top of the breathing exercises list.
-  ///
-  /// In en, this message translates to:
-  /// **'A few minutes of paced breathing, each with its own rhythm.'**
-  String get exploreCollectionBreathingSubtitle;
-
-  /// Explore tab: number of breathing exercises in the collection, e.g. '8 rhythms'. Followed by ' · ' and a free/Premium count.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} rhythms}}'**
-  String exploreCollectionBreathingCount(int count);
-
-  /// Explore tab: collection card and list title for all guided meditations.
-  ///
-  /// In en, this message translates to:
-  /// **'Guided meditations'**
-  String get exploreCollectionMeditationsTitle;
-
-  /// Intro at the top of the guided meditations list.
-  ///
-  /// In en, this message translates to:
-  /// **'Timed sessions with gentle guidance on screen.'**
-  String get exploreCollectionMeditationsSubtitle;
-
-  /// Explore tab: number of guided meditations, e.g. '9 sessions'.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} sessions}}'**
-  String exploreCollectionMeditationsCount(int count);
-
-  /// Explore tab: collection card and list title for all ambient sound loops.
-  ///
-  /// In en, this message translates to:
-  /// **'Wellbeing sounds'**
-  String get exploreCollectionSoundsTitle;
-
   /// Intro at the top of the wellbeing sounds list.
   ///
   /// In en, this message translates to:
   /// **'Ambient sound for focus, sleep and calm. Plays on with the screen off.'**
   String get exploreCollectionSoundsSubtitle;
-
-  /// Explore tab: number of sound loops, e.g. '12 loops'.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} loops}}'**
-  String exploreCollectionSoundsCount(int count);
 
   /// Explore tab: collection card and list title for all journal writing prompts.
   ///
@@ -7740,12 +7488,6 @@ abstract class AppLocalizations {
   /// **'A first line to get you writing, so the page is never blank.'**
   String get exploreCollectionPromptsSubtitle;
 
-  /// Explore tab: number of journal prompts, e.g. '20 prompts'.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} prompts}}'**
-  String exploreCollectionPromptsCount(int count);
-
   /// Explore tab: collection card and list title for all short articles/lessons.
   ///
   /// In en, this message translates to:
@@ -7757,12 +7499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The ideas behind the tools, a few minutes each.'**
   String get exploreCollectionReadsSubtitle;
-
-  /// Explore tab: number of short reads, e.g. '9 reads'.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} reads}}'**
-  String exploreCollectionReadsCount(int count);
 
   /// Explore tab: collection card and list title for all addiction-recovery tools.
   ///
@@ -7776,18 +7512,6 @@ abstract class AppLocalizations {
   /// **'For cravings and the commitments you\'re keeping.'**
   String get exploreCollectionRecoverySubtitle;
 
-  /// Explore tab: number of recovery tools, e.g. '5 tools'.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} tools}}'**
-  String exploreCollectionRecoveryCount(int count);
-
-  /// Explore tab: line under a collection title. amount is e.g. '8 rhythms'; access is how many are free or Premium, e.g. '3 free · 5 Premium'. Usually keep as is.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} · {access}'**
-  String exploreCollectionMeta(String amount, String access);
-
   /// Explore tab: heading above chips like 'Sleep', 'Anxious', each opening matching content. Warm, informal.
   ///
   /// In en, this message translates to:
@@ -7799,48 +7523,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get exploreSearch;
-
-  /// Explore tab: heading over the featured programme cards (CBT, sleep, stress).
-  ///
-  /// In en, this message translates to:
-  /// **'Our featured programs'**
-  String get exploreFeaturedTitle;
-
-  /// Explore tab: line under exploreFeaturedTitle; each programme focuses on one topic.
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step tools and short reads, each built around one thing.'**
-  String get exploreFeaturedSubtitle;
-
-  /// Explore tab: floating card title for booking a session with a therapist.
-  ///
-  /// In en, this message translates to:
-  /// **'Book a session'**
-  String get exploreBookTitle;
-
-  /// Explore tab: under exploreBookTitle; stresses it's a real person, not an app or bot.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak to a human therapist'**
-  String get exploreBookSubtitle;
-
-  /// Explore tab: heading over the week-long courses (one step per day).
-  ///
-  /// In en, this message translates to:
-  /// **'7-day courses'**
-  String get exploreCoursesTitle;
-
-  /// Explore tab: line under exploreCoursesTitle; each day builds on the one before.
-  ///
-  /// In en, this message translates to:
-  /// **'One step a day, in an order that builds.'**
-  String get exploreCoursesSubtitle;
-
-  /// Explore tab: heading over the collection cards (breathing, meditations, sounds, ...).
-  ///
-  /// In en, this message translates to:
-  /// **'All collections'**
-  String get exploreCollectionsTitle;
 
   /// Explore search: heading over the person's recent searches.
   ///
@@ -7989,7 +7671,7 @@ abstract class AppLocalizations {
   /// Mood history: empty state before any daily mood check-in.
   ///
   /// In en, this message translates to:
-  /// **'No check-ins yet. Tap a face on the home screen and this fills in — one day at a time.'**
+  /// **'No check-ins yet. Tap a face on the Today tab and this fills in — one day at a time.'**
   String get moodHistoryEmpty;
 
   /// Mood history: section heading over a 30-day bar chart.
@@ -8055,7 +7737,7 @@ abstract class AppLocalizations {
   /// Mood history on the free plan when every check-in is older than the days it shows.
   ///
   /// In en, this message translates to:
-  /// **'No check-ins in the last {days} days. Tap a face on the home screen to pick it up again.'**
+  /// **'No check-ins in the last {days} days. Tap a face on the Today tab to pick it up again.'**
   String moodHistoryNoneLately(int days);
 
   /// Upgrade sheet title when a free user opens mood insights.
@@ -8268,35 +7950,11 @@ abstract class AppLocalizations {
   /// **'Free includes a taste of each practice. Premium unlocks every session — and {offer}.'**
   String meditationsUpgradeMessage(String offer);
 
-  /// Meditations list: line under a meditation's title: its length, then a short description from the content (already in the right language).
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, other{{minutes} min}} · {detail}'**
-  String meditationsItemMeta(int minutes, String detail);
-
   /// Meditations hub screen title.
   ///
   /// In en, this message translates to:
   /// **'Meditations & breathing'**
   String get meditationsTitle;
-
-  /// Meditations hub intro. 'The circle' is the animated breathing circle.
-  ///
-  /// In en, this message translates to:
-  /// **'A few minutes of guided calm — breathe along with the circle, or settle into a quiet session.'**
-  String get meditationsIntro;
-
-  /// Meditations hub: section heading over the breathing exercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Breathing exercises'**
-  String get meditationsBreathingHeader;
-
-  /// Meditations hub: section heading over the guided meditations.
-  ///
-  /// In en, this message translates to:
-  /// **'Meditations'**
-  String get meditationsMeditationsHeader;
 
   /// Upgrade sheet subtitle when a free user taps a Premium sound.
   ///
@@ -8304,11 +7962,11 @@ abstract class AppLocalizations {
   /// **'This sound is part of Premium'**
   String get soundsUpgradeTitle;
 
-  /// Upgrade sheet message for sounds. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).
+  /// Upgrade sheet message for sounds. count is how many sounds the free plan can play. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).
   ///
   /// In en, this message translates to:
-  /// **'Free includes one sound to try. Premium unlocks the whole library — and {offer}.'**
-  String soundsUpgradeMessage(String offer);
+  /// **'{count, plural, =0{Premium unlocks the whole library} =1{Free includes one sound to try. Premium unlocks the whole library} other{Free includes {count} sounds to try. Premium unlocks the whole library}} — and {offer}.'**
+  String soundsUpgradeMessage(int count, String offer);
 
   /// Snackbar when a sound fails to play.
   ///
@@ -8327,12 +7985,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wellbeing sounds'**
   String get soundsTitle;
-
-  /// Sounds screen intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Loops that stay with you — pick one and let it run while you focus, drift off, or settle down.'**
-  String get soundsIntro;
 
   /// Sounds screen: filter chip showing every category. Very short.
   ///
@@ -8682,54 +8334,6 @@ abstract class AppLocalizations {
   /// **'Free includes one sound to try. Premium unlocks the whole library — and {offer}.'**
   String meditationSoundPremiumMessage(String offer);
 
-  /// Home 'Quick access' tile title: opens meditations and breathing. One short word.
-  ///
-  /// In en, this message translates to:
-  /// **'Meditate'**
-  String get homeQuickMeditate;
-
-  /// Home 'Quick access' tile subtitle under 'Meditate'. Very short.
-  ///
-  /// In en, this message translates to:
-  /// **'Breathe & settle'**
-  String get homeQuickMeditateSub;
-
-  /// Home 'Quick access' tile title: opens the journal. One short word.
-  ///
-  /// In en, this message translates to:
-  /// **'Journal'**
-  String get homeQuickJournal;
-
-  /// Home 'Quick access' tile subtitle under 'Journal'. Very short.
-  ///
-  /// In en, this message translates to:
-  /// **'Write it out'**
-  String get homeQuickJournalSub;
-
-  /// Home 'Quick access' tile title: opens calming sounds. One short word.
-  ///
-  /// In en, this message translates to:
-  /// **'Sounds'**
-  String get homeQuickSounds;
-
-  /// Home 'Quick access' tile subtitle under 'Sounds': three uses of the sounds. Very short.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus · sleep · calm'**
-  String get homeQuickSoundsSub;
-
-  /// Home 'Quick access' tile title: opens addiction-recovery tools. One short word.
-  ///
-  /// In en, this message translates to:
-  /// **'Recovery'**
-  String get homeQuickRecovery;
-
-  /// Home 'Quick access' tile subtitle under 'Recovery': the recovery saying. Very short.
-  ///
-  /// In en, this message translates to:
-  /// **'One day at a time'**
-  String get homeQuickRecoverySub;
-
   /// Snackbar after the first mood check-in of the day.
   ///
   /// In en, this message translates to:
@@ -8784,12 +8388,6 @@ abstract class AppLocalizations {
   /// **'{minutes, plural, other{{minutes} minutes}} this week · {sessions, plural, other{{sessions} sessions}} in all'**
   String homePracticeSummary(int minutes, int sessions);
 
-  /// On the practice card: the last thing practised. {title} is a content title.
-  ///
-  /// In en, this message translates to:
-  /// **'Last time: {title}'**
-  String homeLastTime(String title);
-
   /// Heading above one suggestion after picking a low mood (awful/bad).
   ///
   /// In en, this message translates to:
@@ -8808,12 +8406,6 @@ abstract class AppLocalizations {
   /// **'Something to keep it going'**
   String get homeSuggestionGood;
 
-  /// Link under the mood suggestion to the full list for that need. {need} is a need chip label, lower-cased in English (e.g. “feeling low”).
-  ///
-  /// In en, this message translates to:
-  /// **'More for “{need}”'**
-  String homeMoreForNeed(String need);
-
   /// Label above the last seven days of mood faces on Home.
   ///
   /// In en, this message translates to:
@@ -8831,18 +8423,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How are you feeling today?'**
   String get homeHowAreYouFeeling;
-
-  /// Small upper-case label on the card with today's journal prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'TODAY\'S PROMPT'**
-  String get homeTodaysPrompt;
-
-  /// Small upper-case label on the card with today's short read.
-  ///
-  /// In en, this message translates to:
-  /// **'TODAY\'S READ'**
-  String get homeTodaysRead;
 
   /// Button on Home that opens the crisis resources. Needs a fluent, careful review.
   ///
@@ -8963,12 +8543,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price} a session, paid when you book.'**
   String homeTalkToTherapistSub(String price);
-
-  /// Section heading on Home above four shortcut tiles.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick access'**
-  String get homeQuickAccess;
 
   /// Download button on a sound, meditation or the Downloads screen: download it to play without internet.
   ///
@@ -10338,12 +9912,6 @@ abstract class AppLocalizations {
   /// **'Average {value}'**
   String healthAverage(String value);
 
-  /// Button opening the suggested item.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get healthOpen;
-
   /// Heading over the mood links (Premium).
   ///
   /// In en, this message translates to:
@@ -10500,7 +10068,7 @@ abstract class AppLocalizations {
   /// **'You felt better after this last time'**
   String get nextStepHelpedBefore;
 
-  /// Small label at the top of Home's card between midnight and 5am. Shown in capitals.
+  /// Small line above the title of Today's card between midnight and 5am.
   ///
   /// In en, this message translates to:
   /// **'Can’t sleep?'**
@@ -10551,7 +10119,7 @@ abstract class AppLocalizations {
   /// Intro under the routine step title. The step asks four questions: time per day, when, experience, and how they like to practise.
   ///
   /// In en, this message translates to:
-  /// **'Four quick questions, so your plan fits your day.'**
+  /// **'Four quick taps, so your plan fits your day.'**
   String get routineIntro;
 
   /// Routine step question; also the title of the Settings sheet for it.
@@ -10626,12 +10194,6 @@ abstract class AppLocalizations {
   /// **'Bedtime'**
   String get routinePracticeBedtime;
 
-  /// Switch under the practice time chips: a daily reminder at that time, once notifications are allowed.
-  ///
-  /// In en, this message translates to:
-  /// **'Remind me at this time'**
-  String get routinePracticeRemind;
-
   /// Routine step question; also the title of the Settings sheet for it.
   ///
   /// In en, this message translates to:
@@ -10673,18 +10235,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan starts with: {need}'**
   String onboardingGoalsTop(String need);
-
-  /// On the notifications step, when they asked to be reminded during the day. {time} is a time of day, like 8:00.
-  ///
-  /// In en, this message translates to:
-  /// **'A check-in nudge at {time}, as you asked. The others stay off until you switch them on in Settings.'**
-  String onboardingNotificationsCheckinAt(String time);
-
-  /// On the notifications step, when they asked to be reminded at bedtime. {time} is a time of day, like 22:00.
-  ///
-  /// In en, this message translates to:
-  /// **'A wind-down nudge at {time}, as you asked. The others stay off until you switch them on in Settings.'**
-  String onboardingNotificationsWindDownAt(String time);
 
   /// Title of the plan screen at the end of onboarding.
   ///
@@ -10755,7 +10305,7 @@ abstract class AppLocalizations {
   /// Small print at the end of the plan.
   ///
   /// In en, this message translates to:
-  /// **'You can change any of your answers in Settings → Your plan.'**
+  /// **'You can change any of your answers under My plan, on the You tab.'**
   String get planChangeLater;
 
   /// Button on the plan at the end of onboarding.
@@ -10787,12 +10337,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan is ready: {course}'**
   String paywallPlanHeadlineCourse(String course);
-
-  /// Line on the paywall after the plan: how many of the plan's sessions Premium opens.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Premium opens the 1 locked session in your plan.} other{Premium opens the {count} locked sessions in your plan.}} Day 1 is free either way.'**
-  String paywallPlanUnlocks(int count);
 
   /// Home card a week after onboarding, asking the check-in again; also the Settings sheet title.
   ///
@@ -10841,12 +10385,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get help now'**
   String get recheckHelpNow;
-
-  /// Settings section label for the onboarding answers and the plan.
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan'**
-  String get settingsYourPlan;
 
   /// Settings row: opens the plan for the current answers.
   ///
@@ -11058,10 +10596,10 @@ abstract class AppLocalizations {
   /// **'Your week is locked · tap to unlock'**
   String get lockWeekLocked;
 
-  /// Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'yournotalone' as is.
+  /// Settings row that opens the App Store / Google Play page to leave a review. Keep the app name 'MindPillars' as is.
   ///
   /// In en, this message translates to:
-  /// **'Rate yournotalone'**
+  /// **'Rate MindPillars'**
   String get settingsRateApp;
 
   /// Snackbar when the store page can't be opened.
@@ -11399,6 +10937,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open my safety plan'**
   String get safetyPlanOpen;
+
+  /// Tab bar: the first tab, with the check-in and the day's practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get shellTabToday;
+
+  /// Tab bar: the tab for sessions with a therapist.
+  ///
+  /// In en, this message translates to:
+  /// **'Therapy'**
+  String get shellTabTherapy;
+
+  /// Tab bar: the tab with the person's progress, saved things and Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get shellTabYou;
+
+  /// The check-in once answered, folded to one line. {mood} is a mood name in lower case.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling {mood}'**
+  String todayFeeling(String mood);
+
+  /// Today tab: heading above the one large practice card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your practice for today'**
+  String get todayPracticeTitle;
+
+  /// Today tab: the button on the practice card when it has no set length.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get todayStart;
+
+  /// Today tab: the button on the practice card, with its length.
+  ///
+  /// In en, this message translates to:
+  /// **'Start · {minutes} min'**
+  String todayStartMinutes(int minutes);
+
+  /// Today tab: heading above two smaller alternatives to the day's practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Or try'**
+  String get todayOrTry;
+
+  /// Today tab: heading above the week's rhythm and the course in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get todayKeepGoing;
+
+  /// You tab: heading above the weekly rhythm, mood week and insights.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get youProgress;
+
+  /// You tab: heading above Journal, Saved and Downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'My things'**
+  String get youMyThings;
+
+  /// You tab: heading above the link to the person's plan.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan'**
+  String get youMyPlan;
+
+  /// You tab: line under "See my plan".
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week, and what it is built around'**
+  String get youMyPlanSub;
+
+  /// You tab: line under Journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries and prompts'**
+  String get youJournalSub;
+
+  /// You tab: line under Saved, counting what they hearted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing saved yet} one{1 saved} other{{count} saved}}'**
+  String youSavedCount(int count);
+
+  /// Under the title of the Saved list.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have hearted, newest first.'**
+  String get youSavedSub;
+
+  /// You tab: line under Mood history, shown before there is a week of faces to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-ins, day by day'**
+  String get youMoodHistorySub;
+
+  /// You tab: line under Downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone for when you are offline'**
+  String get youDownloadsSub;
+
+  /// Today tab: the line above the title of the practice card when it is the next step of a course. {course} is the course title.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · {course}'**
+  String todayCourseDay(int day, String course);
+
+  /// Explore: the line under "Meditate" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided meditations and breathing'**
+  String get exploreDoorMeditateSub;
+
+  /// Explore: the line under "Wellbeing" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds, sleep and stress'**
+  String get exploreDoorWellbeingSub;
+
+  /// Explore: the line under "Journal & mood" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing, prompts and your moods'**
+  String get exploreDoorJournalSub;
+
+  /// Explore: the line under "Recovery" on its door.
+  ///
+  /// In en, this message translates to:
+  /// **'For urges and the promises you keep'**
+  String get exploreDoorRecoverySub;
+
+  /// Explore: heading of the shelf holding the day-by-day courses and the three toolkits.
+  ///
+  /// In en, this message translates to:
+  /// **'Programs'**
+  String get exploreProgramsTitle;
+
+  /// Explore: one line under the Programs heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses that build a day at a time, and toolkits to dip into.'**
+  String get exploreProgramsSubtitle;
+
+  /// Explore, Programs shelf: the small label on a course card.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, other{{days}-day course}}'**
+  String exploreLabelCourse(int days);
+
+  /// Explore, Programs shelf: the small label on a toolkit card (CBT, Sleep better, Manage stress).
+  ///
+  /// In en, this message translates to:
+  /// **'Toolkit'**
+  String get exploreLabelToolkit;
+
+  /// The line under the title at the top of the Meditate page.
+  ///
+  /// In en, this message translates to:
+  /// **'A few quiet minutes, with guidance or just your breath.'**
+  String get pillarMeditateIntro;
+
+  /// The line under the title at the top of the Wellbeing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound for sleep and focus, and ways to wind down.'**
+  String get pillarWellbeingIntro;
+
+  /// The line under the title at the top of the Journal & mood page.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the day into words, and see how your weeks have gone.'**
+  String get pillarJournalIntro;
+
+  /// The line under the title at the top of the Recovery page.
+  ///
+  /// In en, this message translates to:
+  /// **'For cravings, and the commitments you\'re keeping.'**
+  String get pillarRecoveryIntro;
+
+  /// Wellbeing page: heading of the shelf of sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get pillarSoundsTitle;
+
+  /// Recovery page: the row that opens the recovery tracker.
+  ///
+  /// In en, this message translates to:
+  /// **'My recovery'**
+  String get pillarMyRecoveryTitle;
+
+  /// Recovery page: the line under "My recovery".
+  ///
+  /// In en, this message translates to:
+  /// **'Your pledge, urges and milestones'**
+  String get pillarMyRecoverySub;
+
+  /// A pillar page: heading above the rows that open a toolkit.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolkits'**
+  String get pillarToolkitsTitle;
+
+  /// Journal & mood page: heading above the rows for the journal, a blank page and mood history.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal and moods'**
+  String get pillarJournalLinks;
+
+  /// Therapy tab, first of three steps on the status line of a session request.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get therapyStatusRequested;
+
+  /// Therapy tab, second of three steps on the status line: a therapist has been found.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get therapyStatusMatched;
+
+  /// Therapy tab, third of three steps on the status line: the session has a time and is paid for.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get therapyStatusScheduled;
+
+  /// Read by a screen reader for the status line: which step the request is at.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}: {name}'**
+  String therapyStatusStep(int step, int total, String name);
+
+  /// Therapy tab: heading above the three steps of asking for a session.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get therapyHowTitle;
+
+  /// Therapy tab: heading above the short answers to what people ask before a first session.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get therapyQuestionsTitle;
+
+  /// Therapy tab: the link beside "Common questions" that opens the full FAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'All questions'**
+  String get therapyQuestionsAll;
+
+  /// Therapy tab, where sessions cannot be paid for yet: heading of the notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment is coming'**
+  String get therapyCardSoonTitle;
+
+  /// Therapy tab, where sessions cannot be paid for yet: what can be used today and that cards are not ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Right now a session can only be paid for with {methods}. You can\'t pay by card yet; we\'re working on it.'**
+  String therapyCardSoonBody(String methods);
+
+  /// Therapy tab, where sessions cannot be paid for yet: the button that asks to be told when card payment is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when I can pay by card'**
+  String get therapyCardNotifyCta;
+
+  /// Therapy tab: shown in place of the button once they have asked to be told about card payment.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you as soon as you can pay by card.'**
+  String get therapyCardNotifyDone;
+
+  /// Therapy tab: the request to be told about card payment could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'That couldn\'t be saved. Check your connection and try again.'**
+  String get therapyCardNotifyFailed;
+
+  /// Therapy tab, where card payment is not ready: the link for someone who can pay with mobile money after all; opens the request.
+  ///
+  /// In en, this message translates to:
+  /// **'I can pay with {methods}'**
+  String therapyCardHaveMobileMoney(String methods);
+
+  /// Settings: heading above reminders, app lock, health, appearance, language and calm visuals.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferences;
+
+  /// My plan screen: the line under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'What your suggestions are built from. Change an answer and they follow.'**
+  String get myPlanIntro;
+
+  /// My plan screen: heading above the answers given at sign-up, each of which can be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers'**
+  String get myPlanAnswers;
+
+  /// My plan screen: shown under a question that has no answer yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered yet'**
+  String get myPlanNotSet;
+
+  /// Welcome screen, first promise: one line.
+  ///
+  /// In en, this message translates to:
+  /// **'A check-in, then a short practice that fits how you feel.'**
+  String get introPromiseDailyBody;
+
+  /// Welcome screen: the main button. Opens the page where an account is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get introGetStarted;
+
+  /// Welcome screen: the button under the main one. Opens the log-in page.
+  ///
+  /// In en, this message translates to:
+  /// **'I have an account'**
+  String get introHaveAccount;
+
+  /// First-run plan: the switch that turns on one daily reminder at the time they picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at {time}'**
+  String planReminderTitle(String time);
+
+  /// First-run plan: under the reminder switch. The phone shows its own permission question when the plan is started.
+  ///
+  /// In en, this message translates to:
+  /// **'One nudge a day, at the time you picked. Your phone will ask once; you can change it any time in Settings.'**
+  String get planReminderBody;
+
+  /// First-run plan, for someone who said they are struggling: what therapy here is, with nothing booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Licensed therapists hold private video sessions here, one at a time, with no subscription. Nothing is booked now; the Therapy tab is there when you\'re ready.'**
+  String get planPeopleBody;
+
+  /// Premium offer at the end of the first run: small heading on the card showing their plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get paywallPlanCardEyebrow;
+
+  /// Premium offer: the plan's first session, which needs no payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 is free: {title}'**
+  String paywallDayOneFree(String title);
+
+  /// Premium offer: how many sessions in their plan need Premium.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session in your plan needs Premium} other{{count} sessions in your plan need Premium}}'**
+  String paywallPlanLocked(int count);
+
+  /// Premium offer at the end of the first run: the way on without paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with Day 1, free'**
+  String get paywallStartFree;
+
+  /// Sounds library: hint in the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sounds'**
+  String get soundsSearchHint;
+
+  /// Sounds library: tooltip of the button that empties the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get soundsSearchClear;
+
+  /// Sounds: the group of sounds for falling asleep. One word; a filter chip and a small tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get soundsCategorySleep;
+
+  /// Sounds: the group of sounds for concentrating. One word; a filter chip and a small tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get soundsCategoryFocus;
+
+  /// Sounds: the group of sounds for settling down. One word; a filter chip and a small tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get soundsCategoryCalm;
+
+  /// Sounds: heading over the sounds this person played last.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get soundsRecent;
+
+  /// Sounds library: heading over the sounds a free plan can play.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to play'**
+  String get soundsFree;
+
+  /// Sounds: how many sounds a group holds, under its name on a small tile. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sound} other{{count} sounds}}'**
+  String soundsCount(int count);
+
+  /// Sounds library: shown when the search finds nothing. query is what was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'No sounds match “{query}”.'**
+  String soundsNoMatch(String query);
+
+  /// Sounds library: shown under the Saved filter when no sound has been saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. Tap the heart on a sound while it plays to keep it here.'**
+  String get soundsSavedEmpty;
+
+  /// Wellbeing page: small heading over a few sounds picked for the morning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for this morning'**
+  String get soundsForMorning;
+
+  /// Wellbeing page: small heading over a few sounds picked for the afternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for this afternoon'**
+  String get soundsForAfternoon;
+
+  /// Wellbeing page: small heading over a few sounds picked for the evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for this evening'**
+  String get soundsForEvening;
+
+  /// Wellbeing page: small heading over a few sounds picked for the night.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for tonight'**
+  String get soundsForNight;
+
+  /// Sounds: the line under the name of a sound that is loaded but paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get soundsPaused;
+
+  /// Sounds: what a screen reader says for the play button on a sound. title is the sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {title}'**
+  String soundsPlayTooltip(String title);
+
+  /// Sounds: what a screen reader says for the pause button on a sound. title is the sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause {title}'**
+  String soundsPauseTooltip(String title);
+
+  /// Meditate page: how many meditations and breathing exercises answer a need, under its name on a small tile. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session} other{{count} sessions}}'**
+  String sessionsCount(int count);
+
+  /// Meditate page and library: heading over the meditations and breathing exercises this person opened last.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent sessions'**
+  String get sessionsRecent;
+
+  /// Meditations library, free plan only: heading over the sessions that need no plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to try'**
+  String get sessionsFree;
+
+  /// Meditations library: placeholder in the search field. Finds meditations and breathing exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sessions'**
+  String get sessionsSearchHint;
+
+  /// Meditations library: shown when the search finds nothing. query is what was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions match “{query}”.'**
+  String sessionsNoMatch(String query);
+
+  /// Meditations library: shown under the Saved chip when nothing has been saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. Tap the heart on a session to keep it here.'**
+  String get sessionsSavedEmpty;
+
+  /// How long a meditation or breathing exercise takes, at the start of the line under its name: "8 min".
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String sessionsMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

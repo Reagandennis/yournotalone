@@ -89,14 +89,22 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
+  # Drawn by test/export_brand_icons.dart. iPhones on iOS 26 and later use
+  # the layered ios/Runner/AppIcon.icon instead; these flat ones are for
+  # everything older.
   image_path: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#ffffff"
+  image_path_ios_dark_transparent: "assets/icon/app_icon_dark.png"
+  image_path_ios_tinted_grayscale: "assets/icon/app_icon_tinted.png"
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/app_icon_monochrome.png"
+  # The layers are drawn for the full 108 dp themselves.
+  adaptive_icon_foreground_inset: 0
   web:
     generate: true
     image_path: "assets/icon/app_icon.png"
-    background_color: "#ffffff"
-    theme_color: "#ffffff"
+    background_color: "#F8F5F0"
+    theme_color: "#F8F5F0"
   windows:
     generate: true
     image_path: "assets/icon/app_icon.png"
@@ -119,8 +127,8 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/splash/
     - assets/brand/
+    - assets/pillars/
     # The starter pack (about 3 MB): the free sound, the chime, and a few
     # small ones that work offline from the first launch. Every other
     # sound is in the published catalogue and plays from the CDN or a
@@ -131,7 +139,6 @@ flutter:
     - assets/sounds/white_noise.m4a
     - assets/sounds/crickets_night.m4a
     - assets/sounds/fireside.m4a
-    - assets/explore/
     - assets/narration/
     - assets/rhythm/
     - assets/catalog/

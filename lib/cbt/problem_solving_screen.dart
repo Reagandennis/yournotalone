@@ -164,7 +164,7 @@ class _ProblemSolvingScreenState extends State<ProblemSolvingScreen> {
               ),
               title: Text(
                 o,
-                style: TextStyle(fontSize: 14, color: c.ink),
+                style: TextStyle(fontSize: 15, color: c.ink),
               ),
               trailing: IconButton(
                 icon: Icon(SysIcons.close, size: 18),
@@ -189,9 +189,9 @@ class _ProblemSolvingScreenState extends State<ProblemSolvingScreen> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Material(
                 color: _chosen == o ? c.ink : c.card,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
                   onTap: () => setState(() => _chosen = o),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -212,7 +212,7 @@ class _ProblemSolvingScreenState extends State<ProblemSolvingScreen> {
                           child: Text(
                             o,
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 15,
                               fontWeight: FontWeight.w500,
                               color: _chosen == o ? c.onInk : c.ink,
                             ),

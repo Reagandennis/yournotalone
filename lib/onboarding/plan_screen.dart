@@ -4,10 +4,16 @@ import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../courses/course_progress.dart';
+import '../design/components.dart';
+import '../design/content_look.dart';
+import '../design/pillar_figure.dart';
+import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/taste_store.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
+import '../notifications/notification_permission.dart';
+import '../reminders/reminders_service.dart';
 import '../support/crisis_screen.dart';
 import 'first_week_plan.dart';
 import 'onboarding_ui.dart';
@@ -15,11 +21,16 @@ import 'paywall_screen.dart';
 import 'plan_answers.dart';
 
 /// "Your first week": the plan built from everything they answered, shown
-/// before the paywall so the paywall can sell *this*, and started for them
-/// so Home opens on day 1.
+/// before the Premium offer so the offer can be about *this*, and started
+/// for them so Today opens on day 1.
 ///
-/// Also opened from Settings → Your plan, to see the plan for the answers
-/// as they are now and start it again.
+/// On the first run it also holds the two things that used to be screens
+/// of their own: the daily reminder, with the phone's question about
+/// notifications asked when the plan is started, and, for someone having
+/// a hard time, the offer of a person.
+///
+/// Also opened from You → My plan, to see the plan for the answers as
+/// they are now and start it again.
 class PlanScreen extends StatefulWidget {
   const PlanScreen({
     super.key,
@@ -27,11 +38,14 @@ class PlanScreen extends StatefulWidget {
     this.fromOnboarding = false,
     this.extraData = const {},
     this.now,
+    this.permission,
+    this.reminders,
   });
 
   final PlanAnswers answers;
 
-  /// The step before the paywall. From Settings, starting it goes back.
+  /// The step before the Premium offer. From My plan, starting it goes
+  /// back.
   final bool fromOnboarding;
 
   /// Answers from earlier steps, passed on to be saved with the rest.
@@ -39,6 +53,8 @@ class PlanScreen extends StatefulWidget {
 
   /// For tests.
   final DateTime? now;
+  final NotificationPermission? permission;
+  final RemindersService? reminders;
 
   @override
   State<PlanScreen> createState() => _PlanScreenState();
@@ -52,6 +68,19 @@ class _PlanScreenState extends State<PlanScreen> {
   );
   bool _starting = false;
 
+  /// "Remind me at this time": on unless they turn it off, in plain sight.
+  bool _remind = true;
+
+  /// They'd like to hear about therapy; only asked of someone who said
+  /// they're struggling.
+  bool _wantsPeople = false;
+
+  /// The reminder is offered on the first run, once a time was picked.
+  bool get _offersReminder =>
+      widget.fromOnboarding && widget.answers.practiceTime != null;
+
+  bool get _offersPeople => widget.fromOnboarding && widget.answers.hardTime;
+
   Future<void> _start() async {
     setState(() => _starting = true);
     final plan = _plan;
@@ -60,12 +89,17 @@ class _PlanScreenState extends State<PlanScreen> {
       await CourseStore.instance.load();
       await CourseStore.instance.enroll(course);
     }
-    await saveOnboardingAnswers(plan.toMetadata());
+    await saveOnboardingAnswers({
+      ...plan.toMetadata(),
+      if (_offersReminder) practiceReminderKey: _remind,
+    });
     countOnboardingStep('plan', {
       'plan': plan.course?.id ?? 'sessions',
       'focus': plan.focus?.name ?? 'none',
       'locked': '${plan.lockedCount}',
       'source': widget.fromOnboarding ? 'onboarding' : 'settings',
+      if (_offersReminder) 'remind': '$_remind',
+      if (_offersPeople) 'therapy': '$_wantsPeople',
     });
     if (!mounted) return;
     if (!widget.fromOnboarding) {
@@ -73,13 +107,18 @@ class _PlanScreenState extends State<PlanScreen> {
       Navigator.of(context).pop(true);
       return;
     }
+    if (_offersReminder && _remind) await _turnOnReminder();
+    if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PaywallScreen(
           checkin: widget.answers.checkin ?? 'steady',
           fromOnboarding: true,
           source: 'onboarding',
-          extraData: widget.extraData,
+          extraData: {
+            ...widget.extraData,
+            if (_offersPeople) 'therapy_interested': _wantsPeople,
+          },
           plan: plan,
         ),
       ),
@@ -87,26 +126,55 @@ class _PlanScreenState extends State<PlanScreen> {
     if (mounted) setState(() => _starting = false);
   }
 
-  Widget _tag(IconData icon, String label, Color colour) {
+  /// The phone asks about notifications here, once, with the reason on
+  /// screen; a yes switches the reminder on. A no changes nothing else.
+  Future<void> _turnOnReminder() async {
+    final permission = widget.permission ?? NotificationPermission.instance;
+    try {
+      if (await permission.isEnabled() || await permission.request()) {
+        await applyPracticeReminder(
+          widget.answers.copyWith(practiceReminder: true),
+          service: widget.reminders,
+        );
+      }
+    } catch (e) {
+      // Asking failed (the plugin didn't start): carry on, rather than
+      // leave the plan spinning. Settings can ask again.
+      debugPrint('Notification permission request failed: $e');
+    }
+  }
+
+  /// The pillar the plan leans on. In a hard time never the laughing one.
+  Pillar get _friend {
+    final pillar = switch ((_plan.course, _plan.first)) {
+      (final course?, _) => pillarOfNeed(course.need),
+      (_, final first?) => pillarOf(first),
+      _ => Pillar.meditate,
+    };
+    return widget.answers.hardTime && pillar == Pillar.wellbeing
+        ? Pillar.meditate
+        : pillar;
+  }
+
+  Widget _tag(IconData icon, String label) {
     final c = context.brand;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
-        color: c.tint(colour, 0.10),
-        borderRadius: BorderRadius.circular(20),
+        color: c.chip,
+        borderRadius: BorderRadius.circular(Radii.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 15, color: c.accent(colour)),
+          Icon(icon, size: 15, color: c.ink),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
               label,
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
+              style: context.type.caption.copyWith(
                 color: c.ink,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
@@ -119,117 +187,171 @@ class _PlanScreenState extends State<PlanScreen> {
   /// needs Premium, and "Start here" on the first.
   Widget _row(ContentItem item, {String? note}) {
     final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
     final locked = item.premium && !isPremiumUser();
     final first = identical(item, _plan.first);
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: Space.s),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: c.card,
         border: Border.all(
-          color: first ? c.accent(item.accent) : c.border,
-          width: first ? 1.6 : 1.2,
+          color: first ? c.ink : c.border,
+          width: first ? 1.6 : 1,
         ),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(Radii.card),
       ),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: c.tint(item.accent, 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(item.icon, size: 18, color: c.accent(item.accent)),
-          ),
+          IconHolder(icon: item.icon, pillar: pillarOf(item), size: 40),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.title,
-                  style: TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                  ),
-                ),
+                Text(item.title, style: t.heading.copyWith(fontSize: 15)),
                 const SizedBox(height: 2),
                 Text(
                   note ?? item.meta(l10n),
-                  style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                  style: t.caption.copyWith(color: c.textMuted),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: Space.s),
           if (first)
             Text(
               l10n.planStartHere,
-              style: TextStyle(
-                fontSize: 12,
+              style: t.caption.copyWith(
+                color: c.ink,
                 fontWeight: FontWeight.w700,
-                color: c.accent(item.accent),
               ),
             )
           else if (locked)
-            Icon(Icons.lock_outline_rounded, size: 18, color: c.textMuted),
+            LockMark(size: 22, label: l10n.homeUiPremiumChip),
         ],
       ),
     );
   }
 
   Widget _courseCard() {
-    final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
     final course = _plan.course!;
+    final tone = context.tone(pillarOfNeed(course.need));
     final day1 = _plan.courseItems.first;
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(Space.l),
       decoration: BoxDecoration(
-        color: c.tint(course.accent, 0.08),
-        borderRadius: BorderRadius.circular(18),
+        color: tone.soft,
+        borderRadius: BorderRadius.circular(Radii.hero),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(course.icon, size: 20, color: c.accent(course.accent)),
-              const SizedBox(width: 8),
+              Icon(course.icon, size: 18, color: tone.onSoft),
+              const SizedBox(width: Space.s),
               Text(
                 l10n.planYourCourse,
-                style: TextStyle(
-                  fontSize: 12,
+                style: t.caption.copyWith(
+                  color: tone.onSoft,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 0.4,
-                  color: c.textMuted,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            course.title,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-            ),
-          ),
-          const SizedBox(height: 4),
+          const SizedBox(height: Space.s),
+          Text(course.title, style: t.title.copyWith(color: tone.onSoft)),
+          const SizedBox(height: Space.xs),
           Text(
             course.blurb,
-            style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.45),
+            style: t.caption.copyWith(fontSize: 13, color: tone.onSoft),
           ),
           const SizedBox(height: 14),
           _row(day1, note: l10n.planCourseDayOne(course.days.first.note)),
           Text(
             l10n.planCourseThen(course.days.length),
-            style: TextStyle(fontSize: 12.5, color: c.textMuted),
+            style: t.caption.copyWith(color: tone.onSoft),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The one reminder, at the time they picked, with its switch.
+  Widget _reminderCard() {
+    final c = context.brand;
+    final t = context.type;
+    final l10n = context.l10n;
+    final at = MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(widget.answers.practiceTime!.reminderTime);
+    return PlainCard(
+      padding: const EdgeInsets.fromLTRB(Space.l, 14, Space.m, 14),
+      child: MergeSemantics(
+        child: Row(
+          children: [
+            const IconHolder(icon: Icons.notifications_none_rounded),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.planReminderTitle(at),
+                    style: t.heading.copyWith(fontSize: 15),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.planReminderBody,
+                    style: t.caption.copyWith(color: c.textMuted),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: Space.s),
+            Switch.adaptive(
+              value: _remind,
+              onChanged: (v) => setState(() => _remind = v),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// For someone who said they're struggling: that there are people here
+  /// too. Nothing is booked; the answer is only remembered.
+  Widget _peopleCard() {
+    final t = context.type;
+    final l10n = context.l10n;
+    return PlainCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const PillarBadge(Pillar.journal, size: 56),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  l10n.onboardingTherapyTitle,
+                  style: t.heading.copyWith(fontSize: 17),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.s),
+          Text(l10n.planPeopleBody, style: t.caption.copyWith(fontSize: 13)),
+          const SizedBox(height: Space.m),
+          TagPill(
+            label: l10n.onboardingTherapyYes,
+            icon: _wantsPeople ? Icons.check_rounded : null,
+            selected: _wantsPeople,
+            onTap: () => setState(() => _wantsPeople = !_wantsPeople),
           ),
         ],
       ),
@@ -239,13 +361,18 @@ class _PlanScreenState extends State<PlanScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
     final answers = widget.answers;
     final plan = _plan;
     final focus = plan.focus;
     return OnboardingScaffold(
-      step: widget.fromOnboarding ? 4 : null,
+      step: widget.fromOnboarding ? 2 : null,
+      back: widget.fromOnboarding,
       dismissible: !widget.fromOnboarding,
+      title: l10n.planTitle,
+      intro: answers.hardTime ? l10n.planIntroGentle : l10n.planIntro,
+      friend: _friend,
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -263,77 +390,58 @@ class _PlanScreenState extends State<PlanScreen> {
         ],
       ),
       children: [
-        Text(
-          l10n.planTitle,
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w600,
-            color: c.ink,
-            height: 1.2,
-          ),
-        ),
-        const SizedBox(height: 12),
-        const PillarStripe(),
-        const SizedBox(height: 16),
-        Text(
-          answers.hardTime ? l10n.planIntroGentle : l10n.planIntro,
-          style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.55),
-        ),
-        const SizedBox(height: 16),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: Space.s,
+          runSpacing: Space.s,
           children: [
-            if (focus != null) _tag(focus.icon, focus.label(l10n), focus.color),
-            if (answers.time case final t?)
-              _tag(
-                Icons.timer_outlined,
-                l10n.planTagMinutes(t.minutes),
-                Pillars.blue,
-              ),
-            if (answers.practiceTime case final p?)
-              _tag(p.icon, p.label(l10n), Pillars.yellow),
+            if (focus != null) _tag(focus.icon, focus.label(l10n)),
+            if (answers.time case final time?)
+              _tag(Icons.timer_outlined, l10n.planTagMinutes(time.minutes)),
+            if (answers.practiceTime case final p?) _tag(p.icon, p.label(l10n)),
             if (answers.experience case final e?)
-              _tag(Icons.eco_outlined, e.label(l10n), Pillars.red),
+              _tag(Icons.eco_outlined, e.label(l10n)),
             if (answers.format case final f? when f != PracticeFormat.mix)
-              _tag(f.icon, f.label(l10n), Pillars.blue),
+              _tag(f.icon, f.label(l10n)),
           ],
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: Space.xl),
         if (plan.course != null && plan.courseItems.isNotEmpty) ...[
           _courseCard(),
-          const SizedBox(height: 22),
+          const SizedBox(height: Space.xl),
         ],
         if (plan.sessions.isNotEmpty) ...[
           Text(
             plan.course == null ? l10n.planSessionsTitle : l10n.planAlsoTitle,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-            ),
+            style: t.heading,
           ),
           const SizedBox(height: 10),
           for (final item in plan.sessions) _row(item),
         ],
-        if (answers.hardTime) ...[
-          const SizedBox(height: 14),
+        if (_offersReminder) ...[
+          const SizedBox(height: Space.m),
+          _reminderCard(),
+        ],
+        if (_offersPeople) ...[
+          const SizedBox(height: Space.m),
+          _peopleCard(),
+        ] else if (answers.hardTime) ...[
+          const SizedBox(height: Space.m),
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: c.tint(Pillars.blue, 0.06),
-              borderRadius: BorderRadius.circular(14),
+              color: c.chip,
+              borderRadius: BorderRadius.circular(Radii.card),
             ),
             child: Text(
               l10n.planGentleNote,
-              style: TextStyle(fontSize: 13, color: c.ink, height: 1.5),
+              style: t.caption.copyWith(fontSize: 13, color: c.ink),
             ),
           ),
         ],
-        const SizedBox(height: 8),
+        const SizedBox(height: Space.m),
         Text(
           l10n.planChangeLater,
-          style: TextStyle(fontSize: 12.5, color: c.textMuted, height: 1.5),
+          style: t.caption.copyWith(color: c.textMuted),
         ),
       ],
     );

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/message.dart';
 import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
@@ -116,7 +117,6 @@ class _HealthScreenState extends State<HealthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.brand;
     final l10n = context.l10n;
     final platform = HealthService.platformName;
     final connected = _service.connected;
@@ -126,7 +126,7 @@ class _HealthScreenState extends State<HealthScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(alignment: Alignment.centerLeft, child: BackChip()),
                 const SizedBox(height: 20),
@@ -134,16 +134,9 @@ class _HealthScreenState extends State<HealthScreen> {
                   connected
                       ? l10n.healthConnectedTitle
                       : l10n.healthConnectTitle(platform),
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 if (connected) ..._connected(context) else ..._consent(context),
               ],
             ),
@@ -162,7 +155,7 @@ class _HealthScreenState extends State<HealthScreen> {
     return [
       Text(
         l10n.healthIntro,
-        style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.55),
+        style: context.type.body.copyWith(color: c.textMuted),
       ),
       const SizedBox(height: 24),
       _heading(l10n.healthReadHeading),
@@ -190,14 +183,14 @@ class _HealthScreenState extends State<HealthScreen> {
         HealthStatus.unavailable => Text(
           l10n.healthUnavailable(platform),
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: c.textMuted),
+          style: TextStyle(fontSize: 15, color: c.textMuted),
         ),
         HealthStatus.needsInstall => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
               l10n.healthInstallBody,
-              style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.5),
+              style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
             ),
             const SizedBox(height: 12),
             AuthSubmitButton(
@@ -297,7 +290,7 @@ class _HealthScreenState extends State<HealthScreen> {
         onChanged: _service.setShowSleepOnWidget,
         title: Text(
           l10n.healthWidgetSleep,
-          style: TextStyle(fontSize: 14, color: c.ink),
+          style: TextStyle(fontSize: 15, color: c.ink),
         ),
       ),
       const SizedBox(height: 8),
@@ -331,9 +324,9 @@ class _HealthScreenState extends State<HealthScreen> {
     final item = step.item;
     return Material(
       color: c.tint(item.accent, 0.07),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: () => openContent(context, item, source: 'health:suggestion'),
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -346,7 +339,7 @@ class _HealthScreenState extends State<HealthScreen> {
                     Text(
                       step.line(context.l10n),
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: c.accent(item.accent),
                         height: 1.35,
@@ -358,7 +351,7 @@ class _HealthScreenState extends State<HealthScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: c.ink,
                       ),
@@ -366,7 +359,7 @@ class _HealthScreenState extends State<HealthScreen> {
                     const SizedBox(height: 2),
                     Text(
                       item.meta(context.l10n),
-                      style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                      style: TextStyle(fontSize: 13, color: c.textMuted),
                     ),
                   ],
                 ),
@@ -387,9 +380,9 @@ class _HealthScreenState extends State<HealthScreen> {
     if (!premium) {
       return Material(
         color: c.tint(Pillars.yellow, 0.08),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: () => showUpgradeSheet(
             context,
             title: l10n.healthMoodLinksHeading,
@@ -403,7 +396,7 @@ class _HealthScreenState extends State<HealthScreen> {
                 Expanded(
                   child: Text(
                     l10n.moodLinksLocked,
-                    style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.45),
+                    style: TextStyle(fontSize: 13, color: c.ink, height: 1.45),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -418,7 +411,7 @@ class _HealthScreenState extends State<HealthScreen> {
     if (links == null || links.isEmpty) {
       return Text(
         l10n.moodLinksNotYet,
-        style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.5),
+        style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
       );
     }
     final f = NumberFormat('0.0', locale);
@@ -443,7 +436,7 @@ class _HealthScreenState extends State<HealthScreen> {
                   f.format(link.withoutAverage),
                 ),
               },
-              style: TextStyle(fontSize: 14, color: c.ink, height: 1.5),
+              style: TextStyle(fontSize: 15, color: c.ink, height: 1.5),
             ),
           ),
         Text(
@@ -491,7 +484,7 @@ class _HealthScreenState extends State<HealthScreen> {
                 Text(
                   title,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                   ),
@@ -519,7 +512,7 @@ class _HealthScreenState extends State<HealthScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: c.tint(Pillars.blue, 0.06),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -533,7 +526,7 @@ class _HealthScreenState extends State<HealthScreen> {
                 Text(
                   title,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                   ),
@@ -593,7 +586,7 @@ class _HealthScreenState extends State<HealthScreen> {
                         Text(
                           weekday.format(days[i].day),
                           maxLines: 1,
-                          style: TextStyle(fontSize: 10.5, color: c.textMuted),
+                          style: TextStyle(fontSize: 12, color: c.textMuted),
                         ),
                       ],
                     ),
@@ -603,7 +596,7 @@ class _HealthScreenState extends State<HealthScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        Text(footer, style: TextStyle(fontSize: 12.5, color: c.textMuted)),
+        Text(footer, style: TextStyle(fontSize: 13, color: c.textMuted)),
       ],
     );
   }

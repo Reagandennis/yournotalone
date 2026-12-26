@@ -8,9 +8,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/courses/course_catalog.dart';
 import 'package:yournotalone/courses/course_screen.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/discover/content_widgets.dart';
 import 'package:yournotalone/home/mood_insights_screen.dart';
+import 'package:yournotalone/auth/intro_screen.dart';
 import 'package:yournotalone/auth/login_screen.dart';
 import 'package:yournotalone/auth/signup_screen.dart';
 import 'package:yournotalone/brand.dart';
@@ -29,6 +31,8 @@ import 'package:yournotalone/home/home_tab.dart';
 import 'package:yournotalone/home/mood_history_screen.dart';
 import 'package:yournotalone/home/mood_repository.dart';
 import 'package:yournotalone/home/settings_tab.dart';
+import 'package:yournotalone/home/you_tab.dart';
+import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/journal/journal_screen.dart';
 import 'package:yournotalone/l10n/l10n.dart';
@@ -39,14 +43,12 @@ import 'package:yournotalone/meditation/meditation_catalog.dart';
 import 'package:yournotalone/meditation/meditation_screen.dart';
 import 'package:yournotalone/meditation/meditations_screen.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
-import 'package:yournotalone/onboarding/features_screen.dart';
 import 'package:yournotalone/onboarding/first_week_plan.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
 import 'package:yournotalone/onboarding/plan_answers.dart';
 import 'package:yournotalone/onboarding/plan_screen.dart';
 import 'package:yournotalone/onboarding/recheck_card.dart';
 import 'package:yournotalone/onboarding/routine_screen.dart';
-import 'package:yournotalone/onboarding/welcome_screen.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
 import 'package:yournotalone/practice/practice_screen.dart';
 import 'package:yournotalone/recovery/halt_screen.dart';
@@ -246,6 +248,8 @@ void main() {
     'HomeTab': () => Scaffold(body: HomeTab(practice: _Practice())),
     'ExploreTab': () => const Scaffold(body: ExploreTab()),
     'SettingsTab': () => const Scaffold(body: SettingsTab()),
+    'SettingsScreen': () => const SettingsScreen(),
+    'YouTab': () => Scaffold(body: YouTab(practice: _Practice())),
     'MeditationsScreen': () => const MeditationsScreen(),
     'MeditationScreen': () => MeditationScreen(
           meditation: meditations.firstWhere((m) => m.minutes == 15),
@@ -285,8 +289,7 @@ void main() {
     'FaqScreen': () => const FaqScreen(),
     'LegalScreen': () => LegalScreen(doc: privacyPolicy),
     'RemindersScreen': () => const RemindersScreen(),
-    'WelcomeScreen': () => const WelcomeScreen(),
-    'FeaturesScreen': () => const FeaturesScreen(),
+    'IntroScreen': () => const IntroScreen(),
     'CheckinScreen': () => const CheckinScreen(),
     'PaywallScreen': () =>
         const PaywallScreen(checkin: 'steady', fromOnboarding: true),
@@ -521,7 +524,10 @@ void main() {
   const stillFullWidth = {
     // Pumped bare here; in the app they sit inside HomeShell, whose
     // column is checked as 'HomeShell'.
-    'HomeTab', 'ExploreTab', 'SettingsTab',
+    'HomeTab', 'ExploreTab', 'SettingsTab', 'SettingsScreen', 'YouTab',
+    // A picture to the edges; its words and buttons keep a column of their
+    // own ('the welcome keeps its buttons in a column').
+    'IntroScreen',
   };
 
   /// Screens of cards: on a tablet they lay their cards out in columns,
@@ -554,6 +560,20 @@ void main() {
       expect(tooWide, isEmpty,
           reason: 'Content wider than ${kReadableMaxWidth}pt on $label:\n'
               '${tooWide.join('\n')}');
+    });
+
+    testWidgets('the welcome keeps its buttons in a column on $label', (
+      tester,
+    ) async {
+      addTearDown(tester.view.reset);
+      await pumpAt(tester, size, const IntroScreen());
+      expect(tester.takeException(), isNull);
+      for (final button in find.byType(PillButton).evaluate()) {
+        expect(
+          (button.renderObject! as RenderBox).size.width,
+          lessThanOrEqualTo(kReadableMaxWidth),
+        );
+      }
     });
 
     testWidgets('screens of cards use columns on $label', (tester) async {
@@ -625,12 +645,23 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$size');
       expect(find.byType(NavigationRail), rail ? findsOneWidget : findsNothing,
           reason: '$size');
-      expect(find.byType(NavigationBar), rail ? findsNothing : findsOneWidget,
+      expect(find.byType(GlassTabBar), rail ? findsNothing : findsOneWidget,
           reason: '$size');
     }
-    // The bar runs edge to edge on a phone.
+    // The bar floats: a margin either side, and the page running on
+    // under it to the foot of the screen.
     await pumpAt(tester, const Size(390, 844), const HomeShell());
-    expect(tester.getSize(find.byType(NavigationBar)).width, 390);
+    final bar = tester.getRect(find.byType(GlassTabBar));
+    expect(bar.width, 390 - 32);
+    expect(bar.height, GlassTabBar.height);
+    expect(bar.bottom, lessThan(844));
+    expect(tester.getRect(find.byType(HomeTab)).bottom, 844);
+    // And the four tabs fit it, down to the narrowest phone.
+    await pumpAt(tester, const Size(320, 568), const HomeShell());
+    expect(tester.takeException(), isNull);
+    for (final label in ['Today', 'Explore', 'Therapy', 'You']) {
+      expect(find.text(label), findsOneWidget, reason: label);
+    }
   });
 
   testWidgets('unfolding keeps the tab you were on', (tester) async {
@@ -646,14 +677,11 @@ void main() {
       1,
     );
     await pumpAt(tester, const Size(390, 844), const HomeShell());
-    expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      1,
-    );
+    expect(tester.widget<GlassTabBar>(find.byType(GlassTabBar)).index, 1);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('splash logo: phone size unchanged, capped on iPad',
+  testWidgets('splash pillars: most of a phone\'s width, capped on iPad',
       (tester) async {
     addTearDown(tester.view.reset);
     Future<double> logoWidth(Size size) async {
@@ -662,13 +690,15 @@ void main() {
         size,
         const SplashScreen(next: Scaffold(body: Text('NEXT'))),
       );
-      return tester.getSize(find.byType(AspectRatio).first).width;
+      return tester.getSize(find.byType(PillarRow)).width;
     }
 
-    expect(await logoWidth(const Size(390, 844)), closeTo(390 * 0.72, 0.01));
-    expect(await logoWidth(const Size(1024, 1366)), 360);
+    expect(await logoWidth(const Size(390, 844)), closeTo(390 * 0.8, 0.01));
+    expect(await logoWidth(const Size(1024, 1366)), closeTo(440, 0.01));
     final landscape = await logoWidth(const Size(1366, 1024));
-    expect(landscape, lessThanOrEqualTo(360));
+    expect(landscape, lessThanOrEqualTo(440));
+    // A phone on its side: the mark, the name and the line under it all fit.
+    await logoWidth(const Size(844, 390));
     expect(tester.takeException(), isNull);
     // Let the splash finish so no timers outlive the test.
     for (final ms in [3000, 300, 500, 500]) {

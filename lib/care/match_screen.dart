@@ -205,7 +205,7 @@ class _MatchScreenState extends State<MatchScreen> {
                     Text(
                       l10n.careMatchNoTherapists,
                       style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 13,
                         color: c.textMuted,
                         height: 1.5,
                       ),
@@ -290,7 +290,7 @@ class _MatchScreenState extends State<MatchScreen> {
                   Text(
                     footnote,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: c.textMuted,
                       height: 1.5,
                     ),
@@ -355,7 +355,7 @@ class _TherapistOption extends StatelessWidget {
                       Text(
                         profile.fullName,
                         style: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                         ),
@@ -407,11 +407,11 @@ class _PickerButton extends StatelessWidget {
     return Material(
       color: c.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: c.border, width: 1.2),
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: c.border),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
@@ -425,7 +425,7 @@ class _PickerButton extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: c.ink,
                   ),

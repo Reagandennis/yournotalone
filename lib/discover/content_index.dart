@@ -244,10 +244,15 @@ class ContentItem {
 ///
 /// Returns whether it opened, so a course can tick off a day only when the
 /// day was actually started.
+///
+/// [premiumTitle] and [premiumMessage] replace the sheet's general words
+/// where a kind has its own (the sounds).
 bool openContent(
   BuildContext context,
   ContentItem item, {
   required String source,
+  String? premiumTitle,
+  String? premiumMessage,
 }) {
   final locked = item.premium && !isPremiumUser();
   // Which cards get tapped, from where: shows whether the suggestions,
@@ -267,8 +272,9 @@ bool openContent(
       context,
       item: item.title,
       source: source,
-      title: context.l10n.contentPremiumTitle,
-      message: context.l10n.contentPremiumMessage(introOffer),
+      title: premiumTitle ?? context.l10n.contentPremiumTitle,
+      message:
+          premiumMessage ?? context.l10n.contentPremiumMessage(introOffer),
     );
     return false;
   }

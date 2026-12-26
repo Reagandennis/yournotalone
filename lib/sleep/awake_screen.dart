@@ -77,7 +77,7 @@ class _AwakeScreenState extends State<AwakeScreen>
           ToolkitNote(
             child: Text(
               l10n.awakeStep1Note,
-              style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.55),
+              style: TextStyle(fontSize: 13, color: c.ink, height: 1.55),
             ),
           ),
         ];
@@ -161,7 +161,7 @@ class _AwakeScreenState extends State<AwakeScreen>
           ToolkitNote(
             child: Text(
               l10n.awakeStep3Note,
-              style: TextStyle(fontSize: 13.5, color: c.ink, height: 1.55),
+              style: TextStyle(fontSize: 13, color: c.ink, height: 1.55),
             ),
           ),
         ];

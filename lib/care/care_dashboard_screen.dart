@@ -105,7 +105,7 @@ class _CareDashboardScreenState extends State<CareDashboardScreen> {
             unselectedLabelColor: c.textMuted,
             indicatorColor: c.ink,
             labelStyle:
-                const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             tabs: [
               Tab(text: context.l10n.careTabRequests),
               Tab(text: context.l10n.careTabTherapists),
@@ -186,7 +186,7 @@ class _CareDashboardScreenState extends State<CareDashboardScreen> {
               child: Text(
                 empty,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: c.textMuted),
+                style: TextStyle(fontSize: 15, color: c.textMuted),
               ),
             )
           else
@@ -220,7 +220,7 @@ class _CareDashboardScreenState extends State<CareDashboardScreen> {
               child: Text(
                 context.l10n.careNoTherapists,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: c.textMuted),
+                style: TextStyle(fontSize: 15, color: c.textMuted),
               ),
             )
           else
@@ -284,7 +284,7 @@ class _RequestTile extends StatelessWidget {
         color: c.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: c.border, width: 1.2),
+          side: BorderSide(color: c.border),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
@@ -302,7 +302,7 @@ class _RequestTile extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                         ),
@@ -311,7 +311,7 @@ class _RequestTile extends StatelessWidget {
                       Text(
                         request.topic,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                         ),
                       ),
@@ -319,7 +319,7 @@ class _RequestTile extends StatelessWidget {
                       Text(
                         line,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: lineColor,
                         ),
@@ -373,7 +373,7 @@ class _TherapistTile extends StatelessWidget {
         color: c.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: c.border, width: 1.2),
+          side: BorderSide(color: c.border),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
@@ -399,7 +399,7 @@ class _TherapistTile extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 14.5,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: c.ink,
                               ),
@@ -415,7 +415,7 @@ class _TherapistTile extends StatelessWidget {
                         Text(
                           profile.title!,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: c.textMuted,
                           ),
                         ),

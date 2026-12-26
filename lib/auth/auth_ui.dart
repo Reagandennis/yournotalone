@@ -6,17 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/icons.dart';
 import '../adaptive/message.dart';
 import '../adaptive/sheets.dart';
 import '../adaptive/spinner.dart';
 import '../brand.dart';
+import '../design/components.dart';
+import '../design/pillar_figure.dart';
+import '../design/sky_header.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
 import '../support/crisis_screen.dart';
 
-/// Layout shared by all auth screens: the pillars mark up top, a heading
-/// underlined by the [PillarStripe], a muted subtitle, then the form.
+/// Layout shared by all auth screens: the four pillars under the welcome
+/// screen's sky, a heading, a muted subtitle, then the form.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -48,80 +52,59 @@ class AuthScaffold extends StatelessWidget {
               child: ReadableWidth(
                 maxWidth: 440,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(28, 0, 28, 8),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   child: footer,
                 ),
               ),
             ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            // The form fades out above the pinned footer instead of the
-            // last button being sliced in half against it.
-            child: ScrollEdgeFade(
-              bottom: footer == null ? 0 : 28,
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
-              children: [
-                SizedBox(
-                  height: 44,
-                  child: canPop
-                      ? Align(
-                          alignment: Alignment.centerLeft,
-                          child: const BackChip(),
-                        )
-                      : null,
-                ),
-                const SizedBox(height: 4),
-                Center(
-                  child: Image.asset(c.pillarsAsset, height: 96),
-                ),
-                const SizedBox(height: 36),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
-                ),
-                const SizedBox(height: 30),
-                ...children,
-                // Crisis numbers need no account: someone signed out, or
-                // who hasn't made one yet, can still reach them.
-                const SizedBox(height: 20),
-                const CrisisFooter(offerBooking: false),
-              ],
-            ),
-            ),
+      // The form fades out above the pinned footer instead of the last
+      // button being sliced in half against it.
+      body: ScrollEdgeFade(
+        bottom: footer == null ? 0 : 28,
+        child: SkyPage(
+          maxWidth: 440,
+          // The welcome screen's four, watching from behind the page.
+          header: (banner) => SkyHeader(
+            sky: Sky.welcome(c),
+            back: canPop,
+            middle: canPop ? null : const SizedBox.shrink(),
+            stage: Pillar.values,
+            stageWidth: 58,
+            banner: banner,
           ),
+          padding: const EdgeInsets.fromLTRB(20, Space.l, 20, 32),
+          children: [
+            Semantics(
+              header: true,
+              child: Text(title, style: context.type.display),
+            ),
+            const SizedBox(height: Space.s),
+            Text(
+              subtitle,
+              style: context.type.body.copyWith(color: c.textMuted),
+            ),
+            const SizedBox(height: 24),
+            ...children,
+            // Crisis numbers need no account: someone signed out, or
+            // who hasn't made one yet, can still reach them.
+            const SizedBox(height: 20),
+            const CrisisFooter(offerBooking: false),
+          ],
         ),
       ),
     );
   }
 }
 
+/// The way back at the top of a pushed screen: the design system's round
+/// button, the same one [PageHeader] shows.
 class BackChip extends StatelessWidget {
   const BackChip({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final c = context.brand;
     if (context.isCupertino) {
-      // In a sheet iOS closes with Cancel; on a page, the bare chevron.
+      // In a sheet iOS closes with Cancel.
       if (isEditorSheet(context)) {
         return CupertinoButton(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -133,34 +116,11 @@ class BackChip extends StatelessWidget {
           ),
         );
       }
-      return Semantics(
-        button: true,
-        label: MaterialLocalizations.of(context).backButtonTooltip,
-        excludeSemantics: true,
-        child: CupertinoButton(
-          padding: EdgeInsets.zero,
-          minimumSize: const Size(44, 44),
-          onPressed: () => Navigator.of(context).maybePop(),
-          child: Icon(CupertinoIcons.chevron_back, size: 26, color: c.ink),
-        ),
-      );
     }
-    return Material(
-      color: c.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(13),
-        side: BorderSide(color: c.border, width: 1.2),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(13),
-        onTap: () => Navigator.of(context).maybePop(),
-        child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Icon(SysIcons.backIos,
-              size: 17, color: c.ink),
-        ),
-      ),
+    return RoundIconButton(
+      icon: SysIcons.back,
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+      onPressed: () => Navigator.of(context).maybePop(),
     );
   }
 }

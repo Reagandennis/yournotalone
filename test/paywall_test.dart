@@ -4,11 +4,11 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:yournotalone/design/pillar_figure.dart';
+import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/billing/purchases_service.dart';
 import 'package:yournotalone/billing/paywall_copy.dart';
 import 'package:yournotalone/billing/trial_reminder.dart';
-import 'package:yournotalone/home/mood_face.dart';
-import 'package:yournotalone/home/mood_scale.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/home/home_ui.dart';
 import 'package:yournotalone/journal/journal_editor_screen.dart';
@@ -16,7 +16,6 @@ import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
 import 'package:yournotalone/onboarding/paywall_screen.dart';
 import 'package:yournotalone/onboarding/plan_screen.dart';
-import 'package:yournotalone/onboarding/therapy_offer_screen.dart';
 
 import 'fake_packages.dart';
 
@@ -129,7 +128,11 @@ void main() {
 
     expect(find.text('Support for the hard weeks'), findsOneWidget);
     expect(find.text('Licensed therapists'), findsOneWidget);
-    expect(find.byType(MoodFace), findsNWidgets(moodLevels.length));
+    // Someone who listens, not someone laughing.
+    expect(
+      tester.widget<PillarFigure>(find.byType(PillarFigure)).pillar,
+      Pillar.journal,
+    );
   });
 
   testWidgets('with a store: yearly first for steady, priced per month, '
@@ -169,8 +172,8 @@ void main() {
   });
 
   testWidgets('every check-in answer ends up at the paywall', (tester) async {
-    // The "struggling" branch used to finish onboarding at the therapy
-    // offer, so half of all new users never saw pricing at all.
+    // The "struggling" branch once finished onboarding at a therapy offer,
+    // so half of all new users never saw pricing at all.
     tallScreen(tester);
     await tester.pumpWidget(wrap(const CheckinScreen()));
     await tester.pumpAndSettle();
@@ -180,7 +183,7 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    // Their routine, then the therapy offer, then their plan.
+    // Their routine, then their plan, which holds the offer of a person.
     for (final answer in [
       '5 minutes',
       'Evening',
@@ -194,11 +197,8 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(TherapyOfferScreen), findsOneWidget);
-    await tester.tap(find.text('Not right now'));
-    await tester.pumpAndSettle();
-
     expect(find.byType(PlanScreen), findsOneWidget);
+    expect(find.text("You don't have to do this alone"), findsOneWidget);
     await tester.tap(find.text('Start my plan'));
     await tester.pumpAndSettle();
 

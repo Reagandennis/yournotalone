@@ -39,8 +39,13 @@ class LocalData {
     'discover.recent_searches',
     'discover.last_mood',
     'discover.opens',
+    // The sessions opened, and whether each was finished: shown back as
+    // "Your recent sessions".
+    'discover.starts',
     'discover.recommendations',
     'discover.not_for_me',
+    // The sounds played last (lib/sounds/recent_sounds.dart).
+    'sounds.recent',
     'courses.progress',
     'goals',
     'rhythm_goal',

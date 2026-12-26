@@ -32,7 +32,7 @@ enum ToolkitArtKind {
 }
 
 /// Abstract, geometric illustrations for the CBT toolkit — the "shapes and
-/// blobs" style of the reference design. Drawn in code, like [TherapyArt]:
+/// blobs" style of the reference design. Drawn in code:
 /// they stay sharp at any size, weigh nothing, and carry no stock-image
 /// licence. Each one is composed for a square [size] and is meant to sit
 /// flush against the right edge of a card.

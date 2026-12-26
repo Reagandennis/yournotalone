@@ -133,7 +133,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         decoration: BoxDecoration(
           color: c.card,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +141,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
             Text(
               worry.text,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 15,
                 color: decided ? c.textMuted : c.ink,
                 height: 1.4,
                 decoration: worry.outcome == 'let_go'
@@ -167,7 +167,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
               const SizedBox(height: 6),
               Text(
                 context.l10n.worryTimeCanYouAct,
-                style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                style: TextStyle(fontSize: 13, color: c.textMuted),
               ),
               const SizedBox(height: 8),
               Row(
@@ -246,7 +246,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
                             ? l10n.worryTimeNothingParked
                             : l10n.worryTimeParkedCount(parked),
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: c.ink,
                         ),
@@ -255,7 +255,7 @@ class _WorryTimeScreenState extends State<WorryTimeScreen>
                       Text(
                         l10n.worryTimeBestTime,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.4,
                         ),

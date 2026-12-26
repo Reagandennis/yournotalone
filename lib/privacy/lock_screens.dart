@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/dialogs.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
+import '../design/pillar_figure.dart';
 import '../brand_layout.dart';
 import '../l10n/l10n.dart';
 import 'app_lock.dart';
@@ -70,25 +72,36 @@ class _LockedViewState extends State<LockedView> {
       body: SafeArea(
         child: ReadableWidth(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(28, 12, 28, 28),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const BackChip(),
                 const Spacer(),
                 Center(
-                  child: Container(
-                    width: 76,
-                    height: 76,
-                    decoration: BoxDecoration(
-                      color: c.tint(Pillars.blue, 0.12),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.lock_rounded,
-                      size: 34,
-                      color: c.accent(Pillars.blue),
-                    ),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const PillarBadge(Pillar.recovery, size: 132),
+                      PositionedDirectional(
+                        end: 0,
+                        bottom: 0,
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: c.card,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: c.border),
+                          ),
+                          child: Icon(
+                            Icons.lock_rounded,
+                            size: 22,
+                            color: c.ink,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -96,7 +109,7 @@ class _LockedViewState extends State<LockedView> {
                   l10n.lockLockedTitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 21,
+                    fontSize: 22,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                     height: 1.25,
@@ -106,11 +119,7 @@ class _LockedViewState extends State<LockedView> {
                 Text(
                   l10n.lockLockedBody,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.5,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const Spacer(),
                 SizedBox(
@@ -150,15 +159,7 @@ class PrivacyCover extends StatelessWidget {
               child: ColoredBox(
                 color: context.brand.background,
                 child: Center(
-                  child: Image.asset(
-                    context.brand.pillarsAsset,
-                    width: 120,
-                    errorBuilder: (_, _, _) => Icon(
-                      Icons.lock_rounded,
-                      size: 40,
-                      color: context.brand.textMuted,
-                    ),
-                  ),
+                  child: const PillarRow(width: 220),
                 ),
               ),
             ),
@@ -225,7 +226,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
           child: ListenableBuilder(
             listenable: _lock,
             builder: (context, _) => ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -234,36 +235,25 @@ class _AppLockScreenState extends State<AppLockScreen> {
                 const SizedBox(height: 20),
                 Text(
                   l10n.lockScreenTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   l10n.lockScreenIntro,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 20),
                 Material(
                   color: c.card,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                    side: BorderSide(color: c.border, width: 1.2),
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: c.border),
                   ),
                   child: SwitchListTile.adaptive(
                     value: _lock.enabled,
                     onChanged: _busy ? null : _toggle,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     title: Text(
                       l10n.lockSwitchLabel,
@@ -295,7 +285,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
                             contentPadding: EdgeInsets.zero,
                             title: Text(
                               relockLabel(l10n, option),
-                              style: TextStyle(fontSize: 14.5, color: c.ink),
+                              style: TextStyle(fontSize: 15, color: c.ink),
                             ),
                           ),
                       ],

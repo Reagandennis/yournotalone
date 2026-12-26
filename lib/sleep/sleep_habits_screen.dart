@@ -83,7 +83,7 @@ class _SleepHabitsScreenState extends State<SleepHabitsScreen> {
                     child: Text(
                       h.question,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         color: c.ink,
                         height: 1.4,
                       ),
@@ -160,7 +160,7 @@ class _SleepHabitsScreenState extends State<SleepHabitsScreen> {
                     child: Text(
                       h.tip,
                       style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: 13,
                         color: c.ink,
                         height: 1.5,
                       ),

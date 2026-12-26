@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../adaptive/message.dart';
 import '../billing/purchases_service.dart';
 import '../brand.dart';
+import '../design/components.dart';
 import '../l10n/l10n.dart';
 import '../onboarding/paywall_screen.dart';
 
@@ -81,9 +82,11 @@ void showUpgradeSheet(
 }) {
   final meta = Supabase.instance.client.auth.currentUser?.userMetadata;
   final checkin = (meta?['wellbeing_checkin'] as String?) ?? 'steady';
-  Sentry.metrics.count('upgrade_sheet.shown', 1, attributes: {
-    'source': SentryAttribute.string(source),
-  });
+  Sentry.metrics.count(
+    'upgrade_sheet.shown',
+    1,
+    attributes: {'source': SentryAttribute.string(source)},
+  );
   final c = context.brand;
   final l10n = context.l10n;
   showModalBottomSheet<void>(
@@ -92,7 +95,7 @@ void showUpgradeSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (sheetContext) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(28, 26, 28, 30),
+      padding: const EdgeInsets.fromLTRB(20, 26, 20, 30),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -110,7 +113,7 @@ void showUpgradeSheet(
             item == null ? title : l10n.homeUiUnlockItem(item),
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: c.ink,
             ),
@@ -131,11 +134,7 @@ void showUpgradeSheet(
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13.5,
-              color: c.textMuted,
-              height: 1.5,
-            ),
+            style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
           ),
           const SizedBox(height: 22),
           ElevatedButton(
@@ -169,9 +168,8 @@ void showUpgradeSheet(
 /// `StateError('Not signed in')` from the repositories — and telling
 /// someone to check their connection when the fix is to log in again sends
 /// them somewhere they can't get out of.
-String errorMessage(Object error, String ifOffline) => error is StateError
-    ? currentL10n().homeUiSignedOutError
-    : ifOffline;
+String errorMessage(Object error, String ifOffline) =>
+    error is StateError ? currentL10n().homeUiSignedOutError : ifOffline;
 
 /// Standard placeholder for features that aren't built yet.
 void showComingSoon(BuildContext context, String feature) {
@@ -197,7 +195,7 @@ class SectionHeader extends StatelessWidget {
           child: Text(
             title,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: context.brand.ink,
             ),
@@ -216,34 +214,12 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Small "Premium" chip shown on locked content.
+/// Marks something that needs a plan: a small lock and nothing else. The
+/// word "Premium" is said when it is opened, and to a screen reader here.
 class PremiumChip extends StatelessWidget {
   const PremiumChip({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.brand;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
-        color: c.tint(Pillars.yellow, 0.12),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.lock_rounded, size: 10, color: c.ink),
-          const SizedBox(width: 3),
-          Text(
-            context.l10n.homeUiPremiumChip,
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              color: c.ink,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      LockMark(size: 22, label: context.l10n.homeUiPremiumChip);
 }

@@ -168,7 +168,7 @@ class _RecheckCardState extends State<RecheckCard> {
         Text(
           l10n.recheckHardTitle,
           style: TextStyle(
-            fontSize: 16,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -176,7 +176,7 @@ class _RecheckCardState extends State<RecheckCard> {
         const SizedBox(height: 6),
         Text(
           l10n.recheckHardBody,
-          style: TextStyle(fontSize: 13.5, color: c.textMuted, height: 1.5),
+          style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.5),
         ),
         const SizedBox(height: 14),
         ElevatedButton.icon(
@@ -210,7 +210,7 @@ class _RecheckCardState extends State<RecheckCard> {
     // A Material, not a decorated box, so the answers' ink shows.
     return Material(
       color: c.tint(Pillars.yellow, 0.10),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
         child: _hard
@@ -221,7 +221,7 @@ class _RecheckCardState extends State<RecheckCard> {
                   Text(
                     l10n.recheckTitle,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: c.ink,
                     ),
@@ -244,7 +244,7 @@ class _RecheckCardState extends State<RecheckCard> {
                       leading: Icon(_icon(answer), color: c.ink),
                       title: Text(
                         _label(l10n, answer),
-                        style: TextStyle(fontSize: 14.5, color: c.ink),
+                        style: TextStyle(fontSize: 15, color: c.ink),
                       ),
                       onTap: () => _answer(answer),
                     ),

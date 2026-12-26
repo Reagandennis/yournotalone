@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/spinner.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
+import '../design/components.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'recovery_repository.dart';
@@ -137,7 +139,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
               '$count',
               textAlign: TextAlign.right,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: c.textMuted,
               ),
@@ -167,7 +169,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11.5, color: c.textMuted),
+            style: TextStyle(fontSize: 12, color: c.textMuted),
           ),
         ],
       ),
@@ -183,7 +185,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
         children: [
           Text(
             l10n.triggerInsightsLoadError,
-            style: TextStyle(fontSize: 14, color: c.textMuted),
+            style: TextStyle(fontSize: 15, color: c.textMuted),
           ),
           const SizedBox(height: 10),
           OutlinedButton(onPressed: _load, child: Text(l10n.commonTryAgain)),
@@ -198,10 +200,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
       );
     }
     if (logs.isEmpty) {
-      return Text(
-        l10n.triggerInsightsEmpty,
-        style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.55),
-      );
+      return EmptyNote(l10n.triggerInsightsEmpty, pillar: Pillar.recovery);
     }
 
     final triggers = _ranked(logs, (log) => log.trigger);
@@ -221,7 +220,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
             color: c.tint(Pillars.black, 0.04),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
             children: [
@@ -247,7 +246,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: c.tint(Pillars.yellow, 0.12),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               children: [
@@ -260,7 +259,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
                       partOfDay,
                     ),
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: c.ink,
                       height: 1.45,
                     ),
@@ -294,7 +293,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
         Text(
           l10n.triggerInsightsFooter,
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: 13,
             color: c.textMuted,
             height: 1.5,
           ),
@@ -312,7 +311,7 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -321,23 +320,12 @@ class _TriggerInsightsScreenState extends State<TriggerInsightsScreen> {
                 const SizedBox(height: 20),
                 Text(
                   context.l10n.triggerInsightsTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 16),
+                const SizedBox(height: 6),
                 Text(
                   context.l10n.triggerInsightsSubtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: c.textMuted,
-                    height: 1.55,
-                  ),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 24),
                 _body(),

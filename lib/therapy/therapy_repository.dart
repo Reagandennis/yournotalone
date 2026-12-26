@@ -27,6 +27,22 @@ const therapySessionChargeCurrency = 'KES';
 /// channels). Add card and Apple Pay here (`therapyPaymentMethods` in the
 /// ARB files) once Paystack activates them.
 
+/// Where M-Pesa or Airtel Money, the only ways the Paystack account takes
+/// payment today, are in everyday use. Anywhere else the Therapy tab says
+/// card payment is coming, and offers to tell them when, instead of
+/// sending them to a payment they can't make. Drop this (and
+/// [canPayForTherapyIn]) once cards are switched on.
+const mobileMoneyCountries = {
+  'KE', 'TZ', 'UG', 'RW', 'ZM', 'MW', 'CD', 'MZ', 'LS', 'GH', //
+  'ET', 'EG', 'NG', 'MG', 'CG', 'GA', 'TD', 'NE', 'SC',
+};
+
+/// Whether someone whose prices are for [country] is offered payment
+/// today. A country that isn't known yet is: nothing says they can't pay,
+/// and the card names the ways to.
+bool canPayForTherapyIn(String? country) =>
+    country == null || mobileMoneyCountries.contains(country);
+
 /// How far ahead a session can still be cancelled from the app, with a
 /// refund. Later than this — or not joining at all — isn't refunded. The
 /// database enforces the same cutoff (`therapy_cancel_notice()`, 0019).
@@ -586,6 +602,25 @@ class TherapyRepository {
     final id = _client.auth.currentUser?.id;
     if (id == null) throw StateError('Not signed in');
     return id;
+  }
+
+  /// Whether they've asked to be told when a session can be paid for by
+  /// card.
+  bool get wantsCardNotice =>
+      _client.auth.currentUser?.userMetadata?['therapy_card_notify'] != null;
+
+  /// Notes on their account that they want to hear when card payment is
+  /// on, with the country their price was for, so the care team can write
+  /// to them (supabase/account_ops.sql has the query).
+  Future<void> askForCardNotice(String? country) async {
+    await _client.auth.updateUser(
+      UserAttributes(
+        data: {
+          'therapy_card_notify': country ?? 'unknown',
+          'therapy_card_notify_at': DateTime.now().toUtc().toIso8601String(),
+        },
+      ),
+    );
   }
 
   Future<List<TherapyRequest>> fetchRequests() async {

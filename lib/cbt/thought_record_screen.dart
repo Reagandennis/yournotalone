@@ -153,7 +153,7 @@ class _ThoughtRecordScreenState extends State<ThoughtRecordScreen> {
         Text(
           context.l10n.thoughtRecordOutOf100(value.round()),
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 15,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -226,9 +226,9 @@ class _ThoughtRecordScreenState extends State<ThoughtRecordScreen> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Material(
                 color: _traps.contains(trap.name) ? c.ink : c.card,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
                   onTap: () => setState(
                     () => _traps.contains(trap.name)
                         ? _traps.remove(trap.name)
@@ -256,7 +256,7 @@ class _ThoughtRecordScreenState extends State<ThoughtRecordScreen> {
                               Text(
                                 trap.name,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: _traps.contains(trap.name)
                                       ? c.onInk
@@ -316,7 +316,7 @@ class _ThoughtRecordScreenState extends State<ThoughtRecordScreen> {
                       child: Text(
                         l10n.cbtBullet(trap.ask),
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: c.textMuted,
                           height: 1.45,
                         ),
@@ -362,7 +362,7 @@ class _ThoughtRecordScreenState extends State<ThoughtRecordScreen> {
             child: Text(
               _summary,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 13,
                 color: c.ink,
                 height: 1.55,
               ),

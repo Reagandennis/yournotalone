@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../brand.dart';
+import '../brand_layout.dart';
+import '../design/components.dart';
+import '../design/pillar_figure.dart';
+import '../design/tokens.dart';
 import '../l10n/l10n.dart';
-import 'apple_auth.dart';
-import 'apple_button.dart';
-import 'auth_ui.dart';
-import 'google_button.dart';
+import '../support/crisis_screen.dart';
 import 'login_screen.dart';
 import 'signup_screen.dart';
 
-/// The first screen on a phone where nobody has signed in yet: what this
-/// is, and a way in. It used to open on "Welcome back" and a login form,
-/// greeting people who had never been here and hiding "Create an account"
-/// in the footer.
+/// The first screen on a phone where nobody has signed in yet: the four
+/// pillars in front of the sun, one line about what this is, and two ways
+/// on. Apple, Google and email are all on the page each of them opens.
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
 
@@ -35,42 +36,150 @@ class IntroScreen extends StatelessWidget {
     );
   }
 
+  /// All four, in logo order, shoulder to shoulder.
+  Widget _pillars(double width) {
+    const gap = 6.0;
+    final each = (width - 3 * gap) / 4;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final pillar in Pillar.values) ...[
+          if (pillar.index > 0) const SizedBox(width: gap),
+          PillarFigure(pillar, width: each),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final c = context.brand;
+    final t = context.type;
     final l10n = context.l10n;
-    return AuthScaffold(
-      footer: Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            l10n.authHaveAccount,
-            style: TextStyle(fontSize: 14, color: context.brand.textMuted),
-          ),
-          TextButton(
-            onPressed: () => _logIn(context),
-            child: Text(l10n.authLogIn),
-          ),
-        ],
+    final sky = Sky.welcome(c);
+    final size = MediaQuery.sizeOf(context);
+    final padding = MediaQuery.paddingOf(context);
+    final tablet = size.shortestSide >= 600;
+    // Four across a phone; on a tablet, or a short window, no taller than
+    // leaves room for the words.
+    final row = [
+      size.width - 2 * Space.page,
+      tablet ? 560.0 : 480.0,
+      size.height * 0.62,
+    ].reduce((a, b) => a < b ? a : b);
+    final figures = (row - 18) / 4 * PillarFigure.aspect;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: c.systemOverlayStyle.copyWith(
+        statusBarBrightness: sky.isDark ? Brightness.dark : Brightness.light,
+        statusBarIconBrightness: sky.isDark
+            ? Brightness.light
+            : Brightness.dark,
+        systemNavigationBarColor: c.background,
       ),
-      title: l10n.authIntroTitle,
-      subtitle: l10n.authIntroSubtitle,
-      children: [
-        ElevatedButton(
-          onPressed: () => _signUp(context),
-          child: Text(l10n.authCreateAnAccount),
+      child: Scaffold(
+        body: FlexibleColumn(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ColoredBox(
+              color: sky.ground,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  Space.page,
+                  padding.top + (tablet ? size.height * 0.10 : Space.xl),
+                  Space.page,
+                  Space.m,
+                ),
+                child: Column(
+                  children: [
+                    Text(appName, style: t.heading.copyWith(color: sky.on)),
+                    const SizedBox(height: Space.m),
+                    ReadableWidth(
+                      maxWidth: tablet ? 640 : 440,
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.brandTagline,
+                          textAlign: TextAlign.center,
+                          style: t.display.copyWith(
+                            fontSize: tablet ? 64 : 40,
+                            height: 1.05,
+                            color: sky.on,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: Space.m),
+                    ReadableWidth(
+                      maxWidth: tablet ? 480 : 320,
+                      child: Text(
+                        l10n.introPromiseDailyBody,
+                        textAlign: TextAlign.center,
+                        style: t.body.copyWith(
+                          fontSize: tablet ? 22 : 15,
+                          color: sky.on,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: CustomPaint(
+                painter: SkyPainter(
+                  sky,
+                  // The sun comes up behind the pillars, wider than the
+                  // screen on a phone.
+                  radius: (size.width * 0.78).clamp(220.0, figures * 1.75),
+                  drop: figures * 0.28,
+                  within: true,
+                  hill: c.background,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: Space.xxl, bottom: 26),
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: _pillars(row),
+                  ),
+                ),
+              ),
+            ),
+            ColoredBox(
+              color: c.background,
+              child: ReadableWidth(
+                maxWidth: 440,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    Space.page,
+                    Space.s,
+                    Space.page,
+                    Space.s + padding.bottom,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      PillButton(
+                        label: l10n.introGetStarted,
+                        expand: true,
+                        onPressed: () => _signUp(context),
+                      ),
+                      const SizedBox(height: Space.xs),
+                      PillButton(
+                        label: l10n.introHaveAccount,
+                        kind: PillButtonKind.quiet,
+                        expand: true,
+                        onPressed: () => _logIn(context),
+                      ),
+                      // Crisis numbers need no account.
+                      const CrisisFooter(offerBooking: false),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 24),
-        const AuthDivider(),
-        const SizedBox(height: 24),
-        if (AppleAuth.isSupported) ...[
-          const AppleAuthButton(),
-          const SizedBox(height: 12),
-        ],
-        const GoogleAuthButton(),
-        const SizedBox(height: 18),
-        const SignupAgreement(),
-      ],
+      ),
     );
   }
 }

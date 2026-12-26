@@ -132,6 +132,21 @@ class UsageStore {
     }
   }
 
+  /// The timed practices opened last, newest first, each once.
+  Future<List<String>> recentTimed({int max = 6}) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final seen = <String>{};
+      return [
+        for (final start in await _starts(prefs))
+          if (seen.add(start.id)) start.id,
+      ].take(max).toList();
+    } catch (e) {
+      debugPrint('Recent sessions unavailable: $e');
+      return const [];
+    }
+  }
+
   /// A practice was finished and logged: [kind] and [title] as
   /// [PracticeRepository.logSession] has them. Marks its latest open
   /// start. Urge surfing is logged as a meditation but listed under

@@ -57,8 +57,8 @@ class RhythmCard extends StatelessWidget {
       child: Material(
         color: c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: c.border, width: 1.2),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: c.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -94,7 +94,7 @@ class RhythmCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       rhythmDetail(r, context.l10n),
-                      style: TextStyle(fontSize: 12.5, color: c.textMuted),
+                      style: TextStyle(fontSize: 13, color: c.textMuted),
                     ),
                     const SizedBox(height: 14),
                     RhythmWeek(rhythm: r),
@@ -152,7 +152,7 @@ class RhythmWeek extends StatelessWidget {
                 Text(
                   _dayLetters(context.l10n)[i],
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 12,
                     fontWeight: i == r.todayIndex
                         ? FontWeight.w600
                         : FontWeight.w400,

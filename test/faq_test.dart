@@ -31,6 +31,8 @@ void main() {
 
     final question = find.text('Who can read my journal?');
     await tester.scrollUntilVisible(question, 300);
+    await tester.ensureVisible(question);
+    await tester.pumpAndSettle();
     expect(find.textContaining('row-level security'), findsNothing);
 
     await tester.tap(question);

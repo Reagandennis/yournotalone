@@ -16,6 +16,7 @@ import 'package:yournotalone/cbt/thought_record_screen.dart';
 import 'package:yournotalone/cbt/worry_time_screen.dart';
 import 'package:yournotalone/content/content_catalog.dart';
 import 'package:yournotalone/home/explore_tab.dart';
+import 'package:yournotalone/home/home_ui.dart';
 import 'package:yournotalone/journal/journal_repository.dart';
 import 'package:yournotalone/toolkit/toolkit_hub.dart';
 
@@ -83,8 +84,8 @@ void main() {
     await tester.pumpWidget(_wrap(const Scaffold(body: ExploreTab())));
     await tester.pumpAndSettle();
 
-    await _scrollTo(tester, find.text('CBT for Therapy'));
-    await tester.tap(find.text('CBT for Therapy'));
+    await _scrollTo(tester, find.text('CBT thought tools'));
+    await tester.tap(find.text('CBT thought tools'));
     await tester.pumpAndSettle();
 
     expect(find.byType(CbtScreen), findsOneWidget);
@@ -112,10 +113,12 @@ void main() {
     final reads = [for (final l in toolkitLessons(cbtAccent, cbtLessons)) l.premium];
     expect(find.text('1 free · 5 Premium'), findsOneWidget); // tools
     expect(find.text(ToolkitHub.countLine(reads)), findsOneWidget); // reads
+    // Each locked card carries the lock, and none of them the word.
     expect(
-      find.text('Premium'),
+      find.byType(PremiumChip),
       findsNWidgets(5 + reads.where((p) => p).length),
     );
+    expect(find.text('Premium'), findsNothing);
 
     // The taste opens…
     await tester.tap(find.text('Grounding: 5-4-3-2-1'));

@@ -267,6 +267,7 @@ class PlanAnswers {
     List<Need>? goals,
     TimeBudget? time,
     PracticeTime? practiceTime,
+    bool? practiceReminder,
     Experience? experience,
     PracticeFormat? format,
   }) => PlanAnswers(
@@ -276,7 +277,7 @@ class PlanAnswers {
     goals: goals ?? this.goals,
     time: time ?? this.time,
     practiceTime: practiceTime ?? this.practiceTime,
-    practiceReminder: practiceReminder,
+    practiceReminder: practiceReminder ?? this.practiceReminder,
     experience: experience ?? this.experience,
     format: format ?? this.format,
     planId: planId,

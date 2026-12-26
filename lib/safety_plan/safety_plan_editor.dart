@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/dialogs.dart';
 import '../adaptive/haptics.dart';
 import '../adaptive/icons.dart';
@@ -191,7 +192,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
         body: SafeArea(
           child: ReadableWidth(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(28, 12, 28, 40),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
@@ -200,19 +201,12 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
                 const SizedBox(height: 20),
                 Text(
                   l10n.safetyPlanTitle,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w600,
-                    color: c.ink,
-                    height: 1.2,
-                  ),
+                  style: context.type.display,
                 ),
-                const SizedBox(height: 12),
-                const PillarStripe(),
-                const SizedBox(height: 12),
+                const SizedBox(height: 6),
                 Text(
                   l10n.safetyPlanEditorIntro,
-                  style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.5),
+                  style: context.type.body.copyWith(color: c.textMuted),
                 ),
                 const SizedBox(height: 8),
                 for (final (i, step) in PlanStep.values.indexed)
@@ -324,7 +318,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
             const SizedBox(height: 4),
             Text(
               l10n.safetyPlanIdeas,
-              style: TextStyle(fontSize: 12.5, color: c.textMuted),
+              style: TextStyle(fontSize: 13, color: c.textMuted),
             ),
             const SizedBox(height: 6),
             Wrap(
@@ -372,7 +366,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
                 child: Text(
                   step.title(l10n),
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: c.ink,
                   ),
@@ -450,7 +444,7 @@ class _SafetyPlanEditorState extends State<SafetyPlanEditor> {
     child: Text(
       text,
       style: TextStyle(
-        fontSize: 12.5,
+        fontSize: 13,
         color: context.brand.textMuted,
         height: 1.4,
       ),

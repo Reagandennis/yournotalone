@@ -93,7 +93,7 @@ class _CountrySheetState extends State<_CountrySheet> {
                   l10n.therapyPriceCountryDetail,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: c.textMuted,
                     height: 1.45,
                   ),

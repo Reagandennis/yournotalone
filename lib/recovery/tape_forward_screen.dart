@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design/tokens.dart';
 import '../adaptive/haptics.dart';
 import '../adaptive/message.dart';
 import '../auth/auth_ui.dart';
@@ -122,8 +123,8 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: c.card,
-          border: Border.all(color: c.border, width: 1.2),
-          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: c.border),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,7 +158,7 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
             Text(
               step.question,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 13,
                 color: c.ink,
                 height: 1.5,
               ),
@@ -176,7 +177,7 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
                 ),
                 contentPadding: const EdgeInsets.all(14),
               ),
-              style: const TextStyle(fontSize: 14, height: 1.5),
+              style: const TextStyle(fontSize: 15, height: 1.5),
             ),
           ],
         ),
@@ -198,7 +199,7 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(28, 12, 28, 32),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                 children: [
                   const Align(
                     alignment: Alignment.centerLeft,
@@ -207,23 +208,12 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
                   const SizedBox(height: 20),
                   Text(
                     l10n.tapeForwardTitle,
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w600,
-                      color: c.ink,
-                      height: 1.2,
-                    ),
+                    style: context.type.display,
                   ),
-                  const SizedBox(height: 12),
-                  const PillarStripe(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 6),
                   Text(
                     l10n.tapeForwardIntro,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: c.textMuted,
-                      height: 1.55,
-                    ),
+                    style: context.type.body.copyWith(color: c.textMuted),
                   ),
                   const SizedBox(height: 24),
                   for (var i = 0; i < _stepCount; i++) _stepCard(i),
@@ -239,7 +229,7 @@ class _TapeForwardScreenState extends State<TapeForwardScreen> {
                     l10n.tapeForwardFooter,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: c.textMuted,
                       height: 1.45,
                     ),

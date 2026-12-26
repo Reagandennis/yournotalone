@@ -266,7 +266,7 @@ class _GuidedExerciseScreenState extends State<GuidedExerciseScreen> {
           l10n.guidedDoneTitle,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 22,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -275,7 +275,7 @@ class _GuidedExerciseScreenState extends State<GuidedExerciseScreen> {
         Text(
           l10n.guidedDoneBody,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.6),
+          style: TextStyle(fontSize: 15, color: c.textMuted, height: 1.6),
         ),
         const SizedBox(height: 28),
         if (wrote) ...[

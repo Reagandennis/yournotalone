@@ -136,3 +136,31 @@
 -- Who currently has it:
 -- select email from auth.users
 --  where raw_app_meta_data ->> 'therapy_fee_waived' = 'true';
+
+-- ── 6. Who asked to be told when sessions can be paid for by card ─
+-- Outside the countries where M-Pesa or Airtel Money are used, the
+-- Therapy tab says card payment is coming and offers "Tell me when I can
+-- pay by card" (lib/therapy/therapy_repository.dart, askForCardNotice).
+-- That writes the country their price was for, and when they asked, to
+-- their own user metadata. Once cards are switched on in Paystack, write
+-- to these people.
+--
+-- select email,
+--        raw_user_meta_data ->> 'therapy_card_notify'    as country,
+--        raw_user_meta_data ->> 'therapy_card_notify_at' as asked_at
+--   from auth.users
+--  where raw_user_meta_data ? 'therapy_card_notify'
+--  order by 3;
+--
+-- How many, by country:
+-- select raw_user_meta_data ->> 'therapy_card_notify' as country, count(*)
+--   from auth.users
+--  where raw_user_meta_data ? 'therapy_card_notify'
+--  group by 1 order by 2 desc;
+--
+-- After writing to them, clear the note so they aren't written to twice:
+-- update auth.users
+--    set raw_user_meta_data = raw_user_meta_data
+--                             - 'therapy_card_notify'
+--                             - 'therapy_card_notify_at'
+--  where raw_user_meta_data ? 'therapy_card_notify';

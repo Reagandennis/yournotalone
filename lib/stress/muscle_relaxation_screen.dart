@@ -118,7 +118,7 @@ class _MuscleRelaxationScreenState extends State<MuscleRelaxationScreen>
                           ? l10n.muscleRelaxTense
                           : l10n.muscleRelaxRelease,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: _tensing ? c.onInk : c.ink,
                       ),

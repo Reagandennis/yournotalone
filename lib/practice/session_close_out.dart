@@ -115,14 +115,14 @@ class _SessionCloseOutState extends State<SessionCloseOut> {
         child: Material(
           color: picked ? c.tint(widget.accent, 0.16) : c.card,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             side: BorderSide(
               color: picked ? c.accent(widget.accent) : c.border,
               width: 1.2,
             ),
           ),
           child: InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             onTap: () => _pick(feeling),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
@@ -159,7 +159,7 @@ class _SessionCloseOutState extends State<SessionCloseOut> {
         Text(
           _picked == null ? l10n.closeOutHowDoYouFeel : l10n.closeOutNoted,
           style: TextStyle(
-            fontSize: 14.5,
+            fontSize: 15,
             fontWeight: FontWeight.w600,
             color: c.ink,
           ),
@@ -167,7 +167,7 @@ class _SessionCloseOutState extends State<SessionCloseOut> {
         const SizedBox(height: 2),
         Text(
           l10n.closeOutCompared,
-          style: TextStyle(fontSize: 12.5, color: c.textMuted),
+          style: TextStyle(fontSize: 13, color: c.textMuted),
         ),
         const SizedBox(height: 10),
         Row(

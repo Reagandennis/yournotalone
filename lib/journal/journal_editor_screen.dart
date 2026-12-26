@@ -344,7 +344,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: kReadableMaxWidth),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(28, 12, 28, 0),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -369,7 +369,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                       controller: _title,
                       textCapitalization: TextCapitalization.sentences,
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 22,
                         fontWeight: FontWeight.w600,
                         color: c.ink,
                       ),
@@ -382,7 +382,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                         focusedBorder: InputBorder.none,
                         hintText: l10n.journalEditorTitleHint,
                         hintStyle: TextStyle(
-                          fontSize: 20,
+                          fontSize: 22,
                           fontWeight: FontWeight.w600,
                           color: c.border,
                         ),
