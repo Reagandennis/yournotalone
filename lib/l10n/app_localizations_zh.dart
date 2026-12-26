@@ -6693,6 +6693,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get introPromisePeopleBody => '与持证治疗师进行私密咨询。';
 
   @override
+  String get introGetStarted => '开始';
+
+  @override
+  String get introHaveAccount => '我已有账号';
+
+  @override
   String get introFree => '注册账号免费。';
 
   @override

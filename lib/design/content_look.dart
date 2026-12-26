@@ -1,5 +1,4 @@
 import '../discover/content_index.dart';
-import 'illustration.dart';
 import 'tokens.dart';
 
 /// The pillar a piece of content belongs to, so it wears that pillar's
@@ -20,22 +19,6 @@ Pillar pillarOf(ContentItem item) => switch (item.kind) {
         ? Pillar.wellbeing
         : Pillar.journal,
 };
-
-/// The drawing that goes with [item] on a hero card: its pillar's own,
-/// or the one at rest for something meant for the night.
-Scene sceneOf(ContentItem item) {
-  if (item.needs.contains(Need.sleep) &&
-      item.dayParts.contains(DayPart.night) &&
-      item.kind != ContentKind.prompt) {
-    return Scene.rest;
-  }
-  return switch (pillarOf(item)) {
-    Pillar.journal => Scene.journal,
-    Pillar.meditate => Scene.meditate,
-    Pillar.recovery => Scene.recovery,
-    Pillar.wellbeing => Scene.wellbeing,
-  };
-}
 
 /// The pillar most of what answers [need] lives in: the colour of a course
 /// or a list that is about that one need.

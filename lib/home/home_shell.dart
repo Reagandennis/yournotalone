@@ -40,8 +40,7 @@ import 'you_tab.dart';
 /// again on top of itself. If they're already in the call, nothing moves.
 void openSessionScreen(String payload) {
   final navigator = appNavigatorKey.currentState;
-  if (navigator == null ||
-      Supabase.instance.client.auth.currentUser == null) {
+  if (navigator == null || Supabase.instance.client.auth.currentUser == null) {
     return;
   }
   if (isNudgePayload(payload)) {
@@ -52,9 +51,11 @@ void openSessionScreen(String payload) {
   if (payload == sessionPrepPayload || payload == sessionReflectPayload) {
     if (appRoutes.isOpen(CallScreen.routeName)) return;
     final prep = payload == sessionPrepPayload;
-    Sentry.metrics.count('session_note.opened', 1, attributes: {
-      'kind': SentryAttribute.string(prep ? 'prep' : 'reflect'),
-    });
+    Sentry.metrics.count(
+      'session_note.opened',
+      1,
+      attributes: {'kind': SentryAttribute.string(prep ? 'prep' : 'reflect')},
+    );
     final l10n = currentL10n();
     navigator.popUntil((route) => route.isFirst);
     openNewJournalEntry(
@@ -116,18 +117,18 @@ final homeTabRequest = ValueNotifier<int?>(null);
 void openReminderTarget(NavigatorState navigator, String kindName) {
   final kind = ReminderKind.values.asNameMap()[kindName];
   if (kind == null) return;
-  Sentry.metrics.count('reminder.opened', 1, attributes: {
-    'kind': SentryAttribute.string(kind.name),
-  });
+  Sentry.metrics.count(
+    'reminder.opened',
+    1,
+    attributes: {'kind': SentryAttribute.string(kind.name)},
+  );
   if (appRoutes.isOpen(CallScreen.routeName)) return;
   navigator.popUntil((route) => route.isFirst);
   switch (kind) {
     case ReminderKind.checkin:
       homeTabRequest.value = ShellTab.today;
     case ReminderKind.pledge:
-      navigator.push(
-        MaterialPageRoute(builder: (_) => const RecoveryScreen()),
-      );
+      navigator.push(MaterialPageRoute(builder: (_) => const RecoveryScreen()));
     case ReminderKind.journal:
       navigator.push(
         MaterialPageRoute(builder: (_) => const JournalHubScreen()),
@@ -209,8 +210,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) => _askAboutDownloads());
     final payload = LocalNotifications.takeLaunchPayload();
     if (payload != null) {
-      WidgetsBinding.instance
-          .addPostFrameCallback((_) => openSessionScreen(payload));
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => openSessionScreen(payload),
+      );
     }
   }
 
@@ -255,7 +257,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     return [
       GlassTab(
         icon: ios ? CupertinoIcons.sun_max : Icons.wb_sunny_outlined,
-        selectedIcon: ios ? CupertinoIcons.sun_max_fill : Icons.wb_sunny_rounded,
+        selectedIcon: ios
+            ? CupertinoIcons.sun_max_fill
+            : Icons.wb_sunny_rounded,
         label: l10n.shellTabToday,
       ),
       GlassTab(
@@ -295,13 +299,24 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           reselected: _shown[ShellTab.today],
           therapyPrice: widget.therapyPrice,
         ),
-        const ExploreTab(),
+        // Today's sky runs up behind the status bar; the others start
+        // below it.
+        const SafeArea(bottom: false, child: ExploreTab()),
         if (_opened.contains(ShellTab.therapy))
-          TherapyScreen(embedded: true, reselected: _shown[ShellTab.therapy])
+          SafeArea(
+            bottom: false,
+            child: TherapyScreen(
+              embedded: true,
+              reselected: _shown[ShellTab.therapy],
+            ),
+          )
         else
           const SizedBox.shrink(),
         if (_opened.contains(ShellTab.you))
-          YouTab(reselected: _shown[ShellTab.you])
+          SafeArea(
+            bottom: false,
+            child: YouTab(reselected: _shown[ShellTab.you]),
+          )
         else
           const SizedBox.shrink(),
       ],
@@ -369,7 +384,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         : inset + 12;
     return Scaffold(
       extendBody: true,
-      body: SafeArea(bottom: false, child: tabs),
+      body: SafeArea(top: false, bottom: false, child: tabs),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.fromLTRB(Space.l, 0, Space.l, gap),
         child: GlassTabBar(

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'brand.dart';
+import 'design/pillar_figure.dart';
 import 'design/pillars_mark.dart';
 import 'l10n/l10n.dart';
 
@@ -39,6 +40,13 @@ class _SplashScreenState extends State<SplashScreen>
         Future.delayed(const Duration(milliseconds: 600), _goToNext);
       }
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The first page after this one stands on these pictures.
+    PillarFigure.precache(context);
   }
 
   void _goToNext() {

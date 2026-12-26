@@ -9535,6 +9535,14 @@
   "@introPromisePeopleBody": {
     "description": "Welcome screen, third promise: one line."
   },
+  "introGetStarted": "Get started",
+  "@introGetStarted": {
+    "description": "Welcome screen: the main button. Opens the page where an account is made."
+  },
+  "introHaveAccount": "I have an account",
+  "@introHaveAccount": {
+    "description": "Welcome screen: the button under the main one. Opens the log-in page."
+  },
   "introFree": "Making an account is free.",
   "@introFree": {
     "description": "Welcome screen: small line above the buttons."

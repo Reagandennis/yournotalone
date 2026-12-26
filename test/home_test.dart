@@ -8,6 +8,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/app_navigation.dart';
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
+import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/home/home_shell.dart';
 import 'package:yournotalone/home/home_tab.dart';
 import 'package:yournotalone/home/mood_face.dart';
@@ -89,6 +91,39 @@ void main() {
         detectSessionInUri: false,
       ),
     );
+  });
+
+  testWidgets('nobody is laughing on Today after a low check-in', (
+    tester,
+  ) async {
+    Future<Set<Pillar>> shownAfter(int mood) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(),
+          home: Scaffold(
+            body: HomeTab(
+              key: ValueKey(mood),
+              practice: _NoPractice(),
+              mood: _Moods()..today = mood,
+              therapyRequests: () async => const [],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return {
+        for (final figure in tester.widgetList<PillarFigure>(
+          find.byType(PillarFigure, skipOffstage: false),
+        ))
+          figure.pillar,
+      };
+    }
+
+    for (final mood in [0, 1]) {
+      final shown = await shownAfter(mood);
+      expect(shown, isNotEmpty);
+      expect(shown, isNot(contains(Pillar.wellbeing)), reason: 'mood $mood');
+    }
   });
 
   testWidgets('home shell switches between the four tabs', (tester) async {

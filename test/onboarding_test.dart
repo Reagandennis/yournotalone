@@ -4,11 +4,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/auth/intro_screen.dart';
+import 'package:yournotalone/auth/login_screen.dart';
 import 'package:yournotalone/auth/signup_screen.dart';
 import 'package:yournotalone/billing/pricing_copy.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/design/components.dart';
-import 'package:yournotalone/design/illustration.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
+import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/onboarding/checkin_screen.dart';
 import 'package:yournotalone/onboarding/onboarding_ui.dart';
 
@@ -51,7 +53,7 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('the welcome is one screen: three promises and every way in', (
+  testWidgets('the welcome is one screen: the four pillars and two ways on', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -60,23 +62,29 @@ void main() {
     await tester.pumpWidget(wrap(const IntroScreen()));
     await tester.pump();
 
-    expect(find.text('Welcome to MindPillars'), findsOneWidget);
+    expect(find.text('MindPillars'), findsOneWidget);
     expect(find.text("You're not alone"), findsOneWidget);
-    for (final promise in [
-      'One small thing a day',
-      'Help for the hard moments',
-      'A person when you want one',
-    ]) {
-      expect(find.text(promise), findsOneWidget, reason: promise);
-    }
-    expect(find.byType(SceneArt), findsNWidgets(3));
-    expect(find.text('Create an account'), findsOneWidget);
-    expect(find.text('Log in'), findsOneWidget);
+    expect(
+      tester.widgetList<PillarFigure>(find.byType(PillarFigure)).map(
+        (figure) => figure.pillar,
+      ),
+      Pillar.values,
+    );
+    // Help needs no account.
+    expect(find.textContaining('In crisis'), findsOneWidget);
 
-    // Making an account is the next screen, not three screens away.
-    await tester.tap(find.text('Create an account'));
+    // Making an account is the next screen, not three screens away, and
+    // every way to make one is on it.
+    await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
     expect(find.byType(SignupScreen), findsOneWidget);
+    expect(find.text('Continue with Google'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('I have an account'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('three dots: how you are, your routine, your plan', (

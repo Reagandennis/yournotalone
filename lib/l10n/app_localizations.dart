@@ -11298,6 +11298,18 @@ abstract class AppLocalizations {
   /// **'Private sessions with licensed therapists.'**
   String get introPromisePeopleBody;
 
+  /// Welcome screen: the main button. Opens the page where an account is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get introGetStarted;
+
+  /// Welcome screen: the button under the main one. Opens the log-in page.
+  ///
+  /// In en, this message translates to:
+  /// **'I have an account'**
+  String get introHaveAccount;
+
   /// Welcome screen: small line above the buttons.
   ///
   /// In en, this message translates to:

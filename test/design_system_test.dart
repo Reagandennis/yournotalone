@@ -7,6 +7,7 @@ import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/design/gallery_screen.dart';
 import 'package:yournotalone/design/illustration.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
 import 'package:yournotalone/design/pillars_mark.dart';
 import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/splash_screen.dart';
@@ -39,6 +40,7 @@ void main() {
             greaterThanOrEqualTo(4.5),
           );
           expect(_contrast(tone.onSoft, tone.soft), greaterThanOrEqualTo(4.5));
+          expect(_contrast(tone.onWash, tone.wash), greaterThanOrEqualTo(4.5));
           // The pill at the foot of a hero card swaps the two.
           expect(
             _contrast(tone.solid, tone.onSolid),
@@ -362,6 +364,105 @@ void main() {
         greaterThanOrEqualTo(48),
       );
       handle.dispose();
+    });
+  });
+
+  group('the pillar figures', () {
+    test('words read on every sky and every ring of its sun', () {
+      for (final c in [BrandColors.light, BrandColors.dark]) {
+        for (var hour = 0; hour < 24; hour++) {
+          final sky = Sky.at(hour, c);
+          for (final colour in [sky.ground, ...sky.bands]) {
+            expect(
+              _contrast(sky.on, colour),
+              greaterThanOrEqualTo(4.5),
+              reason: 'at $hour',
+            );
+          }
+        }
+        // The welcome keeps its words on the ground, off the sun.
+        final welcome = Sky.welcome(c);
+        expect(_contrast(welcome.on, welcome.ground), greaterThan(4.5));
+      }
+    });
+
+    test('the sky is never bright in the dark, or in the small hours', () {
+      for (var hour = 0; hour < 24; hour++) {
+        expect(Sky.at(hour, BrandColors.dark), Sky.night);
+      }
+      expect(Sky.at(3, BrandColors.light), Sky.night);
+      expect(Sky.at(9, BrandColors.light), Sky.day);
+      expect(Sky.at(19, BrandColors.light), Sky.evening);
+      expect(Sky.at(22, BrandColors.light), Sky.night);
+    });
+
+    test('no card has its own pillar for a friend', () {
+      for (final pillar in Pillar.values) {
+        expect(HeroCard.friendOf(pillar), isNot(pillar));
+        // Nor, on a hard day, the laughing one.
+        final gentle = HeroCard.friendOf(pillar, gentle: true);
+        expect(gentle, isNot(pillar));
+        expect(gentle, isNot(Pillar.wellbeing));
+      }
+    });
+
+    testWidgets('all of them load, in both modes, and say nothing', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      for (final brightness in Brightness.values) {
+        await tester.pumpWidget(
+          _app(
+            Row(
+              children: [
+                for (final pillar in Pillar.values)
+                  PillarFigure(pillar, width: 60),
+              ],
+            ),
+            brightness: brightness,
+          ),
+        );
+        await tester.runAsync(
+          () => PillarFigure.precache(tester.element(find.byType(Row).first)),
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+        for (final image in tester.widgetList<RawImage>(
+          find.byType(RawImage),
+        )) {
+          expect(image.image, isNotNull);
+          expect(
+            image.image!.height / image.image!.width,
+            closeTo(PillarFigure.aspect, 0.001),
+          );
+        }
+        expect(find.byType(RawImage), findsNWidgets(4));
+      }
+      expect(tester.getSemantics(find.byType(Row).first).label, isEmpty);
+      handle.dispose();
+    });
+
+    testWidgets('looks over a low edge, and stands on a far one', (
+      tester,
+    ) async {
+      Future<Rect> peek(double height) async {
+        await tester.pumpWidget(
+          _app(
+            SizedBox(
+              width: 100,
+              height: height,
+              child: const PillarPeek(Pillar.meditate, width: 100),
+            ),
+          ),
+        );
+        final box = tester.getRect(find.byType(PillarPeek));
+        return tester
+            .getRect(find.byType(PillarFigure))
+            .shift(-box.topLeft);
+      }
+
+      expect((await peek(130)).top, 0);
+      expect((await peek(400)).bottom, 400);
     });
   });
 

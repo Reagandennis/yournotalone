@@ -1860,6 +1860,8 @@
   "introPromiseToolsBody": "冥想、声音、日记和康复工具，尽在一处。",
   "introPromisePeopleTitle": "需要时，有人在",
   "introPromisePeopleBody": "与持证治疗师进行私密咨询。",
+  "introGetStarted": "开始",
+  "introHaveAccount": "我已有账号",
   "introFree": "注册账号免费。",
   "planReminderTitle": "在 {time} 提醒我",
   "planReminderBody": "每天一次提醒，在你选择的时间。手机会询问一次；你可以随时在设置中更改。",

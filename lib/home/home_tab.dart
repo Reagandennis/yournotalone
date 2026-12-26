@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -18,7 +19,7 @@ import '../courses/course_catalog.dart';
 import '../courses/course_progress.dart';
 import '../design/components.dart';
 import '../design/content_look.dart';
-import '../design/illustration.dart';
+import '../design/pillar_figure.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_tags.dart';
@@ -472,10 +473,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
           _rhythm = saved.$4;
         });
       }
-      showAppMessage(context, errorMessage(
-              e,
-              context.l10n.homeMoodSaveFailed,
-            ));
+      showAppMessage(context, errorMessage(e, context.l10n.homeMoodSaveFailed));
     }
   }
 
@@ -539,12 +537,27 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
       }
     }
     const weekdays = [
-      'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
       'Sunday',
     ];
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June', 'July',
-      'August', 'September', 'October', 'November', 'December',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     final weekday = weekdays[now.weekday - 1];
     final month = months[now.month - 1];
@@ -572,66 +585,148 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     }
   }
 
-  /// The date, the greeting, and help in the same corner every day. For
-  /// someone having a hard time the way to help is also spelled out.
-  Widget _header(PlanAnswers answers) {
+  /// How far the sky runs on behind the first card under it: more behind
+  /// the five faces than behind the one line they fold into.
+  static const _skyOverlap = 64.0, _skyOverlapFolded = 28.0;
+
+  /// The top of the page: the day's sky with one of the pillars coming up
+  /// in it, the date, the greeting, and help in the same corner every day.
+  /// For someone having a hard time the way to help is also spelled out.
+  ///
+  /// [overlap] is how far the sky runs on below, behind what comes next;
+  /// [banner] draws it as a card of its own, where the page has two
+  /// columns under it.
+  Widget _header(
+    PlanAnswers answers, {
+    required Pillar greeter,
+    double overlap = 0,
+    bool banner = false,
+  }) {
     final c = context.brand;
     final t = context.type;
-    final red = context.tone(Pillar.journal);
-    return Column(
+    final sky = Sky.at(_todayNow().hour, c);
+    final size = MediaQuery.sizeOf(context);
+    // On a narrow phone, or with large text, the words need the room.
+    final roomy =
+        size.width >= 360 && MediaQuery.textScalerOf(context).scale(1) <= 1.15;
+    final figure = roomy ? 136.0 : 100.0;
+    final top = MediaQuery.paddingOf(context).top;
+    const red = Color(0xFFC8352B);
+    final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _dateLine(_todayNow()),
-                    style: t.label.copyWith(color: c.textMuted),
-                  ),
-                  const SizedBox(height: Space.xs),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      '$_greeting ${firstNameOf()}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.display,
-                    ),
-                  ),
-                ],
+        Padding(
+          // Level with the round button in the corner, and clear of it.
+          padding: EdgeInsetsDirectional.only(top: banner ? 28 : 12, end: 56),
+          child: Text(
+            _dateLine(_todayNow()),
+            style: t.label.copyWith(color: sky.on),
+          ),
+        ),
+        const SizedBox(height: Space.s),
+        Padding(
+          padding: EdgeInsetsDirectional.only(end: figure),
+          child: Semantics(
+            header: true,
+            child: WholeWords(
+              '$_greeting ${firstNameOf()}',
+              maxLines: 3,
+              style: t.display.copyWith(
+                fontSize: banner ? 40 : null,
+                color: sky.on,
               ),
             ),
-            const SizedBox(width: Space.m),
-            IconButton(
-              onPressed: _openCrisis,
-              tooltip: context.l10n.homeNeedHelpNow,
-              icon: const Icon(Icons.health_and_safety_outlined, size: 22),
-              style: IconButton.styleFrom(
-                backgroundColor: red.soft,
-                foregroundColor: red.onSoft,
-                fixedSize: const Size.square(44),
-                padding: EdgeInsets.zero,
-              ),
-            ),
-          ],
+          ),
         ),
         if (answers.hardTime) ...[
           const SizedBox(height: Space.m),
-          PillButton(
-            label: context.l10n.homeNeedHelpNow,
-            icon: Icons.health_and_safety_outlined,
-            kind: PillButtonKind.secondary,
-            compact: true,
-            fill: red.soft,
-            foreground: red.onSoft,
-            onPressed: _openCrisis,
+          Padding(
+            padding: EdgeInsetsDirectional.only(end: figure),
+            child: PillButton(
+              label: context.l10n.homeNeedHelpNow,
+              icon: Icons.health_and_safety_outlined,
+              kind: PillButtonKind.secondary,
+              compact: true,
+              fill: Colors.white,
+              foreground: red,
+              onPressed: _openCrisis,
+            ),
           ),
         ],
       ],
+    );
+    final header = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        AnimatedPositioned(
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOut,
+          // Far enough up that pulling the page down shows more sky.
+          top: banner ? 0 : -600,
+          left: 0,
+          right: 0,
+          bottom: -overlap,
+          child: CustomPaint(
+            painter: SkyPainter(
+              sky,
+              centre: banner ? 0.86 : 0.74,
+              drop: overlap + 40,
+              radius: 270,
+            ),
+          ),
+        ),
+        PositionedDirectional(
+          end: banner ? Space.xxl : Space.l,
+          bottom: 0,
+          width: figure,
+          height: figure * 1.26,
+          child: PillarPeek(greeter, width: figure),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            Space.page,
+            top + Space.m,
+            Space.page,
+            Space.xl,
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              // Room for the round button, then the pillar under it.
+              minHeight: 44 + Space.s + figure * 1.26 - Space.xl,
+            ),
+            child: SizedBox(width: double.infinity, child: words),
+          ),
+        ),
+        PositionedDirectional(
+          top: top + Space.m,
+          end: Space.page,
+          child: IconButton(
+            onPressed: _openCrisis,
+            tooltip: context.l10n.homeNeedHelpNow,
+            icon: const Icon(Icons.health_and_safety_outlined, size: 22),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: red,
+              fixedSize: const Size.square(44),
+              padding: EdgeInsets.zero,
+            ),
+          ),
+        ),
+      ],
+    );
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: c.systemOverlayStyle.copyWith(
+        statusBarBrightness: sky.isDark ? Brightness.dark : Brightness.light,
+        statusBarIconBrightness: sky.isDark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+      child: banner
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(Radii.hero),
+              child: header,
+            )
+          : header,
     );
   }
 
@@ -674,9 +769,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
         duration: const Duration(milliseconds: 240),
         curve: Curves.easeOut,
         alignment: Alignment.topCenter,
-        child: mood != null && !_editingMood
-            ? _checkedIn(mood)
-            : _faces(mood),
+        child: mood != null && !_editingMood ? _checkedIn(mood) : _faces(mood),
       ),
     );
   }
@@ -723,10 +816,7 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l10n.homeHowAreYouFeeling,
-            style: context.type.heading,
-          ),
+          Text(context.l10n.homeHowAreYouFeeling, style: context.type.heading),
           const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1001,13 +1091,22 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
     if (fitting.length >= 5) return fitting;
     return [
       ...fitting,
-      ...pick(null, {...exclude, for (final i in fitting) i.id}, 5 - fitting.length),
+      ...pick(null, {
+        ...exclude,
+        for (final i in fitting) i.id,
+      }, 5 - fitting.length),
     ];
   }
 
   @override
   Widget build(BuildContext context) =>
       PremiumBuilder(builder: (context, premium) => _page(context, premium));
+
+  /// [child] at the page's own margins.
+  static Widget _inset(Widget child) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: Space.page),
+    child: child,
+  );
 
   Widget _page(BuildContext context, bool premium) {
     final l10n = context.l10n;
@@ -1196,6 +1295,10 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
               onStart: start,
               alternatives: alternatives,
               reasons: reasons,
+              gentle:
+                  (mood ?? 2) <= 1 ||
+                  answers.hardTime ||
+                  (trend?.gentle ?? false),
               opens: {
                 if (courseDay != null && courseDayOpen)
                   courseDay.id: ?startCourseDay,
@@ -1225,47 +1328,72 @@ class _HomeTabState extends State<HomeTab> with RouteAware {
         List<Widget> block(List<Widget> children) => children.isEmpty
             ? const []
             : [const SizedBox(height: 28), ...children];
+        // The pillar of today's practice says hello. On a yellow sky the
+        // yellow one would be lost, and at night it is the calm one.
+        final practicePillar = night || hero == null
+            ? Pillar.meditate
+            : pillarOf(hero);
+        final greeter = practicePillar == Pillar.wellbeing
+            ? Pillar.meditate
+            : practicePillar;
+        final folded = !_recheck && mood != null && !_editingMood;
         return ListView(
           // The bottom padding is the tab bar's height: the page runs on
-          // under it.
-          padding: EdgeInsets.fromLTRB(
-            Space.page,
-            Space.l,
-            Space.page,
-            Space.xl + MediaQuery.paddingOf(context).bottom,
+          // under it. The sky runs to the edges, so each block below it
+          // keeps its own margin.
+          padding: EdgeInsets.only(
+            top: wide ? Space.l : 0,
+            bottom: Space.xl + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
-            _header(answers),
-            const SizedBox(height: Space.xl),
-            if (wide)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            if (wide) ...[
+              _inset(_header(answers, greeter: greeter, banner: true)),
+              const SizedBox(height: Space.xl),
+            ] else
+              // One child, so the first card is drawn over the sky.
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        ...checkIn,
-                        ...block(keepGoing),
-                        ...block(session),
-                      ],
-                    ),
+                  _header(
+                    answers,
+                    greeter: greeter,
+                    overlap: folded ? _skyOverlapFolded : _skyOverlap,
                   ),
-                  const SizedBox(width: Space.xl),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: practice,
-                    ),
-                  ),
+                  for (final child in checkIn) _inset(child),
                 ],
+              ),
+            if (wide)
+              _inset(
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ...checkIn,
+                          ...block(keepGoing),
+                          ...block(session),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: Space.xl),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: practice,
+                      ),
+                    ),
+                  ],
+                ),
               )
-            else ...[
-              ...checkIn,
-              ...block(practice),
-              ...block(keepGoing),
-              ...block(session),
-            ],
+            else
+              for (final child in [
+                ...block(practice),
+                ...block(keepGoing),
+                ...block(session),
+              ])
+                _inset(child),
           ],
         );
       },
@@ -1285,7 +1413,11 @@ class TodayPractice extends StatelessWidget {
     this.alternatives = const [],
     this.reasons = const {},
     this.opens = const {},
+    this.gentle = false,
   });
+
+  /// They're having a hard day: nobody laughing on the card.
+  final bool gentle;
 
   final ContentItem hero;
 
@@ -1338,11 +1470,8 @@ class TodayPractice extends StatelessWidget {
           actionIcon: hero.premium && !premium
               ? Icons.lock_rounded
               : SysIcons.play,
-          art: SceneArt(
-            sceneOf(hero),
-            size: HeroCard.artSize,
-            on: context.tone(pillar),
-          ),
+          friend: HeroCard.friendOf(pillar, gentle: gentle),
+          minHeight: 208,
           onTap:
               onStart ?? () => openContent(context, hero, source: heroSource),
         ),

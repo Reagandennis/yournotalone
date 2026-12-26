@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../adaptive/icons.dart';
+import '../auth/intro_screen.dart';
 import '../brand.dart';
 import 'components.dart';
 import 'illustration.dart';
+import 'pillar_figure.dart';
 import 'pillars_mark.dart';
 import 'tokens.dart';
 
@@ -163,6 +165,32 @@ class _GalleryScreenState extends State<GalleryScreen> {
                     ],
                   ),
                 ],
+              ),
+            ),
+          ]),
+          _section('The four, as themselves', [
+            Row(
+              children: [
+                for (final pillar in Pillar.values)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: LayoutBuilder(
+                        builder: (context, box) =>
+                            PillarFigure(pillar, width: box.maxWidth),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: Space.l),
+            // The welcome can't be seen by someone signed in.
+            PillButton(
+              label: 'Open the welcome screen',
+              kind: PillButtonKind.secondary,
+              expand: true,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const IntroScreen()),
               ),
             ),
           ]),

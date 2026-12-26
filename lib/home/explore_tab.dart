@@ -8,7 +8,6 @@ import '../courses/course_catalog.dart';
 import '../courses/course_progress.dart';
 import '../courses/course_screen.dart';
 import '../design/components.dart';
-import '../design/illustration.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
@@ -114,11 +113,6 @@ class ExploreTab extends StatelessWidget {
               pillar: page.pillar,
               title: page.title(l10n),
               subtitle: page.door(l10n),
-              art: SceneArt(
-                page.scene,
-                size: PillarDoor.artSize,
-                on: context.tone(page.pillar),
-              ),
               onTap: () =>
                   Navigator.of(context).push(PillarScreen.route(page.pillar)),
             ),

@@ -525,6 +525,9 @@ void main() {
     // Pumped bare here; in the app they sit inside HomeShell, whose
     // column is checked as 'HomeShell'.
     'HomeTab', 'ExploreTab', 'SettingsTab', 'SettingsScreen', 'YouTab',
+    // A picture to the edges; its words and buttons keep a column of their
+    // own ('the welcome keeps its buttons in a column').
+    'IntroScreen',
   };
 
   /// Screens of cards: on a tablet they lay their cards out in columns,
@@ -557,6 +560,20 @@ void main() {
       expect(tooWide, isEmpty,
           reason: 'Content wider than ${kReadableMaxWidth}pt on $label:\n'
               '${tooWide.join('\n')}');
+    });
+
+    testWidgets('the welcome keeps its buttons in a column on $label', (
+      tester,
+    ) async {
+      addTearDown(tester.view.reset);
+      await pumpAt(tester, size, const IntroScreen());
+      expect(tester.takeException(), isNull);
+      for (final button in find.byType(PillButton).evaluate()) {
+        expect(
+          (button.renderObject! as RenderBox).size.width,
+          lessThanOrEqualTo(kReadableMaxWidth),
+        );
+      }
     });
 
     testWidgets('screens of cards use columns on $label', (tester) async {

@@ -1860,6 +1860,8 @@
   "introPromiseToolsBody": "Meditationen, Klänge, Tagebuch und Werkzeuge zur Genesung, an einem Ort.",
   "introPromisePeopleTitle": "Ein Mensch, wenn du einen brauchst",
   "introPromisePeopleBody": "Private Sitzungen mit zugelassenen Therapeutinnen und Therapeuten.",
+  "introGetStarted": "Los geht’s",
+  "introHaveAccount": "Ich habe schon ein Konto",
   "introFree": "Ein Konto zu erstellen ist kostenlos.",
   "planReminderTitle": "Erinnere mich um {time}",
   "planReminderBody": "Eine Erinnerung am Tag, zur gewählten Zeit. Dein Telefon fragt einmal nach; in den Einstellungen kannst du es jederzeit ändern.",

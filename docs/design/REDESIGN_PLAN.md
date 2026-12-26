@@ -343,6 +343,35 @@ The next page from the same list of improvements. There are 20 sessions: 12 medi
 - **Two of the 20 are free**: Box breathing and Morning grounding. "Free to try" is a short group. The Anxious, Stressed and Focus doors hold one or both of them; Can't sleep, Feeling low and Angry open on locks only.
 - None of the 12 meditations has a recorded voice.
 
+## The pillars as characters: Welcome, Today and Explore, built 26 December 2026
+
+The owner sent a fluted Ionic column and a board of Headspace design, and asked for four of that pillar in different colours and for marketing in that style. Four boards were drawn (`docs/design/headspace_look/`) and answered the same day:
+
+| Board | Answer |
+| --- | --- |
+| 1. The pillar | B: soft and rounded, with a face on each |
+| 2. The colours | The logo's four, brighter |
+| 3. The app | Approved; Welcome, Today and Explore first, then the rest after a look |
+| 4. Marketing | App Store and Play pictures, social posts and a poster, a new app icon and logo. Not the website |
+
+The icon answer replaces the four glass columns chosen on 25 December. Everything is drawn from scratch: the pinned column is a paid stock picture, and Headspace's characters are its own.
+
+**Built**
+
+- **The four pillars.** `assets/pillars/` (about 30 KB each), rendered from `docs/design/headspace_look/column.py` with Blender. Journal looks at you, Meditate has its eyes closed, Recovery is steady, Wellbeing is laughing. In dark mode Recovery is off-white, as in the logo. `PillarFigure` and `PillarPeek` in `lib/design/pillar_figure.dart`.
+- **Welcome.** The four in front of the sun, "You're not alone", one line, Get started and I have an account. Apple and Google moved one tap on: both are on the sign-up and log-in pages. The three promises are gone from it.
+- **Today.** A sky behind the date and greeting, up under the status bar: yellow by day, coral from six, navy from nine and always in dark mode. The pillar of today's practice stands in it, and another on the practice card. After a low check-in, or in a hard time, the laughing one is never shown.
+- **Explore.** Each door is a light field of its colour with its pillar looking up from the foot.
+- **Colour.** The red, blue, ink and yellow of cards are brighter everywhere, and each pillar has a third strength, `wash`, for its door. Every pair of text and fill still clears 4.5:1.
+
+**To look at it.** `flutter test test/preview_headspace.dart` draws 15 states light and dark to `build/headspace/`. In a debug build, Settings, Design gallery, "Open the welcome screen" shows Welcome to someone signed in.
+
+**After the owner has looked**
+
+- The other screens: pillar pages, Therapy, You, first run, the night card, empty states.
+- The icon, splash and logo, then the store pictures (they show the screens), social posts and poster.
+- Seven strings the old welcome used are still in the language files.
+
 ## Kept as it is
 
 - Every feature, the backend and the recommendation logic.

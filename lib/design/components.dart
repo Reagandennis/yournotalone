@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../adaptive/icons.dart';
 import '../brand.dart';
+import 'pillar_figure.dart';
 import 'tokens.dart';
 
 /// The app's building blocks: one button, two cards, one page header, one
@@ -116,6 +117,7 @@ class HeroCard extends StatelessWidget {
     this.actionIcon,
     this.onTap,
     this.art,
+    this.friend,
     this.minHeight = 176,
     this.bodyLines,
   });
@@ -132,6 +134,11 @@ class HeroCard extends StatelessWidget {
 
   /// A drawing for the trailing corner, usually a SceneArt.
   final Widget? art;
+
+  /// Instead of [art]: one of the four pillars looking up over the foot of
+  /// the card. Not [pillar] itself, which would be lost against its own
+  /// colour; see [friendOf].
+  final Pillar? friend;
   final double minHeight;
 
   /// The most lines [body] may take; the rest is cut with an ellipsis.
@@ -140,11 +147,27 @@ class HeroCard extends StatelessWidget {
   /// The room the drawing takes at the trailing edge.
   static const artSize = 128.0;
 
+  /// The pillar that stands out on [pillar]'s card. The laughing one,
+  /// where it can be; on a hard day ([gentle]) never that one, but the calm
+  /// one, or the one that listens.
+  static Pillar friendOf(Pillar pillar, {bool gentle = false}) => gentle
+      ? (pillar == Pillar.meditate ? Pillar.journal : Pillar.meditate)
+      : (pillar == Pillar.wellbeing ? Pillar.journal : Pillar.wellbeing);
+
   @override
   Widget build(BuildContext context) {
     final tone = context.tone(pillar);
     final t = context.type;
     final on = tone.onSolid;
+    // On a narrow phone, or with large text, the words need the room.
+    final roomy =
+        MediaQuery.sizeOf(context).width >= 360 &&
+        MediaQuery.textScalerOf(context).scale(1) <= 1.15;
+    final room = art == null && friend == null
+        ? Space.page
+        : friend != null && !roomy
+        ? 88.0
+        : artSize + 4;
     return Semantics(
       container: true,
       button: onTap != null,
@@ -159,7 +182,30 @@ class HeroCard extends StatelessWidget {
             child: Stack(
               alignment: AlignmentDirectional.centerStart,
               children: [
-                if (art != null)
+                if (friend != null) ...[
+                  // A round shape behind it, a shade of the card's own.
+                  PositionedDirectional(
+                    end: -70,
+                    bottom: -100,
+                    width: 290,
+                    height: 290,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: on.computeLuminance() < 0.5
+                            ? Color.lerp(tone.solid, Colors.white, 0.42)
+                            : Color.lerp(tone.solid, Colors.black, 0.17),
+                      ),
+                    ),
+                  ),
+                  PositionedDirectional(
+                    end: 10,
+                    top: 40,
+                    bottom: 0,
+                    width: room - 18,
+                    child: PillarPeek(friend!, width: room - 18),
+                  ),
+                ] else if (art != null)
                   PositionedDirectional(
                     end: 4,
                     bottom: 0,
@@ -171,7 +217,7 @@ class HeroCard extends StatelessWidget {
                   padding: EdgeInsetsDirectional.fromSTEB(
                     Space.page,
                     Space.page,
-                    art == null ? Space.page : artSize + 4,
+                    room,
                     Space.page,
                   ),
                   child: Column(
@@ -187,7 +233,7 @@ class HeroCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                       ],
-                      Text(title, style: t.title.copyWith(color: on)),
+                      WholeWords(title, style: t.title.copyWith(color: on)),
                       if (body != null) ...[
                         const SizedBox(height: 6),
                         Text(
@@ -251,15 +297,14 @@ class HeroCard extends StatelessWidget {
   }
 }
 
-/// A way into one of the four pillars: its colour, its drawing, its name.
-/// Explore has four of these and nothing else in a solid colour.
+/// A way into one of the four pillars: its name, what is behind it, and
+/// the pillar itself looking up from the foot of the door.
 class PillarDoor extends StatelessWidget {
   const PillarDoor({
     super.key,
     required this.pillar,
     required this.title,
     required this.subtitle,
-    this.art,
     this.onTap,
   });
 
@@ -268,67 +313,78 @@ class PillarDoor extends StatelessWidget {
 
   /// What is behind the door, in a few words.
   final String subtitle;
-
-  /// A drawing for the bottom corner, usually a SceneArt.
-  final Widget? art;
   final VoidCallback? onTap;
 
-  /// The room the drawing takes in the bottom corner.
-  static const artSize = 96.0;
+  /// The room the pillar takes at the foot of the door.
+  static const artSize = 138.0;
 
   @override
   Widget build(BuildContext context) {
     final tone = context.tone(pillar);
     final t = context.type;
-    final on = tone.onSolid;
+    final on = tone.onWash;
     return Semantics(
       container: true,
       button: onTap != null,
       child: Material(
-        color: tone.solid,
+        color: tone.wash,
         borderRadius: BorderRadius.circular(Radii.hero),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 172),
-            child: Stack(
-              children: [
-                if (art != null)
-                  PositionedDirectional(
-                    end: 0,
-                    bottom: 0,
-                    width: artSize,
-                    height: artSize,
-                    child: art!,
-                  ),
-                Padding(
-                  // The words stay clear of the drawing: longer ones, or
-                  // larger type, make the door taller.
-                  padding: EdgeInsetsDirectional.fromSTEB(
-                    Space.l,
-                    Space.l,
-                    Space.l,
-                    art == null ? Space.l : artSize - 6,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: t.heading.copyWith(color: on)),
-                      const SizedBox(height: Space.xs),
-                      Text(
-                        subtitle,
-                        style: t.caption.copyWith(
-                          fontSize: 13,
-                          color: on.withValues(alpha: 0.86),
-                        ),
-                      ),
-                    ],
+          child: Stack(
+            children: [
+              // The ground it stands on.
+              Positioned(
+                left: -24,
+                right: -24,
+                bottom: -78,
+                height: 126,
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    shape: const OvalBorder(),
+                    color: Colors.white.withValues(
+                      alpha: context.brand.isDark ? 0.10 : 0.42,
+                    ),
                   ),
                 ),
-              ],
-            ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: artSize,
+                child: PillarPeek(pillar, width: 106),
+              ),
+              Padding(
+                // The words stay clear of the pillar: longer ones, or
+                // larger type, make the door taller.
+                padding: const EdgeInsets.fromLTRB(
+                  Space.l,
+                  Space.l,
+                  Space.l,
+                  artSize + 10,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: t.heading.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: on,
+                      ),
+                    ),
+                    const SizedBox(height: Space.xs),
+                    Text(
+                      subtitle,
+                      style: t.caption.copyWith(fontSize: 13, color: on),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -905,4 +961,49 @@ class GlassTabBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A title that wraps between words and never inside one: where its
+/// longest word is wider than the room (large text on a small phone, a
+/// long word in another language), the type comes down until it fits.
+class WholeWords extends StatelessWidget {
+  const WholeWords(this.text, {super.key, required this.style, this.maxLines});
+
+  final String text;
+  final TextStyle style;
+
+  /// The most lines it may take; the rest is cut with an ellipsis.
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final scaler = MediaQuery.textScalerOf(context);
+      // Measured in the face it is drawn in: the style alone names none.
+      final drawn = DefaultTextStyle.of(context).style.merge(style);
+      var widest = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: drawn),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        if (painter.width > widest) widest = painter.width;
+        painter.dispose();
+      }
+      final fits = widest <= constraints.maxWidth || widest == 0;
+      return Text(
+        text,
+        maxLines: maxLines,
+        overflow: maxLines == null ? null : TextOverflow.ellipsis,
+        style: fits
+            ? style
+            : style.copyWith(
+                fontSize:
+                    style.fontSize! * (constraints.maxWidth / widest) * 0.98,
+              ),
+      );
+    },
+  );
 }

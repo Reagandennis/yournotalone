@@ -39,6 +39,8 @@ class PillarTone {
     required this.onSolid,
     required this.soft,
     required this.onSoft,
+    required this.wash,
+    required this.onWash,
   });
 
   /// The fill of a hero card.
@@ -53,61 +55,85 @@ class PillarTone {
 
   /// Text and icons on [soft].
   final Color onSoft;
+
+  /// The bright field the pillar's own figure stands on: its door on
+  /// Explore. Light enough by day, deep enough by night, for the figure to
+  /// stand out in its full colour.
+  final Color wash;
+
+  /// Text and icons on [wash].
+  final Color onWash;
 }
 
 // Every pair here clears 4.5:1; test/design_system_test.dart checks it.
 const _lightTones = [
   PillarTone(
-    solid: Color(0xFFC53C26),
+    solid: Color(0xFFD63A25),
     onSolid: Color(0xFFFFFFFF),
-    soft: Color(0xFFFBE9E5),
+    soft: Color(0xFFFFE8E2),
     onSoft: Color(0xFF9E2A1B),
+    wash: Color(0xFFFFB9A8),
+    onWash: Color(0xFF1A2238),
   ),
   PillarTone(
-    solid: Color(0xFF3E6AB7),
+    solid: Color(0xFF2B6BEA),
     onSolid: Color(0xFFFFFFFF),
-    soft: Color(0xFFE6EDFA),
+    soft: Color(0xFFE2ECFF),
     onSoft: Color(0xFF2A4E96),
+    wash: Color(0xFFA9C8FF),
+    onWash: Color(0xFF1A2238),
   ),
   PillarTone(
-    solid: Color(0xFF1A2238),
+    solid: Color(0xFF26346F),
     onSolid: Color(0xFFFFFFFF),
-    soft: Color(0xFFE9EBF0),
+    soft: Color(0xFFE6E9F6),
     onSoft: Color(0xFF1A2238),
+    wash: Color(0xFFB9C2EE),
+    onWash: Color(0xFF1A2238),
   ),
   PillarTone(
-    solid: Color(0xFFF4BB40),
+    solid: Color(0xFFFFC62B),
     onSolid: Color(0xFF1A2238),
-    soft: Color(0xFFFDF1D2),
+    soft: Color(0xFFFFF1CC),
     onSoft: Color(0xFF7A5200),
+    wash: Color(0xFFFFE08A),
+    onWash: Color(0xFF1A2238),
   ),
 ];
 
 // On navy the ink pillar turns off-white, as it does in the dark logo.
 const _darkTones = [
   PillarTone(
-    solid: Color(0xFFC53C26),
+    solid: Color(0xFFD63A25),
     onSolid: Color(0xFFFFFFFF),
     soft: Color(0xFF403651),
     onSoft: Color(0xFFFF8F84),
+    wash: Color(0xFF7E2C24),
+    onWash: Color(0xFFFFFFFF),
   ),
   PillarTone(
-    solid: Color(0xFF3E6AB7),
+    solid: Color(0xFF2B6BEA),
     onSolid: Color(0xFFFFFFFF),
     soft: Color(0xFF28426E),
     onSoft: Color(0xFFA3BDF6),
+    wash: Color(0xFF1F4794),
+    onWash: Color(0xFFFFFFFF),
   ),
   PillarTone(
     solid: Color(0xFFE4E9F2),
     onSolid: Color(0xFF0B2350),
     soft: Color(0xFF2B4061),
     onSoft: Color(0xFFEEF1F6),
+    wash: Color(0xFF3A4C7C),
+    onWash: Color(0xFFFFFFFF),
   ),
   PillarTone(
-    solid: Color(0xFFF4BB40),
+    solid: Color(0xFFFFC62B),
     onSolid: Color(0xFF1A2238),
     soft: Color(0xFF36424B),
     onSoft: Color(0xFFFFC940),
+    wash: Color(0xFF8C650A),
+    onWash: Color(0xFFFFFFFF),
   ),
 ];
 

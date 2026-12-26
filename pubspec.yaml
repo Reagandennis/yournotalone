@@ -126,6 +126,7 @@ flutter:
 
   assets:
     - assets/brand/
+    - assets/pillars/
     # The starter pack (about 3 MB): the free sound, the chime, and a few
     # small ones that work offline from the first launch. Every other
     # sound is in the published catalogue and plays from the CDN or a

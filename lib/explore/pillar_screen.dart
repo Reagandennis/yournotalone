@@ -220,7 +220,7 @@ class _PillarHeader extends StatelessWidget {
                 children: [
                   Semantics(
                     header: true,
-                    child: _WholeWords(
+                    child: WholeWords(
                       page.title(l10n),
                       style: t.display.copyWith(color: on),
                     ),
@@ -242,44 +242,4 @@ class _PillarHeader extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A title that wraps between words and never inside one: where its
-/// longest word is wider than the room (large text on a small phone, a
-/// long word in another language), the type comes down until it fits.
-class _WholeWords extends StatelessWidget {
-  const _WholeWords(this.text, {required this.style});
-
-  final String text;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final scaler = MediaQuery.textScalerOf(context);
-      // Measured in the face it is drawn in: the style alone names none.
-      final drawn = DefaultTextStyle.of(context).style.merge(style);
-      var widest = 0.0;
-      for (final word in text.split(RegExp(r'\s+'))) {
-        final painter = TextPainter(
-          text: TextSpan(text: word, style: drawn),
-          textDirection: Directionality.of(context),
-          textScaler: scaler,
-          maxLines: 1,
-        )..layout();
-        if (painter.width > widest) widest = painter.width;
-        painter.dispose();
-      }
-      final fits = widest <= constraints.maxWidth || widest == 0;
-      return Text(
-        text,
-        style: fits
-            ? style
-            : style.copyWith(
-                fontSize:
-                    style.fontSize! * (constraints.maxWidth / widest) * 0.98,
-              ),
-      );
-    },
-  );
 }

@@ -7091,6 +7091,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Private sessions with licensed therapists.';
 
   @override
+  String get introGetStarted => 'Get started';
+
+  @override
+  String get introHaveAccount => 'I have an account';
+
+  @override
   String get introFree => 'Making an account is free.';
 
   @override

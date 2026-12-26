@@ -15,6 +15,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:yournotalone/brand.dart';
 import 'package:yournotalone/courses/course_progress.dart';
 import 'package:yournotalone/design/components.dart';
+import 'package:yournotalone/design/pillar_figure.dart';
 import 'package:yournotalone/discover/saved_store.dart';
 import 'package:yournotalone/l10n/l10n.dart';
 
@@ -144,6 +145,9 @@ void renderShots(String folder, Map<String, Shot> shots) {
                 home: shot.screen(),
               ),
             ),
+          );
+          await tester.runAsync(
+            () => PillarFigure.precache(tester.element(find.byType(Navigator))),
           );
           await tester.pump(const Duration(seconds: 2));
           await tester.pump(const Duration(seconds: 1));
