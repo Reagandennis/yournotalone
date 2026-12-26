@@ -61,7 +61,7 @@ Upload the App Store text (fastlane/metadata) and screenshots (fastlane/screensh
 [bundle exec] fastlane ios release
 ```
 
-Upload to App Store Connect and attach it to the App Store version. Options: submit:true (send for review), auto_release:true (live as soon as it's approved), plus the beta lane options
+Upload to App Store Connect and attach it to the App Store version. Options: submit:true (send for review), auto_release:true (live as soon as it's approved), skip_upload:true (the build is already on App Store Connect), plus the beta lane options
 
 ----
 
