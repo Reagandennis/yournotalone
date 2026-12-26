@@ -390,7 +390,19 @@ One piece makes every page top: `SkyHeader` (and `SkyPage`, the scrolling page u
 
 **Launch screen on iPhone.** iOS keeps the old cream launch picture until the version number changes or the phone restarts.
 
-**Still to do:** the icon and logo (the owner picks from drawn options), then the store pictures, social posts and poster.
+### Marketing, built 26 December 2026
+
+| What | Where | Made with |
+| --- | --- | --- |
+| Eight store pictures in two sizes (App Store 1290 × 2796, Play 1080 × 1920) and Play's banner (1024 × 500) | `6_store.png` | `flutter test test/preview_store_listing.dart` |
+| Four posts, each square and as a story, and the poster at A3 | `7_posts.png` | `flutter test test/preview_posts.dart` |
+| Four options for the icon and logo | `5_icon_options.png` | |
+
+The pictures are in `docs/design/headspace_look/`; the pillars at print size are in its `print/` folder. The phones in the store pictures show the app's real screens. The stores refuse pictures with a transparency channel, and the tools write one: flatten them before uploading. They show the new design, so they go up with the release that has it, not before.
+
+For the icon, `column.py` takes one more number, which draws the face larger and right under the capital: at the size of a home screen the usual face is lost.
+
+**Still to do:** the owner picks an icon. Then every icon file is exported from it, and the glass mark (`lib/design/pillars_mark.dart`) goes.
 
 ## Kept as it is
 

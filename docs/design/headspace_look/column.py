@@ -210,22 +210,26 @@ if clay:
     dark = '#151B33' if name!='navy' else '#F4EFE6'
     F=mat('face',dark,.6,False)
     zc=S0+SH*.735
+    # for the app icon: a face this many times larger, drawn right under the
+    # capital, so that it still reads at the size of a home screen
+    big=float(argv[7]) if len(argv)>7 else 1
+    if big!=1: zc=S1-.34-.36*big
     def on(x,z): 
         r=sr(z)+.004; return (x,-math.sqrt(max(0.0001,r*r-x*x)),z)
-    w=.052
+    w=.052*big
     face = argv[6] if len(argv)>6 else 'calm'
     def stroke(pts,w=w):
         tube(pts,[w]*len(pts),F)
         for p in (pts[0],pts[-1]): ball(p,(w,w,w),None,F)
-    for ex in (-.36,.36):
+    for ex in (-.36*big,.36*big):
         if face=='calm':
-            stroke([on(ex+.17*math.cos(t),zc+.24+.13*math.sin(t)) for t in [math.pi+math.pi*k/24 for k in range(25)]])
+            stroke([on(ex+.17*big*math.cos(t),zc+big*(.24+.13*math.sin(t))) for t in [math.pi+math.pi*k/24 for k in range(25)]])
         elif face=='happy':
-            stroke([on(ex+.17*math.cos(t),zc+.14+.15*math.sin(t)) for t in [math.pi*k/24 for k in range(25)]])
+            stroke([on(ex+.17*big*math.cos(t),zc+big*(.14+.15*math.sin(t))) for t in [math.pi*k/24 for k in range(25)]])
         else:
-            x,y,z=on(ex,zc+.22); ball((x,y,z),(.095,.05,.115),Matrix.Rotation(math.asin(ex/1.0),4,'Z'),F)
+            x,y,z=on(ex,zc+.22*big); ball((x,y,z),(.095*big,.05*big,.115*big),Matrix.Rotation(math.asin(ex/1.0),4,'Z'),F)
     a,b,h={'calm':(.44,.27,1.0),'happy':(.42,.34,1.0),'awake':(.26,.17,1.0),'steady':(.34,.10,1.0)}[face]
-    stroke([on(a*math.cos(t),zc-.12+b*math.sin(t)) for t in [math.pi*1.07+math.pi*.86*k/30 for k in range(31)]])
+    stroke([on(a*big*math.cos(t),zc+big*(-.12+b*math.sin(t))) for t in [math.pi*1.07+math.pi*.86*k/30 for k in range(31)]])
 
 # camera: long lens, a touch above the middle
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); sc.camera=co
