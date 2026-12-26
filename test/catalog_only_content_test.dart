@@ -16,6 +16,7 @@ import 'package:yournotalone/media/media_files.dart';
 import 'package:yournotalone/media/media_source.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
 import 'package:yournotalone/meditation/meditations_screen.dart';
+import 'package:yournotalone/meditation/session_widgets.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
 import 'package:yournotalone/sounds/sound_widgets.dart';
 import 'package:yournotalone/sounds/sounds_catalog.dart';
@@ -207,10 +208,20 @@ void main() {
   ) async {
     expect(meditationLibrary.map((m) => m.id), contains('med-quiet-harbour'));
 
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 3200);
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(wrap(const MeditationsScreen()));
     await tester.pumpAndSettle();
-    await scrollTo(tester, 'Quiet harbour');
-    expect(find.text('Quiet harbour'), findsOneWidget);
+    // Free, so it is gathered at the top as well as under its length.
+    expect(
+      tester
+          .widgetList<SessionTile>(
+            find.widgetWithText(SessionTile, 'Quiet harbour'),
+          )
+          .map((tile) => tile.source),
+      ['sessions:free', 'sessions:medium'],
+    );
   });
 
   testWidgets('a prompt only in the catalogue is in the journal hub', (

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,7 @@ import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/discover/content_index.dart';
 import 'package:yournotalone/discover/content_widgets.dart';
+import 'package:yournotalone/discover/library_widgets.dart';
 import 'package:yournotalone/discover/usage_store.dart';
 import 'package:yournotalone/explore/pillar_pages.dart';
 import 'package:yournotalone/explore/pillar_screen.dart';
@@ -19,6 +22,8 @@ import 'package:yournotalone/journal/journal_hub_screen.dart';
 import 'package:yournotalone/journal/journal_prompts.dart';
 import 'package:yournotalone/meditation/breathing_screen.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
+import 'package:yournotalone/meditation/meditations_screen.dart';
+import 'package:yournotalone/meditation/session_widgets.dart';
 import 'package:yournotalone/sleep/sleep_screen.dart';
 import 'package:yournotalone/sounds/recent_sounds.dart';
 import 'package:yournotalone/sounds/sound_player.dart';
@@ -121,6 +126,9 @@ void main() {
 
   testWidgets('a pillar page starts with something free, then its shelves',
       (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 3200);
+    addTearDown(tester.view.reset);
     final page = pageOf(Pillar.meditate);
     await tester.pumpWidget(wrap(PillarScreen(page: page)));
     await tester.pumpAndSettle();
@@ -129,48 +137,145 @@ void main() {
     final start = page.startHere(const [])!;
     expect(start.premium, isFalse);
     expect(find.text('Start here'), findsOneWidget);
-    expect(find.text(start.title), findsOneWidget);
+    expect(find.widgetWithText(ContentRow, start.title), findsOneWidget);
 
-    // A shelf shows a few, free ones first, without repeating the start.
-    final sessions = page.itemsOf(page.shelves.first);
+    // One shelf holds the meditations and the breathing, free ones first.
+    final sessions = page.itemsOf(page.shelves.single);
+    expect(
+      sessions.map((i) => i.kind).toSet(),
+      {ContentKind.meditation, ContentKind.breathing},
+    );
     expect(sessions.first.premium, isFalse);
     expect(
       sessions.skipWhile((i) => !i.premium).every((i) => i.premium),
       isTrue,
       reason: 'free first, then the rest',
     );
-    expect(find.text('Guided meditations'), findsOneWidget);
-    expect(await scrollTo(tester, find.text('Breathing exercises')),
-        findsOneWidget);
 
-    // "See all" opens the whole shelf, counted from the index.
-    final rhythms = [
-      for (final item in contentIndex)
-        if (item.kind == ContentKind.breathing) item,
-    ];
+    // "See all" opens the whole library.
     await tester.tap(
       find.descendant(
-        of: find.widgetWithText(SectionTitle, 'Breathing exercises'),
+        of: find.widgetWithText(SectionTitle, 'Meditations & breathing'),
         matching: find.text('See all'),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(ContentListScreen), findsOneWidget);
-    expect(find.text(countLine(rhythms)), findsOneWidget);
-    expect(find.text(breathPatterns.first.title), findsOneWidget);
+    expect(
+      tester.widget<MeditationsScreen>(find.byType(MeditationsScreen)).need,
+      isNull,
+    );
+    expect(
+      tester.widgetList<SessionTile>(find.byType(SessionTile)).map(
+        (tile) => tile.item.id,
+      ),
+      containsAll(sessions.map((i) => i.id)),
+    );
 
     // Items open directly; a locked one shows the upgrade sheet.
     await tester.tap(find.text('4-7-8 calm'));
     await tester.pumpAndSettle();
-    expect(find.text('This is part of Premium'), findsOneWidget);
+    expect(find.text('This session is part of Premium'), findsOneWidget);
     await tester.tap(find.text('Not now'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Box breathing'));
+    await tester.tap(find.text(breathPatterns.first.title).first);
     // Not pumpAndSettle: the session screen animates its backdrop forever.
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(BreathingScreen), findsOneWidget);
+  });
+
+  group('the sessions on the Meditate page', () {
+    Future<void> open(WidgetTester tester, DateTime at) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 3000);
+      addTearDown(tester.view.reset);
+      await withClock(Clock.fixed(at), () async {
+        await tester.pumpWidget(
+          wrap(PillarScreen(page: pageOf(Pillar.meditate))),
+        );
+        await tester.pumpAndSettle();
+      });
+    }
+
+    List<SessionTile> row(WidgetTester tester) =>
+        tester.widgetList<SessionTile>(find.byType(SessionTile)).toList();
+
+    bool fits(SessionTile tile, DayPart part) =>
+        tile.item.dayParts.isEmpty || tile.item.dayParts.contains(part);
+
+    testWidgets('a door for each thing people come for, and a row for the '
+        'hour', (tester) async {
+      await open(tester, DateTime(2026, 12, 26, 23));
+
+      final all = sessionItems();
+      final needs = sessionNeeds(all);
+      expect(needs, isNotEmpty);
+      expect(needs.length, lessThanOrEqualTo(6));
+      final doors = tester.widgetList<DoorTile>(find.byType(DoorTile)).toList();
+      expect(doors.map((d) => d.title), [for (final n in needs) n.label(_en)]);
+      for (final (i, need) in needs.indexed) {
+        final held = sessionsFor(need, all).length;
+        // A door with one thing behind it is not worth opening.
+        expect(held, greaterThanOrEqualTo(3));
+        expect(doors[i].detail, '$held sessions');
+      }
+
+      expect(find.text('Good for tonight'), findsOneWidget);
+      expect(find.text('Your recent sessions'), findsNothing);
+      final tiles = row(tester);
+      expect(tiles, isNotEmpty);
+      expect(tiles.length, lessThanOrEqualTo(SessionsShelf.rowLength));
+      expect(tiles.first.source, 'pillar:meditate:sessions');
+      // Nothing made for another part of the day: no morning session now.
+      expect(tiles.every((t) => fits(t, DayPart.night)), isTrue);
+      expect(tiles.any((t) => t.item.dayParts.contains(DayPart.night)), isTrue);
+      // Not the one already under "Start here".
+      final start = pageOf(Pillar.meditate).startHere(const [])!;
+      expect(tiles.map((t) => t.item.id), isNot(contains(start.id)));
+
+      // A door opens the library on its need.
+      await tester.tap(find.widgetWithText(DoorTile, Need.sleep.label(_en)));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<MeditationsScreen>(find.byType(MeditationsScreen)).need,
+        Need.sleep,
+      );
+    });
+
+    testWidgets('by morning the row leads with what a free plan can open',
+        (tester) async {
+      await open(tester, DateTime(2026, 12, 26, 10));
+      expect(find.text('Good for this morning'), findsOneWidget);
+      final tiles = row(tester);
+      expect(tiles.every((t) => fits(t, DayPart.morning)), isTrue);
+      expect(tiles.first.item.premium, isFalse);
+      expect(
+        tiles.skipWhile((t) => !t.item.premium).every((t) => t.item.premium),
+        isTrue,
+      );
+    });
+
+    testWidgets('what was opened last has a row of its own, above',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'discover.starts': jsonEncode([
+          {'id': 'meditation:Body scan', 's': '2026-12-25T21:40:00.000'},
+          {'id': 'meditation:Morning grounding', 's': '2026-12-25T08:00:00.000'},
+          // Opened twice: shown once.
+          {'id': 'meditation:Body scan', 's': '2026-12-24T21:40:00.000'},
+        ]),
+      });
+      await open(tester, DateTime(2026, 12, 26, 10));
+      expect(find.text('Your recent sessions'), findsOneWidget);
+      expect(find.text('Good for this morning'), findsOneWidget);
+      final titles = row(tester).map((t) => t.item.title).toList();
+      expect(titles.take(2), ['Body scan', 'Morning grounding']);
+      // The hour's row doesn't repeat them.
+      expect(titles.where((t) => t == 'Morning grounding'), hasLength(1));
+      expect(titles.where((t) => t == 'Body scan'), hasLength(1));
+      expect(titles.length, greaterThan(2));
+    });
   });
 
   group('the sounds on the Wellbeing page', () {

@@ -12,6 +12,7 @@ import '../design/components.dart';
 import '../design/tokens.dart';
 import '../discover/content_index.dart';
 import '../discover/content_widgets.dart';
+import '../discover/library_widgets.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
 import 'player_screen.dart';
@@ -68,6 +69,9 @@ List<Sound> soundsForNow(DateTime now) {
   ];
 }
 
+/// How many sounds a free plan can play: what the Premium sheet says.
+int freeSoundCount() => soundLibrary.where((sound) => !sound.premium).length;
+
 /// Opens [sound] in its player, or offers Premium when it needs a plan.
 /// [source] names where the tap came from, as [openContent] counts it.
 void openSound(BuildContext context, Sound sound, {required String source}) {
@@ -79,7 +83,7 @@ void openSound(BuildContext context, Sound sound, {required String source}) {
       item,
       source: source,
       premiumTitle: l10n.soundsUpgradeTitle,
-      premiumMessage: l10n.soundsUpgradeMessage(introOffer),
+      premiumMessage: l10n.soundsUpgradeMessage(freeSoundCount(), introOffer),
     );
     return;
   }
@@ -90,7 +94,7 @@ void openSound(BuildContext context, Sound sound, {required String source}) {
       item: sound.title,
       source: source,
       title: l10n.soundsUpgradeTitle,
-      message: l10n.soundsUpgradeMessage(introOffer),
+      message: l10n.soundsUpgradeMessage(freeSoundCount(), introOffer),
     );
     return;
   }
@@ -495,35 +499,14 @@ class _SoundsShelfState extends State<SoundsShelf> {
         DayPart.night => l10n.soundsForNight,
       };
 
-  /// A labelled row of tiles to scroll sideways, all of one height
-  /// however long their names run.
-  List<Widget> _row(BuildContext context, String label, List<Sound> sounds) => [
+  List<Widget> _row(String label, List<Sound> sounds) => [
     const SizedBox(height: Space.l),
-    Text(
-      label,
-      style: context.type.label.copyWith(color: context.brand.textMuted),
-    ),
-    const SizedBox(height: Space.s),
-    SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, sound) in sounds.indexed)
-              Padding(
-                padding: EdgeInsetsDirectional.only(
-                  start: i == 0 ? 0 : Space.m,
-                ),
-                child: SizedBox(
-                  width: 156,
-                  child: SoundTile(sound: sound, source: widget.source),
-                ),
-              ),
-          ],
-        ),
-      ),
+    TileRow(
+      label: label,
+      tiles: [
+        for (final sound in sounds)
+          SoundTile(sound: sound, source: widget.source),
+      ],
     ),
   ];
 
@@ -560,8 +543,8 @@ class _SoundsShelfState extends State<SoundsShelf> {
             ],
           ],
         ),
-        if (played.isNotEmpty) ..._row(context, l10n.soundsRecent, played),
-        if (suited.isNotEmpty) ..._row(context, _forNow(l10n, now), suited),
+        if (played.isNotEmpty) ..._row(l10n.soundsRecent, played),
+        if (suited.isNotEmpty) ..._row(_forNow(l10n, now), suited),
       ],
     );
   }
@@ -576,53 +559,13 @@ class _MoodDoor extends StatelessWidget {
   final int count;
 
   @override
-  Widget build(BuildContext context) {
-    final t = context.type;
-    final l10n = context.l10n;
-    final tone = context.tone(Pillar.wellbeing);
-    return Semantics(
-      container: true,
-      button: true,
-      child: Material(
-        color: tone.soft,
-        borderRadius: BorderRadius.circular(Radii.card),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => SoundsScreen(category: category)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(Space.m),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(category.icon, size: 24, color: tone.onSoft),
-                const SizedBox(height: 10),
-                // One line, shrunk to fit: a long word in another
-                // language, or large text, on a third of a small phone.
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    category.text(l10n),
-                    maxLines: 1,
-                    style: t.heading.copyWith(fontSize: 15),
-                  ),
-                ),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    l10n.soundsCount(count),
-                    maxLines: 1,
-                    style: t.caption.copyWith(fontSize: 13, color: tone.onSoft),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => DoorTile(
+    pillar: Pillar.wellbeing,
+    icon: category.icon,
+    title: category.text(context.l10n),
+    detail: context.l10n.soundsCount(count),
+    onTap: () => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => SoundsScreen(category: category))),
+  );
 }

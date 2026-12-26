@@ -4798,20 +4798,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Apaiser le corps, puis trier la charge';
 
   @override
-  String get exploreCollectionBreathingTitle => 'Exercices de respiration';
-
-  @override
-  String get exploreCollectionBreathingSubtitle =>
-      'Quelques minutes de respiration rythmée, chacune avec sa propre cadence.';
-
-  @override
-  String get exploreCollectionMeditationsTitle => 'Méditations guidées';
-
-  @override
-  String get exploreCollectionMeditationsSubtitle =>
-      'Des séances minutées, avec un guidage doux à l\'écran.';
-
-  @override
   String get exploreCollectionSoundsSubtitle =>
       'Des ambiances sonores pour la concentration, le sommeil et le calme. La lecture continue écran éteint.';
 
@@ -5147,34 +5133,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String meditationsItemMeta(int minutes, String detail) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes min',
-    );
-    return '$_temp0 · $detail';
-  }
-
-  @override
   String get meditationsTitle => 'Méditations et respiration';
-
-  @override
-  String get meditationsIntro =>
-      'Quelques minutes de calme guidé — respire au rythme du cercle, ou installe-toi dans une séance tranquille.';
-
-  @override
-  String get meditationsBreathingHeader => 'Exercices de respiration';
-
-  @override
-  String get meditationsMeditationsHeader => 'Méditations';
 
   @override
   String get soundsUpgradeTitle => 'Ce son fait partie de Premium';
 
   @override
-  String soundsUpgradeMessage(String offer) {
-    return 'La formule gratuite comprend un son à essayer. Premium débloque toute la bibliothèque — et $offer.';
+  String soundsUpgradeMessage(int count, String offer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'La formule gratuite comprend $count sons à essayer. Premium débloque toute la bibliothèque',
+      one:
+          'La formule gratuite comprend un son à essayer. Premium débloque toute la bibliothèque',
+      zero: 'Premium débloque toute la bibliothèque',
+    );
+    return '$_temp0 — et $offer.';
   }
 
   @override
@@ -7292,7 +7267,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get soundsSavedEmpty =>
-      'Rien d’enregistré pour l’instant. Touchez le cœur pendant qu’un son joue pour le retrouver ici.';
+      'Rien d’enregistré pour l’instant. Touche le cœur pendant qu’un son joue pour le retrouver ici.';
 
   @override
   String get soundsForMorning => 'Pour ce matin';
@@ -7317,5 +7292,39 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String soundsPauseTooltip(String title) {
     return 'Mettre $title en pause';
+  }
+
+  @override
+  String sessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances',
+      one: '1 séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionsRecent => 'Tes séances récentes';
+
+  @override
+  String get sessionsFree => 'À essayer gratuitement';
+
+  @override
+  String get sessionsSearchHint => 'Rechercher une séance';
+
+  @override
+  String sessionsNoMatch(String query) {
+    return 'Aucune séance ne correspond à « $query ».';
+  }
+
+  @override
+  String get sessionsSavedEmpty =>
+      'Rien d’enregistré pour l’instant. Touche le cœur d’une séance pour la retrouver ici.';
+
+  @override
+  String sessionsMinutes(int minutes) {
+    return '$minutes min';
   }
 }

@@ -7476,30 +7476,6 @@ abstract class AppLocalizations {
   /// **'Bring the body down, then sort the load'**
   String get exploreProgramStressBlurb;
 
-  /// Explore tab: collection card and list title for all breathing exercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Breathing exercises'**
-  String get exploreCollectionBreathingTitle;
-
-  /// Intro at the top of the breathing exercises list.
-  ///
-  /// In en, this message translates to:
-  /// **'A few minutes of paced breathing, each with its own rhythm.'**
-  String get exploreCollectionBreathingSubtitle;
-
-  /// Explore tab: collection card and list title for all guided meditations.
-  ///
-  /// In en, this message translates to:
-  /// **'Guided meditations'**
-  String get exploreCollectionMeditationsTitle;
-
-  /// Intro at the top of the guided meditations list.
-  ///
-  /// In en, this message translates to:
-  /// **'Timed sessions with gentle guidance on screen.'**
-  String get exploreCollectionMeditationsSubtitle;
-
   /// Intro at the top of the wellbeing sounds list.
   ///
   /// In en, this message translates to:
@@ -7980,35 +7956,11 @@ abstract class AppLocalizations {
   /// **'Free includes a taste of each practice. Premium unlocks every session — and {offer}.'**
   String meditationsUpgradeMessage(String offer);
 
-  /// Meditations list: line under a meditation's title: its length, then a short description from the content (already in the right language).
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, other{{minutes} min}} · {detail}'**
-  String meditationsItemMeta(int minutes, String detail);
-
   /// Meditations hub screen title.
   ///
   /// In en, this message translates to:
   /// **'Meditations & breathing'**
   String get meditationsTitle;
-
-  /// Meditations hub intro. 'The circle' is the animated breathing circle.
-  ///
-  /// In en, this message translates to:
-  /// **'A few minutes of guided calm — breathe along with the circle, or settle into a quiet session.'**
-  String get meditationsIntro;
-
-  /// Meditations hub: section heading over the breathing exercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Breathing exercises'**
-  String get meditationsBreathingHeader;
-
-  /// Meditations hub: section heading over the guided meditations.
-  ///
-  /// In en, this message translates to:
-  /// **'Meditations'**
-  String get meditationsMeditationsHeader;
 
   /// Upgrade sheet subtitle when a free user taps a Premium sound.
   ///
@@ -8016,11 +7968,11 @@ abstract class AppLocalizations {
   /// **'This sound is part of Premium'**
   String get soundsUpgradeTitle;
 
-  /// Upgrade sheet message for sounds. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).
+  /// Upgrade sheet message for sounds. count is how many sounds the free plan can play. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).
   ///
   /// In en, this message translates to:
-  /// **'Free includes one sound to try. Premium unlocks the whole library — and {offer}.'**
-  String soundsUpgradeMessage(String offer);
+  /// **'{count, plural, =0{Premium unlocks the whole library} =1{Free includes one sound to try. Premium unlocks the whole library} other{Free includes {count} sounds to try. Premium unlocks the whole library}} — and {offer}.'**
+  String soundsUpgradeMessage(int count, String offer);
 
   /// Snackbar when a sound fails to play.
   ///
@@ -11495,6 +11447,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pause {title}'**
   String soundsPauseTooltip(String title);
+
+  /// Meditate page: how many meditations and breathing exercises answer a need, under its name on a small tile. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session} other{{count} sessions}}'**
+  String sessionsCount(int count);
+
+  /// Meditate page and library: heading over the meditations and breathing exercises this person opened last.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent sessions'**
+  String get sessionsRecent;
+
+  /// Meditations library, free plan only: heading over the sessions that need no plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to try'**
+  String get sessionsFree;
+
+  /// Meditations library: placeholder in the search field. Finds meditations and breathing exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sessions'**
+  String get sessionsSearchHint;
+
+  /// Meditations library: shown when the search finds nothing. query is what was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions match “{query}”.'**
+  String sessionsNoMatch(String query);
+
+  /// Meditations library: shown under the Saved chip when nothing has been saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. Tap the heart on a session to keep it here.'**
+  String get sessionsSavedEmpty;
+
+  /// How long a meditation or breathing exercise takes, at the start of the line under its name: "8 min".
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String sessionsMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

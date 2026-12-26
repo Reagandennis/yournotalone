@@ -4787,20 +4787,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erst den Körper beruhigen, dann die Last sortieren';
 
   @override
-  String get exploreCollectionBreathingTitle => 'Atemübungen';
-
-  @override
-  String get exploreCollectionBreathingSubtitle =>
-      'Ein paar Minuten Atmen im Takt, jede Übung mit eigenem Rhythmus.';
-
-  @override
-  String get exploreCollectionMeditationsTitle => 'Geführte Meditationen';
-
-  @override
-  String get exploreCollectionMeditationsSubtitle =>
-      'Einheiten mit Timer und sanfter Anleitung auf dem Bildschirm.';
-
-  @override
   String get exploreCollectionSoundsSubtitle =>
       'Hintergrundklänge für Fokus, Schlaf und Ruhe. Laufen auch bei ausgeschaltetem Bildschirm weiter.';
 
@@ -5134,34 +5120,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String meditationsItemMeta(int minutes, String detail) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes Min.',
-    );
-    return '$_temp0 · $detail';
-  }
-
-  @override
   String get meditationsTitle => 'Meditation & Atmung';
-
-  @override
-  String get meditationsIntro =>
-      'Ein paar Minuten angeleitete Ruhe – atme mit dem Kreis oder komm in einer stillen Einheit zur Ruhe.';
-
-  @override
-  String get meditationsBreathingHeader => 'Atemübungen';
-
-  @override
-  String get meditationsMeditationsHeader => 'Meditationen';
 
   @override
   String get soundsUpgradeTitle => 'Dieser Klang gehört zu Premium';
 
   @override
-  String soundsUpgradeMessage(String offer) {
-    return 'Kostenlos kannst du einen Klang ausprobieren. Premium schaltet die ganze Sammlung frei – und $offer.';
+  String soundsUpgradeMessage(int count, String offer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Kostenlos kannst du $count Klänge ausprobieren. Premium schaltet die ganze Sammlung frei',
+      one:
+          'Kostenlos kannst du einen Klang ausprobieren. Premium schaltet die ganze Sammlung frei',
+      zero: 'Premium schaltet die ganze Sammlung frei',
+    );
+    return '$_temp0 – und $offer.';
   }
 
   @override
@@ -7296,5 +7271,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String soundsPauseTooltip(String title) {
     return '$title pausieren';
+  }
+
+  @override
+  String sessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einheiten',
+      one: '1 Einheit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionsRecent => 'Zuletzt geübt';
+
+  @override
+  String get sessionsFree => 'Kostenlos ausprobieren';
+
+  @override
+  String get sessionsSearchHint => 'Einheiten suchen';
+
+  @override
+  String sessionsNoMatch(String query) {
+    return 'Keine Einheit passt zu „$query“.';
+  }
+
+  @override
+  String get sessionsSavedEmpty =>
+      'Noch nichts gespeichert. Tippe bei einer Einheit auf das Herz, dann findest du sie hier.';
+
+  @override
+  String sessionsMinutes(int minutes) {
+    return '$minutes Min.';
   }
 }

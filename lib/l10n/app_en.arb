@@ -6381,22 +6381,6 @@
   "@exploreProgramStressBlurb": {
     "description": "Explore tab: description of the stress programme: first calm the body, then deal with what's causing the stress."
   },
-  "exploreCollectionBreathingTitle": "Breathing exercises",
-  "@exploreCollectionBreathingTitle": {
-    "description": "Explore tab: collection card and list title for all breathing exercises."
-  },
-  "exploreCollectionBreathingSubtitle": "A few minutes of paced breathing, each with its own rhythm.",
-  "@exploreCollectionBreathingSubtitle": {
-    "description": "Intro at the top of the breathing exercises list."
-  },
-  "exploreCollectionMeditationsTitle": "Guided meditations",
-  "@exploreCollectionMeditationsTitle": {
-    "description": "Explore tab: collection card and list title for all guided meditations."
-  },
-  "exploreCollectionMeditationsSubtitle": "Timed sessions with gentle guidance on screen.",
-  "@exploreCollectionMeditationsSubtitle": {
-    "description": "Intro at the top of the guided meditations list."
-  },
   "exploreCollectionSoundsSubtitle": "Ambient sound for focus, sleep and calm. Plays on with the screen off.",
   "@exploreCollectionSoundsSubtitle": {
     "description": "Intro at the top of the wellbeing sounds list."
@@ -6817,43 +6801,21 @@
       }
     }
   },
-  "meditationsItemMeta": "{minutes, plural, other{{minutes} min}} · {detail}",
-  "@meditationsItemMeta": {
-    "description": "Meditations list: line under a meditation's title: its length, then a short description from the content (already in the right language).",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      },
-      "detail": {
-        "type": "String",
-        "example": "Ease into sleep"
-      }
-    }
-  },
   "meditationsTitle": "Meditations & breathing",
   "@meditationsTitle": {
     "description": "Meditations hub screen title."
-  },
-  "meditationsIntro": "A few minutes of guided calm — breathe along with the circle, or settle into a quiet session.",
-  "@meditationsIntro": {
-    "description": "Meditations hub intro. 'The circle' is the animated breathing circle."
-  },
-  "meditationsBreathingHeader": "Breathing exercises",
-  "@meditationsBreathingHeader": {
-    "description": "Meditations hub: section heading over the breathing exercises."
-  },
-  "meditationsMeditationsHeader": "Meditations",
-  "@meditationsMeditationsHeader": {
-    "description": "Meditations hub: section heading over the guided meditations."
   },
   "soundsUpgradeTitle": "This sound is part of Premium",
   "@soundsUpgradeTitle": {
     "description": "Upgrade sheet subtitle when a free user taps a Premium sound."
   },
-  "soundsUpgradeMessage": "Free includes one sound to try. Premium unlocks the whole library — and {offer}.",
+  "soundsUpgradeMessage": "{count, plural, =0{Premium unlocks the whole library} =1{Free includes one sound to try. Premium unlocks the whole library} other{Free includes {count} sounds to try. Premium unlocks the whole library}} — and {offer}.",
   "@soundsUpgradeMessage": {
-    "description": "Upgrade sheet message for sounds. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).",
+    "description": "Upgrade sheet message for sounds. count is how many sounds the free plan can play. offer is a lowercase clause about the free trial, e.g. 'you can try it free first' (it ends the sentence).",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "offer": {
         "type": "String",
         "example": "you can try it free first"
@@ -9710,6 +9672,50 @@
       "title": {
         "type": "String",
         "example": "Rainfall"
+      }
+    }
+  },
+  "sessionsCount": "{count, plural, =1{1 session} other{{count} sessions}}",
+  "@sessionsCount": {
+    "description": "Meditate page: how many meditations and breathing exercises answer a need, under its name on a small tile. Keep it short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsRecent": "Your recent sessions",
+  "@sessionsRecent": {
+    "description": "Meditate page and library: heading over the meditations and breathing exercises this person opened last."
+  },
+  "sessionsFree": "Free to try",
+  "@sessionsFree": {
+    "description": "Meditations library, free plan only: heading over the sessions that need no plan."
+  },
+  "sessionsSearchHint": "Search sessions",
+  "@sessionsSearchHint": {
+    "description": "Meditations library: placeholder in the search field. Finds meditations and breathing exercises."
+  },
+  "sessionsNoMatch": "No sessions match “{query}”.",
+  "@sessionsNoMatch": {
+    "description": "Meditations library: shown when the search finds nothing. query is what was typed.",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "sleep"
+      }
+    }
+  },
+  "sessionsSavedEmpty": "Nothing saved yet. Tap the heart on a session to keep it here.",
+  "@sessionsSavedEmpty": {
+    "description": "Meditations library: shown under the Saved chip when nothing has been saved."
+  },
+  "sessionsMinutes": "{minutes} min",
+  "@sessionsMinutes": {
+    "description": "How long a meditation or breathing exercise takes, at the start of the line under its name: \"8 min\".",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
       }
     }
   }

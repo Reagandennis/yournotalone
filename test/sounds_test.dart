@@ -375,6 +375,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('This sound is part of Premium'), findsOneWidget);
     expect(find.text('Unlock with Premium'), findsOneWidget);
+    // It counts what the catalogue leaves free, not a number written down.
+    final free = soundLibrary.where((s) => !s.premium).length;
+    expect(free, greaterThan(1));
+    expect(find.textContaining('Free includes $free sounds to try'),
+        findsOneWidget);
   });
 
   testWidgets('free sound opens the player, autoplays, and can pause',

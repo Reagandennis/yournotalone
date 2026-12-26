@@ -219,7 +219,7 @@ class ContentRow extends StatelessWidget {
                         PositionedDirectional(
                           end: 0,
                           bottom: 0,
-                          child: _ThumbLock(
+                          child: ThumbLock(
                             label: context.l10n.homeUiPremiumChip,
                           ),
                         ),
@@ -268,8 +268,8 @@ class ContentRow extends StatelessWidget {
 }
 
 /// The lock on a locked item's thumbnail.
-class _ThumbLock extends StatelessWidget {
-  const _ThumbLock({required this.label});
+class ThumbLock extends StatelessWidget {
+  const ThumbLock({super.key, required this.label});
 
   /// What a screen reader says for it.
   final String label;

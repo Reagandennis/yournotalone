@@ -4730,20 +4730,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Bring the body down, then sort the load';
 
   @override
-  String get exploreCollectionBreathingTitle => 'Breathing exercises';
-
-  @override
-  String get exploreCollectionBreathingSubtitle =>
-      'A few minutes of paced breathing, each with its own rhythm.';
-
-  @override
-  String get exploreCollectionMeditationsTitle => 'Guided meditations';
-
-  @override
-  String get exploreCollectionMeditationsSubtitle =>
-      'Timed sessions with gentle guidance on screen.';
-
-  @override
   String get exploreCollectionSoundsSubtitle =>
       'Ambient sound for focus, sleep and calm. Plays on with the screen off.';
 
@@ -5076,34 +5062,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String meditationsItemMeta(int minutes, String detail) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes min',
-    );
-    return '$_temp0 · $detail';
-  }
-
-  @override
   String get meditationsTitle => 'Meditations & breathing';
-
-  @override
-  String get meditationsIntro =>
-      'A few minutes of guided calm — breathe along with the circle, or settle into a quiet session.';
-
-  @override
-  String get meditationsBreathingHeader => 'Breathing exercises';
-
-  @override
-  String get meditationsMeditationsHeader => 'Meditations';
 
   @override
   String get soundsUpgradeTitle => 'This sound is part of Premium';
 
   @override
-  String soundsUpgradeMessage(String offer) {
-    return 'Free includes one sound to try. Premium unlocks the whole library — and $offer.';
+  String soundsUpgradeMessage(int count, String offer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Free includes $count sounds to try. Premium unlocks the whole library',
+      one: 'Free includes one sound to try. Premium unlocks the whole library',
+      zero: 'Premium unlocks the whole library',
+    );
+    return '$_temp0 — and $offer.';
   }
 
   @override
@@ -7218,5 +7192,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String soundsPauseTooltip(String title) {
     return 'Pause $title';
+  }
+
+  @override
+  String sessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '1 session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionsRecent => 'Your recent sessions';
+
+  @override
+  String get sessionsFree => 'Free to try';
+
+  @override
+  String get sessionsSearchHint => 'Search sessions';
+
+  @override
+  String sessionsNoMatch(String query) {
+    return 'No sessions match “$query”.';
+  }
+
+  @override
+  String get sessionsSavedEmpty =>
+      'Nothing saved yet. Tap the heart on a session to keep it here.';
+
+  @override
+  String sessionsMinutes(int minutes) {
+    return '$minutes min';
   }
 }

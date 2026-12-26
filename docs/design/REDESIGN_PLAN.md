@@ -297,11 +297,51 @@ Asked for after the sweep: "we have a lot of sounds, could we make it easier for
 
 **For the catalogue, not the app**
 
-- **Nothing for sleep is free.** The three free sounds are Deep focus, Clean code and Meditation; the built-in list and a test's comment meant Rainfall and White noise to be free, and the published catalogue locks both. Someone on the free plan who opens the Sleep door sees seven locks.
-- The Premium sheet says "Free includes one sound to try"; three are free.
+- **Nothing for sleep is free in this build.** The three free sounds are Deep focus, Clean code and Meditation. The content files already mark Rainfall and White noise free (corrected on 25 December); the copy of the catalogue bundled in the app is from 24 December and still locks both. Until the catalogue is published and bundled again, someone on the free plan who opens the Sleep door sees seven locks.
+- The Premium sheet said "Free includes one sound to try" when three are free. Fixed with the Meditate work below: the sheet now counts them.
 - 13 of the 16 sounds added on 24 December have their name as their description, and a few have odd icons (a checklist for Clean code).
 - 16 of 29 carry "New" until mid-January, which is most of the Focus and Calm groups.
 - A filter by kind (rain and nature, noise, music) needs a field the catalogue does not have: one more box in the admin editor, and the same rule in its checker.
+
+## After phase 5: the Meditate page and its sessions, built 26 December 2026
+
+The next page from the same list of improvements. There are 20 sessions: 12 meditations and 8 breathing exercises. Before, the Meditate page had two shelves, each showing its first four as rows, and the library was one column of 8 breathing cards and then 12 meditation cards, with no search, no filter and no way to save one from the list.
+
+**The Meditate page**
+
+- **One shelf, "Meditations & breathing"**, in place of the two.
+- **A door for each thing people come for**: Can't sleep, Anxious, Feeling low, Stressed, Angry, Focus, each with its count. A need gets a door when at least three sessions answer it, six doors at most, and the reasons the person gave at sign-up come first. A door opens the library already on that need.
+- **Your recent sessions**, once something has been opened: the last six, newest first, each once.
+- **Good for this morning / this afternoon / this evening / tonight**: up to six that suit the hour. A session made for another part of the day is left out (no "Morning grounding" at night), and what is free comes first for someone on the free plan.
+- "See all" opens the whole library.
+- **"Start here" is now Box breathing** for someone whose reasons match nothing in particular. It was Morning grounding: the two kinds share a shelf now, and breathing comes first in the catalogue.
+
+**The library**
+
+- **Search** by name, description, kind or need, at the top. A search for a need ("angry") labels the results with it.
+- **Chips**: All, the same needs as the doors, and Saved.
+- **A grid of tiles**, two across on a phone, up to four on an iPad. Each tile has the session's icon, a lock on the icon when it needs Premium, a heart to save it, its name, and a line such as "8 min · Anxious". That line wraps to a second row when the label is long or the text is large.
+- **A breathing tile draws its rhythm**: in, hold, out, hold as one line, so 4-7-8 looks different from Box breathing before either is opened.
+- **Groups under All**: Your recent sessions, Free to try (free plan only), then Under 5 min, 5–10 min and Over 10 min with their counts. On one need, the same three lengths.
+
+**Underneath**
+
+- The search field, the group heading, the door and the row of tiles are now shared by the sounds and the sessions (`lib/discover/library_widgets.dart`); the sounds screens were moved onto them and look the same.
+- The list of what someone started on this phone is now kept with the account's other personal data: put away when someone else signs in, removed when the account is deleted. It was not on that list before.
+- **The sounds Premium sheet counts** what the catalogue leaves free ("Free includes 3 sounds to try") in place of a sentence that said one.
+- Eight strings the old library used are gone from all five languages.
+
+**Checked**
+
+- `flutter analyze` clean; `flutter test`: 953 pass, none failing. In one earlier full run the storage-screen test in `test/downloads_test.dart` failed and then passed on its own, as it has before this work.
+- New tests in `test/sessions_test.dart` and `test/explore_test.dart`: the doors and their counts, the hour's row, the recent row, the groups by length, search, Saved, locks, the rhythm on a breathing tile, and a 320-point phone at 130% text where no tile's line is cut short (that test fails when the line is held to one row).
+- `flutter test test/preview_meditate.dart` draws 17 states light and dark to `build/meditate/`. Pictures are in `docs/design/meditate/`.
+- **Android emulator** (the `ux_review` device, free plan): the page with its doors, a recent session and the afternoon's row; the Can't sleep door and the library on it; a locked session and its Premium sheet; a search for "angry"; then a locked sound on the Wellbeing page, whose sheet says three. Starting a free session was not tapped on the device; tests cover it.
+
+**For the catalogue, not the app**
+
+- **Two of the 20 are free**: Box breathing and Morning grounding. "Free to try" is a short group. The Anxious, Stressed and Focus doors hold one or both of them; Can't sleep, Feeling low and Angry open on locks only.
+- None of the 12 meditations has a recorded voice.
 
 ## Kept as it is
 

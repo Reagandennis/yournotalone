@@ -10,6 +10,8 @@ import '../journal/journal_hub_screen.dart';
 import '../journal/journal_screen.dart';
 import '../journal/new_entry.dart';
 import '../l10n/l10n.dart';
+import '../meditation/meditations_screen.dart';
+import '../meditation/session_widgets.dart';
 import '../recovery/recovery_screen.dart';
 import '../sleep/sleep_screen.dart';
 import '../sounds/sound_widgets.dart';
@@ -60,11 +62,7 @@ class PillarShelf {
   /// Drawn in place of the plain rows, for a kind with a better way to be
   /// browsed (the sounds, by mood). [source] is where a tap is counted;
   /// [skip] is what the page already shows under "Start here".
-  final Widget Function(
-    BuildContext context,
-    String source,
-    ContentItem? skip,
-  )?
+  final Widget Function(BuildContext context, String source, ContentItem? skip)?
   body;
 }
 
@@ -142,15 +140,12 @@ final pillarPages = <PillarPage>[
     shelves: [
       PillarShelf(
         id: 'sessions',
-        kinds: const {ContentKind.meditation},
-        title: (l) => l.exploreCollectionMeditationsTitle,
-        subtitle: (l) => l.exploreCollectionMeditationsSubtitle,
-      ),
-      PillarShelf(
-        id: 'rhythms',
-        kinds: const {ContentKind.breathing},
-        title: (l) => l.exploreCollectionBreathingTitle,
-        subtitle: (l) => l.exploreCollectionBreathingSubtitle,
+        kinds: sessionKinds,
+        title: (l) => l.meditationsTitle,
+        subtitle: (l) => l.pillarMeditateIntro,
+        all: (_) => const MeditationsScreen(),
+        body: (context, source, skip) =>
+            SessionsShelf(source: source, skipId: skip?.id),
       ),
     ],
   ),

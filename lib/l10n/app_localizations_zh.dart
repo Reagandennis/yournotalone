@@ -4479,18 +4479,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreProgramStressBlurb => '先让身体平静，再梳理压力来源';
 
   @override
-  String get exploreCollectionBreathingTitle => '呼吸练习';
-
-  @override
-  String get exploreCollectionBreathingSubtitle => '几分钟有节律的呼吸，每一种都有自己的节拍。';
-
-  @override
-  String get exploreCollectionMeditationsTitle => '引导冥想';
-
-  @override
-  String get exploreCollectionMeditationsSubtitle => '定时练习，屏幕上有温和的引导。';
-
-  @override
   String get exploreCollectionSoundsSubtitle => '帮助专注、睡眠和平静的环境声。关掉屏幕也能继续播放。';
 
   @override
@@ -4803,33 +4791,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String meditationsItemMeta(int minutes, String detail) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes 分钟',
-    );
-    return '$_temp0 · $detail';
-  }
-
-  @override
   String get meditationsTitle => '冥想与呼吸';
-
-  @override
-  String get meditationsIntro => '几分钟有引导的平静——跟着圆圈呼吸，或者静静沉浸在一段练习里。';
-
-  @override
-  String get meditationsBreathingHeader => '呼吸练习';
-
-  @override
-  String get meditationsMeditationsHeader => '冥想';
 
   @override
   String get soundsUpgradeTitle => '这段声音属于高级版';
 
   @override
-  String soundsUpgradeMessage(String offer) {
-    return '免费版包含一段声音供你试听。高级版解锁全部声音库——$offer。';
+  String soundsUpgradeMessage(int count, String offer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '免费版包含 $count 段声音供你试听。高级版解锁全部声音库',
+      zero: '高级版解锁全部声音库',
+    );
+    return '$_temp0——$offer。';
   }
 
   @override
@@ -6810,6 +6785,33 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String soundsPauseTooltip(String title) {
     return '暂停$title';
+  }
+
+  @override
+  String sessionsCount(int count) {
+    return '$count 个练习';
+  }
+
+  @override
+  String get sessionsRecent => '最近的练习';
+
+  @override
+  String get sessionsFree => '免费体验';
+
+  @override
+  String get sessionsSearchHint => '搜索练习';
+
+  @override
+  String sessionsNoMatch(String query) {
+    return '没有与“$query”匹配的练习。';
+  }
+
+  @override
+  String get sessionsSavedEmpty => '还没有收藏。点一下练习上的爱心，就会保存在这里。';
+
+  @override
+  String sessionsMinutes(int minutes) {
+    return '$minutes 分钟';
   }
 }
 

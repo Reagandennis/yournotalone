@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
-import '../brand.dart';
 import '../brand_layout.dart';
 import '../content/content_catalog.dart';
 import '../design/components.dart';
 import '../design/tokens.dart';
+import '../discover/library_widgets.dart';
 import '../discover/saved_store.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
@@ -75,55 +74,6 @@ class _SoundsScreenState extends State<SoundsScreen> {
     return query.toLowerCase().split(RegExp(r'\s+')).every(text.contains);
   }
 
-  Widget _searchField(BuildContext context) {
-    final c = context.brand;
-    final l10n = context.l10n;
-    final t = context.type;
-    return Material(
-      // The soft grey of the search bar on Explore.
-      color: Color.alphaBlend(c.tint(Pillars.black, 0.08), c.background),
-      shape: const StadiumBorder(),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 18, end: 4),
-        child: Row(
-          children: [
-            Icon(SysIcons.search, size: 22, color: c.textMuted),
-            const SizedBox(width: Space.m),
-            Expanded(
-              child: TextField(
-                controller: _search,
-                onChanged: (value) => setState(() => _query = value),
-                textInputAction: TextInputAction.search,
-                style: t.body,
-                cursorColor: c.ink,
-                decoration: InputDecoration(
-                  hintText: l10n.soundsSearchHint,
-                  hintStyle: t.body.copyWith(color: c.textMuted),
-                  filled: false,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 13),
-                ),
-              ),
-            ),
-            if (_query.isEmpty)
-              const SizedBox(width: 14)
-            else
-              IconButton(
-                tooltip: l10n.soundsSearchClear,
-                onPressed: () {
-                  _search.clear();
-                  setState(() => _query = '');
-                },
-                icon: Icon(SysIcons.close, size: 20, color: c.textMuted),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// Scrollable: five chips overflow a phone, and more so in large text.
   Widget _chips(BuildContext context) {
     final l10n = context.l10n;
@@ -176,37 +126,13 @@ class _SoundsScreenState extends State<SoundsScreen> {
     String source, {
     bool counted = false,
   }) {
-    final t = context.type;
     return [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          Flexible(
-            child: Semantics(
-              header: true,
-              child: Text(title, style: t.heading),
-            ),
-          ),
-          if (counted) ...[
-            const SizedBox(width: Space.s),
-            Text('${sounds.length}', style: t.caption.copyWith(fontSize: 13)),
-          ],
-        ],
-      ),
+      LibraryGroupTitle(title, count: counted ? sounds.length : null),
       const SizedBox(height: Space.m),
       SoundGrid(sounds: sounds, source: source),
       const SizedBox(height: Space.m),
     ];
   }
-
-  Widget _note(BuildContext context, String text) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: Space.l),
-    child: Text(
-      text,
-      style: context.type.body.copyWith(color: context.brand.textMuted),
-    ),
-  );
 
   /// What is under the search field and the chips: the matches while
   /// something is typed, the saved ones or one mood when that is picked,
@@ -220,7 +146,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
       ];
       return [
         if (found.isEmpty)
-          _note(context, l10n.soundsNoMatch(query))
+          LibraryNote(l10n.soundsNoMatch(query))
         else
           SoundGrid(sounds: found, source: 'sounds:search'),
       ];
@@ -233,7 +159,7 @@ class _SoundsScreenState extends State<SoundsScreen> {
       ];
       return [
         if (kept.isEmpty)
-          _note(context, l10n.soundsSavedEmpty)
+          LibraryNote(l10n.soundsSavedEmpty)
         else
           SoundGrid(sounds: kept, source: 'sounds:saved'),
       ];
@@ -322,7 +248,12 @@ class _SoundsScreenState extends State<SoundsScreen> {
                         ),
                       ),
                       const SizedBox(height: Space.l),
-                      _searchField(context),
+                      LibrarySearchField(
+                        controller: _search,
+                        hint: context.l10n.soundsSearchHint,
+                        clearTooltip: context.l10n.soundsSearchClear,
+                        onChanged: (value) => setState(() => _query = value),
+                      ),
                       // Typing searches every sound, whatever was picked.
                       if (query.isEmpty) ...[
                         const SizedBox(height: Space.m),
