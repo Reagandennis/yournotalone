@@ -5171,10 +5171,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get soundsTitle => 'Sonidos de bienestar';
 
   @override
-  String get soundsIntro =>
-      'Sonidos en bucle que te acompañan: elige uno y déjalo sonar mientras te concentras, te duermes o te calmas.';
-
-  @override
   String get soundsFilterAll => 'Todos';
 
   @override
@@ -7225,4 +7221,70 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallStartFree => 'Empezar con el día 1, gratis';
+
+  @override
+  String get soundsSearchHint => 'Buscar sonidos';
+
+  @override
+  String get soundsSearchClear => 'Borrar búsqueda';
+
+  @override
+  String get soundsCategorySleep => 'Dormir';
+
+  @override
+  String get soundsCategoryFocus => 'Enfoque';
+
+  @override
+  String get soundsCategoryCalm => 'Calma';
+
+  @override
+  String get soundsRecent => 'Escuchados hace poco';
+
+  @override
+  String get soundsFree => 'Gratis para escuchar';
+
+  @override
+  String soundsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sonidos',
+      one: '1 sonido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String soundsNoMatch(String query) {
+    return 'Ningún sonido coincide con «$query».';
+  }
+
+  @override
+  String get soundsSavedEmpty =>
+      'Aún no has guardado nada. Toca el corazón mientras suena un sonido para tenerlo aquí.';
+
+  @override
+  String get soundsForMorning => 'Para esta mañana';
+
+  @override
+  String get soundsForAfternoon => 'Para esta tarde';
+
+  @override
+  String get soundsForEvening => 'Para esta noche';
+
+  @override
+  String get soundsForNight => 'Para dormir esta noche';
+
+  @override
+  String get soundsPaused => 'En pausa';
+
+  @override
+  String soundsPlayTooltip(String title) {
+    return 'Reproducir $title';
+  }
+
+  @override
+  String soundsPauseTooltip(String title) {
+    return 'Pausar $title';
+  }
 }

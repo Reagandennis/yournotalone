@@ -261,6 +261,48 @@ Approved in advance. The sweep: every screen behind the four tabs brought to the
 - **Sounds and exercise names stay in English** in the other languages, as before; the other languages are still offered in debug builds only.
 - **"Good evening" at 2 am** and **"Deep focus" under "Can't sleep?"** for someone on the free plan who has turned the other free picks down: the second is the catalog's own tagging of that sound (it is marked for sleep and for night), not the screen's.
 
+### After phase 5: the Wellbeing page and its sounds, built 26 December 2026
+
+Asked for after the sweep: "we have a lot of sounds, could we make it easier for the user to find them". There are 29 (7 for sleep, 11 for focus, 11 for calm). Before, the Wellbeing page showed the first four in a list and the library was one long column in catalogue order, with a filter row and no search.
+
+**The Wellbeing page**
+
+- **Three doors, one per mood**: Sleep, Focus, Calm, each with its count. A door opens the library already on that mood.
+- **Recently played**, once something has been: the last six, newest first, kept on the phone with the account's other personal data (put away when someone else signs in, removed when the account is deleted).
+- **Good for this morning / this afternoon / this evening / tonight**: up to six that suit the hour. Focus by day, calm in the evening, sleep at night; what is free comes first for someone on the free plan; a piece the catalogue tags for another part of the day is left out (the sleep group holds one tagged for the morning).
+- "See all" opens the whole library.
+
+**The library**
+
+- **Search** by name, description or mood, at the top.
+- **Chips**: All, Sleep, Focus, Calm and Saved.
+- **A grid of tiles**, two across on a phone, up to four on an iPad, in place of the column of rows. Each tile is the sound's own wave, its icon, its name, its mood and "New" when it is.
+- **Play on the tile.** The round button starts and pauses the sound where it is; the rest of the tile opens the player. A locked sound has the lock where the button would be and opens the Premium sheet.
+- **Groups under All**: Recently played, Free to play (free plan only), then the three moods with their counts.
+- **A bar for what is playing** floats at the foot: name, pause, stop, and a tap opens the player. It replaces the "Stop sound" button at the end of the list.
+- **Saved**: the player has the heart the other content has; the Saved chip lists them.
+- Nothing moves when a sound starts. What was just played is in "Recently played" the next time the page is opened, not under the finger that started it.
+
+**Underneath**
+
+- A sound opened from the library is counted like every other piece of content (it was opened by hand before, and missed the usage count and the "opened" metric).
+- The wave is drawn by one painter for the tile and the player. Sounds laid under a meditation are not counted as played.
+- The pillar header keeps a long title's words whole on a small phone with large text ("Wellbeing" broke after "Wellb").
+
+**Checked**
+
+- `flutter analyze` clean; `flutter test`: 937 pass.
+- `flutter test test/preview_wellbeing.dart` draws 17 states light and dark to `build/wellbeing/`: the page by morning and by night, played and Premium; the library whole, on one mood, searched, nothing found, nothing saved, playing; a 320-point phone with text at 130%; an iPad; French and German. Pictures are in `docs/design/wellbeing/`.
+- **Android emulator** (the `ux_review` device, free plan): the page, a sound started from its row, the Sleep door, a search for "rain", the whole library, a sound started and stopped from the bar.
+
+**For the catalogue, not the app**
+
+- **Nothing for sleep is free.** The three free sounds are Deep focus, Clean code and Meditation; the built-in list and a test's comment meant Rainfall and White noise to be free, and the published catalogue locks both. Someone on the free plan who opens the Sleep door sees seven locks.
+- The Premium sheet says "Free includes one sound to try"; three are free.
+- 13 of the 16 sounds added on 24 December have their name as their description, and a few have odd icons (a checklist for Clean code).
+- 16 of 29 carry "New" until mid-January, which is most of the Focus and Calm groups.
+- A filter by kind (rain and nature, noise, music) needs a field the catalogue does not have: one more box in the admin editor, and the same rule in its checker.
+
 ## Kept as it is
 
 - Every feature, the backend and the recommendation logic.

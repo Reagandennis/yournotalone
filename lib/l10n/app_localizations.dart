@@ -8040,12 +8040,6 @@ abstract class AppLocalizations {
   /// **'Wellbeing sounds'**
   String get soundsTitle;
 
-  /// Sounds screen intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Loops that stay with you — pick one and let it run while you focus, drift off, or settle down.'**
-  String get soundsIntro;
-
   /// Sounds screen: filter chip showing every category. Very short.
   ///
   /// In en, this message translates to:
@@ -11399,6 +11393,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start with Day 1, free'**
   String get paywallStartFree;
+
+  /// Sounds library: hint in the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sounds'**
+  String get soundsSearchHint;
+
+  /// Sounds library: tooltip of the button that empties the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get soundsSearchClear;
+
+  /// Sounds: the group of sounds for falling asleep. One word; a filter chip and a small tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get soundsCategorySleep;
+
+  /// Sounds: the group of sounds for concentrating. One word; a filter chip and a small tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get soundsCategoryFocus;
+
+  /// Sounds: the group of sounds for settling down. One word; a filter chip and a small tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get soundsCategoryCalm;
+
+  /// Sounds: heading over the sounds this person played last.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get soundsRecent;
+
+  /// Sounds library: heading over the sounds a free plan can play.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to play'**
+  String get soundsFree;
+
+  /// Sounds: how many sounds a group holds, under its name on a small tile. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sound} other{{count} sounds}}'**
+  String soundsCount(int count);
+
+  /// Sounds library: shown when the search finds nothing. query is what was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'No sounds match “{query}”.'**
+  String soundsNoMatch(String query);
+
+  /// Sounds library: shown under the Saved filter when no sound has been saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. Tap the heart on a sound while it plays to keep it here.'**
+  String get soundsSavedEmpty;
+
+  /// Wellbeing page: small heading over a few sounds picked for the morning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for this morning'**
+  String get soundsForMorning;
+
+  /// Wellbeing page: small heading over a few sounds picked for the afternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for this afternoon'**
+  String get soundsForAfternoon;
+
+  /// Wellbeing page: small heading over a few sounds picked for the evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for this evening'**
+  String get soundsForEvening;
+
+  /// Wellbeing page: small heading over a few sounds picked for the night.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for tonight'**
+  String get soundsForNight;
+
+  /// Sounds: the line under the name of a sound that is loaded but paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get soundsPaused;
+
+  /// Sounds: what a screen reader says for the play button on a sound. title is the sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {title}'**
+  String soundsPlayTooltip(String title);
+
+  /// Sounds: what a screen reader says for the pause button on a sound. title is the sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause {title}'**
+  String soundsPauseTooltip(String title);
 }
 
 class _AppLocalizationsDelegate

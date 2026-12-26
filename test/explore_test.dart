@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,6 +20,12 @@ import 'package:yournotalone/journal/journal_prompts.dart';
 import 'package:yournotalone/meditation/breathing_screen.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
 import 'package:yournotalone/sleep/sleep_screen.dart';
+import 'package:yournotalone/sounds/recent_sounds.dart';
+import 'package:yournotalone/sounds/sound_player.dart';
+import 'package:yournotalone/sounds/sound_widgets.dart';
+import 'package:yournotalone/sounds/sounds_catalog.dart';
+import 'package:yournotalone/sounds/sounds_screen.dart';
+import 'package:yournotalone/content/content_catalog.dart';
 
 final _en = lookupAppLocalizations(const Locale('en'));
 
@@ -164,6 +171,130 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(BreathingScreen), findsOneWidget);
+  });
+
+  group('the sounds on the Wellbeing page', () {
+    Future<void> open(WidgetTester tester, DateTime at) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 3000);
+      addTearDown(tester.view.reset);
+      await withClock(Clock.fixed(at), () async {
+        await tester.pumpWidget(
+          wrap(PillarScreen(page: pageOf(Pillar.wellbeing))),
+        );
+        await tester.pumpAndSettle();
+      });
+    }
+
+    List<SoundTile> row(WidgetTester tester) =>
+        tester.widgetList<SoundTile>(find.byType(SoundTile)).toList();
+
+    int count(SoundCategory category) =>
+        soundLibrary.where((s) => s.category == category).length;
+
+    testWidgets('three doors by mood, and a few that suit the hour',
+        (tester) async {
+      await open(tester, DateTime(2026, 12, 26, 23));
+
+      // Every sound is behind one of the three doors.
+      expect(
+        SoundCategory.values.map(count).reduce((a, b) => a + b),
+        soundLibrary.length,
+      );
+      expect(find.text('Good for tonight'), findsOneWidget);
+      expect(find.text('Recently played'), findsNothing);
+      final tiles = row(tester);
+      expect(tiles, isNotEmpty);
+      expect(tiles.length, lessThanOrEqualTo(SoundsShelf.rowLength));
+      expect(
+        tiles.every((t) => t.sound.category == SoundCategory.sleep),
+        isTrue,
+      );
+      expect(tiles.first.source, 'pillar:wellbeing:loops');
+      // Sleep holds a piece tagged for the morning: not at this hour.
+      final morningOnly = contentIndex.firstWhere(
+        (i) =>
+            i.kind == ContentKind.sound &&
+            i.needs.isNotEmpty &&
+            i.dayParts.length == 1 &&
+            i.dayParts.contains(DayPart.morning) &&
+            soundLibrary.any(
+              (s) => s.id == i.id && s.category == SoundCategory.sleep,
+            ),
+      );
+      expect(tiles.map((t) => t.sound.id), isNot(contains(morningOnly.id)));
+      // Not the one already under "Start here".
+      final start = pageOf(Pillar.wellbeing).startHere(const [])!;
+      expect(tiles.map((t) => t.sound.id), isNot(contains(start.id)));
+
+      // A door opens the library on its mood.
+      final door = find.ancestor(
+        of: find.text('${count(SoundCategory.sleep)} sounds'),
+        matching: find.byType(InkWell),
+      );
+      await tester.tap(door.first);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SoundsScreen>(find.byType(SoundsScreen)).category,
+        SoundCategory.sleep,
+      );
+    });
+
+    testWidgets('by day the row is for working to', (tester) async {
+      await open(tester, DateTime(2026, 12, 26, 10));
+      expect(find.text('Good for this morning'), findsOneWidget);
+      expect(
+        row(tester).every((t) => t.sound.category == SoundCategory.focus),
+        isTrue,
+      );
+      // On a free plan, what can be played comes first.
+      expect(row(tester).first.sound.premium, isFalse);
+    });
+
+    testWidgets('what was played last has a row of its own, above',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        RecentSounds.storageKey: ['sound:Rainfall', 'sound-clean-code'],
+      });
+      await open(tester, DateTime(2026, 12, 26, 10));
+      expect(find.text('Recently played'), findsOneWidget);
+      expect(find.text('Good for this morning'), findsOneWidget);
+      final titles = row(tester).map((t) => t.sound.title).toList();
+      expect(titles.take(2), ['Rainfall', 'Clean code']);
+      // The hour's row doesn't repeat them.
+      expect(titles.where((t) => t == 'Clean code'), hasLength(1));
+      expect(titles.length, greaterThan(2));
+    });
+
+    testWidgets('starting a sound leaves the rows as they were',
+        (tester) async {
+      await open(tester, DateTime(2026, 12, 26, 10));
+      final before = row(tester).map((t) => t.sound.id).toList();
+
+      await tester.tap(find.byIcon(Icons.play_arrow_rounded).first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(SoundPlayer.instance.nowPlaying.value, isNotNull);
+      expect(RecentSounds.instance.value, hasLength(1));
+      expect(row(tester).map((t) => t.sound.id), before);
+      expect(find.text('Recently played'), findsNothing);
+      await SoundPlayer.instance.stop();
+    });
+
+    testWidgets('See all still opens the whole library', (tester) async {
+      await open(tester, DateTime(2026, 12, 26, 10));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(SectionTitle, 'Sounds'),
+          matching: find.text('See all'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SoundsScreen>(find.byType(SoundsScreen)).category,
+        isNull,
+      );
+    });
   });
 
   testWidgets('a locked row shows a lock, and not the word Premium',

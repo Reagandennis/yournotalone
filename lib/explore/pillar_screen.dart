@@ -139,6 +139,18 @@ class PillarScreen extends StatelessWidget {
   }) {
     final all = page.itemsOf(shelf);
     if (all.isEmpty) return const [];
+    if (shelf.body case final body?) {
+      return [
+        const SizedBox(height: Space.l),
+        SectionTitle(
+          shelf.title(context.l10n),
+          action: context.l10n.homeUiSeeAll,
+          onAction: () => _seeAll(context, shelf, all),
+        ),
+        const SizedBox(height: Space.m),
+        body(context, '$_source:${shelf.id}', skip),
+      ];
+    }
     final shown = [
       for (final item in all)
         if (item.id != skip?.id) item,
@@ -208,7 +220,7 @@ class _PillarHeader extends StatelessWidget {
                 children: [
                   Semantics(
                     header: true,
-                    child: Text(
+                    child: _WholeWords(
                       page.title(l10n),
                       style: t.display.copyWith(color: on),
                     ),
@@ -230,4 +242,44 @@ class _PillarHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A title that wraps between words and never inside one: where its
+/// longest word is wider than the room (large text on a small phone, a
+/// long word in another language), the type comes down until it fits.
+class _WholeWords extends StatelessWidget {
+  const _WholeWords(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final scaler = MediaQuery.textScalerOf(context);
+      // Measured in the face it is drawn in: the style alone names none.
+      final drawn = DefaultTextStyle.of(context).style.merge(style);
+      var widest = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: drawn),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        if (painter.width > widest) widest = painter.width;
+        painter.dispose();
+      }
+      final fits = widest <= constraints.maxWidth || widest == 0;
+      return Text(
+        text,
+        style: fits
+            ? style
+            : style.copyWith(
+                fontSize:
+                    style.fontSize! * (constraints.maxWidth / widest) * 0.98,
+              ),
+      );
+    },
+  );
 }

@@ -4844,9 +4844,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get soundsTitle => '身心安适声音';
 
   @override
-  String get soundsIntro => '一直陪着你的循环声音——选一段，让它在你专注、入睡或安静下来时持续播放。';
-
-  @override
   String get soundsFilterAll => '全部';
 
   @override
@@ -6755,6 +6752,65 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallStartFree => '从第 1 天开始，免费';
+
+  @override
+  String get soundsSearchHint => '搜索声音';
+
+  @override
+  String get soundsSearchClear => '清除搜索';
+
+  @override
+  String get soundsCategorySleep => '睡眠';
+
+  @override
+  String get soundsCategoryFocus => '专注';
+
+  @override
+  String get soundsCategoryCalm => '平静';
+
+  @override
+  String get soundsRecent => '最近播放';
+
+  @override
+  String get soundsFree => '免费播放';
+
+  @override
+  String soundsCount(int count) {
+    return '$count 个声音';
+  }
+
+  @override
+  String soundsNoMatch(String query) {
+    return '没有与“$query”匹配的声音。';
+  }
+
+  @override
+  String get soundsSavedEmpty => '还没有收藏。播放声音时点一下爱心，就会保存在这里。';
+
+  @override
+  String get soundsForMorning => '适合今天早上';
+
+  @override
+  String get soundsForAfternoon => '适合今天下午';
+
+  @override
+  String get soundsForEvening => '适合今天傍晚';
+
+  @override
+  String get soundsForNight => '适合今晚';
+
+  @override
+  String get soundsPaused => '已暂停';
+
+  @override
+  String soundsPlayTooltip(String title) {
+    return '播放$title';
+  }
+
+  @override
+  String soundsPauseTooltip(String title) {
+    return '暂停$title';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

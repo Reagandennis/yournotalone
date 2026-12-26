@@ -6878,10 +6878,6 @@
   "@soundsTitle": {
     "description": "Sounds screen title: ambient audio loops."
   },
-  "soundsIntro": "Loops that stay with you — pick one and let it run while you focus, drift off, or settle down.",
-  "@soundsIntro": {
-    "description": "Sounds screen intro."
-  },
   "soundsFilterAll": "All",
   "@soundsFilterAll": {
     "description": "Sounds screen: filter chip showing every category. Very short."
@@ -9625,5 +9621,96 @@
   "paywallStartFree": "Start with Day 1, free",
   "@paywallStartFree": {
     "description": "Premium offer at the end of the first run: the way on without paying."
+  },
+  "soundsSearchHint": "Search sounds",
+  "@soundsSearchHint": {
+    "description": "Sounds library: hint in the search field."
+  },
+  "soundsSearchClear": "Clear search",
+  "@soundsSearchClear": {
+    "description": "Sounds library: tooltip of the button that empties the search field."
+  },
+  "soundsCategorySleep": "Sleep",
+  "@soundsCategorySleep": {
+    "description": "Sounds: the group of sounds for falling asleep. One word; a filter chip and a small tile."
+  },
+  "soundsCategoryFocus": "Focus",
+  "@soundsCategoryFocus": {
+    "description": "Sounds: the group of sounds for concentrating. One word; a filter chip and a small tile."
+  },
+  "soundsCategoryCalm": "Calm",
+  "@soundsCategoryCalm": {
+    "description": "Sounds: the group of sounds for settling down. One word; a filter chip and a small tile."
+  },
+  "soundsRecent": "Recently played",
+  "@soundsRecent": {
+    "description": "Sounds: heading over the sounds this person played last."
+  },
+  "soundsFree": "Free to play",
+  "@soundsFree": {
+    "description": "Sounds library: heading over the sounds a free plan can play."
+  },
+  "soundsCount": "{count, plural, =1{1 sound} other{{count} sounds}}",
+  "@soundsCount": {
+    "description": "Sounds: how many sounds a group holds, under its name on a small tile. Keep it short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "soundsNoMatch": "No sounds match “{query}”.",
+  "@soundsNoMatch": {
+    "description": "Sounds library: shown when the search finds nothing. query is what was typed.",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "rain"
+      }
+    }
+  },
+  "soundsSavedEmpty": "Nothing saved yet. Tap the heart on a sound while it plays to keep it here.",
+  "@soundsSavedEmpty": {
+    "description": "Sounds library: shown under the Saved filter when no sound has been saved yet."
+  },
+  "soundsForMorning": "Good for this morning",
+  "@soundsForMorning": {
+    "description": "Wellbeing page: small heading over a few sounds picked for the morning."
+  },
+  "soundsForAfternoon": "Good for this afternoon",
+  "@soundsForAfternoon": {
+    "description": "Wellbeing page: small heading over a few sounds picked for the afternoon."
+  },
+  "soundsForEvening": "Good for this evening",
+  "@soundsForEvening": {
+    "description": "Wellbeing page: small heading over a few sounds picked for the evening."
+  },
+  "soundsForNight": "Good for tonight",
+  "@soundsForNight": {
+    "description": "Wellbeing page: small heading over a few sounds picked for the night."
+  },
+  "soundsPaused": "Paused",
+  "@soundsPaused": {
+    "description": "Sounds: the line under the name of a sound that is loaded but paused."
+  },
+  "soundsPlayTooltip": "Play {title}",
+  "@soundsPlayTooltip": {
+    "description": "Sounds: what a screen reader says for the play button on a sound. title is the sound.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Rainfall"
+      }
+    }
+  },
+  "soundsPauseTooltip": "Pause {title}",
+  "@soundsPauseTooltip": {
+    "description": "Sounds: what a screen reader says for the pause button on a sound. title is the sound.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Rainfall"
+      }
+    }
   }
 }

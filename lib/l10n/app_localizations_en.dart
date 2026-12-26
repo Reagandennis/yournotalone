@@ -5118,10 +5118,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soundsTitle => 'Wellbeing sounds';
 
   @override
-  String get soundsIntro =>
-      'Loops that stay with you — pick one and let it run while you focus, drift off, or settle down.';
-
-  @override
   String get soundsFilterAll => 'All';
 
   @override
@@ -7157,4 +7153,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallStartFree => 'Start with Day 1, free';
+
+  @override
+  String get soundsSearchHint => 'Search sounds';
+
+  @override
+  String get soundsSearchClear => 'Clear search';
+
+  @override
+  String get soundsCategorySleep => 'Sleep';
+
+  @override
+  String get soundsCategoryFocus => 'Focus';
+
+  @override
+  String get soundsCategoryCalm => 'Calm';
+
+  @override
+  String get soundsRecent => 'Recently played';
+
+  @override
+  String get soundsFree => 'Free to play';
+
+  @override
+  String soundsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sounds',
+      one: '1 sound',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String soundsNoMatch(String query) {
+    return 'No sounds match “$query”.';
+  }
+
+  @override
+  String get soundsSavedEmpty =>
+      'Nothing saved yet. Tap the heart on a sound while it plays to keep it here.';
+
+  @override
+  String get soundsForMorning => 'Good for this morning';
+
+  @override
+  String get soundsForAfternoon => 'Good for this afternoon';
+
+  @override
+  String get soundsForEvening => 'Good for this evening';
+
+  @override
+  String get soundsForNight => 'Good for tonight';
+
+  @override
+  String get soundsPaused => 'Paused';
+
+  @override
+  String soundsPlayTooltip(String title) {
+    return 'Play $title';
+  }
+
+  @override
+  String soundsPauseTooltip(String title) {
+    return 'Pause $title';
+  }
 }

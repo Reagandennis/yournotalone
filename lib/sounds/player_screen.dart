@@ -16,7 +16,10 @@ import '../media/download_strings.dart';
 import '../media/media_links.dart';
 import '../design/components.dart';
 import '../l10n/l10n.dart';
+import '../discover/content_widgets.dart';
 import 'sound_player.dart';
+import 'sound_wave.dart';
+import 'sound_widgets.dart';
 import 'sounds_catalog.dart';
 
 /// Full-screen "now playing" view: the sound's identity up top, a living
@@ -193,6 +196,10 @@ class _PlayerScreenState extends State<PlayerScreen>
                         children: [
                           const BackChip(),
                           const Spacer(),
+                          // Saved sounds have their own filter in the
+                          // library: this is where one gets saved.
+                          if (soundItem(sound) case final item?)
+                            SaveButton(item: item),
                           DownloadButton(
                             itemId: downloadableItemAt(sound.asset),
                             accent: accent,
@@ -208,7 +215,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              sound.category.label,
+                              sound.category.text(context.l10n),
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -331,7 +338,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                           curve: Curves.easeOut,
                           builder: (context, energy, _) => CustomPaint(
                             size: const Size(double.infinity, 110),
-                            painter: _WavePainter(
+                            painter: SoundWavePainter(
                               t: _wave.value,
                               sound: sound,
                               energy: energy,
@@ -454,68 +461,4 @@ class _PlayerScreenState extends State<PlayerScreen>
       ),
     );
   }
-}
-
-/// Layered travelling sine waves in the sound's accent colour. Each sound
-/// has its own frequency, speed, and height; crickets pulse. [energy]
-/// scales everything down to a near-flat line when paused.
-class _WavePainter extends CustomPainter {
-  const _WavePainter({
-    required this.t,
-    required this.sound,
-    required this.energy,
-    required this.color,
-  });
-
-  final double t;
-  final Sound sound;
-  final double energy;
-
-  /// The sound's accent, resolved for the mode.
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final mid = size.height / 2;
-    final phase = t * 2 * math.pi;
-    var amp = size.height * 0.42 * sound.waveHeight * energy;
-    if (sound.pulse) {
-      final throb = math.sin(phase * 6);
-      amp *= 0.55 + 0.45 * throb * throb;
-    }
-
-    for (var layer = 0; layer < 3; layer++) {
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = 2.6 - layer * 0.6
-        ..color = color.withValues(alpha: 0.55 - layer * 0.17);
-      final freq = sound.waveFreq * (1 + layer * 0.35);
-      final speed = sound.waveSpeed * (layer.isEven ? 1 : -1);
-      final layerAmp = amp * (1 - layer * 0.28);
-      final path = Path();
-      for (double x = 0; x <= size.width; x += 3) {
-        final u = x / size.width;
-        final taper = math.sin(u * math.pi); // fade out at the edges
-        final y =
-            mid +
-            layerAmp *
-                taper *
-                math.sin(u * freq * 2 * math.pi + phase * speed + layer);
-        if (x == 0) {
-          path.moveTo(x, y);
-        } else {
-          path.lineTo(x, y);
-        }
-      }
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_WavePainter oldDelegate) =>
-      oldDelegate.t != t ||
-      oldDelegate.energy != energy ||
-      oldDelegate.sound != sound ||
-      oldDelegate.color != color;
 }

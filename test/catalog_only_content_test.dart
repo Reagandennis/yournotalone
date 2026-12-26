@@ -17,6 +17,7 @@ import 'package:yournotalone/media/media_source.dart';
 import 'package:yournotalone/meditation/meditation_catalog.dart';
 import 'package:yournotalone/meditation/meditations_screen.dart';
 import 'package:yournotalone/practice/practice_repository.dart';
+import 'package:yournotalone/sounds/sound_widgets.dart';
 import 'package:yournotalone/sounds/sounds_catalog.dart';
 import 'package:yournotalone/sounds/sounds_screen.dart';
 
@@ -179,8 +180,12 @@ void main() {
 
     await tester.pumpWidget(wrap(const SoundsScreen()));
     await tester.pumpAndSettle();
-    await scrollTo(tester, 'Harbour rain');
-    expect(find.text('Harbour rain'), findsOneWidget);
+    // It is free, so it is with the ones to play at once and leads its
+    // own mood.
+    final tiles = tester
+        .widgetList<SoundTile>(find.widgetWithText(SoundTile, 'Harbour rain'))
+        .map((tile) => tile.source);
+    expect(tiles, ['sounds:free', 'sounds:sleep']);
   });
 
   test('and plays from its published file', () async {

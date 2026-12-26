@@ -16,6 +16,7 @@ import '../media/media_source.dart';
 import '../media/narration_stream.dart';
 import '../media/now_playing.dart';
 import '../practice/practice_repository.dart';
+import 'recent_sounds.dart';
 import 'sounds_catalog.dart';
 
 /// The ambient loop's engine: just_audio in the app, a fake in tests.
@@ -349,6 +350,7 @@ class SoundPlayer {
     _startedBy = userId();
     final engine = _loop;
     if (engine == null) {
+      _notePlayed(asset, underneath);
       _publish();
       return;
     }
@@ -383,6 +385,7 @@ class SoundPlayer {
       await engine.setVolume(_volume);
       if (request != _request) return;
       _ready = true;
+      _notePlayed(asset, underneath);
       // Paused while it was being fetched: it waits for resume().
       if (!paused.value) await engine.play();
       _publish();
@@ -396,6 +399,15 @@ class SoundPlayer {
       _publish();
       rethrow;
     }
+  }
+
+  /// A sound chosen for its own sake goes to the front of "Recently
+  /// played". One laid under a meditation was that session's, and one that
+  /// never loaded was never heard.
+  void _notePlayed(String asset, bool underneath) {
+    if (underneath) return;
+    final sound = _soundAt(asset);
+    if (sound != null) unawaited(RecentSounds.instance.note(sound.id));
   }
 
   /// Play/pause from the list row: starts, pauses, or resumes [asset].
@@ -537,7 +549,7 @@ class SoundPlayer {
       artist: sound?.detail,
       album: sound == null
           ? l10n.soundPlayerFallbackTitle
-          : l10n.nowPlayingSound(sound.category.label),
+          : l10n.nowPlayingSound(sound.category.text(l10n)),
       displayDescription: sound?.detail,
       artUri: art,
     );

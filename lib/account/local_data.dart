@@ -41,6 +41,8 @@ class LocalData {
     'discover.opens',
     'discover.recommendations',
     'discover.not_for_me',
+    // The sounds played last (lib/sounds/recent_sounds.dart).
+    'sounds.recent',
     'courses.progress',
     'goals',
     'rhythm_goal',

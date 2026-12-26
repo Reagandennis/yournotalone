@@ -12,6 +12,7 @@ import '../journal/new_entry.dart';
 import '../l10n/l10n.dart';
 import '../recovery/recovery_screen.dart';
 import '../sleep/sleep_screen.dart';
+import '../sounds/sound_widgets.dart';
 import '../sounds/sounds_screen.dart';
 import '../stress/stress_screen.dart';
 
@@ -40,6 +41,7 @@ class PillarShelf {
     required this.title,
     required this.subtitle,
     this.all,
+    this.body,
   });
 
   /// Names the shelf where a tap is counted; never shown.
@@ -54,6 +56,16 @@ class PillarShelf {
   /// sounds with their mixer, the prompts in their groups); a plain list
   /// of the shelf otherwise.
   final WidgetBuilder? all;
+
+  /// Drawn in place of the plain rows, for a kind with a better way to be
+  /// browsed (the sounds, by mood). [source] is where a tap is counted;
+  /// [skip] is what the page already shows under "Start here".
+  final Widget Function(
+    BuildContext context,
+    String source,
+    ContentItem? skip,
+  )?
+  body;
 }
 
 /// One of the four pillars as a page: its drawing and colour, where to
@@ -155,6 +167,8 @@ final pillarPages = <PillarPage>[
         title: (l) => l.pillarSoundsTitle,
         subtitle: (l) => l.exploreCollectionSoundsSubtitle,
         all: (_) => const SoundsScreen(),
+        body: (context, source, skip) =>
+            SoundsShelf(source: source, skipId: skip?.id),
       ),
       PillarShelf(
         id: 'tools',

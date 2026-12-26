@@ -1,304 +1,346 @@
 import 'package:flutter/material.dart';
-import '../design/tokens.dart';
-import '../adaptive/icons.dart';
-import '../adaptive/message.dart';
-import '../adaptive/spinner.dart';
-import '../billing/pricing_copy.dart';
 
+import '../adaptive/icons.dart';
 import '../auth/auth_ui.dart';
 import '../brand.dart';
 import '../brand_layout.dart';
 import '../content/content_catalog.dart';
+import '../design/components.dart';
+import '../design/tokens.dart';
+import '../discover/saved_store.dart';
 import '../home/home_ui.dart';
 import '../l10n/l10n.dart';
-import 'player_screen.dart';
+import 'recent_sounds.dart';
 import 'sound_player.dart';
+import 'sound_widgets.dart';
 import 'sounds_catalog.dart';
 
-/// Wellbeing sounds: looping ambient audio for focus, sleep, and calm.
-/// Tapping a card opens the full player; the round button quick-toggles.
+/// The sounds library: looping ambient audio for sleep, focus and calm,
+/// laid out to be found. Search by name, pick a mood, or go back to what
+/// was played last or saved; a tile's round button plays it in place, and
+/// a tap anywhere else opens its player.
 class SoundsScreen extends StatefulWidget {
-  const SoundsScreen({super.key});
+  const SoundsScreen({super.key, this.category});
+
+  /// The mood to open on; every sound when null.
+  final SoundCategory? category;
 
   @override
   State<SoundsScreen> createState() => _SoundsScreenState();
 }
 
 class _SoundsScreenState extends State<SoundsScreen> {
-  SoundCategory? _filter;
+  late SoundCategory? _category = widget.category;
+  bool _saved = false;
+  final _search = TextEditingController();
+  String _query = '';
 
-  bool _guardPremium(Sound sound) {
-    if (sound.premium && !isPremiumUser()) {
-      showUpgradeSheet(
-        context,
-        item: sound.title,
-        source: 'sheet:sounds',
-        title: context.l10n.soundsUpgradeTitle,
-        message: context.l10n.soundsUpgradeMessage(introOffer),
-      );
-      return false;
-    }
-    return true;
-  }
+  /// How many of the last-played sounds lead the whole library.
+  static const _recentShown = 4;
 
-  void _openPlayer(Sound sound) {
-    if (!_guardPremium(sound)) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => PlayerScreen(sound: sound)),
-    );
-  }
+  /// What had been played when the library was opened. Not followed
+  /// after that: a group appearing at the top as a sound starts would push
+  /// every tile down from under the finger that started it.
+  List<String> _recent = RecentSounds.instance.value;
 
-  Future<void> _quickToggle(Sound sound) async {
-    if (!_guardPremium(sound)) return;
-    try {
-      await SoundPlayer.instance.toggle(sound.asset);
-    } catch (e) {
-      debugPrint('Sound playback failed for ${sound.asset}: $e');
-      if (mounted) {
-        showAppMessage(context, context.l10n.soundsPlayError);
-      }
-    }
-  }
-
-  Widget _chip(String label, SoundCategory? value) {
-    final c = context.brand;
-    final selected = _filter == value;
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: Material(
-        color: selected ? c.ink : c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(
-            color: selected ? c.ink : c.border,
-          ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () => setState(() => _filter = value),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: selected ? c.onInk : c.textMuted,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// [preparing]: the sound is being fetched before it can play.
-  Widget _soundCard(
-    Sound sound, {
-    required bool active,
-    bool preparing = false,
-  }) {
-    final c = context.brand;
-    final locked = sound.premium && !isPremiumUser();
-    // Every sound wears its pillar's yellow, whatever it is for.
-    const accent = Pillars.yellow;
-    // An ink button turns off-white in the dark, like the logo's black
-    // pillar; the coloured one keeps its own icon colour in both modes.
-    final inkButton = !active;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Material(
-        color: active ? c.tint(accent, 0.12) : c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: active
-              ? BorderSide(color: c.accent(accent), width: 1.4)
-              : BorderSide(color: c.border),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => _openPlayer(sound),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: active ? c.chip : c.tint(accent, 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(sound.icon, size: 21, color: c.accent(accent)),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              sound.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: c.ink,
-                              ),
-                            ),
-                          ),
-                          if (locked) ...[
-                            const SizedBox(width: 8),
-                            const PremiumChip(),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        active
-                            ? context.l10n.soundsPlayingCategory(
-                                sound.category.label,
-                              )
-                            : '${sound.category.label} · ${sound.detail}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: active ? c.accent(accent) : c.textMuted,
-                          fontWeight:
-                              active ? FontWeight.w500 : FontWeight.w400,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Material(
-                  color: inkButton ? c.ink : accent,
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () => _quickToggle(sound),
-                    child: SizedBox(
-                      width: 42,
-                      height: 42,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          // Still a pause button while it's fetched: a tap
-                          // keeps it from starting when it arrives.
-                          if (preparing)
-                            Positioned.fill(
-                              child: Padding(
-                                padding: const EdgeInsets.all(3),
-                                child: AppSpinner(
-                                  strokeWidth: 2,
-                                  color: inkButton ? c.onInk : Colors.white,
-                                ),
-                              ),
-                            ),
-                          Icon(
-                            active
-                                ? SysIcons.pause
-                                : SysIcons.play,
-                            size: 24,
-                            color: inkButton ? c.onInk : Colors.white,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+  @override
+  void initState() {
+    super.initState();
+    RecentSounds.instance.load().then((_) {
+      if (mounted) setState(() => _recent = RecentSounds.instance.value);
+    });
   }
 
   @override
-  Widget build(BuildContext context) => PremiumBuilder(
-        builder: (context, _) => _buildContent(context),
-      );
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
-  /// Wrapped by [PremiumBuilder] above, so this repaints the moment the
-  /// entitlement changes — buying from inside the app used to leave the
-  /// screen you bought from still locked.
-  Widget _buildContent(BuildContext context) {
-    final visible = _filter == null
-        ? soundLibrary
-        : [for (final s in soundLibrary) if (s.category == _filter) s];
-    final player = SoundPlayer.instance;
+  void _show({SoundCategory? category, bool saved = false}) => setState(() {
+    _category = category;
+    _saved = saved;
+  });
+
+  /// Every word typed is somewhere in the sound's name, its line, or the
+  /// mood it belongs to.
+  bool _matches(Sound sound, String query, AppLocalizations l10n) {
+    final text = [
+      sound.title,
+      sound.detail,
+      sound.category.text(l10n),
+      sound.category.name,
+      ...?soundItem(sound)?.alsoMatches,
+    ].join(' ').toLowerCase();
+    return query.toLowerCase().split(RegExp(r'\s+')).every(text.contains);
+  }
+
+  Widget _searchField(BuildContext context) {
     final c = context.brand;
+    final l10n = context.l10n;
+    final t = context.type;
+    return Material(
+      // The soft grey of the search bar on Explore.
+      color: Color.alphaBlend(c.tint(Pillars.black, 0.08), c.background),
+      shape: const StadiumBorder(),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: 18, end: 4),
+        child: Row(
+          children: [
+            Icon(SysIcons.search, size: 22, color: c.textMuted),
+            const SizedBox(width: Space.m),
+            Expanded(
+              child: TextField(
+                controller: _search,
+                onChanged: (value) => setState(() => _query = value),
+                textInputAction: TextInputAction.search,
+                style: t.body,
+                cursorColor: c.ink,
+                decoration: InputDecoration(
+                  hintText: l10n.soundsSearchHint,
+                  hintStyle: t.body.copyWith(color: c.textMuted),
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 13),
+                ),
+              ),
+            ),
+            if (_query.isEmpty)
+              const SizedBox(width: 14)
+            else
+              IconButton(
+                tooltip: l10n.soundsSearchClear,
+                onPressed: () {
+                  _search.clear();
+                  setState(() => _query = '');
+                },
+                icon: Icon(SysIcons.close, size: 20, color: c.textMuted),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Scrollable: five chips overflow a phone, and more so in large text.
+  Widget _chips(BuildContext context) {
+    final l10n = context.l10n;
+    Widget chip(
+      String label, {
+      required bool selected,
+      required VoidCallback onTap,
+      IconData? icon,
+    }) => Padding(
+      padding: const EdgeInsetsDirectional.only(end: Space.s),
+      child: TagPill(
+        label: label,
+        icon: icon,
+        selected: selected,
+        onTap: onTap,
+      ),
+    );
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: Row(
+        children: [
+          chip(
+            l10n.soundsFilterAll,
+            selected: _category == null && !_saved,
+            onTap: _show,
+          ),
+          for (final category in SoundCategory.inOrder)
+            chip(
+              category.text(l10n),
+              selected: _category == category,
+              onTap: () => _show(category: category),
+            ),
+          chip(
+            l10n.homeSaved,
+            icon: Icons.favorite_rounded,
+            selected: _saved,
+            onTap: () => _show(saved: true),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// A named run of tiles; a mood says how many it holds beside its name.
+  List<Widget> _group(
+    BuildContext context,
+    String title,
+    List<Sound> sounds,
+    String source, {
+    bool counted = false,
+  }) {
+    final t = context.type;
+    return [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Flexible(
+            child: Semantics(
+              header: true,
+              child: Text(title, style: t.heading),
+            ),
+          ),
+          if (counted) ...[
+            const SizedBox(width: Space.s),
+            Text('${sounds.length}', style: t.caption.copyWith(fontSize: 13)),
+          ],
+        ],
+      ),
+      const SizedBox(height: Space.m),
+      SoundGrid(sounds: sounds, source: source),
+      const SizedBox(height: Space.m),
+    ];
+  }
+
+  Widget _note(BuildContext context, String text) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: Space.l),
+    child: Text(
+      text,
+      style: context.type.body.copyWith(color: context.brand.textMuted),
+    ),
+  );
+
+  /// What is under the search field and the chips: the matches while
+  /// something is typed, the saved ones or one mood when that is picked,
+  /// and otherwise the whole library in its groups.
+  List<Widget> _body(BuildContext context, List<Sound> library, String query) {
+    final l10n = context.l10n;
+    if (query.isNotEmpty) {
+      final found = [
+        for (final sound in library)
+          if (_matches(sound, query, l10n)) sound,
+      ];
+      return [
+        if (found.isEmpty)
+          _note(context, l10n.soundsNoMatch(query))
+        else
+          SoundGrid(sounds: found, source: 'sounds:search'),
+      ];
+    }
+    if (_saved) {
+      final saved = SavedStore.instance.value;
+      final kept = [
+        for (final sound in library)
+          if (saved.contains(sound.id)) sound,
+      ];
+      return [
+        if (kept.isEmpty)
+          _note(context, l10n.soundsSavedEmpty)
+        else
+          SoundGrid(sounds: kept, source: 'sounds:saved'),
+      ];
+    }
+    if (_category case final category?) {
+      return [
+        SoundGrid(
+          sounds: soundsIn(category),
+          source: 'sounds:${category.name}',
+        ),
+      ];
+    }
+    final recent = [
+      for (final id in _recent)
+        for (final sound in library)
+          if (sound.id == id) sound,
+    ].take(_recentShown).toList();
+    // What a free plan can play, gathered at the top: it is the first
+    // thing someone on one looks for.
+    final free = isPremiumUser()
+        ? const <Sound>[]
+        : [
+            for (final sound in library)
+              if (!sound.premium) sound,
+          ];
+    return [
+      if (recent.isNotEmpty)
+        ..._group(context, l10n.soundsRecent, recent, 'sounds:recent'),
+      if (free.isNotEmpty)
+        ..._group(context, l10n.soundsFree, free, 'sounds:free'),
+      for (final category in SoundCategory.inOrder)
+        ..._group(
+          context,
+          category.text(l10n),
+          soundsIn(category),
+          'sounds:${category.name}',
+          counted: true,
+        ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      // Repaints the moment the entitlement changes: buying from inside
+      // the app used to leave the screen you bought from still locked.
+      PremiumBuilder(builder: (context, _) => _content(context));
+
+  Widget _content(BuildContext context) {
+    final player = SoundPlayer.instance;
+    final query = _query.trim();
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kWideMaxWidth),
-            child: AnimatedBuilder(
-              animation: Listenable.merge([
-                player.nowPlaying,
-                player.paused,
-                player.preparing,
-              ]),
-              builder: (context, _) => ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-                children: [
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: BackChip(),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    context.l10n.soundsTitle,
-                    style: context.type.display,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    context.l10n.soundsIntro,
-                    style: context.type.body.copyWith(color: c.textMuted),
-                  ),
-                  const SizedBox(height: 22),
-                  // Scrollable: four chips overflow a 390px-wide phone, and
-                  // more so with larger system text.
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _chip(context.l10n.soundsFilterAll, null),
-                        for (final category in SoundCategory.values)
-                          _chip(category.label, category),
-                      ],
+            child: Stack(
+              children: [
+                ListenableBuilder(
+                  listenable: Listenable.merge([
+                    SavedStore.instance,
+                    player.nowPlaying,
+                  ]),
+                  builder: (context, _) => ListView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: EdgeInsets.fromLTRB(
+                      Space.page,
+                      Space.m,
+                      Space.page,
+                      // Room for the bar that floats over the foot.
+                      player.nowPlaying.value == null
+                          ? Space.xxl
+                          : Space.xxl + NowPlayingBar.clearance,
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  CardGrid(
-                    spacing: 14,
                     children: [
-                      for (final sound in visible)
-                        _soundCard(
-                          sound,
-                          active: player.isActive(sound.asset),
-                          preparing: player.preparing.value == sound.asset,
+                      const Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: BackChip(),
+                      ),
+                      const SizedBox(height: Space.page),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          context.l10n.soundsTitle,
+                          style: context.type.display,
                         ),
+                      ),
+                      const SizedBox(height: Space.l),
+                      _searchField(context),
+                      // Typing searches every sound, whatever was picked.
+                      if (query.isEmpty) ...[
+                        const SizedBox(height: Space.m),
+                        _chips(context),
+                      ],
+                      const SizedBox(height: Space.page),
+                      ..._body(context, soundLibrary, query),
                     ],
                   ),
-                  if (player.nowPlaying.value != null) ...[
-                    const SizedBox(height: 8),
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: player.stop,
-                        icon: Icon(SysIcons.stop, size: 18),
-                        label: Text(context.l10n.soundsStop),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+                ),
+                const Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.m),
+                    child: NowPlayingBar(),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

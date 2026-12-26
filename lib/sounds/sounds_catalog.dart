@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../brand.dart';
+import '../l10n/l10n.dart';
 
 enum SoundCategory {
   focus('Focus', Pillars.yellow),
@@ -11,6 +12,23 @@ enum SoundCategory {
 
   final String label;
   final Color accent;
+
+  /// The order the three are offered in, wherever they are listed.
+  static const inOrder = [sleep, focus, calm];
+
+  /// Its name in the app's language.
+  String text(AppLocalizations l10n) => switch (this) {
+    focus => l10n.soundsCategoryFocus,
+    sleep => l10n.soundsCategorySleep,
+    calm => l10n.soundsCategoryCalm,
+  };
+
+  /// What stands for it on a chip or a tile.
+  IconData get icon => switch (this) {
+    focus => Icons.headphones_rounded,
+    sleep => Icons.bedtime_rounded,
+    calm => Icons.spa_rounded,
+  };
 }
 
 /// One ambient sound, including the character of its animated wave:
