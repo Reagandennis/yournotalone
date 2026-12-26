@@ -8,7 +8,6 @@ import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/design/gallery_screen.dart';
 import 'package:yournotalone/design/pillar_figure.dart';
 import 'package:yournotalone/design/sky_header.dart';
-import 'package:yournotalone/design/pillars_mark.dart';
 import 'package:yournotalone/design/tokens.dart';
 import 'package:yournotalone/splash_screen.dart';
 
@@ -66,89 +65,6 @@ void main() {
         type.caption,
       ].map((s) => s.fontSize!).toList();
       expect(sizes, [28, 22, 17, 15, 13, 12]);
-    });
-  });
-
-  group('the mark', () {
-    testWidgets('is flat when small and glass when large', (tester) async {
-      await tester.pumpWidget(
-        _app(
-          const Column(
-            children: [PillarsMark(height: 44), PillarsMark(height: 150)],
-          ),
-        ),
-      );
-      final finishes = tester
-          .widgetList<CustomPaint>(
-            find.descendant(
-              of: find.byType(PillarsMark),
-              matching: find.byType(CustomPaint),
-            ),
-          )
-          .map((paint) => (paint.painter! as PillarsMarkPainter).finish);
-      expect(finishes, [MarkFinish.flat, MarkFinish.glass]);
-    });
-
-    testWidgets('turns its ink column off-white in the dark', (tester) async {
-      await tester.pumpWidget(
-        _app(const PillarsMark(height: 44), brightness: Brightness.dark),
-      );
-      final painter =
-          tester
-                  .widget<CustomPaint>(
-                    find.descendant(
-                      of: find.byType(PillarsMark),
-                      matching: find.byType(CustomPaint),
-                    ),
-                  )
-                  .painter!
-              as PillarsMarkPainter;
-      expect(painter.colours, PillarsMark.darkColours);
-      expect(painter.colours[2].computeLuminance(), greaterThan(0.8));
-    });
-
-    test('each column stays inside its own box', () {
-      for (final width in [6.0, 40.0, 213.0]) {
-        final height = width * PillarsMarkPainter.columnHeight;
-        const origin = Offset(10, 20);
-        final bounds = PillarsMarkPainter.column(
-          origin,
-          width,
-          height,
-        ).getBounds();
-        final box = (origin & Size(width, height)).inflate(0.01);
-        expect(box.contains(bounds.topLeft), isTrue, reason: '$bounds');
-        expect(box.contains(bounds.bottomRight), isTrue, reason: '$bounds');
-        final detail = PillarsMarkPainter.detail(
-          origin,
-          width,
-          height,
-        ).getBounds();
-        expect(bounds.inflate(0.01).contains(detail.topLeft), isTrue);
-        expect(bounds.inflate(0.01).contains(detail.bottomRight), isTrue);
-      }
-    });
-
-    testWidgets('paints at every size it is used at, rising or standing', (
-      tester,
-    ) async {
-      for (final brightness in Brightness.values) {
-        await tester.pumpWidget(
-          _app(
-            SingleChildScrollView(
-              child: Column(
-                children: [
-                  for (final height in [14.0, 28.0, 44.0, 96.0, 150.0, 236.0])
-                    PillarsMark(height: height),
-                  const PillarsMark(height: 120, rise: [1, 0.6, 0.2, 0]),
-                ],
-              ),
-            ),
-            brightness: brightness,
-          ),
-        );
-        expect(tester.takeException(), isNull);
-      }
     });
   });
 
@@ -516,9 +432,7 @@ void main() {
           ),
         );
         final box = tester.getRect(find.byType(PillarPeek));
-        return tester
-            .getRect(find.byType(PillarFigure))
-            .shift(-box.topLeft);
+        return tester.getRect(find.byType(PillarFigure)).shift(-box.topLeft);
       }
 
       expect((await peek(130)).top, 0);

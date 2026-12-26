@@ -394,7 +394,7 @@ One piece makes every page top: `SkyHeader` (and `SkyPage`, the scrolling page u
 
 | What | Where | Made with |
 | --- | --- | --- |
-| Eight store pictures in two sizes (App Store 1290 × 2796, Play 1080 × 1920) and Play's banner (1024 × 500) | `6_store.png` | `flutter test test/preview_store_listing.dart` |
+| Eight store pictures in three sizes (iPhone 1290 × 2796, iPad 2064 × 2752, Play 1080 × 1920) and Play's banner (1024 × 500) | `6_store.png` | `flutter test test/preview_store_listing.dart` |
 | Four posts, each square and as a story, and the poster at A3 | `7_posts.png` | `flutter test test/preview_posts.dart` |
 | Four options for the icon and logo | `5_icon_options.png` | |
 
@@ -402,7 +402,22 @@ The pictures are in `docs/design/headspace_look/`; the pillars at print size are
 
 For the icon, `column.py` takes one more number, which draws the face larger and right under the capital: at the size of a home screen the usual face is lost.
 
-**Still to do:** the owner picks an icon. Then every icon file is exported from it, and the glass mark (`lib/design/pillars_mark.dart`) goes.
+The owner approved all of the marketing on 26 December, and chose icon A.
+
+### The icon and logo, built 26 December 2026
+
+The Meditate pillar, eyes closed, in front of the sun (`8_icon.png`). It replaces the four glass columns, and `lib/design/pillars_mark.dart` is gone.
+
+| Where | What |
+| --- | --- |
+| iPhone, iOS 26 and later | `ios/Runner/AppIcon.icon`: a ground, the sun and the pillar as layers, with day, night and tinted versions. The glass effect is off, so that the pillar keeps its clay |
+| Older iPhones, web, macOS, Windows | Flat pictures of the same |
+| Android | Its own framing, smaller, so that a circle clears the pillar's corners; and a one-colour version for themed icons |
+| Stores and logo | `build/brand_icons/`: 1024 and 512 pixels, and the icon with the name beside it for light and dark grounds |
+
+To make them again: `flutter test test/export_brand_icons.dart`, then `dart run flutter_launcher_icons`.
+
+**Looked at:** the iPhone simulator's home screen, and an Android 17 emulator (app list, launch screen, all four tabs and a pillar page, light and dark).
 
 ## Kept as it is
 

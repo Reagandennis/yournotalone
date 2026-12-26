@@ -5,7 +5,6 @@ import '../auth/intro_screen.dart';
 import '../brand.dart';
 import 'components.dart';
 import 'pillar_figure.dart';
-import 'pillars_mark.dart';
 import 'tokens.dart';
 
 /// Every piece of the design system on one screen, for looking at. Debug
@@ -143,25 +142,16 @@ class _GalleryScreenState extends State<GalleryScreen> {
               padding: const EdgeInsets.all(Space.xl),
               child: Column(
                 children: [
-                  const PillarsMark(height: 132),
+                  LayoutBuilder(
+                    builder: (context, box) =>
+                        PillarRow(width: box.maxWidth * 0.8),
+                  ),
                   const SizedBox(height: Space.l),
                   Text(appName, style: t.display),
                   const SizedBox(height: 2),
                   Text(
                     "You're not alone",
                     style: t.body.copyWith(color: c.textMuted),
-                  ),
-                  const SizedBox(height: Space.xl),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: const [
-                      PillarsMark(height: 64),
-                      SizedBox(width: Space.xl),
-                      PillarsMark(height: 44),
-                      SizedBox(width: Space.xl),
-                      PillarsMark(height: 28),
-                    ],
                   ),
                 ],
               ),

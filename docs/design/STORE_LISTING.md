@@ -97,21 +97,21 @@ The App Store description above, with the Premium paragraph's second half replac
 | App Store | `docs/design/store/icon_1024.png` | 1024 × 1024, no transparency |
 | Google Play | `docs/design/store/icon_512.png` | 512 × 512 |
 
-Both are the four glass columns from phase 0, with no wordmark. The icons inside the app builds (`ios/Runner/Assets.xcassets`, `android/app/src/main/res/mipmap-*`) were made from the same master, `assets/icon/app_icon.png`.
+Both are the calm pillar in front of the sun, chosen on 26 December 2026, with no wordmark. The icons inside the app builds come from the same drawing (`test/export_brand_icons.dart`).
 
 ## The screenshots
 
-`flutter test test/preview_store_listing.dart` draws all eight from the real screens, so they already show the redesign. They land in `build/store_listing/app_store/` (1290 × 2796, the 6.9-inch iPhone) and `build/store_listing/play/` (1080 × 1920). Small copies for looking at are in `docs/design/phase5/store/`.
+`flutter test test/preview_store_listing.dart` draws all eight from the app's real screens, in three sizes: `build/store_listing/app_store/` (1290 × 2796, the 6.9-inch iPhone), `app_store_ipad/` (2064 × 2752, the 13-inch iPad) and `play/` (1080 × 1920), which also gets Play's feature graphic (1024 × 500). The stores refuse a picture with a transparency channel and the tool writes one, so flatten them first. Small copies for looking at are in `docs/design/headspace_look/6_store.png`.
 
 | # | File | Headline | Screen |
 | --- | --- | --- | --- |
-| 1 | 01_brand | You're not alone. | The mark, the name and the five mood faces |
-| 2 | 02_toolkit | Small steps to a calmer mind | Six tiles: Meditate, Sleep, Thoughts, Stress, Journal, Therapy |
-| 3 | 03_check_in | Check in with how you feel | Today: the check-in and the day's one practice |
-| 4 | 04_meditate | Breathe easier in a few minutes | A guided meditation |
-| 5 | 05_sleep | Wind down and drift off | The sound player, at night |
-| 6 | 06_therapy | Talk to a licensed therapist | Therapy, first visit |
-| 7 | 07_thoughts | Untangle anxious thoughts | The CBT toolkit |
-| 8 | 08_journal | Put the day into words | Journal & mood |
+| 1 | 01_lean_on | Something to lean on. | The four pillars and the name |
+| 2 | 02_today | Check in. Then one practice. | Today on a first morning |
+| 3 | 03_explore | Four pillars to stand on. | Explore |
+| 4 | 04_hard_days | Made for hard days. | Grounding |
+| 5 | 05_meditate | Breathe. Then decide. | Meditations and breathing |
+| 6 | 06_sleep | Rest is allowed. | The sound player, at night |
+| 7 | 07_journal | Write it down. Put it down. | Journal & mood |
+| 8 | 08_therapy | Talk to a licensed therapist. | Therapy, first visit, with Kenya's price |
 
-Still to make by hand: the iPad set (13-inch, 2064 × 2752), which the tool does not draw, and Play's feature graphic (1024 × 500), where `docs/store/feature_graphic.png` still carries the old name.
+They show the redesign, so they go up with the version that has it.

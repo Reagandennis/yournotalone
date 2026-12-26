@@ -89,15 +89,17 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  # Drawn by test/export_brand_icons.dart from the in-app mark. iPhones on
-  # iOS 26 and later use the layered ios/Runner/AppIcon.icon instead, which
-  # the system lights as glass; these flat ones are for everything older.
+  # Drawn by test/export_brand_icons.dart. iPhones on iOS 26 and later use
+  # the layered ios/Runner/AppIcon.icon instead; these flat ones are for
+  # everything older.
   image_path: "assets/icon/app_icon.png"
   image_path_ios_dark_transparent: "assets/icon/app_icon_dark.png"
   image_path_ios_tinted_grayscale: "assets/icon/app_icon_tinted.png"
   adaptive_icon_background: "assets/icon/app_icon_background.png"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
   adaptive_icon_monochrome: "assets/icon/app_icon_monochrome.png"
+  # The layers are drawn for the full 108 dp themselves.
+  adaptive_icon_foreground_inset: 0
   web:
     generate: true
     image_path: "assets/icon/app_icon.png"

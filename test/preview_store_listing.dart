@@ -1,7 +1,8 @@
 // Renders the store-listing pictures: a flat colour with a sun in it, a
 // short headline and a real app screen in a phone, one of the pillars never
-// far away. In two sizes — the App Store's 6.9" iPhone (1290 × 2796) and
-// Google Play's phone (1080 × 1920) — plus Play's wide banner (1024 × 500).
+// far away. In three sizes — the App Store's 6.9" iPhone (1290 × 2796) and
+// 13" iPad (2064 × 2752), and Google Play's phone (1080 × 1920) — plus
+// Play's wide banner (1024 × 500).
 // Not a test: the name keeps it out of `flutter test`'s default run.
 // Run with:
 //   flutter test test/preview_store_listing.dart
@@ -20,6 +21,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:yournotalone/billing/purchases_service.dart';
 import 'package:yournotalone/brand.dart';
+import 'package:yournotalone/brand_layout.dart';
 import 'package:yournotalone/cbt/grounding_screen.dart';
 import 'package:yournotalone/design/components.dart';
 import 'package:yournotalone/design/pillar_figure.dart';
@@ -41,12 +43,15 @@ const _only = String.fromEnvironment('ONLY');
 
 // ── Sizes ──────────────────────────────────────────────────────────────
 // Every picture is laid out 430 points wide; the height follows the store.
+// The iPad's is squarer, and its screen is an iPad's own layout.
 
 const _width = 430.0;
 
 const _targets = [
   // App Store, 6.9" iPhone: the size every iPhone listing needs.
   ('app_store', 1290, 2796),
+  // App Store, 13" iPad: needed because the app runs on iPads.
+  ('app_store_ipad', 2064, 2752),
   // Google Play phone, 9:16 — the shape Play features.
   ('play', 1080, 1920),
 ];
@@ -218,26 +223,31 @@ TextStyle _words(double size, Color colour, {double height = 1.08}) =>
       decoration: TextDecoration.none,
     );
 
-/// A phone: a dark edge round a real app screen, 390 × 844 points
-/// inside, scaled to fit.
+/// A phone or an iPad: a dark edge round a real app screen, scaled to fit.
 class _Phone extends StatelessWidget {
   const _Phone({
     required this.width,
+    required this.ipad,
     required this.child,
     required this.dark,
     required this.statusInk,
   });
 
   final double width;
+  final bool ipad;
   final Widget child;
   final bool dark;
   final Color statusInk;
 
-  static const screen = Size(390, 844);
   static const bezel = 9.0;
 
   @override
   Widget build(BuildContext context) {
+    final screen = ipad ? const Size(834, 1112) : const Size(390, 844);
+    final corner = ipad ? 26.0 : 52.0;
+    final safe = ipad
+        ? const EdgeInsets.only(top: 32, bottom: 20)
+        : const EdgeInsets.only(top: 50, bottom: 30);
     final inner = width - bezel * 2;
     final height = inner * screen.height / screen.width + bezel * 2;
     final theme = buildAppTheme(dark ? Brightness.dark : Brightness.light);
@@ -247,21 +257,21 @@ class _Phone extends StatelessWidget {
       padding: const EdgeInsets.all(bezel),
       decoration: BoxDecoration(
         color: _navy,
-        borderRadius: BorderRadius.circular(52),
+        borderRadius: BorderRadius.circular(corner),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(52 - bezel),
+        borderRadius: BorderRadius.circular(corner - bezel),
         child: FittedBox(
           fit: BoxFit.contain,
           alignment: Alignment.topCenter,
           child: SizedBox.fromSize(
             size: screen,
             child: MediaQuery(
-              data: const MediaQueryData(
+              data: MediaQueryData(
                 size: screen,
                 devicePixelRatio: 3,
-                padding: EdgeInsets.only(top: 50, bottom: 30),
-                viewPadding: EdgeInsets.only(top: 50, bottom: 30),
+                padding: safe,
+                viewPadding: safe,
               ),
               child: MaterialApp(
                 theme: theme,
@@ -272,7 +282,7 @@ class _Phone extends StatelessWidget {
                     Positioned(
                       left: 34,
                       right: 28,
-                      top: 17,
+                      top: ipad ? 7 : 17,
                       child: _StatusBar(color: statusInk),
                     ),
                   ],
@@ -321,6 +331,7 @@ Widget _four(_Slide slide, double height) {
   final row = _width - 44;
   final figures = PillarRow.heightOf(row);
   final hill = height * 0.135;
+  final ipad = height < 600;
   return Stack(
     children: [
       Positioned.fill(
@@ -328,7 +339,7 @@ Widget _four(_Slide slide, double height) {
           painter: _SunPainter(
             slide.sky,
             centre: Offset(_width / 2, height - hill - figures * 0.28),
-            radius: figures * 1.62,
+            radius: figures * (ipad ? 1.3 : 1.62),
           ),
         ),
       ),
@@ -364,8 +375,15 @@ Widget _four(_Slide slide, double height) {
       Positioned(
         left: 30,
         right: 20,
-        top: height > 800 ? 84 : 56,
-        child: Text(slide.headline, style: _words(56, slide.sky.on)),
+        top: ipad
+            ? 32
+            : height > 800
+            ? 84
+            : 56,
+        child: Text(
+          slide.headline,
+          style: _words(ipad ? 48 : 56, slide.sky.on),
+        ),
       ),
     ],
   );
@@ -383,8 +401,13 @@ class _Picture extends StatelessWidget {
     // Pictures for Play are shorter: the space above the phone shrinks a
     // little, the phone runs further off the bottom.
     final tall = height > 800;
-    final phoneTop = tall ? 236.0 : 188.0;
-    const friendWidth = 118.0;
+    final ipad = height < 600;
+    final phoneTop = ipad
+        ? 128.0
+        : tall
+        ? 236.0
+        : 188.0;
+    final friendWidth = ipad ? 84.0 : 118.0;
     final screen = slide.screen;
     return SizedBox(
       width: _width,
@@ -404,17 +427,24 @@ class _Picture extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  top: tall ? 74 : 44,
+                  top: ipad
+                      ? 26
+                      : tall
+                      ? 74
+                      : 44,
                   left: 30,
                   right: 24,
-                  child: Text(slide.headline, style: _words(42, slide.sky.on)),
+                  child: Text(
+                    slide.headline,
+                    style: _words(ipad ? 34 : 42, slide.sky.on),
+                  ),
                 ),
                 if (slide.friend != null || slide.asleep)
                   Positioned(
                     right: 40,
                     top: phoneTop - friendWidth * 1.16,
                     child: slide.asleep
-                        ? const PillarFigure.asleep(width: friendWidth)
+                        ? PillarFigure.asleep(width: friendWidth)
                         : PillarFigure(slide.friend!, width: friendWidth),
                   ),
                 Positioned(
@@ -423,7 +453,8 @@ class _Picture extends StatelessWidget {
                   right: 0,
                   child: Center(
                     child: _Phone(
-                      width: 352,
+                      width: ipad ? 374 : 352,
+                      ipad: ipad,
                       dark: slide.darkScreen,
                       statusInk: slide.statusInk,
                       child: screen(),
@@ -489,41 +520,74 @@ class _NoMoods extends MoodRepository {
   Future<List<MoodEntry>> fetchHistory({int days = 90}) async => const [];
 }
 
-/// A tab with the bar under it, on its first morning.
-Widget _tab(Widget tab, int index) => Builder(
-  builder: (context) => Scaffold(
-    extendBody: true,
-    body: tab,
-    bottomNavigationBar: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 22),
-      child: GlassTabBar(
-        index: index,
-        onSelect: (_) {},
-        tabs: const [
-          GlassTab(
-            icon: Icons.wb_sunny_outlined,
-            selectedIcon: Icons.wb_sunny_rounded,
-            label: 'Today',
-          ),
-          GlassTab(
-            icon: Icons.explore_outlined,
-            selectedIcon: Icons.explore_rounded,
-            label: 'Explore',
-          ),
-          GlassTab(
-            icon: Icons.forum_outlined,
-            selectedIcon: Icons.forum_rounded,
-            label: 'Therapy',
-          ),
-          GlassTab(
-            icon: Icons.person_outline_rounded,
-            selectedIcon: Icons.person_rounded,
-            label: 'You',
-          ),
-        ],
-      ),
-    ),
+const _tabs = [
+  GlassTab(
+    icon: Icons.wb_sunny_outlined,
+    selectedIcon: Icons.wb_sunny_rounded,
+    label: 'Today',
   ),
+  GlassTab(
+    icon: Icons.explore_outlined,
+    selectedIcon: Icons.explore_rounded,
+    label: 'Explore',
+  ),
+  GlassTab(
+    icon: Icons.forum_outlined,
+    selectedIcon: Icons.forum_rounded,
+    label: 'Therapy',
+  ),
+  GlassTab(
+    icon: Icons.person_outline_rounded,
+    selectedIcon: Icons.person_rounded,
+    label: 'You',
+  ),
+];
+
+/// A tab with the bar under it, on its first morning; on an iPad with the
+/// tabs down the side. Laid out as HomeShell does it, which takes no
+/// stand-ins for what the pages load.
+Widget _tab(Widget tab, int index) => Builder(
+  builder: (context) => isWideLayout(context)
+      ? Scaffold(
+          body: Row(
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).navigationBarTheme.backgroundColor,
+                  border: Border(
+                    right: BorderSide(color: context.brand.border),
+                  ),
+                ),
+                child: SafeArea(
+                  right: false,
+                  child: NavigationRail(
+                    backgroundColor: Colors.transparent,
+                    selectedIndex: index,
+                    labelType: NavigationRailLabelType.all,
+                    groupAlignment: -0.85,
+                    destinations: [
+                      for (final tab in _tabs)
+                        NavigationRailDestination(
+                          icon: Icon(tab.icon),
+                          selectedIcon: Icon(tab.selectedIcon),
+                          label: Text(tab.label),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(child: SafeArea(left: false, child: tab)),
+            ],
+          ),
+        )
+      : Scaffold(
+          extendBody: true,
+          body: tab,
+          bottomNavigationBar: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 22),
+            child: GlassTabBar(index: index, onSelect: (_) {}, tabs: _tabs),
+          ),
+        ),
 );
 
 Sound _sound(String title) => soundsCatalog.firstWhere((s) => s.title == title);
