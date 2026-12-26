@@ -39,7 +39,7 @@ MindPillars has a new name, a new look and a simpler shape.
 • A shorter start for new members: six screens from opening the app to your first practice.
 • Calmer screens throughout, in light and dark.
 
-### Description (2895 of 4000)
+### Description (3183 of 4000)
 
 MindPillars is a gentle mental-wellness companion built on one idea: you're not alone. Each day it asks how you are, then offers one short practice that fits, with a real, licensed therapist behind it when you want more than an app.
 
@@ -58,6 +58,9 @@ Wellbeing: rainfall, ocean waves, a distant storm, fireside, white and brown noi
 TALK TO A REAL THERAPIST
 Private one-to-one video sessions with licensed therapists, right in the app. Tell us what you'd like to focus on and when you could meet, and our care team matches you personally. The price for your country is shown before you ask, and there is no subscription for therapy.
 
+APPLE HEALTH
+If you choose to link Apple Health, MindPillars reads your sleep, steps, heart rate variability and resting heart rate to suggest what fits your day, and saves the meditations and breathing sessions you finish as mindful minutes. Your health data stays on your phone, and you can disconnect at any time.
+
 GENTLE REMINDERS
 One optional nudge a day, at the time you choose, so caring for yourself becomes a habit, not an afterthought.
 
@@ -69,8 +72,8 @@ Premium is an auto-renewing subscription, monthly or yearly, each starting with 
 A NOTE THAT MATTERS
 MindPillars supports your wellbeing, but it is not a medical device and does not provide diagnosis or emergency care. If you are in crisis or immediate danger, call your local emergency number right away.
 
-Terms of Use: https://yournotalone.techgetafrica.com/terms-of-service
-Privacy Policy: https://yournotalone.techgetafrica.com/privacy-policy
+Terms of Use: https://mindpillars.app/terms-of-service
+Privacy Policy: https://mindpillars.app/privacy-policy
 
 You don't have to do this alone.
 
